@@ -24,8 +24,13 @@ Wire release 1.1.0 adds snapshot `schema_version:2` for persisted chapter
 selection and correction activity. Snapshot version 1 retains its original
 shape for legacy consumers; see [compatibility](compatibility.md) for explicit
 feature negotiation and migration. Schema version 2 requires
-`chapter_selection:null|[string]` and `active:boolean` on every correction
-record. These fields carry required semantics, never ignorable metadata.
+`chapter_selection:null|[string]`, `active:boolean` on every correction
+record, and `anchors:[Anchor]` on every accepted character value. These fields
+carry required semantics, never ignorable metadata. Character anchors retain
+verified immutable source evidence for accepted Cast identities. An empty array
+is legal for explicitly created identities without verified source evidence;
+it must not be presented as a grounded model discovery. Legacy persisted
+characters migrate with empty anchors rather than fabricated evidence.
 
 The unused draft `conductor-view` schema is deprecated and now aliases the real
 `conductor-snapshot`. The old single readiness string was never the live API.

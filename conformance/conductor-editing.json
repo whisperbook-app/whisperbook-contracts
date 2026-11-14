@@ -764,6 +764,283 @@
           "reset_required": false
         }
       }
+    },
+    {
+      "id": "snapshot-v2-character-source-evidence",
+      "schema": "conductor-snapshot.schema.json",
+      "instance": {
+        "schema_version": 2,
+        "book_id": "book-1",
+        "revision": 1,
+        "event_cursor": 1,
+        "compacted_through": 0,
+        "source_snapshot": {
+          "schema_id": "whisperbook.source_snapshot",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "source_text": null,
+        "profile": {
+          "profile_id": "default",
+          "adapter_id": "example-adapter",
+          "adapter_version": "0.1.0",
+          "model_assets": [],
+          "settings": {}
+        },
+        "accepted_artifacts": [],
+        "reading_book": null,
+        "reading": null,
+        "cast_proposal": null,
+        "cast_revision": 0,
+        "candidate_proposals": {},
+        "characters": {
+          "character-1": {
+            "logical_character_id": "character-1",
+            "aliases": [
+              "Alice"
+            ],
+            "voice_id": null,
+            "anchors": [
+              {
+                "source_snapshot": {
+                  "schema_id": "whisperbook.source_snapshot",
+                  "schema_version": 1,
+                  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                  "media_type": "application/json",
+                  "byte_length": 0
+                },
+                "range": {
+                  "start": 0,
+                  "end": 5
+                },
+                "quote": "Hello",
+                "prefix": "",
+                "suffix": ""
+              }
+            ]
+          }
+        },
+        "candidate_bindings": {},
+        "corrections": [
+          {
+            "correction": {
+              "correction_id": "correction-1",
+              "logical_target_id": "character-1",
+              "kind": "speaker",
+              "value": "character-2",
+              "anchor": {
+                "source_snapshot": {
+                  "schema_id": "whisperbook.source_snapshot",
+                  "schema_version": 1,
+                  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                  "media_type": "application/json",
+                  "byte_length": 0
+                },
+                "range": {
+                  "start": 0,
+                  "end": 5
+                },
+                "quote": "Hello",
+                "prefix": "",
+                "suffix": ""
+              },
+              "made_at": "2026-11-14T12:00:00Z"
+            },
+            "placement": {
+              "status": "attached",
+              "block_id": "b1",
+              "range": {
+                "start": 0,
+                "end": 5
+              }
+            },
+            "placement_history": [
+              {
+                "status": "attached",
+                "block_id": "b1",
+                "range": {
+                  "start": 0,
+                  "end": 5
+                }
+              }
+            ],
+            "active": false
+          }
+        ],
+        "script": null,
+        "script_ref": null,
+        "scripts": {},
+        "script_refs": {},
+        "utterances": [],
+        "playback": {
+          "intent": "paused",
+          "logical_utterance_id": null,
+          "sample_frame": 0,
+          "active_take": null,
+          "can_play": false,
+          "finish_current_utterance": false
+        },
+        "conditions": {
+          "network_allowed": false,
+          "background_allowed": true,
+          "thermal_state": "normal",
+          "power_connected": false
+        },
+        "requested_scope": {
+          "chapter_ids": [],
+          "utterance_ids": []
+        },
+        "cast_snapshot": {
+          "schema_id": "whisperbook.cast_snapshot",
+          "schema_version": 1,
+          "revision_id": "revision-1",
+          "characters": [],
+          "bindings": [],
+          "redirects": []
+        },
+        "cast_snapshot_ref": {
+          "schema_id": "whisperbook.cast_snapshot",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "readiness": [],
+        "contiguous_ready_utterances": 0,
+        "chapter_selection": []
+      }
+    },
+    {
+      "id": "snapshot-v2-manual-character-empty-evidence",
+      "schema": "conductor-snapshot.schema.json",
+      "instance": {
+        "schema_version": 2,
+        "book_id": "book-1",
+        "revision": 1,
+        "event_cursor": 1,
+        "compacted_through": 0,
+        "source_snapshot": {
+          "schema_id": "whisperbook.source_snapshot",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "source_text": null,
+        "profile": {
+          "profile_id": "default",
+          "adapter_id": "example-adapter",
+          "adapter_version": "0.1.0",
+          "model_assets": [],
+          "settings": {}
+        },
+        "accepted_artifacts": [],
+        "reading_book": null,
+        "reading": null,
+        "cast_proposal": null,
+        "cast_revision": 0,
+        "candidate_proposals": {},
+        "characters": {
+          "character-1": {
+            "logical_character_id": "character-1",
+            "aliases": [
+              "Alice"
+            ],
+            "voice_id": null,
+            "anchors": []
+          }
+        },
+        "candidate_bindings": {},
+        "corrections": [
+          {
+            "correction": {
+              "correction_id": "correction-1",
+              "logical_target_id": "character-1",
+              "kind": "speaker",
+              "value": "character-2",
+              "anchor": {
+                "source_snapshot": {
+                  "schema_id": "whisperbook.source_snapshot",
+                  "schema_version": 1,
+                  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                  "media_type": "application/json",
+                  "byte_length": 0
+                },
+                "range": {
+                  "start": 0,
+                  "end": 5
+                },
+                "quote": "Hello",
+                "prefix": "",
+                "suffix": ""
+              },
+              "made_at": "2026-11-14T12:00:00Z"
+            },
+            "placement": {
+              "status": "attached",
+              "block_id": "b1",
+              "range": {
+                "start": 0,
+                "end": 5
+              }
+            },
+            "placement_history": [
+              {
+                "status": "attached",
+                "block_id": "b1",
+                "range": {
+                  "start": 0,
+                  "end": 5
+                }
+              }
+            ],
+            "active": false
+          }
+        ],
+        "script": null,
+        "script_ref": null,
+        "scripts": {},
+        "script_refs": {},
+        "utterances": [],
+        "playback": {
+          "intent": "paused",
+          "logical_utterance_id": null,
+          "sample_frame": 0,
+          "active_take": null,
+          "can_play": false,
+          "finish_current_utterance": false
+        },
+        "conditions": {
+          "network_allowed": false,
+          "background_allowed": true,
+          "thermal_state": "normal",
+          "power_connected": false
+        },
+        "requested_scope": {
+          "chapter_ids": [],
+          "utterance_ids": []
+        },
+        "cast_snapshot": {
+          "schema_id": "whisperbook.cast_snapshot",
+          "schema_version": 1,
+          "revision_id": "revision-1",
+          "characters": [],
+          "bindings": [],
+          "redirects": []
+        },
+        "cast_snapshot_ref": {
+          "schema_id": "whisperbook.cast_snapshot",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "readiness": [],
+        "contiguous_ready_utterances": 0,
+        "chapter_selection": []
+      }
     }
   ]
 }

@@ -189,12 +189,19 @@
                     "type": "null"
                   }
                 ]
+              },
+              "anchors": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/anchor"
+                }
               }
             },
             "required": [
               "logical_character_id",
               "aliases",
-              "voice_id"
+              "voice_id",
+              "anchors"
             ],
             "additionalProperties": false
           }

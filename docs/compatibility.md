@@ -28,13 +28,14 @@ require snapshot-v2 support before consuming a version-2 snapshot. A higher
 wire minor alone grants no such support. An unsupported command or snapshot
 version fails with `unsupported`; it is never silently ignored or downgraded.
 
-Snapshot version 2 introduces required semantic state `chapter_selection` and
-correction-record `active`. Its version is independent of the observation,
+Snapshot version 2 introduces required semantic state `chapter_selection`,
+correction-record `active` and accepted-character `anchors`. Its version is independent of the observation,
 receipt and local-call envelope versions, which remain 1. The exact legacy
 snapshot structure is retained in `conductor-snapshot-v1.schema.json`, while
 `conductor-snapshot.schema.json` validates both versions. Existing version-1
 snapshots migrate privately to version 2 with `chapter_selection:null` and
-every existing correction `active:true`. A host must establish compatible
+every existing correction `active:true`; existing characters without verified
+source evidence use `anchors:[]`. A host must establish compatible
 snapshot support through capabilities or an explicitly pinned binding before
 opening the application boundary. No automatic version-1 projection may omit
 selection or undo state from a book that uses these semantics.
