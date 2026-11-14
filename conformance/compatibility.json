@@ -65,6 +65,60 @@
         "capture.inline_utf8"
       ],
       "expected": "unsupported"
+    },
+    {
+      "required_features": [
+        "conductor.chapter_selection.v1"
+      ],
+      "advertised_features": [
+        "conductor.chapter_selection.v1",
+        "conductor.undo_correction.v1",
+        "conductor.snapshot.v2"
+      ],
+      "expected": "accept"
+    },
+    {
+      "required_features": [
+        "conductor.chapter_selection.v1"
+      ],
+      "advertised_features": [],
+      "expected": "unsupported"
+    },
+    {
+      "required_features": [
+        "conductor.undo_correction.v1"
+      ],
+      "advertised_features": [
+        "conductor.chapter_selection.v1",
+        "conductor.undo_correction.v1",
+        "conductor.snapshot.v2"
+      ],
+      "expected": "accept"
+    },
+    {
+      "required_features": [
+        "conductor.undo_correction.v1"
+      ],
+      "advertised_features": [],
+      "expected": "unsupported"
+    },
+    {
+      "required_features": [
+        "conductor.snapshot.v2"
+      ],
+      "advertised_features": [
+        "conductor.chapter_selection.v1",
+        "conductor.undo_correction.v1",
+        "conductor.snapshot.v2"
+      ],
+      "expected": "accept"
+    },
+    {
+      "required_features": [
+        "conductor.snapshot.v2"
+      ],
+      "advertised_features": [],
+      "expected": "unsupported"
     }
   ],
   "version_cases": [

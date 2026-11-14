@@ -113,6 +113,9 @@ def main():
         check(True, schema['$id'])
     for path in sorted((ROOT / 'examples').rglob('*.json')):
         check_example(path)
+    for case in json.loads((ROOT / 'conformance' / 'conductor-editing.json').read_text())['cases']:
+        validate(case['schema'], case['instance'])
+        check(True, 'Conductor editing acceptance: ' + case['id'])
     for case in json.loads((ROOT / 'conformance' / 'schema-rejections.json').read_text())['cases']:
         errors = list(Draft202012Validator(SCHEMAS[case['schema']], registry=REGISTRY).iter_errors(case['instance']))
         check(bool(errors), 'Expected schema rejection: ' + case['id'])
@@ -142,6 +145,9 @@ def main():
         stored = case['stored_utf8'].encode('utf-8')
         check(digest(stored) == case['sha256'], 'Compatibility opaque-byte preservation')
         check(rfc8785.dumps(case['value']) == stored, 'Compatibility canonical bytes')
+    for case in json.loads((ROOT / 'conformance' / 'compatibility.json').read_text())['feature_cases']:
+        expected = 'accept' if set(case['required_features']) <= set(case['advertised_features']) else 'unsupported'
+        check(expected == case['expected'], 'Compatibility required-feature negotiation')
     key_cases = json.loads((ROOT / 'conformance' / 'derivation-keys.json').read_text())['cases']
     baseline = key_cases[0]['derivation_key']
     for case in key_cases:

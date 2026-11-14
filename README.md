@@ -1,6 +1,6 @@
 # Whisperbook contracts
 
-Language-neutral wire v1.0.0 contracts for independently released Whisperbook
+Language-neutral wire v1.1.0 contracts for independently released Whisperbook
 repositories. This repository contains JSON Schema 2020-12 schemas, normative
 documentation, examples and conformance vectors. It contains no production
 SDK, storage implementation, dispatcher, scheduler, transport, or inference
@@ -34,6 +34,11 @@ The command checks schema self-consistency and reference resolution, every
 example, negative schema fixtures, JCS/SHA-256 vectors, UTF-8 byte ranges, minor
 compatibility fixtures, and complete EN/FR fixture dependency grants. It does
 not run processor implementations or establish their runtime conformance.
+
+Wire 1.1.0 adds persistent chapter selection and correction undo. These require
+advertised Conductor features and snapshot schema version 2; legacy snapshot
+version 1 remains available for validation. See [Conductor API](docs/conductor-api.md)
+for migration and exact semantics.
 
 Own specification and validation code: [MIT](LICENSE). This release is
 unpublished; the schema `$id` URLs are stable identifiers resolved from local

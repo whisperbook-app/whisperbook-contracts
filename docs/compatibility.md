@@ -1,6 +1,6 @@
 # Evolution and interoperability
 
-Wire versions use SemVer. This initial release is 1.0.0. A consumer accepts the
+Wire versions use SemVer. This release is 1.1.0; 1.0.0 is the initial baseline. A consumer accepts the
 same major with known operation/artifact versions and supported required
 features. A newer minor is not evidence that new semantics are understood.
 Unknown required semantics, operation versions or artifact versions are typed
@@ -18,6 +18,26 @@ closed. A new required field, changed meaning/unit, removed field or changed
 nested structure requires a new artifact schema_version. Optional artifact
 metadata may not change existing semantic behavior. Required behavior changes
 must be negotiated, never smuggled through an ignored metadata field.
+
+Wire 1.1.0 adds the Conductor commands `set_chapter_selection` and
+`undo_correction`. Their feature tokens are `conductor.chapter_selection.v1` and
+`conductor.undo_correction.v1`. A Conductor advertises these and
+`conductor.snapshot.v2` in its existing `conductor.plan` capability `features`.
+Clients require the appropriate token before sending either command, and
+require snapshot-v2 support before consuming a version-2 snapshot. A higher
+wire minor alone grants no such support. An unsupported command or snapshot
+version fails with `unsupported`; it is never silently ignored or downgraded.
+
+Snapshot version 2 introduces required semantic state `chapter_selection` and
+correction-record `active`. Its version is independent of the observation,
+receipt and local-call envelope versions, which remain 1. The exact legacy
+snapshot structure is retained in `conductor-snapshot-v1.schema.json`, while
+`conductor-snapshot.schema.json` validates both versions. Existing version-1
+snapshots migrate privately to version 2 with `chapter_selection:null` and
+every existing correction `active:true`. A host must establish compatible
+snapshot support through capabilities or an explicitly pinned binding before
+opening the application boundary. No automatic version-1 projection may omit
+selection or undo state from a book that uses these semantics.
 
 An old consumer retains original stored artifact bytes and reference metadata.
 Parsing/re-serializing known fields can produce another digest and is not a

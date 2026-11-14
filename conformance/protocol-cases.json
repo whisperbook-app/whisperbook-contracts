@@ -1,5 +1,5 @@
 {
-  "wire_version": "1.0.0",
+  "wire_version": "1.1.0",
   "cases": [
     {
       "id": "immutable-idempotency",
@@ -270,6 +270,37 @@
       "expected": [
         "ch2 cannot be read",
         "proposal does not mint accepted logical identities"
+      ]
+    },
+    {
+      "id": "chapter-selection-explicit-empty",
+      "area": "conductor",
+      "invariant": "Persisted chapter selection governs effective inclusion independently of work scope.",
+      "actions": [
+        "Accept reading with chapters ch1 and ch2 before any script is ready.",
+        "Set chapter selection to [ch2], restart and observe snapshot2.",
+        "Set chapter selection to [] and request broad work."
+      ],
+      "expected": [
+        "Selection survives restart and only ch2 is effectively included.",
+        "Explicit empty selection includes no utterances and schedules no voice work.",
+        "Unknown chapter IDs fail without changing revision or prior selection."
+      ]
+    },
+    {
+      "id": "undo-correction-preserves-history",
+      "area": "conductor",
+      "invariant": "Undo deactivates one correction and replays remaining active corrections over the immutable base.",
+      "actions": [
+        "Accept text and speaker corrections with distinct correction IDs.",
+        "Undo the text correction, restart and observe snapshot2.",
+        "Apply a fresh text correction with a new correction ID."
+      ],
+      "expected": [
+        "The undone record remains with original anchor and placement history and active=false.",
+        "The speaker correction remains active and effective.",
+        "A fresh correction can redo an edit; an unknown or already inactive ID is invalid_input.",
+        "Undo invalidates affected desired work while an already active take can finish its boundary."
       ]
     }
   ]

@@ -1,263 +1,185 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://whisperbook.dev/contracts/v1/conductor-snapshot.schema.json",
-  "description": "Public v1 book snapshot. Typed known fields are stable; unknown top-level optional descriptive extensions must not alter their meaning.",
-  "type": "object",
-  "properties": {
-    "schema_version": {
-      "const": 1
+  "description": "Book snapshot versions 1 (legacy) and 2 (chapter selection and correction undo). Consumers negotiate supported semantic versions.",
+  "oneOf": [
+    {
+      "$ref": "https://whisperbook.dev/contracts/v1/conductor-snapshot-v1.schema.json"
     },
-    "book_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "revision": {
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 9007199254740991
-    },
-    "event_cursor": {
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 9007199254740991
-    },
-    "compacted_through": {
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 9007199254740991
-    },
-    "source_snapshot": {
-      "anyOf": [
-        {
-          "allOf": [
-            {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-            },
-            {
-              "properties": {
-                "schema_id": {
-                  "const": "whisperbook.source_snapshot"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "source_text": {
-      "anyOf": [
-        {
-          "allOf": [
-            {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-            },
-            {
-              "properties": {
-                "schema_id": {
-                  "const": "whisperbook.source_bytes"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "profile": {
-      "anyOf": [
-        {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/execution_profile"
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "accepted_artifacts": {
-      "type": "array",
-      "items": {
-        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-      }
-    },
-    "reading_book": {
-      "anyOf": [
-        {
-          "allOf": [
-            {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-            },
-            {
-              "properties": {
-                "schema_id": {
-                  "const": "whisperbook.reading_book"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "reading": {
-      "anyOf": [
-        {
-          "$ref": "https://whisperbook.dev/contracts/v1/artifacts/reading_book.schema.json"
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "cast_proposal": {
-      "anyOf": [
-        {
-          "allOf": [
-            {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-            },
-            {
-              "properties": {
-                "schema_id": {
-                  "const": "whisperbook.cast_candidates"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "cast_revision": {
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 9007199254740991
-    },
-    "candidate_proposals": {
+    {
+      "description": "Public v1 book snapshot. Typed known fields are stable; unknown top-level optional descriptive extensions must not alter their meaning.",
       "type": "object",
-      "additionalProperties": {
-        "allOf": [
-          {
+      "properties": {
+        "schema_version": {
+          "const": 2
+        },
+        "book_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "event_cursor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "compacted_through": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "source_snapshot": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                },
+                {
+                  "properties": {
+                    "schema_id": {
+                      "const": "whisperbook.source_snapshot"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_text": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                },
+                {
+                  "properties": {
+                    "schema_id": {
+                      "const": "whisperbook.source_bytes"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/execution_profile"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "accepted_artifacts": {
+          "type": "array",
+          "items": {
             "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-          },
-          {
-            "properties": {
-              "schema_id": {
-                "const": "whisperbook.cast_candidates"
-              }
-            }
           }
-        ]
-      }
-    },
-    "characters": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "object",
-        "properties": {
-          "logical_character_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "aliases": {
-            "type": "array",
-            "items": {
-              "type": "string"
+        },
+        "reading_book": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                },
+                {
+                  "properties": {
+                    "schema_id": {
+                      "const": "whisperbook.reading_book"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "null"
             }
-          },
-          "voice_id": {
-            "anyOf": [
+          ]
+        },
+        "reading": {
+          "anyOf": [
+            {
+              "$ref": "https://whisperbook.dev/contracts/v1/artifacts/reading_book.schema.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cast_proposal": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                },
+                {
+                  "properties": {
+                    "schema_id": {
+                      "const": "whisperbook.cast_candidates"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cast_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "candidate_proposals": {
+          "type": "object",
+          "additionalProperties": {
+            "allOf": [
               {
-                "type": "string",
-                "minLength": 1
+                "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
               },
               {
-                "type": "null"
+                "properties": {
+                  "schema_id": {
+                    "const": "whisperbook.cast_candidates"
+                  }
+                }
               }
             ]
           }
         },
-        "required": [
-          "logical_character_id",
-          "aliases",
-          "voice_id"
-        ],
-        "additionalProperties": false
-      }
-    },
-    "candidate_bindings": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "string",
-        "minLength": 1
-      }
-    },
-    "corrections": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "correction": {
+        "characters": {
+          "type": "object",
+          "additionalProperties": {
             "type": "object",
             "properties": {
-              "correction_id": {
+              "logical_character_id": {
                 "type": "string",
                 "minLength": 1
               },
-              "logical_target_id": {
-                "type": "string",
-                "minLength": 1
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               },
-              "kind": {
-                "enum": [
-                  "speaker",
-                  "role",
-                  "text",
-                  "inclusion",
-                  "voice",
-                  "regenerate"
-                ]
-              },
-              "value": {
-                "type": "string"
-              },
-              "anchor": {
-                "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/anchor"
-              },
-              "made_at": {
-                "type": "string",
-                "format": "date-time"
-              }
-            },
-            "required": [
-              "correction_id",
-              "logical_target_id",
-              "kind",
-              "value",
-              "anchor",
-              "made_at"
-            ],
-            "additionalProperties": false
-          },
-          "placement": {
-            "type": "object",
-            "properties": {
-              "status": {
-                "enum": [
-                  "attached",
-                  "unplaced",
-                  "ambiguous"
-                ]
-              },
-              "block_id": {
+              "voice_id": {
                 "anyOf": [
                   {
                     "type": "string",
@@ -267,339 +189,397 @@
                     "type": "null"
                   }
                 ]
+              }
+            },
+            "required": [
+              "logical_character_id",
+              "aliases",
+              "voice_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "candidate_bindings": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "corrections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "correction": {
+                "type": "object",
+                "properties": {
+                  "correction_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "logical_target_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "speaker",
+                      "role",
+                      "text",
+                      "inclusion",
+                      "voice",
+                      "regenerate"
+                    ]
+                  },
+                  "value": {
+                    "type": "string"
+                  },
+                  "anchor": {
+                    "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/anchor"
+                  },
+                  "made_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "correction_id",
+                  "logical_target_id",
+                  "kind",
+                  "value",
+                  "anchor",
+                  "made_at"
+                ],
+                "additionalProperties": false
+              },
+              "placement": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "attached",
+                      "unplaced",
+                      "ambiguous"
+                    ]
+                  },
+                  "block_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "range": {
+                    "anyOf": [
+                      {
+                        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "block_id",
+                  "range"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "status": {
+                          "const": "attached"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "block_id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "range": {
+                          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+                        }
+                      }
+                    },
+                    "else": {
+                      "properties": {
+                        "block_id": {
+                          "type": "null"
+                        },
+                        "range": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "placement_history": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "attached",
+                        "unplaced",
+                        "ambiguous"
+                      ]
+                    },
+                    "block_id": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "range": {
+                      "anyOf": [
+                        {
+                          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "block_id",
+                    "range"
+                  ],
+                  "additionalProperties": false,
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "status": {
+                            "const": "attached"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "block_id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "range": {
+                            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+                          }
+                        }
+                      },
+                      "else": {
+                        "properties": {
+                          "block_id": {
+                            "type": "null"
+                          },
+                          "range": {
+                            "type": "null"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "active": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "correction",
+              "placement",
+              "placement_history",
+              "active"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "script": {
+          "anyOf": [
+            {
+              "$ref": "https://whisperbook.dev/contracts/v1/artifacts/script.schema.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "script_ref": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                },
+                {
+                  "properties": {
+                    "schema_id": {
+                      "const": "whisperbook.script"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scripts": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://whisperbook.dev/contracts/v1/artifacts/script.schema.json"
+          }
+        },
+        "script_refs": {
+          "type": "object",
+          "additionalProperties": {
+            "allOf": [
+              {
+                "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              },
+              {
+                "properties": {
+                  "schema_id": {
+                    "const": "whisperbook.script"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "utterances": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "logical_utterance_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "script_utterance_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "chapter_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "block_id": {
+                "type": "string",
+                "minLength": 1
               },
               "range": {
+                "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+              },
+              "original_text": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "logical_character_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "voice_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "voice_binding": {
+                "type": "object",
+                "properties": {
+                  "engine_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "preset_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "language": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "model_assets": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                    }
+                  }
+                },
+                "required": [
+                  "engine_id",
+                  "preset_id",
+                  "language",
+                  "model_assets"
+                ],
+                "additionalProperties": false
+              },
+              "included": {
+                "type": "boolean"
+              },
+              "variant_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "wanted_key": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "semantic_key": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "render_request": {
                 "anyOf": [
                   {
-                    "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+                    "allOf": [
+                      {
+                        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                      },
+                      {
+                        "properties": {
+                          "schema_id": {
+                            "const": "whisperbook.render_request"
+                          }
+                        }
+                      }
+                    ]
                   },
                   {
                     "type": "null"
                   }
                 ]
-              }
-            },
-            "required": [
-              "status",
-              "block_id",
-              "range"
-            ],
-            "additionalProperties": false,
-            "allOf": [
-              {
-                "if": {
-                  "properties": {
-                    "status": {
-                      "const": "attached"
-                    }
-                  }
-                },
-                "then": {
-                  "properties": {
-                    "block_id": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "range": {
-                      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
-                    }
-                  }
-                },
-                "else": {
-                  "properties": {
-                    "block_id": {
-                      "type": "null"
-                    },
-                    "range": {
-                      "type": "null"
-                    }
-                  }
-                }
-              }
-            ]
-          },
-          "placement_history": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "status": {
-                  "enum": [
-                    "attached",
-                    "unplaced",
-                    "ambiguous"
-                  ]
-                },
-                "block_id": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "range": {
-                  "anyOf": [
-                    {
-                      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                }
               },
-              "required": [
-                "status",
-                "block_id",
-                "range"
-              ],
-              "additionalProperties": false,
-              "allOf": [
-                {
-                  "if": {
-                    "properties": {
-                      "status": {
-                        "const": "attached"
-                      }
-                    }
-                  },
-                  "then": {
-                    "properties": {
-                      "block_id": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "range": {
-                        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
-                      }
-                    }
-                  },
-                  "else": {
-                    "properties": {
-                      "block_id": {
-                        "type": "null"
-                      },
-                      "range": {
-                        "type": "null"
-                      }
-                    }
-                  }
-                }
-              ]
-            }
-          }
-        },
-        "required": [
-          "correction",
-          "placement",
-          "placement_history"
-        ],
-        "additionalProperties": false
-      }
-    },
-    "script": {
-      "anyOf": [
-        {
-          "$ref": "https://whisperbook.dev/contracts/v1/artifacts/script.schema.json"
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "script_ref": {
-      "anyOf": [
-        {
-          "allOf": [
-            {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-            },
-            {
-              "properties": {
-                "schema_id": {
-                  "const": "whisperbook.script"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "type": "null"
-        }
-      ]
-    },
-    "scripts": {
-      "type": "object",
-      "additionalProperties": {
-        "$ref": "https://whisperbook.dev/contracts/v1/artifacts/script.schema.json"
-      }
-    },
-    "script_refs": {
-      "type": "object",
-      "additionalProperties": {
-        "allOf": [
-          {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-          },
-          {
-            "properties": {
-              "schema_id": {
-                "const": "whisperbook.script"
-              }
-            }
-          }
-        ]
-      }
-    },
-    "utterances": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "logical_utterance_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "script_utterance_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "chapter_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "block_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "range": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
-          },
-          "original_text": {
-            "type": "string"
-          },
-          "text": {
-            "type": "string"
-          },
-          "logical_character_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "voice_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "voice_binding": {
-            "type": "object",
-            "properties": {
-              "engine_id": {
-                "type": "string",
-                "minLength": 1
+              "placement_epoch": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
               },
-              "preset_id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "language": {
-                "type": "string",
-                "minLength": 1
-              },
-              "model_assets": {
-                "type": "array",
-                "items": {
-                  "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-                }
-              }
-            },
-            "required": [
-              "engine_id",
-              "preset_id",
-              "language",
-              "model_assets"
-            ],
-            "additionalProperties": false
-          },
-          "included": {
-            "type": "boolean"
-          },
-          "variant_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "wanted_key": {
-            "type": "string",
-            "pattern": "^[0-9a-f]{64}$"
-          },
-          "semantic_key": {
-            "type": "string",
-            "pattern": "^[0-9a-f]{64}$"
-          },
-          "render_request": {
-            "anyOf": [
-              {
-                "allOf": [
+              "adopted_take": {
+                "anyOf": [
                   {
-                    "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-                  },
-                  {
+                    "type": "object",
                     "properties": {
-                      "schema_id": {
-                        "const": "whisperbook.render_request"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "placement_epoch": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 9007199254740991
-          },
-          "adopted_take": {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "take": {
-                    "allOf": [
-                      {
-                        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-                      },
-                      {
-                        "properties": {
-                          "schema_id": {
-                            "const": "whisperbook.take"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  "audio": {
-                    "allOf": [
-                      {
-                        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-                      },
-                      {
-                        "properties": {
-                          "schema_id": {
-                            "const": "whisperbook.audio_bytes"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  "timing": {
-                    "anyOf": [
-                      {
+                      "take": {
                         "allOf": [
                           {
                             "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
@@ -607,94 +587,94 @@
                           {
                             "properties": {
                               "schema_id": {
-                                "const": "whisperbook.timing"
+                                "const": "whisperbook.take"
                               }
                             }
                           }
                         ]
                       },
-                      {
-                        "type": "null"
+                      "audio": {
+                        "allOf": [
+                          {
+                            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                          },
+                          {
+                            "properties": {
+                              "schema_id": {
+                                "const": "whisperbook.audio_bytes"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "timing": {
+                        "anyOf": [
+                          {
+                            "allOf": [
+                              {
+                                "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                              },
+                              {
+                                "properties": {
+                                  "schema_id": {
+                                    "const": "whisperbook.timing"
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "wanted_key": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "sample_frames": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "sample_rate": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "channels": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "semantic_text_sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
                       }
-                    ]
+                    },
+                    "required": [
+                      "take",
+                      "audio",
+                      "timing",
+                      "wanted_key",
+                      "sample_frames",
+                      "sample_rate",
+                      "channels",
+                      "semantic_text_sha256"
+                    ],
+                    "additionalProperties": false
                   },
-                  "wanted_key": {
-                    "type": "string",
-                    "pattern": "^[0-9a-f]{64}$"
-                  },
-                  "sample_frames": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 9007199254740991
-                  },
-                  "sample_rate": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 9007199254740991
-                  },
-                  "channels": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 9007199254740991
-                  },
-                  "semantic_text_sha256": {
-                    "type": "string",
-                    "pattern": "^[0-9a-f]{64}$"
+                  {
+                    "type": "null"
                   }
-                },
-                "required": [
-                  "take",
-                  "audio",
-                  "timing",
-                  "wanted_key",
-                  "sample_frames",
-                  "sample_rate",
-                  "channels",
-                  "semantic_text_sha256"
-                ],
-                "additionalProperties": false
+                ]
               },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "prior_takes": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "take": {
-                  "allOf": [
-                    {
-                      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-                    },
-                    {
-                      "properties": {
-                        "schema_id": {
-                          "const": "whisperbook.take"
-                        }
-                      }
-                    }
-                  ]
-                },
-                "audio": {
-                  "allOf": [
-                    {
-                      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-                    },
-                    {
-                      "properties": {
-                        "schema_id": {
-                          "const": "whisperbook.audio_bytes"
-                        }
-                      }
-                    }
-                  ]
-                },
-                "timing": {
-                  "anyOf": [
-                    {
+              "prior_takes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "take": {
                       "allOf": [
                         {
                           "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
@@ -702,226 +682,90 @@
                         {
                           "properties": {
                             "schema_id": {
-                              "const": "whisperbook.timing"
+                              "const": "whisperbook.take"
                             }
                           }
                         }
                       ]
                     },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "wanted_key": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{64}$"
-                },
-                "sample_frames": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 9007199254740991
-                },
-                "sample_rate": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 9007199254740991
-                },
-                "channels": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 9007199254740991
-                },
-                "semantic_text_sha256": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{64}$"
-                }
-              },
-              "required": [
-                "take",
-                "audio",
-                "timing",
-                "wanted_key",
-                "sample_frames",
-                "sample_rate",
-                "channels",
-                "semantic_text_sha256"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "alternatives": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "take": {
-                  "allOf": [
-                    {
-                      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-                    },
-                    {
-                      "properties": {
-                        "schema_id": {
-                          "const": "whisperbook.take"
+                    "audio": {
+                      "allOf": [
+                        {
+                          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                        },
+                        {
+                          "properties": {
+                            "schema_id": {
+                              "const": "whisperbook.audio_bytes"
+                            }
+                          }
                         }
-                      }
-                    }
-                  ]
-                },
-                "derivation_key": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{64}$"
-                },
-                "quality": {
-                  "type": "object",
-                  "properties": {
-                    "accepted": {
-                      "type": "boolean"
+                      ]
                     },
-                    "diagnostic": {
-                      "type": "boolean"
+                    "timing": {
+                      "anyOf": [
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                            },
+                            {
+                              "properties": {
+                                "schema_id": {
+                                  "const": "whisperbook.timing"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     },
-                    "reason": {
-                      "type": "string"
+                    "wanted_key": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "sample_frames": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "sample_rate": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "channels": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "semantic_text_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
                     }
                   },
                   "required": [
-                    "accepted",
-                    "diagnostic",
-                    "reason"
+                    "take",
+                    "audio",
+                    "timing",
+                    "wanted_key",
+                    "sample_frames",
+                    "sample_rate",
+                    "channels",
+                    "semantic_text_sha256"
                   ],
                   "additionalProperties": false
                 }
               },
-              "required": [
-                "take",
-                "derivation_key",
-                "quality"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "heard_ranges": {
-            "type": "object",
-            "properties": {},
-            "required": [],
-            "additionalProperties": false,
-            "patternProperties": {
-              "^[0-9a-f]{64}$": {
+              "alternatives": {
                 "type": "array",
                 "items": {
-                  "type": "array",
-                  "prefixItems": [
-                    {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 9007199254740991
-                    },
-                    {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 9007199254740991
-                    }
-                  ],
-                  "items": false,
-                  "minItems": 2,
-                  "maxItems": 2
-                }
-              }
-            }
-          },
-          "heard_complete": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "logical_utterance_id",
-          "script_utterance_id",
-          "chapter_id",
-          "block_id",
-          "range",
-          "original_text",
-          "text",
-          "logical_character_id",
-          "voice_id",
-          "voice_binding",
-          "included",
-          "variant_id",
-          "wanted_key",
-          "semantic_key",
-          "render_request",
-          "placement_epoch",
-          "adopted_take",
-          "prior_takes",
-          "alternatives",
-          "heard_ranges",
-          "heard_complete"
-        ],
-        "additionalProperties": false
-      }
-    },
-    "playback": {
-      "type": "object",
-      "properties": {
-        "intent": {
-          "enum": [
-            "playing",
-            "paused"
-          ]
-        },
-        "logical_utterance_id": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "sample_frame": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        },
-        "active_take": {
-          "anyOf": [
-            {
-              "type": "object",
-              "properties": {
-                "take": {
-                  "allOf": [
-                    {
-                      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-                    },
-                    {
-                      "properties": {
-                        "schema_id": {
-                          "const": "whisperbook.take"
-                        }
-                      }
-                    }
-                  ]
-                },
-                "audio": {
-                  "allOf": [
-                    {
-                      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-                    },
-                    {
-                      "properties": {
-                        "schema_id": {
-                          "const": "whisperbook.audio_bytes"
-                        }
-                      }
-                    }
-                  ]
-                },
-                "timing": {
-                  "anyOf": [
-                    {
+                  "type": "object",
+                  "properties": {
+                    "take": {
                       "allOf": [
                         {
                           "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
@@ -929,222 +773,407 @@
                         {
                           "properties": {
                             "schema_id": {
-                              "const": "whisperbook.timing"
+                              "const": "whisperbook.take"
                             }
                           }
                         }
                       ]
                     },
-                    {
-                      "type": "null"
+                    "derivation_key": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "quality": {
+                      "type": "object",
+                      "properties": {
+                        "accepted": {
+                          "type": "boolean"
+                        },
+                        "diagnostic": {
+                          "type": "boolean"
+                        },
+                        "reason": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "accepted",
+                        "diagnostic",
+                        "reason"
+                      ],
+                      "additionalProperties": false
                     }
-                  ]
-                },
-                "wanted_key": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{64}$"
-                },
-                "sample_frames": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 9007199254740991
-                },
-                "sample_rate": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 9007199254740991
-                },
-                "channels": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 9007199254740991
-                },
-                "semantic_text_sha256": {
-                  "type": "string",
-                  "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "required": [
+                    "take",
+                    "derivation_key",
+                    "quality"
+                  ],
+                  "additionalProperties": false
                 }
               },
-              "required": [
-                "take",
-                "audio",
-                "timing",
-                "wanted_key",
-                "sample_frames",
-                "sample_rate",
-                "channels",
-                "semantic_text_sha256"
-              ],
-              "additionalProperties": false
+              "heard_ranges": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^[0-9a-f]{64}$": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  }
+                }
+              },
+              "heard_complete": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "logical_utterance_id",
+              "script_utterance_id",
+              "chapter_id",
+              "block_id",
+              "range",
+              "original_text",
+              "text",
+              "logical_character_id",
+              "voice_id",
+              "voice_binding",
+              "included",
+              "variant_id",
+              "wanted_key",
+              "semantic_key",
+              "render_request",
+              "placement_epoch",
+              "adopted_take",
+              "prior_takes",
+              "alternatives",
+              "heard_ranges",
+              "heard_complete"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "playback": {
+          "type": "object",
+          "properties": {
+            "intent": {
+              "enum": [
+                "playing",
+                "paused"
+              ]
+            },
+            "logical_utterance_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sample_frame": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "active_take": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "take": {
+                      "allOf": [
+                        {
+                          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                        },
+                        {
+                          "properties": {
+                            "schema_id": {
+                              "const": "whisperbook.take"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "audio": {
+                      "allOf": [
+                        {
+                          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                        },
+                        {
+                          "properties": {
+                            "schema_id": {
+                              "const": "whisperbook.audio_bytes"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "timing": {
+                      "anyOf": [
+                        {
+                          "allOf": [
+                            {
+                              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                            },
+                            {
+                              "properties": {
+                                "schema_id": {
+                                  "const": "whisperbook.timing"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "wanted_key": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "sample_frames": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "sample_rate": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "channels": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "semantic_text_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  },
+                  "required": [
+                    "take",
+                    "audio",
+                    "timing",
+                    "wanted_key",
+                    "sample_frames",
+                    "sample_rate",
+                    "channels",
+                    "semantic_text_sha256"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "can_play": {
+              "type": "boolean"
+            },
+            "finish_current_utterance": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "intent",
+            "logical_utterance_id",
+            "sample_frame",
+            "active_take"
+          ],
+          "additionalProperties": false
+        },
+        "conditions": {
+          "type": "object",
+          "properties": {
+            "network_allowed": {
+              "type": "boolean"
+            },
+            "background_allowed": {
+              "type": "boolean"
+            },
+            "thermal_state": {
+              "enum": [
+                "normal",
+                "warm",
+                "hot",
+                "critical"
+              ]
+            },
+            "power_connected": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "network_allowed",
+            "background_allowed",
+            "thermal_state",
+            "power_connected"
+          ],
+          "additionalProperties": false
+        },
+        "requested_scope": {
+          "type": "object",
+          "properties": {
+            "chapter_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "utterance_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "chapter_ids",
+            "utterance_ids"
+          ],
+          "additionalProperties": false
+        },
+        "cast_snapshot": {
+          "$ref": "https://whisperbook.dev/contracts/v1/artifacts/cast_snapshot.schema.json"
+        },
+        "cast_snapshot_ref": {
+          "allOf": [
+            {
+              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
             },
             {
+              "properties": {
+                "schema_id": {
+                  "const": "whisperbook.cast_snapshot"
+                }
+              }
+            }
+          ]
+        },
+        "readiness": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "logical_utterance_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "skipped",
+                  "ready",
+                  "missing_audio"
+                ]
+              },
+              "timing_ready": {
+                "type": "boolean"
+              },
+              "heard_complete": {
+                "type": "boolean"
+              },
+              "wanted_key": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "placement_epoch": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "logical_utterance_id",
+              "status",
+              "timing_ready",
+              "heard_complete",
+              "wanted_key",
+              "placement_epoch"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "contiguous_ready_utterances": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "chapter_selection": {
+          "description": "Persisted complete chapter selection. Null retains legacy all-chapters behavior; an empty array selects none.",
+          "anyOf": [
+            {
               "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
             }
           ]
-        },
-        "can_play": {
-          "type": "boolean"
-        },
-        "finish_current_utterance": {
-          "type": "boolean"
         }
       },
       "required": [
-        "intent",
-        "logical_utterance_id",
-        "sample_frame",
-        "active_take"
+        "schema_version",
+        "book_id",
+        "revision",
+        "event_cursor",
+        "compacted_through",
+        "source_snapshot",
+        "source_text",
+        "profile",
+        "accepted_artifacts",
+        "reading_book",
+        "reading",
+        "cast_proposal",
+        "cast_revision",
+        "candidate_proposals",
+        "characters",
+        "candidate_bindings",
+        "corrections",
+        "script",
+        "script_ref",
+        "scripts",
+        "script_refs",
+        "utterances",
+        "playback",
+        "conditions",
+        "requested_scope",
+        "cast_snapshot",
+        "cast_snapshot_ref",
+        "readiness",
+        "contiguous_ready_utterances",
+        "chapter_selection"
       ],
-      "additionalProperties": false
-    },
-    "conditions": {
-      "type": "object",
-      "properties": {
-        "network_allowed": {
-          "type": "boolean"
-        },
-        "background_allowed": {
-          "type": "boolean"
-        },
-        "thermal_state": {
-          "enum": [
-            "normal",
-            "warm",
-            "hot",
-            "critical"
-          ]
-        },
-        "power_connected": {
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "network_allowed",
-        "background_allowed",
-        "thermal_state",
-        "power_connected"
-      ],
-      "additionalProperties": false
-    },
-    "requested_scope": {
-      "type": "object",
-      "properties": {
-        "chapter_ids": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "utterance_ids": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        }
-      },
-      "required": [
-        "chapter_ids",
-        "utterance_ids"
-      ],
-      "additionalProperties": false
-    },
-    "cast_snapshot": {
-      "$ref": "https://whisperbook.dev/contracts/v1/artifacts/cast_snapshot.schema.json"
-    },
-    "cast_snapshot_ref": {
-      "allOf": [
-        {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-        },
-        {
-          "properties": {
-            "schema_id": {
-              "const": "whisperbook.cast_snapshot"
-            }
-          }
-        }
-      ]
-    },
-    "readiness": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "logical_utterance_id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "status": {
-            "enum": [
-              "skipped",
-              "ready",
-              "missing_audio"
-            ]
-          },
-          "timing_ready": {
-            "type": "boolean"
-          },
-          "heard_complete": {
-            "type": "boolean"
-          },
-          "wanted_key": {
-            "type": "string",
-            "pattern": "^[0-9a-f]{64}$"
-          },
-          "placement_epoch": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 9007199254740991
-          }
-        },
-        "required": [
-          "logical_utterance_id",
-          "status",
-          "timing_ready",
-          "heard_complete",
-          "wanted_key",
-          "placement_epoch"
-        ],
-        "additionalProperties": false
-      }
-    },
-    "contiguous_ready_utterances": {
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 9007199254740991
+      "additionalProperties": true
     }
-  },
-  "required": [
-    "schema_version",
-    "book_id",
-    "revision",
-    "event_cursor",
-    "compacted_through",
-    "source_snapshot",
-    "source_text",
-    "profile",
-    "accepted_artifacts",
-    "reading_book",
-    "reading",
-    "cast_proposal",
-    "cast_revision",
-    "candidate_proposals",
-    "characters",
-    "candidate_bindings",
-    "corrections",
-    "script",
-    "script_ref",
-    "scripts",
-    "script_refs",
-    "utterances",
-    "playback",
-    "conditions",
-    "requested_scope",
-    "cast_snapshot",
-    "cast_snapshot_ref",
-    "readiness",
-    "contiguous_ready_utterances"
-  ],
-  "additionalProperties": true
+  ]
 }

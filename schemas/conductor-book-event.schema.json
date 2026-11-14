@@ -1206,6 +1206,112 @@
         "payload"
       ],
       "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "type": {
+          "const": "set_chapter_selection"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "chapter_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "affected_utterance_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "finish_current_utterance": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "chapter_ids",
+            "affected_utterance_ids",
+            "finish_current_utterance"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cursor",
+        "revision",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "type": {
+          "const": "undo_correction"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "correction_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "affected_utterance_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "regeneration_pending": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "correction_id",
+            "affected_utterance_ids",
+            "regeneration_pending"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cursor",
+        "revision",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
     }
   ]
 }

@@ -831,6 +831,62 @@
         "compacted_through"
       ],
       "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "chapter_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "affected_utterance_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "finish_current_utterance": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "chapter_ids",
+        "affected_utterance_ids",
+        "finish_current_utterance"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "correction_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affected_utterance_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "regeneration_pending": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "correction_id",
+        "affected_utterance_ids",
+        "regeneration_pending"
+      ],
+      "additionalProperties": false
     }
   ]
 }

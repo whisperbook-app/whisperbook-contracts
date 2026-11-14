@@ -10,7 +10,7 @@ composition adapters consume these schemas, never a database row layout.
 | observe(book_id,cursor) | conductor-observation | One consistent public snapshot plus ordered retained book events |
 | work(book_id) | conductor-work | Prioritized desired work under current conditions; not a granted executable Invocation |
 
-Every response root has `schema_version:1`. Observation contains snapshot,
+Every response envelope has `schema_version:1`. Observation contains snapshot,
 events, cursor and reset_required. Snapshot has its own schema_version and typed
 book revision, accepted artifact references, source/reading/script projections,
 accepted characters/bindings, corrections, utterances, playback, conditions and
@@ -19,6 +19,13 @@ readiness. Known nested structures are closed; unknown top-level optional
 unit requires a new API/schema version. Local implementations may keep extra
 private state internally; its accidental serialization does not establish an
 API clients should consume.
+
+Wire release 1.1.0 adds snapshot `schema_version:2` for persisted chapter
+selection and correction activity. Snapshot version 1 retains its original
+shape for legacy consumers; see [compatibility](compatibility.md) for explicit
+feature negotiation and migration. Schema version 2 requires
+`chapter_selection:null|[string]` and `active:boolean` on every correction
+record. These fields carry required semantics, never ignorable metadata.
 
 The unused draft `conductor-view` schema is deprecated and now aliases the real
 `conductor-snapshot`. The old single readiness string was never the live API.
@@ -64,6 +71,43 @@ source_map continues to map unchanged exact bytes; edited replacement text is
 accounted for explicitly by correction_map. Original source snapshots and raw
 text remain retained. Voice can verify effective Script text against this
 projected reading artifact without hidden string overrides.
+
+`undo_correction` has exactly `{correction_id:string}`. It targets an existing
+active correction in the same book, marks it inactive, and retains its original
+correction, anchor, current placement and placement history. Unknown or already
+inactive IDs return `invalid_input` without changing state. The usual immutable
+command identity still makes retrying the same accepted command idempotent.
+Effective projections are rebuilt from the retained immutable base and active
+corrections in original application order; deactivating one correction must not
+erase other active corrections. Inactive corrections do not apply during later
+reanchoring or replay. Redo is an ordinary `correct` command with a fresh
+correction ID. Undo returns `{correction_id,affected_utterance_ids,
+regeneration_pending}` and its book event has that same payload. Affected wanted
+identities/readiness are recomputed; currently playing audio follows the
+existing finish-current-utterance boundary rule. This contract does not promise
+byte-identical model regeneration.
+
+## Persisted chapter selection
+
+`set_chapter_selection` has exactly `{chapter_ids:[string]}`. The array is the
+complete persisted included-chapter set, with unique nonempty IDs. Every ID
+must exist in the accepted ReadingBook; validation does not depend on Scripts
+already being ready. Unknown IDs reject the whole command as `invalid_input`.
+An empty array means no chapters; `snapshot.chapter_selection:null` means all
+chapters under legacy behavior. Array order is not narration order: the accepted
+ReadingBook determines order. New chapters after a reading update are included
+only under the legacy-null policy or if explicitly selected by a later command.
+
+Selection survives process restart and is independent of `request_work.scope`.
+An utterance is effectively included only if its chapter is selected and its
+active inclusion corrections permit it. Chapter selection cannot erase those
+corrections or make an excluded utterance eligible merely by requesting broader
+work. Readiness, work intentions, playback eligibility and export preparation
+use effective inclusion; excluded chapters remain visible for review. The
+command returns `{chapter_ids,affected_utterance_ids,finish_current_utterance}`
+and its book event has the same payload. The returned chapter list is the
+persisted selection; affected IDs identify changed effective inclusion. An
+already active playback take may finish its utterance boundary.
 
 ## Commands, events and work
 
