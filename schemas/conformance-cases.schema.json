@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/conformance-cases.schema.json",
+  "type": "object",
+  "required": [
+    "wire_version",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "wire_version": {
+      "const": "1.0.0"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "area",
+          "invariant",
+          "actions",
+          "expected"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "area": {
+            "enum": [
+              "execution",
+              "artifacts",
+              "negotiation",
+              "compatibility",
+              "conductor",
+              "identity",
+              "audio",
+              "cast"
+            ]
+          },
+          "invariant": {
+            "type": "string",
+            "minLength": 1
+          },
+          "actions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "expected": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

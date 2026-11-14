@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "book_id": "book-1",
+  "revision": 1,
+  "event_cursor": 1,
+  "compacted_through": 0,
+  "source_snapshot": {
+    "schema_id": "whisperbook.source_snapshot",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "source_text": null,
+  "profile": {
+    "profile_id": "default",
+    "adapter_id": "example-adapter",
+    "adapter_version": "0.1.0",
+    "model_assets": [],
+    "settings": {}
+  },
+  "accepted_artifacts": [],
+  "reading_book": {
+    "schema_id": "whisperbook.reading_book",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "reading": {
+    "schema_id": "whisperbook.reading_book",
+    "schema_version": 1,
+    "raw_book": {
+      "schema_id": "whisperbook.raw_book",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    },
+    "language": "en",
+    "chapters": [
+      {
+        "chapter_id": "ch1",
+        "title": "Opening",
+        "block_ids": [
+          "b1"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "block_id": "b1",
+        "text": "Hello",
+        "role": "narration",
+        "source_ranges": [
+          {
+            "start": 0,
+            "end": 5
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "status": "complete"
+    },
+    "source_map": [
+      {
+        "block_id": "b1",
+        "reading_range": {
+          "start": 0,
+          "end": 5
+        },
+        "raw_block_id": "b1",
+        "raw_range": {
+          "start": 0,
+          "end": 5
+        }
+      }
+    ]
+  },
+  "cast_proposal": null,
+  "cast_revision": 0,
+  "candidate_proposals": {},
+  "characters": {
+    "character-1": {
+      "logical_character_id": "character-1",
+      "aliases": [
+        "speaker"
+      ],
+      "voice_id": "diagnostic"
+    }
+  },
+  "candidate_bindings": {},
+  "corrections": [
+    {
+      "correction": {
+        "correction_id": "correction-1",
+        "logical_target_id": "character-1",
+        "kind": "speaker",
+        "value": "character-2",
+        "anchor": {
+          "source_snapshot": {
+            "schema_id": "whisperbook.source_snapshot",
+            "schema_version": 1,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "media_type": "application/json",
+            "byte_length": 0
+          },
+          "range": {
+            "start": 0,
+            "end": 5
+          },
+          "quote": "Hello",
+          "prefix": "",
+          "suffix": ""
+        },
+        "made_at": "2026-11-14T12:00:00Z"
+      },
+      "placement": {
+        "status": "attached",
+        "block_id": "b1",
+        "range": {
+          "start": 0,
+          "end": 5
+        }
+      },
+      "placement_history": [
+        {
+          "status": "attached",
+          "block_id": "b1",
+          "range": {
+            "start": 0,
+            "end": 5
+          }
+        }
+      ]
+    }
+  ],
+  "script": {
+    "schema_id": "whisperbook.script",
+    "schema_version": 1,
+    "reading_book": {
+      "schema_id": "whisperbook.reading_book",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    },
+    "segmentation": {
+      "schema_id": "whisperbook.segmentation",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    },
+    "attribution": {
+      "schema_id": "whisperbook.attribution",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    },
+    "voice_assignment": {
+      "schema_id": "whisperbook.voice_assignment",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    },
+    "chapter_id": "ch1",
+    "utterances": [
+      {
+        "utterance_id": "u1",
+        "block_id": "b1",
+        "range": {
+          "start": 0,
+          "end": 5
+        },
+        "text": "Hello",
+        "speaker_kind": "unknown",
+        "voice_id": "diagnostic",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  "script_ref": {
+    "schema_id": "whisperbook.script",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "scripts": {
+    "ch1": {
+      "schema_id": "whisperbook.script",
+      "schema_version": 1,
+      "reading_book": {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "segmentation": {
+        "schema_id": "whisperbook.segmentation",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "attribution": {
+        "schema_id": "whisperbook.attribution",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "voice_assignment": {
+        "schema_id": "whisperbook.voice_assignment",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "chapter_id": "ch1",
+      "utterances": [
+        {
+          "utterance_id": "u1",
+          "block_id": "b1",
+          "range": {
+            "start": 0,
+            "end": 5
+          },
+          "text": "Hello",
+          "speaker_kind": "unknown",
+          "voice_id": "diagnostic",
+          "pause_after_ms": 0
+        }
+      ]
+    }
+  },
+  "script_refs": {
+    "ch1": {
+      "schema_id": "whisperbook.script",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    }
+  },
+  "utterances": [
+    {
+      "logical_utterance_id": "logical-u1",
+      "script_utterance_id": "u1",
+      "chapter_id": "ch1",
+      "block_id": "b1",
+      "range": {
+        "start": 0,
+        "end": 5
+      },
+      "original_text": "Hello",
+      "text": "Hello",
+      "logical_character_id": "character-1",
+      "voice_id": "diagnostic",
+      "voice_binding": {
+        "engine_id": "diagnostic",
+        "preset_id": "440hz",
+        "language": "en",
+        "model_assets": []
+      },
+      "included": true,
+      "variant_id": "original",
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "semantic_key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "render_request": {
+        "schema_id": "whisperbook.render_request",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "placement_epoch": 0,
+      "adopted_take": {
+        "take": {
+          "schema_id": "whisperbook.take",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "audio": {
+          "schema_id": "whisperbook.audio_bytes",
+          "schema_version": 1,
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "media_type": "audio/pcm",
+          "byte_length": 9600
+        },
+        "timing": {
+          "schema_id": "whisperbook.timing",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sample_frames": 4800,
+        "sample_rate": 24000,
+        "channels": 1,
+        "semantic_text_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "prior_takes": [],
+      "alternatives": [],
+      "heard_ranges": {
+        "0000000000000000000000000000000000000000000000000000000000000000": [
+          [
+            0,
+            2400
+          ]
+        ]
+      },
+      "heard_complete": false
+    }
+  ],
+  "playback": {
+    "intent": "paused",
+    "logical_utterance_id": "logical-u1",
+    "sample_frame": 0,
+    "active_take": {
+      "take": {
+        "schema_id": "whisperbook.take",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "audio": {
+        "schema_id": "whisperbook.audio_bytes",
+        "schema_version": 1,
+        "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "media_type": "audio/pcm",
+        "byte_length": 9600
+      },
+      "timing": {
+        "schema_id": "whisperbook.timing",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sample_frames": 4800,
+      "sample_rate": 24000,
+      "channels": 1,
+      "semantic_text_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "can_play": false,
+    "finish_current_utterance": false
+  },
+  "conditions": {
+    "network_allowed": false,
+    "background_allowed": true,
+    "thermal_state": "normal",
+    "power_connected": false
+  },
+  "requested_scope": {
+    "chapter_ids": [],
+    "utterance_ids": []
+  },
+  "cast_snapshot": {
+    "schema_id": "whisperbook.cast_snapshot",
+    "schema_version": 1,
+    "revision_id": "revision-1",
+    "characters": [],
+    "bindings": [],
+    "redirects": []
+  },
+  "cast_snapshot_ref": {
+    "schema_id": "whisperbook.cast_snapshot",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "readiness": [
+    {
+      "logical_utterance_id": "logical-u1",
+      "status": "ready",
+      "timing_ready": true,
+      "heard_complete": false,
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "placement_epoch": 0
+    }
+  ],
+  "contiguous_ready_utterances": 1
+}

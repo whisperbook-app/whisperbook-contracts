@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json",
+  "description": "Desired work intentions, not executable processor invocations. Composition supplies complete explicit grant closures before dispatch.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "book_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "runnable": {
+      "type": "boolean"
+    },
+    "work": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "logical_utterance_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "script_utterance_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "wanted_key": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "semantic_key": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "key_phase": {
+            "enum": [
+              "semantic",
+              "realized"
+            ]
+          },
+          "placement_epoch": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "operation_id": {
+            "enum": [
+              "voice.prepare",
+              "voice.synthesize"
+            ]
+          },
+          "operation_version": {
+            "const": 1
+          },
+          "payload": {},
+          "execution_profile": {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/execution_profile"
+          },
+          "dependency_scope": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "logical_character_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "voice_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "variant_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "text",
+              "logical_character_id",
+              "voice_id",
+              "variant_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "logical_utterance_id",
+          "script_utterance_id",
+          "wanted_key",
+          "semantic_key",
+          "key_phase",
+          "placement_epoch",
+          "priority",
+          "operation_id",
+          "operation_version",
+          "payload",
+          "execution_profile",
+          "dependency_scope"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "operation_id": {
+                  "const": "voice.prepare"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "payload": {
+                  "$ref": "https://whisperbook.dev/contracts/v1/operations/voice.prepare.schema.json"
+                },
+                "key_phase": {
+                  "const": "semantic"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "operation_id": {
+                  "const": "voice.synthesize"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "payload": {
+                  "$ref": "https://whisperbook.dev/contracts/v1/operations/voice.synthesize.schema.json"
+                },
+                "key_phase": {
+                  "const": "realized"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "render_dependency_order": {
+      "const": [
+        "voice.prepare",
+        "voice.synthesize",
+        "voice.timing"
+      ]
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "book_id",
+    "revision",
+    "runnable",
+    "work",
+    "render_dependency_order",
+    "note"
+  ],
+  "additionalProperties": true
+}

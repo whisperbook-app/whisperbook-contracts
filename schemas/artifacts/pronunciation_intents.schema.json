@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/artifacts/pronunciation_intents.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.pronunciation_intents"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "intent_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "written": {
+            "type": "string",
+            "minLength": 1
+          },
+          "spoken": {
+            "type": "string",
+            "minLength": 1
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1
+          },
+          "anchor": {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/anchor"
+          }
+        },
+        "required": [
+          "intent_id",
+          "written",
+          "spoken",
+          "language"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "entries"
+  ],
+  "additionalProperties": true
+}

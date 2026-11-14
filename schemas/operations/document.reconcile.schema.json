@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/operations/document.reconcile.schema.json",
+  "type": "object",
+  "properties": {
+    "reading_book": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.reading_book"
+            }
+          }
+        }
+      ]
+    },
+    "corrections": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.corrections"
+            }
+          }
+        }
+      ]
+    },
+    "previous_reading_book": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.reading_book"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "reading_book",
+    "corrections"
+  ],
+  "additionalProperties": false
+}

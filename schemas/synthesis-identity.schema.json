@@ -1,0 +1,103 @@
+{
+  "type": "object",
+  "required": [
+    "operation_id",
+    "operation_version",
+    "engine_text",
+    "language",
+    "voice_binding",
+    "execution_profile",
+    "output_settings",
+    "context",
+    "variant_id",
+    "required_features"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "operation_id": {
+      "const": "voice.synthesize"
+    },
+    "operation_version": {
+      "const": 1
+    },
+    "engine_text": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "voice_binding": {
+      "type": "object",
+      "required": [
+        "engine_id",
+        "preset_id",
+        "model_assets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "engine_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_assets": {
+          "type": "array",
+          "items": {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          }
+        }
+      }
+    },
+    "execution_profile": {
+      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/execution_profile"
+    },
+    "output_settings": {
+      "type": "object"
+    },
+    "context": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "position",
+          "language"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "position": {
+            "enum": [
+              "before",
+              "after"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "variant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "required_features": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/synthesis-identity.schema.json"
+}

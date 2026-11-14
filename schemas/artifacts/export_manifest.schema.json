@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/artifacts/export_manifest.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.export_manifest"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "script": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.script"
+            }
+          }
+        }
+      ]
+    },
+    "takes": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          },
+          {
+            "properties": {
+              "schema_id": {
+                "const": "whisperbook.take"
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "timings": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          },
+          {
+            "properties": {
+              "schema_id": {
+                "const": "whisperbook.timing"
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "format": {
+      "enum": [
+        "wav",
+        "pcm_s16le"
+      ]
+    },
+    "audio": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.audio_bytes"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "script",
+    "takes",
+    "timings",
+    "format",
+    "audio"
+  ],
+  "additionalProperties": true
+}

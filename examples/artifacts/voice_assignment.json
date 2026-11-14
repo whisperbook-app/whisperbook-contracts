@@ -1,0 +1,25 @@
+{
+  "schema_id": "whisperbook.voice_assignment",
+  "schema_version": 1,
+  "cast_candidates": {
+    "schema_id": "whisperbook.cast_candidates",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "voice_library": {
+    "schema_id": "whisperbook.voice_library",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "assignments": [
+    {
+      "speaker_kind": "unknown",
+      "voice_id": "diagnostic"
+    }
+  ],
+  "narrator_voice_id": "diagnostic"
+}

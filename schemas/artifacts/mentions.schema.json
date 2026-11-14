@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/artifacts/mentions.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.mentions"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "reading_book": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.reading_book"
+            }
+          }
+        }
+      ]
+    },
+    "segmentation": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.segmentation"
+            }
+          }
+        }
+      ]
+    },
+    "chapter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mentions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mention_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "block_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "range": {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+          },
+          "text": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "name",
+              "pronoun",
+              "description"
+            ]
+          }
+        },
+        "required": [
+          "mention_id",
+          "block_id",
+          "range",
+          "text",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "reading_book",
+    "segmentation",
+    "chapter_id",
+    "mentions"
+  ],
+  "additionalProperties": true
+}

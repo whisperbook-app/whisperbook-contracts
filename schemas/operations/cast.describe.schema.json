@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/operations/cast.describe.schema.json",
+  "type": "object",
+  "properties": {
+    "cast_candidates": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.cast_candidates"
+            }
+          }
+        }
+      ]
+    },
+    "candidate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context": {
+      "type": "array",
+      "items": {
+        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+      },
+      "minItems": 0
+    },
+    "constraints": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.corrections"
+            }
+          }
+        }
+      ]
+    },
+    "accepted_cast": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.cast_snapshot"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "cast_candidates",
+    "candidate_id"
+  ],
+  "additionalProperties": false
+}

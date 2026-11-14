@@ -1,0 +1,11 @@
+{
+  "execution_id": "execution-1",
+  "attempt_id": "attempt-1",
+  "sequence": 5,
+  "type": "cancelled",
+  "error": {
+    "code": "cancelled",
+    "message": "Caller cancelled",
+    "retryable": false
+  }
+}

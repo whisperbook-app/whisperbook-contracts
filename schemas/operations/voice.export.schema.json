@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/operations/voice.export.schema.json",
+  "type": "object",
+  "properties": {
+    "script": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.script"
+            }
+          }
+        }
+      ]
+    },
+    "takes": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          },
+          {
+            "properties": {
+              "schema_id": {
+                "const": "whisperbook.take"
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "timings": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          },
+          {
+            "properties": {
+              "schema_id": {
+                "const": "whisperbook.timing"
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "format": {
+      "enum": [
+        "wav",
+        "pcm_s16le"
+      ]
+    }
+  },
+  "required": [
+    "script",
+    "takes",
+    "timings",
+    "format"
+  ],
+  "additionalProperties": false
+}

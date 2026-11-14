@@ -1,0 +1,14 @@
+{
+  "schema_id": "whisperbook.voice_library",
+  "schema_version": 1,
+  "voices": [
+    {
+      "voice_id": "diagnostic",
+      "engine_id": "diagnostic-tone",
+      "preset_id": "440hz",
+      "language": "en",
+      "license": "MIT",
+      "model_assets": []
+    }
+  ]
+}

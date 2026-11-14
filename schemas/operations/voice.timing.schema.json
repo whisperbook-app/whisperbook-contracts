@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/operations/voice.timing.schema.json",
+  "type": "object",
+  "properties": {
+    "take": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.take"
+            }
+          }
+        }
+      ]
+    },
+    "render_request": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.render_request"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "take",
+    "render_request"
+  ],
+  "additionalProperties": false
+}

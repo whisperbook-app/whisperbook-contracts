@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/result.schema.json",
+  "type": "object",
+  "properties": {
+    "input_dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+      },
+      "minItems": 0
+    },
+    "output_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+      },
+      "minItems": 0
+    },
+    "coverage": {
+      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/coverage"
+    },
+    "implementation_provenance": {
+      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/provenance"
+    },
+    "quality_observations": {
+      "type": "array",
+      "items": {
+        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/quality_observation"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "input_dependencies",
+    "output_refs",
+    "coverage",
+    "implementation_provenance",
+    "quality_observations"
+  ],
+  "additionalProperties": false
+}

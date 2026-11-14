@@ -1,0 +1,40 @@
+# Whisperbook contracts
+
+Language-neutral wire v1.0.0 contracts for independently released Whisperbook
+repositories. This repository contains JSON Schema 2020-12 schemas, normative
+documentation, examples and conformance vectors. It contains no production
+SDK, storage implementation, dispatcher, scheduler, transport, or inference
+runtime. Schema-generated DTOs and third-party libraries are permitted;
+implementations never import this repository's validation tooling.
+
+1. Read [payloads](docs/payloads.md) for the exact 15 operation contracts and
+   [protocol](docs/protocol.md) for identity, access, events and terminal races.
+   The [Conductor API](docs/conductor-api.md) specifies application observations,
+   receipts, work intentions and the local native boundary.
+   [Model profiles](docs/model-profiles.md) explains pinned neural assets,
+   private manifests, exact prepared settings and grounded Cast proposals.
+2. Validate messages against [schemas](schemas/) and apply the documented
+   semantic checks in the owning implementation repository.
+3. Use [EN](conformance/en/manifest.json) and [FR](conformance/fr/manifest.json)
+   stores as authored Unicode fixtures. They contain no speech or quality proof.
+4. Apply [compatibility](docs/compatibility.md) and the machine-readable
+   [rejection cases](conformance/schema-rejections.json) plus
+   [protocol scenarios](conformance/protocol-cases.json) in each repository's
+   own tests.
+
+Repository-local specification verification:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python tooling/validate.py
+```
+
+The command checks schema self-consistency and reference resolution, every
+example, negative schema fixtures, JCS/SHA-256 vectors, UTF-8 byte ranges, minor
+compatibility fixtures, and complete EN/FR fixture dependency grants. It does
+not run processor implementations or establish their runtime conformance.
+
+Own specification and validation code: [MIT](LICENSE). This release is
+unpublished; the schema `$id` URLs are stable identifiers resolved from local
+files, not an assertion that an online registry is deployed.

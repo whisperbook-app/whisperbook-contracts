@@ -1,0 +1,27 @@
+{
+  "schema_id": "whisperbook.render_request",
+  "schema_version": 1,
+  "script": {
+    "schema_id": "whisperbook.script",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "realized_text_map": {
+    "schema_id": "whisperbook.realized_text_map",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "utterance_id": "u1",
+  "engine_text": "Hello",
+  "voice_id": "diagnostic",
+  "engine_id": "diagnostic-tone",
+  "preset_id": "440hz",
+  "language": "en",
+  "model_assets": [],
+  "settings": {},
+  "variant_id": "original"
+}

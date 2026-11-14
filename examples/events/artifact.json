@@ -1,0 +1,13 @@
+{
+  "execution_id": "execution-1",
+  "attempt_id": "attempt-1",
+  "sequence": 1,
+  "type": "artifact",
+  "artifact": {
+    "schema_id": "whisperbook.take",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  }
+}

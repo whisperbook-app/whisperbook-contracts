@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "snapshot": {
+    "schema_version": 1,
+    "book_id": "book-1",
+    "revision": 1,
+    "event_cursor": 1,
+    "compacted_through": 0,
+    "source_snapshot": {
+      "schema_id": "whisperbook.source_snapshot",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    },
+    "source_text": null,
+    "profile": {
+      "profile_id": "default",
+      "adapter_id": "example-adapter",
+      "adapter_version": "0.1.0",
+      "model_assets": [],
+      "settings": {}
+    },
+    "accepted_artifacts": [],
+    "reading_book": null,
+    "reading": null,
+    "cast_proposal": null,
+    "cast_revision": 0,
+    "candidate_proposals": {},
+    "characters": {},
+    "candidate_bindings": {},
+    "corrections": [],
+    "script": null,
+    "script_ref": null,
+    "scripts": {},
+    "script_refs": {},
+    "utterances": [],
+    "playback": {
+      "intent": "paused",
+      "logical_utterance_id": null,
+      "sample_frame": 0,
+      "active_take": null,
+      "can_play": false,
+      "finish_current_utterance": false
+    },
+    "conditions": {
+      "network_allowed": false,
+      "background_allowed": true,
+      "thermal_state": "normal",
+      "power_connected": false
+    },
+    "requested_scope": {
+      "chapter_ids": [],
+      "utterance_ids": []
+    },
+    "cast_snapshot": {
+      "schema_id": "whisperbook.cast_snapshot",
+      "schema_version": 1,
+      "revision_id": "revision-1",
+      "characters": [],
+      "bindings": [],
+      "redirects": []
+    },
+    "cast_snapshot_ref": {
+      "schema_id": "whisperbook.cast_snapshot",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    },
+    "readiness": [],
+    "contiguous_ready_utterances": 0
+  },
+  "events": [
+    {
+      "cursor": 1,
+      "revision": 1,
+      "type": "open_book",
+      "payload": {
+        "opened": true,
+        "profile_pinned": true
+      }
+    }
+  ],
+  "cursor": 1,
+  "reset_required": false
+}

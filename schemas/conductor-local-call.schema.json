@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/conductor-local-call.schema.json",
+  "description": "Host-local C/JSON adapter request. store_path is local configuration, never portable request identity.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "action": {
+          "const": "describe"
+        },
+        "store_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "action": {
+          "const": "execute"
+        },
+        "invocation": {
+          "$ref": "https://whisperbook.dev/contracts/v1/invocation.schema.json"
+        },
+        "store_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "action",
+        "invocation",
+        "store_path"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "action": {
+          "const": "command"
+        },
+        "command": {
+          "$ref": "https://whisperbook.dev/contracts/v1/conductor-command.schema.json"
+        },
+        "store_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "action",
+        "command"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "action": {
+          "const": "observe"
+        },
+        "book_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cursor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "store_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "action",
+        "book_id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "action": {
+          "const": "work"
+        },
+        "book_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "store_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "action",
+        "book_id"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/artifacts/raw_book.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.raw_book"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "source_snapshot": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.source_snapshot"
+            }
+          }
+        }
+      ]
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "block_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string"
+          },
+          "source_range": {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "narration",
+              "dialogue",
+              "heading",
+              "note",
+              "furniture",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "block_id",
+          "text",
+          "source_range"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coverage": {
+      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/coverage"
+    },
+    "source_text": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.source_bytes"
+            }
+          }
+        }
+      ]
+    },
+    "source_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "range": {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "range"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "source_snapshot",
+    "blocks",
+    "language",
+    "coverage",
+    "source_text"
+  ],
+  "additionalProperties": true
+}

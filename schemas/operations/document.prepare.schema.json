@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/operations/document.prepare.schema.json",
+  "type": "object",
+  "properties": {
+    "raw_book": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.raw_book"
+            }
+          }
+        }
+      ]
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "raw_book",
+    "language"
+  ],
+  "additionalProperties": false
+}

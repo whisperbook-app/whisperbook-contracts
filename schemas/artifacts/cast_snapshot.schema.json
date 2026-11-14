@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/artifacts/cast_snapshot.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.cast_snapshot"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "revision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "logical_character_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/anchor"
+            },
+            "minItems": 0
+          },
+          "voice_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "logical_character_id",
+          "labels",
+          "anchors"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "logical_character_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cast_candidates": {
+            "allOf": [
+              {
+                "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              },
+              {
+                "properties": {
+                  "schema_id": {
+                    "const": "whisperbook.cast_candidates"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "candidate_id",
+          "logical_character_id",
+          "cast_candidates"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "redirects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from_logical_character_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_logical_character_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "from_logical_character_id",
+          "to_logical_character_id"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "revision_id",
+    "characters",
+    "bindings",
+    "redirects"
+  ],
+  "additionalProperties": true
+}

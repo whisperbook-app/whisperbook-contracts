@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "command_id": "command-1",
+  "book_id": "book-1",
+  "accepted": false,
+  "revision": 1,
+  "event_cursor": 1,
+  "result": null,
+  "error": {
+    "code": "conflict",
+    "message": "revision_conflict: current revision 2",
+    "retryable": false
+  }
+}

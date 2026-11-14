@@ -1,0 +1,3 @@
+# Repository-local schema and canonical-vector validation only. No shared runtime.
+jsonschema==4.25.1
+rfc8785==0.1.4

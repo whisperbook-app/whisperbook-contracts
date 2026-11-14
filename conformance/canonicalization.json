@@ -1,0 +1,87 @@
+{
+  "algorithm": "RFC8785+SHA-256",
+  "vectors": [
+    {
+      "id": "jcs-0",
+      "value": {},
+      "canonical_utf8": "{}",
+      "canonical_hex": "7b7d",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "byte_length": 2
+    },
+    {
+      "id": "jcs-1",
+      "value": {
+        "z": 1,
+        "a": "Zoé"
+      },
+      "canonical_utf8": "{\"a\":\"Zoé\",\"z\":1}",
+      "canonical_hex": "7b2261223a225a6fc3a9222c227a223a317d",
+      "sha256": "f6516e785e975ea8704d294f4d68e50f15fce65503b4e44ef2a2508eccfa370f",
+      "byte_length": 18
+    },
+    {
+      "id": "jcs-2",
+      "value": {
+        "numbers": [
+          0,
+          1,
+          1.5,
+          1e-07,
+          1e+21,
+          -0.0
+        ]
+      },
+      "canonical_utf8": "{\"numbers\":[0,1,1.5,1e-7,1e+21,0]}",
+      "canonical_hex": "7b226e756d62657273223a5b302c312c312e352c31652d372c31652b32312c305d7d",
+      "sha256": "8b4ec2f7d462c7f248f5558d4dd1181f7ead4f1712a7f0ca4bae7116cc5cb41c",
+      "byte_length": 34
+    },
+    {
+      "id": "jcs-3",
+      "value": {
+        "😀": "astral",
+        "�": "replacement",
+        "\r": "control"
+      },
+      "canonical_utf8": "{\"\\r\":\"control\",\"😀\":\"astral\",\"�\":\"replacement\"}",
+      "canonical_hex": "7b225c72223a22636f6e74726f6c222c22f09f9880223a2261737472616c222c22efbfbd223a227265706c6163656d656e74227d",
+      "sha256": "2460083dcb53c567923b3a4daacc117f236328d8ed4f65999d6452cec7231ea3",
+      "byte_length": 52
+    },
+    {
+      "id": "jcs-4",
+      "value": {
+        "fr": "« Émile — oui. »",
+        "en": "“Zoë said hello.”",
+        "line": "a\nb\t\\\""
+      },
+      "canonical_utf8": "{\"en\":\"“Zoë said hello.”\",\"fr\":\"« Émile — oui. »\",\"line\":\"a\\nb\\t\\\\\\\"\"}",
+      "canonical_hex": "7b22656e223a22e2809c5a6fc3ab20736169642068656c6c6f2ee2809d222c226672223a22c2ab20c3896d696c6520e28094206f75692e20c2bb222c226c696e65223a22615c6e625c745c5c5c22227d",
+      "sha256": "74ec9ec3f6c24a49f4a23fed123fad78fe872ae7dcf76754fc5ed32d245f9e9b",
+      "byte_length": 80
+    }
+  ],
+  "rejections": [
+    {
+      "id": "duplicate-json-key",
+      "json_text": "{\"x\":1,\"x\":2}",
+      "reason": "duplicate keys forbidden before canonicalization"
+    },
+    {
+      "id": "lone-surrogate",
+      "json_text": "\"\\ud800\"",
+      "reason": "invalid Unicode scalar"
+    },
+    {
+      "id": "non-finite",
+      "json_text": "NaN",
+      "reason": "non-JSON number"
+    },
+    {
+      "id": "unsafe-integer",
+      "json_text": "9007199254740992",
+      "reason": "outside interoperable exact integer range"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "execution_id": "execution-1",
+  "request_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "state": "queued",
+  "last_sequence": -1,
+  "fence": 0,
+  "events": []
+}

@@ -1,0 +1,34 @@
+{
+  "input_dependencies": [],
+  "output_refs": [
+    {
+      "schema_id": "whisperbook.source_snapshot",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    }
+  ],
+  "coverage": {
+    "status": "complete"
+  },
+  "implementation_provenance": {
+    "adapter_id": "example-adapter",
+    "adapter_version": "0.1.0",
+    "execution_profile": {
+      "profile_id": "default",
+      "adapter_id": "example-adapter",
+      "adapter_version": "0.1.0",
+      "model_assets": [],
+      "settings": {}
+    },
+    "diagnostic": true
+  },
+  "quality_observations": [
+    {
+      "code": "example_only",
+      "message": "Synthetic refs, not speech quality evidence",
+      "severity": "info"
+    }
+  ]
+}

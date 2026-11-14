@@ -1,0 +1,102 @@
+# Conductor public book API v1
+
+This is a versioned application boundary, separate from processor `execute` and
+from the conductor's private persistence implementation. Android and companion
+composition adapters consume these schemas, never a database row layout.
+
+| Public call | Response schema | Meaning |
+|---|---|---|
+| command(BookCommand) | conductor-receipt | Durable acceptance/rejection of one intention; not completion of its requested work |
+| observe(book_id,cursor) | conductor-observation | One consistent public snapshot plus ordered retained book events |
+| work(book_id) | conductor-work | Prioritized desired work under current conditions; not a granted executable Invocation |
+
+Every response root has `schema_version:1`. Observation contains snapshot,
+events, cursor and reset_required. Snapshot has its own schema_version and typed
+book revision, accepted artifact references, source/reading/script projections,
+accepted characters/bindings, corrections, utterances, playback, conditions and
+readiness. Known nested structures are closed; unknown top-level optional
+**descriptive** snapshot/work metadata may be ignored. A new required meaning or
+unit requires a new API/schema version. Local implementations may keep extra
+private state internally; its accidental serialization does not establish an
+API clients should consume.
+
+The unused draft `conductor-view` schema is deprecated and now aliases the real
+`conductor-snapshot`. The old single readiness string was never the live API.
+Applications consume `conductor-observation` for the complete observe response.
+
+## Readiness, selected audio and listening
+
+Each snapshot.utterances entry has an accepted logical_utterance_id, its current
+script_utterance_id/chapter_id/block_id/range, original_text and effective text,
+logical_character_id and effective voice binding, inclusion/variant, semantic
+and wanted identities, placement epoch, optional render_request, adopted_take,
+prior_takes, alternatives, heard_ranges and heard_complete. Ranges in text use
+half-open UTF-8 byte offsets. Heard ranges map an exact Take digest to ordered
+half-open decoded sample-frame pairs. Heard evidence does not transfer to a
+new text/audio identity automatically.
+
+An adopted take binds exact Take/audio/timing refs, wanted_key, sample count,
+rate, channel count and semantic_text_sha256. Nullable fields are explicit null;
+they are not empty strings or absent objects. A chosen take is ready only while
+its wanted_key matches current desired work. An active playback take may remain
+pinned through its utterance boundary after a correction changes future work.
+No model-generated take is auto-adopted just because execution completed.
+
+readiness is an array with one entry per utterance: status skipped, ready or
+missing_audio; timing_ready and heard_complete booleans; wanted_key and
+placement_epoch. contiguous_ready_utterances counts playable included utterances
+from the current position until the first missing one. It is not a count of
+all background jobs. Playback contains intent playing/paused, nullable logical
+utterance and active_take, sample_frame, plus derived can_play and
+finish_current_utterance in snapshots. An accepted command may report the core
+Playback value without those two derived observations.
+
+## Corrections and source preservation
+
+Correction records contain the original typed correction, current placement and
+placement_history. A placement has status attached/unplaced/ambiguous, block_id
+and range; the latter fields are null for unresolved placements. Unresolved
+corrections remain durable. Accepted text corrections produce a new immutable
+ReadingBook projection with optional typed fields projection_of, correction_ids
+and correction_map. correction_map entries identify correction_id, block_id,
+reading_range, original_reading_range and immutable source Anchor. The normal
+source_map continues to map unchanged exact bytes; edited replacement text is
+accounted for explicitly by correction_map. Original source snapshots and raw
+text remain retained. Voice can verify effective Script text against this
+projected reading artifact without hidden string overrides.
+
+## Commands, events and work
+
+A receipt contains command_id, book_id, accepted, revision, event_cursor, typed
+result and an error on rejection. A rejected result is null. An accepted result
+is one of the exact shapes in conductor-command-result; no arbitrary object is
+accepted. Public errors use the seven normative protocol codes; a precise local
+reason may remain in message text. Receipts are idempotent by immutable command
+identity. Revisions and scoped take-adoption rules are in [protocol](protocol.md).
+
+Book events have cursor, revision, type and a payload typed to that exact command
+type. Event cursors belong to the book observation stream, not processor
+attempt.sequence. reset_required is explicit when retention expired or a cursor
+is beyond the current log; the returned consistent snapshot permits recovery.
+
+Work has schema_version, book_id, revision, runnable, ordered work intentions,
+render_dependency_order and descriptive note. Each intention pins logical and
+script-local utterance IDs, wanted_key/semantic_key, key_phase semantic/realized,
+placement_epoch, priority, operation/version, exact typed prepare/synthesize
+payload, profile and bounded dependency_scope. A host constructs an Invocation
+and explicit full transitive input_artifacts grants before dispatch. A work
+intention is not authorization to enumerate the artifact store. The prepare
+phase has no final audio key yet; after realization the exact synthesis key
+controls adoption. Thermal/background conditions can make work non-runnable
+without losing accepted intentions.
+
+## Local C/JSON adapter
+
+conductor-local-call and conductor-local-response describe the versioned local
+binding. Calls have schema_version, action and action-specific typed fields;
+store_path is optional host-local configuration (required for execute), never a
+portable request field or derivation identity. Database paths remain local C
+arguments. Success wraps a typed response in `{ok:true,result:...}`; failure is
+`{ok:false,error:...}`. Consumers own and free returned C buffers using the
+adapter's published ownership functions; they exchange JSON, never Rust object
+layouts.

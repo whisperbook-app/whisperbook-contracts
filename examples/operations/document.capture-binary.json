@@ -1,0 +1,37 @@
+{
+  "execution_id": "execution-1",
+  "attempt_id": "attempt-1",
+  "request": {
+    "operation_id": "document.capture",
+    "operation_version": 1,
+    "payload": {
+      "media_type": "application/epub+zip",
+      "source_name": "authored-en-fr.txt",
+      "language": "fr",
+      "content_artifact": {
+        "schema_id": "whisperbook.source_bytes",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/epub+zip",
+        "byte_length": 1024
+      }
+    },
+    "input_artifacts": [
+      {
+        "schema_id": "whisperbook.source_bytes",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/epub+zip",
+        "byte_length": 1024
+      }
+    ],
+    "required_features": [],
+    "execution_profile": {
+      "profile_id": "default",
+      "adapter_id": "example-adapter",
+      "adapter_version": "0.1.0",
+      "model_assets": [],
+      "settings": {}
+    }
+  }
+}

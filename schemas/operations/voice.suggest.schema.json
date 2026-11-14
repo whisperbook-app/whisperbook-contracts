@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/operations/voice.suggest.schema.json",
+  "type": "object",
+  "properties": {
+    "cast_candidates": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.cast_candidates"
+            }
+          }
+        }
+      ]
+    },
+    "voice_library": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.voice_library"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "cast_candidates",
+    "voice_library"
+  ],
+  "additionalProperties": false
+}

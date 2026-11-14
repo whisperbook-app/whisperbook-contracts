@@ -1,0 +1,32 @@
+{
+  "schema_id": "whisperbook.raw_book",
+  "schema_version": 1,
+  "source_snapshot": {
+    "schema_id": "whisperbook.source_snapshot",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "blocks": [
+    {
+      "block_id": "b1",
+      "text": "Hello",
+      "source_range": {
+        "start": 0,
+        "end": 5
+      }
+    }
+  ],
+  "language": "en",
+  "coverage": {
+    "status": "complete"
+  },
+  "source_text": {
+    "schema_id": "whisperbook.source_bytes",
+    "schema_version": 1,
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "media_type": "text/plain",
+    "byte_length": 5
+  }
+}

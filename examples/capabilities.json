@@ -1,0 +1,42 @@
+{
+  "wire_version": "1.0.0",
+  "adapter_id": "example-adapter",
+  "adapter_version": "0.1.0",
+  "diagnostic": true,
+  "operations": [
+    {
+      "operation_id": "document.capture",
+      "operation_versions": [
+        1
+      ],
+      "input_schema_versions": [],
+      "output_schema_versions": [
+        {
+          "schema_id": "whisperbook.source_snapshot",
+          "versions": [
+            1
+          ]
+        }
+      ],
+      "features": [
+        "capture.inline_utf8"
+      ],
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "media_types": [
+        "text/plain"
+      ],
+      "profiles": [
+        {
+          "profile_id": "default",
+          "adapter_id": "example-adapter",
+          "adapter_version": "0.1.0",
+          "model_assets": [],
+          "settings": {}
+        }
+      ]
+    }
+  ]
+}

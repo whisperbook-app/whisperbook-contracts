@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/capabilities.schema.json",
+  "type": "object",
+  "properties": {
+    "wire_version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+    },
+    "adapter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adapter_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "enum": [
+              "document.capture",
+              "document.extract",
+              "document.prepare",
+              "document.reconcile",
+              "cast.segment",
+              "cast.mentions",
+              "cast.reconcile",
+              "cast.attribute",
+              "cast.describe",
+              "voice.suggest",
+              "conductor.plan",
+              "voice.prepare",
+              "voice.synthesize",
+              "voice.timing",
+              "voice.export"
+            ]
+          },
+          "operation_versions": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "minItems": 1
+          },
+          "input_schema_versions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "schema_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "versions": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "schema_id",
+                "versions"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "output_schema_versions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "schema_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "versions": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "schema_id",
+                "versions"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "media_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "profiles": {
+            "type": "array",
+            "items": {
+              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/execution_profile"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "operation_id",
+          "operation_versions",
+          "input_schema_versions",
+          "output_schema_versions",
+          "features",
+          "languages",
+          "media_types",
+          "profiles"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "diagnostic": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "wire_version",
+    "adapter_id",
+    "adapter_version",
+    "operations",
+    "diagnostic"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+{
+  "operation_id": "document.capture",
+  "operation_version": 1,
+  "payload": {
+    "content_utf8": "Hello, Zoé.\n« Bonjour ! » dit Émile.",
+    "media_type": "text/plain",
+    "source_name": "authored-en-fr.txt",
+    "language": "fr"
+  },
+  "required_features": [],
+  "execution_profile": {
+    "profile_id": "default",
+    "adapter_id": "example-adapter",
+    "adapter_version": "0.1.0",
+    "model_assets": [],
+    "settings": {}
+  }
+}

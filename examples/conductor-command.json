@@ -1,0 +1,22 @@
+{
+  "command_id": "command-1",
+  "book_id": "book-1",
+  "expected_revision": 0,
+  "type": "open_book",
+  "payload": {
+    "source_snapshot": {
+      "schema_id": "whisperbook.source_snapshot",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    },
+    "profile": {
+      "profile_id": "default",
+      "adapter_id": "example-adapter",
+      "adapter_version": "0.1.0",
+      "model_assets": [],
+      "settings": {}
+    }
+  }
+}

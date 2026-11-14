@@ -1,0 +1,36 @@
+{
+  "unit": "utf8_bytes",
+  "interval": "half_open",
+  "vectors": [
+    {
+      "language": "en",
+      "text": "Zoë said, “Hello.”",
+      "utf8_hex": "5a6fc3ab20736169642c20e2809c48656c6c6f2ee2809d",
+      "range": {
+        "start": 11,
+        "end": 23
+      },
+      "selected": "“Hello.”",
+      "invalid_range": {
+        "start": 3,
+        "end": 23
+      },
+      "invalid_reason": "splits a multibyte Unicode scalar"
+    },
+    {
+      "language": "fr",
+      "text": "Émile dit : « Oui ! »",
+      "utf8_hex": "c3896d696c6520646974203a20c2ab204f7569202120c2bb",
+      "range": {
+        "start": 13,
+        "end": 24
+      },
+      "selected": "« Oui ! »",
+      "invalid_range": {
+        "start": 1,
+        "end": 24
+      },
+      "invalid_reason": "splits a multibyte Unicode scalar"
+    }
+  ]
+}

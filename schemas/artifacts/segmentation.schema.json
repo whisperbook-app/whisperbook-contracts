@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/artifacts/segmentation.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.segmentation"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "reading_book": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.reading_book"
+            }
+          }
+        }
+      ]
+    },
+    "chapter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "span_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "block_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "range": {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+          },
+          "kind": {
+            "enum": [
+              "narration",
+              "dialogue"
+            ]
+          }
+        },
+        "required": [
+          "span_id",
+          "block_id",
+          "range",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "reading_book",
+    "chapter_id",
+    "spans"
+  ],
+  "additionalProperties": true
+}

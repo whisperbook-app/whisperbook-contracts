@@ -1,0 +1,47 @@
+{
+  "schema_id": "whisperbook.script",
+  "schema_version": 1,
+  "reading_book": {
+    "schema_id": "whisperbook.reading_book",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "segmentation": {
+    "schema_id": "whisperbook.segmentation",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "attribution": {
+    "schema_id": "whisperbook.attribution",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "voice_assignment": {
+    "schema_id": "whisperbook.voice_assignment",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "chapter_id": "ch1",
+  "utterances": [
+    {
+      "utterance_id": "u1",
+      "block_id": "b1",
+      "range": {
+        "start": 0,
+        "end": 5
+      },
+      "text": "Hello",
+      "speaker_kind": "unknown",
+      "voice_id": "diagnostic",
+      "pause_after_ms": 0
+    }
+  ]
+}

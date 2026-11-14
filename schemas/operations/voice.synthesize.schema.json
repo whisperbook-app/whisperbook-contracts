@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/operations/voice.synthesize.schema.json",
+  "type": "object",
+  "properties": {
+    "render_request": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.render_request"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "render_request"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,26 @@
+{
+  "schema_id": "whisperbook.realized_text_map",
+  "schema_version": 1,
+  "script": {
+    "schema_id": "whisperbook.script",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "utterance_id": "u1",
+  "engine_text": "Hello",
+  "segments": [
+    {
+      "reading_range": {
+        "start": 0,
+        "end": 5
+      },
+      "engine_range": {
+        "start": 0,
+        "end": 5
+      }
+    }
+  ],
+  "realization_version": "identity-v1"
+}

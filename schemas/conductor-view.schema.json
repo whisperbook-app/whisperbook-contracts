@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/conductor-view.schema.json",
+  "deprecated": true,
+  "description": "Deprecated pre-release name; use conductor-observation for observe(), conductor-snapshot for its snapshot field.",
+  "$ref": "https://whisperbook.dev/contracts/v1/conductor-snapshot.schema.json"
+}

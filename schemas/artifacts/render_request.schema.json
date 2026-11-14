@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/artifacts/render_request.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.render_request"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "script": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.script"
+            }
+          }
+        }
+      ]
+    },
+    "realized_text_map": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.realized_text_map"
+            }
+          }
+        }
+      ]
+    },
+    "utterance_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engine_text": {
+      "type": "string"
+    },
+    "voice_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engine_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_assets": {
+      "type": "array",
+      "items": {
+        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+      },
+      "minItems": 0
+    },
+    "settings": {
+      "type": "object"
+    },
+    "variant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "position",
+          "language"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "position": {
+            "enum": [
+              "before",
+              "after"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "script",
+    "realized_text_map",
+    "utterance_id",
+    "engine_text",
+    "voice_id",
+    "engine_id",
+    "preset_id",
+    "language",
+    "model_assets",
+    "settings",
+    "variant_id"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,21 @@
+{
+  "execution_id": "execution-1",
+  "attempt_id": "attempt-1",
+  "sequence": 2,
+  "type": "audio_chunk",
+  "audio": {
+    "schema_id": "whisperbook.audio_bytes",
+    "schema_version": 1,
+    "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "media_type": "audio/pcm",
+    "byte_length": 9600
+  },
+  "sample_range": {
+    "start_frame": 0,
+    "end_frame": 4800,
+    "sample_rate": 24000
+  },
+  "channels": 1,
+  "encoding": "pcm_s16le",
+  "durability": "committed"
+}

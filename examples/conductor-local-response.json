@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "result": {
+    "schema_version": 1,
+    "book_id": "book-1",
+    "revision": 1,
+    "runnable": true,
+    "work": [],
+    "render_dependency_order": [
+      "voice.prepare",
+      "voice.synthesize",
+      "voice.timing"
+    ],
+    "note": "No desired utterances yet."
+  }
+}

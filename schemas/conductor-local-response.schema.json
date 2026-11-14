@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/conductor-local-response.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "const": false
+        },
+        "error": {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/error"
+        }
+      },
+      "required": [
+        "ok",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "oneOf": [
+            {
+              "$ref": "https://whisperbook.dev/contracts/v1/conductor-receipt.schema.json"
+            },
+            {
+              "$ref": "https://whisperbook.dev/contracts/v1/conductor-observation.schema.json"
+            },
+            {
+              "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json"
+            },
+            {
+              "$ref": "https://whisperbook.dev/contracts/v1/capabilities.schema.json"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "https://whisperbook.dev/contracts/v1/event.schema.json"
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "ok",
+        "result"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

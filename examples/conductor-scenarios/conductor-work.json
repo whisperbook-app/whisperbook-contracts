@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "book_id": "book-1",
+  "revision": 1,
+  "runnable": true,
+  "work": [
+    {
+      "logical_utterance_id": "logical-u2",
+      "script_utterance_id": "u2",
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "semantic_key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "key_phase": "semantic",
+      "placement_epoch": 1,
+      "priority": 0,
+      "operation_id": "voice.prepare",
+      "operation_version": 1,
+      "payload": {
+        "script": {
+          "schema_id": "whisperbook.script",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "utterance_id": "u2"
+      },
+      "execution_profile": {
+        "profile_id": "default",
+        "adapter_id": "example-adapter",
+        "adapter_version": "0.1.0",
+        "model_assets": [],
+        "settings": {}
+      },
+      "dependency_scope": {
+        "text": "Hello",
+        "logical_character_id": "character-1",
+        "voice_id": "diagnostic",
+        "variant_id": "original"
+      }
+    }
+  ],
+  "render_dependency_order": [
+    "voice.prepare",
+    "voice.synthesize",
+    "voice.timing"
+  ],
+  "note": "No desired utterances yet."
+}

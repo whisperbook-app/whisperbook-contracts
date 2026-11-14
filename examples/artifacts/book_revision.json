@@ -1,0 +1,27 @@
+{
+  "schema_id": "whisperbook.book_revision",
+  "schema_version": 1,
+  "revision_id": "revision-1",
+  "source_snapshots": [
+    {
+      "schema_id": "whisperbook.source_snapshot",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    }
+  ],
+  "reading_slices": [
+    {
+      "schema_id": "whisperbook.reading_book",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    }
+  ],
+  "reconciliation_maps": [],
+  "coverage": {
+    "status": "complete"
+  }
+}

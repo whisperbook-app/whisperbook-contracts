@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "command_id": "command-1",
+  "book_id": "book-1",
+  "accepted": true,
+  "revision": 1,
+  "event_cursor": 1,
+  "result": {
+    "opened": true,
+    "profile_pinned": true
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/artifacts/cast_candidates.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.cast_candidates"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "mention_sets": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          },
+          {
+            "properties": {
+              "schema_id": {
+                "const": "whisperbook.mentions"
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "mentions": {
+                  "allOf": [
+                    {
+                      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                    },
+                    {
+                      "properties": {
+                        "schema_id": {
+                          "const": "whisperbook.mentions"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "mention_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "mentions",
+                "mention_id"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "candidate_id",
+          "labels",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "base_cast": {
+      "anyOf": [
+        {
+          "allOf": [
+            {
+              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            },
+            {
+              "properties": {
+                "schema_id": {
+                  "const": "whisperbook.cast_snapshot"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "mention_sets",
+    "candidates",
+    "base_cast"
+  ],
+  "additionalProperties": true
+}

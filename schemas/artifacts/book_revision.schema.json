@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/artifacts/book_revision.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.book_revision"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "revision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_snapshots": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          },
+          {
+            "properties": {
+              "schema_id": {
+                "const": "whisperbook.source_snapshot"
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "reading_slices": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          },
+          {
+            "properties": {
+              "schema_id": {
+                "const": "whisperbook.reading_book"
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "reconciliation_maps": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          },
+          {
+            "properties": {
+              "schema_id": {
+                "const": "whisperbook.reconciliation"
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "coverage": {
+      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/coverage"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "revision_id",
+    "source_snapshots",
+    "reading_slices",
+    "reconciliation_maps",
+    "coverage"
+  ],
+  "additionalProperties": true
+}

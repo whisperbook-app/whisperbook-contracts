@@ -1,0 +1,14 @@
+{
+  "schema_id": "whisperbook.source_snapshot",
+  "schema_version": 1,
+  "source_name": "authored.txt",
+  "media_type": "text/plain",
+  "language": "fr",
+  "content": {
+    "schema_id": "whisperbook.source_bytes",
+    "schema_version": 1,
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "media_type": "text/plain",
+    "byte_length": 5
+  }
+}

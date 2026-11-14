@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/derivation-identity.schema.json",
+  "type": "object",
+  "properties": {
+    "operation_id": {
+      "enum": [
+        "document.capture",
+        "document.extract",
+        "document.prepare",
+        "document.reconcile",
+        "cast.segment",
+        "cast.mentions",
+        "cast.reconcile",
+        "cast.attribute",
+        "cast.describe",
+        "voice.suggest",
+        "conductor.plan",
+        "voice.prepare",
+        "voice.synthesize",
+        "voice.timing",
+        "voice.export"
+      ]
+    },
+    "operation_version": {
+      "const": 1
+    },
+    "payload": {},
+    "required_features": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "execution_profile": {
+      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/execution_profile"
+    }
+  },
+  "required": [
+    "operation_id",
+    "operation_version",
+    "payload",
+    "required_features",
+    "execution_profile"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "document.capture"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/document.capture.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "document.extract"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/document.extract.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "document.prepare"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/document.prepare.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "document.reconcile"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/document.reconcile.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "cast.segment"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/cast.segment.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "cast.mentions"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/cast.mentions.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "cast.reconcile"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/cast.reconcile.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "cast.attribute"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/cast.attribute.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "cast.describe"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/cast.describe.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "voice.suggest"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/voice.suggest.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "conductor.plan"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/conductor.plan.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "voice.prepare"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/voice.prepare.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "voice.synthesize"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/voice.synthesize.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "voice.timing"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/voice.timing.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "voice.export"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/voice.export.schema.json"
+          }
+        }
+      }
+    }
+  ],
+  "description": "Generic derivation projection; voice.synthesize uses synthesis-identity.schema.json effective-content projection instead."
+}

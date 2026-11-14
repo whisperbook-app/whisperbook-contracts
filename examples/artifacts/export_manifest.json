@@ -1,0 +1,37 @@
+{
+  "schema_id": "whisperbook.export_manifest",
+  "schema_version": 1,
+  "script": {
+    "schema_id": "whisperbook.script",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "takes": [
+    {
+      "schema_id": "whisperbook.take",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    }
+  ],
+  "timings": [
+    {
+      "schema_id": "whisperbook.timing",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    }
+  ],
+  "format": "pcm_s16le",
+  "audio": {
+    "schema_id": "whisperbook.audio_bytes",
+    "schema_version": 1,
+    "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "media_type": "audio/pcm",
+    "byte_length": 9600
+  }
+}

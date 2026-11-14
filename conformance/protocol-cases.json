@@ -1,0 +1,276 @@
+{
+  "wire_version": "1.0.0",
+  "cases": [
+    {
+      "id": "immutable-idempotency",
+      "area": "execution",
+      "invariant": "Repeated execution_id with identical JCS request digest returns the existing execution. A different digest returns conflict.",
+      "actions": [
+        "start id=e1 digest=d1",
+        "start id=e1 digest=d1",
+        "start id=e1 digest=d2"
+      ],
+      "expected": [
+        "same durable identity",
+        "conflict; no second invocation"
+      ]
+    },
+    {
+      "id": "fenced-publication",
+      "area": "execution",
+      "invariant": "Only the active unexpired worker lease fence may publish.",
+      "actions": [
+        "claim worker=a fence=1",
+        "expire lease",
+        "claim worker=b fence=2",
+        "publish worker=a fence=1"
+      ],
+      "expected": [
+        "conflict",
+        "no artifact/event accepted from stale owner"
+      ]
+    },
+    {
+      "id": "cancel-complete-race",
+      "area": "execution",
+      "invariant": "First durable terminal transition wins; cancellation cannot replace completed success.",
+      "actions": [
+        "publish completed",
+        "cancel"
+      ],
+      "expected": [
+        "state completed",
+        "terminal event unchanged"
+      ]
+    },
+    {
+      "id": "complete-cancel-race",
+      "area": "execution",
+      "invariant": "First durable terminal transition wins; late completion cannot replace cancelled.",
+      "actions": [
+        "cancel",
+        "publish completed"
+      ],
+      "expected": [
+        "state cancelled",
+        "conflict on publication"
+      ]
+    },
+    {
+      "id": "manifest-before-complete",
+      "area": "execution",
+      "invariant": "Completion cannot be durable before all output references and transitive outputs are available and verified.",
+      "actions": [
+        "publish completed with missing output"
+      ],
+      "expected": [
+        "integrity_failure",
+        "no completed state"
+      ]
+    },
+    {
+      "id": "sequence-recovery",
+      "area": "execution",
+      "invariant": "Events are monotonic from zero per attempt; duplicate event is idempotent only if bytes match.",
+      "actions": [
+        "publish sequence=0 progress",
+        "publish sequence=0 different bytes"
+      ],
+      "expected": [
+        "conflict",
+        "original event retained"
+      ]
+    },
+    {
+      "id": "retention-recovery",
+      "area": "execution",
+      "invariant": "Expired event cursors return a durable snapshot rather than silently omitting terminal status.",
+      "actions": [
+        "finish e1",
+        "compact events",
+        "poll old cursor"
+      ],
+      "expected": [
+        "cursor_expired true",
+        "snapshot includes completed result"
+      ]
+    },
+    {
+      "id": "scoped-transitive-grants",
+      "area": "artifacts",
+      "invariant": "Every resolved nested reference must occur as a full matching tuple in input_artifacts.",
+      "actions": [
+        "grant render_request only",
+        "resolve nested script"
+      ],
+      "expected": [
+        "invalid_input",
+        "no ambient object-store access"
+      ]
+    },
+    {
+      "id": "tampered-reference",
+      "area": "artifacts",
+      "invariant": "Digest, byte length, schema identity and media type are checked on references; storage collisions never overwrite.",
+      "actions": [
+        "read existing digest with wrong byte_length",
+        "put mismatched bytes under existing digest"
+      ],
+      "expected": [
+        "integrity_failure",
+        "original stored bytes retained"
+      ]
+    },
+    {
+      "id": "unknown-required-feature",
+      "area": "negotiation",
+      "invariant": "Unsupported required semantics are rejected before output publication.",
+      "actions": [
+        "require future.semantic_transform",
+        "adapter supports capture.inline_utf8"
+      ],
+      "expected": [
+        "unsupported",
+        "no fabricated fallback output"
+      ]
+    },
+    {
+      "id": "exact-profile",
+      "area": "negotiation",
+      "invariant": "Exact profile adapter/version/assets/settings are matched; unrecognized settings cannot be silently ignored.",
+      "actions": [
+        "request adapter_version=9.0.0",
+        "installed adapter_version=0.1.0"
+      ],
+      "expected": [
+        "unsupported",
+        "no undeclared adapter fallback"
+      ]
+    },
+    {
+      "id": "prepared-settings-agree-with-profile",
+      "area": "conductor",
+      "invariant": "Every explicitly pinned Voice profile setting matches the prepared render setting, independent of engine-specific key names; hashing both does not authorize a mismatch.",
+      "actions": [
+        "pin profile settings num_steps=5 and variant_id=initial",
+        "prepare render settings num_steps=6 with top-level variant_id=initial",
+        "supply a valid synthesis key covering both mismatched values",
+        "attempt render binding or take adoption"
+      ],
+      "expected": [
+        "reject with protocol invalid_input and a profile mismatch reason",
+        "no current render binding or take adoption is replaced"
+      ]
+    },
+    {
+      "id": "prepared-defaults-and-variant",
+      "area": "identity",
+      "invariant": "Resolved defaults are explicit render settings; variant_id binds the top-level render field and reserved identity helpers are render-only.",
+      "actions": [
+        "pin profile settings speed=1.0 and variant_id=regenerate-2",
+        "prepare render settings speed=1 and resolved num_steps=5 with top-level variant_id=regenerate-2",
+        "derive synthesis identity including exact profile and all effective output settings",
+        "attempt to supply effective_key as a profile setting"
+      ],
+      "expected": [
+        "accept canonically equal explicit values, including speed=1.0 versus stored speed=1, with additional resolved defaults",
+        "variant_id need not be duplicated in render settings",
+        "reject reserved profile helper with protocol invalid_input"
+      ]
+    },
+    {
+      "id": "byte-preserving-minor",
+      "area": "compatibility",
+      "invariant": "Unknown optional artifact metadata is ignored semantically while exact stored bytes retain content identity.",
+      "actions": [
+        "read v1 artifact with producer_note",
+        "retain original bytes"
+      ],
+      "expected": [
+        "accept known semantics",
+        "SHA-256 unchanged"
+      ]
+    },
+    {
+      "id": "stale-book-adoption",
+      "area": "conductor",
+      "invariant": "Late completion may enter execution cache but is adopted only if its scoped desired derivation still matches.",
+      "actions": [
+        "want u1 key=a revision=1",
+        "want u1 key=b revision=2",
+        "complete key=a"
+      ],
+      "expected": [
+        "result remains reusable",
+        "selected take for u1 unchanged"
+      ]
+    },
+    {
+      "id": "independent-variants",
+      "area": "identity",
+      "invariant": "A regeneration changes requested variant identity; multiple valid takes may exist for one derivation.",
+      "actions": [
+        "render variant=original attempt=1 take=t1",
+        "render variant=original attempt=2 take=t2",
+        "render variant=again attempt=3 take=t3"
+      ],
+      "expected": [
+        "t1 and t2 separate take/audio identities",
+        "again has a different derivation key"
+      ]
+    },
+    {
+      "id": "stream-pinning",
+      "area": "audio",
+      "invariant": "Preview chunks are ephemeral. A committed take may be played durably only from one exact pinned attempt and decoded timeline.",
+      "actions": [
+        "preview attempt=a frames=0..100",
+        "fail attempt=a",
+        "complete attempt=b"
+      ],
+      "expected": [
+        "no mixing previews from a with final timing b",
+        "restart utterance unless real checkpoint capability exists"
+      ]
+    },
+    {
+      "id": "exact-timing",
+      "area": "audio",
+      "invariant": "Timing binds exact take and audio digests, rate, and half-open decoded sample frame intervals.",
+      "actions": [
+        "align take=t1 audio=a1",
+        "play take=t2 audio=a2"
+      ],
+      "expected": [
+        "reject t1 timing for t2",
+        "no invented word timing"
+      ]
+    },
+    {
+      "id": "source-reconciliation",
+      "area": "conductor",
+      "invariant": "Ambiguous or unplaced corrections remain durable and visibly unresolved; they are never guessed onto another passage.",
+      "actions": [
+        "source revision replaces selected text",
+        "reconcile two equal quote candidates"
+      ],
+      "expected": [
+        "ambiguous",
+        "correction retained; no implicit application"
+      ]
+    },
+    {
+      "id": "bounded-scope",
+      "area": "cast",
+      "invariant": "Undeclared chapters/context cannot affect analysis. Logical accepted character IDs and candidate suggestions remain distinct.",
+      "actions": [
+        "request chapter=ch1 with explicit context",
+        "ungranted ch2 exists in host store"
+      ],
+      "expected": [
+        "ch2 cannot be read",
+        "proposal does not mint accepted logical identities"
+      ]
+    }
+  ]
+}

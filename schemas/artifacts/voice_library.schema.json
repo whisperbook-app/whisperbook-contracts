@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/artifacts/voice_library.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.voice_library"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "voices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "voice_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "engine_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "preset_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model_assets": {
+            "type": "array",
+            "items": {
+              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "voice_id",
+          "engine_id",
+          "preset_id",
+          "language",
+          "license",
+          "model_assets"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "voices"
+  ],
+  "additionalProperties": true
+}

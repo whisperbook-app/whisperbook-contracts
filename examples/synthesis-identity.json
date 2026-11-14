@@ -1,0 +1,27 @@
+{
+  "operation_id": "voice.synthesize",
+  "operation_version": 1,
+  "engine_text": "« Oui ! »",
+  "language": "fr",
+  "voice_binding": {
+    "engine_id": "diagnostic",
+    "preset_id": "440hz",
+    "model_assets": []
+  },
+  "execution_profile": {
+    "profile_id": "diagnostic-v1",
+    "adapter_id": "whisperbook-voice",
+    "adapter_version": "0.1.0",
+    "model_assets": [],
+    "settings": {}
+  },
+  "output_settings": {
+    "sample_rate": 24000,
+    "channels": 1
+  },
+  "context": [],
+  "variant_id": "original",
+  "required_features": [
+    "diagnostic.audio"
+  ]
+}

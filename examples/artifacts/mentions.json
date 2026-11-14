@@ -1,0 +1,31 @@
+{
+  "schema_id": "whisperbook.mentions",
+  "schema_version": 1,
+  "reading_book": {
+    "schema_id": "whisperbook.reading_book",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "segmentation": {
+    "schema_id": "whisperbook.segmentation",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "chapter_id": "ch1",
+  "mentions": [
+    {
+      "mention_id": "m1",
+      "block_id": "b1",
+      "range": {
+        "start": 0,
+        "end": 5
+      },
+      "text": "Hello",
+      "kind": "name"
+    }
+  ]
+}

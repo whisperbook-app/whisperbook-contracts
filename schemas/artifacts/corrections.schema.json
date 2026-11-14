@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/artifacts/corrections.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.corrections"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "correction_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "logical_target_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "speaker",
+              "role",
+              "text",
+              "inclusion",
+              "voice",
+              "regenerate"
+            ]
+          },
+          "value": {
+            "type": "string"
+          },
+          "anchor": {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/anchor"
+          },
+          "made_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "correction_id",
+          "logical_target_id",
+          "kind",
+          "value",
+          "anchor",
+          "made_at"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "corrections"
+  ],
+  "additionalProperties": true
+}

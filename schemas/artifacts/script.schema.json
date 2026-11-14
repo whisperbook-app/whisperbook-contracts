@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/artifacts/script.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.script"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "reading_book": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.reading_book"
+            }
+          }
+        }
+      ]
+    },
+    "segmentation": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.segmentation"
+            }
+          }
+        }
+      ]
+    },
+    "attribution": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.attribution"
+            }
+          }
+        }
+      ]
+    },
+    "voice_assignment": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.voice_assignment"
+            }
+          }
+        }
+      ]
+    },
+    "chapter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "utterances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "utterance_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "block_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "range": {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+          },
+          "text": {
+            "type": "string"
+          },
+          "speaker_kind": {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/speaker_kind"
+          },
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "voice_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pause_after_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "utterance_id",
+          "block_id",
+          "range",
+          "text",
+          "speaker_kind",
+          "voice_id",
+          "pause_after_ms"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "speaker_kind": {
+                  "const": "candidate"
+                }
+              },
+              "required": [
+                "speaker_kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "candidate_id"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "candidate_id"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "reading_book",
+    "segmentation",
+    "attribution",
+    "voice_assignment",
+    "chapter_id",
+    "utterances"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,29 @@
+{
+  "schema_id": "whisperbook.corrections",
+  "schema_version": 1,
+  "corrections": [
+    {
+      "correction_id": "correction-1",
+      "logical_target_id": "character-1",
+      "kind": "speaker",
+      "value": "character-2",
+      "anchor": {
+        "source_snapshot": {
+          "schema_id": "whisperbook.source_snapshot",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "range": {
+          "start": 0,
+          "end": 5
+        },
+        "quote": "Hello",
+        "prefix": "",
+        "suffix": ""
+      },
+      "made_at": "2026-11-14T12:00:00Z"
+    }
+  ]
+}

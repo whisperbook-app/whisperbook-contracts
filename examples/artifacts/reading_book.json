@@ -1,0 +1,51 @@
+{
+  "schema_id": "whisperbook.reading_book",
+  "schema_version": 1,
+  "raw_book": {
+    "schema_id": "whisperbook.raw_book",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "language": "en",
+  "chapters": [
+    {
+      "chapter_id": "ch1",
+      "title": "Opening",
+      "block_ids": [
+        "b1"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "b1",
+      "text": "Hello",
+      "role": "narration",
+      "source_ranges": [
+        {
+          "start": 0,
+          "end": 5
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "status": "complete"
+  },
+  "source_map": [
+    {
+      "block_id": "b1",
+      "reading_range": {
+        "start": 0,
+        "end": 5
+      },
+      "raw_block_id": "b1",
+      "raw_range": {
+        "start": 0,
+        "end": 5
+      }
+    }
+  ]
+}
