@@ -7,7 +7,10 @@
       "const": "whisperbook.attribution"
     },
     "schema_version": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "reading_book": {
       "allOf": [
@@ -164,10 +167,67 @@
   "required": [
     "schema_id",
     "schema_version",
-    "reading_book",
     "segmentation",
     "cast_candidates",
     "decisions"
   ],
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "required": [
+          "reading_book"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 2
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "chapter_slice": {
+            "allOf": [
+              {
+                "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              },
+              {
+                "properties": {
+                  "schema_id": {
+                    "const": "whisperbook.chapter_slice"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "chapter_slice"
+        ],
+        "not": {
+          "required": [
+            "reading_book"
+          ]
+        }
+      }
+    }
+  ],
+  "description": "Version 1 references the whole reading_book. Version 2 (feature cast.chapter_slice.v1) references the analysed chapter_slice instead and must not reference the reading_book."
 }

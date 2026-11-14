@@ -96,6 +96,73 @@ source_ranges/missing_ranges where available; absence of a future slice is not
 proof that a book is complete. Hosts retain old source/revision artifacts needed
 for correction reconciliation, active takes, in-flight work and export snapshots.
 
+## Chapter-sized analysis inputs
+
+In whole-book mode `cast.segment`, `cast.mentions` and `cast.attribute` name the
+entire reading_book, so their derivation keys change whenever any block of the
+book changes. Under the required feature `cast.chapter_slice.v1` they name a
+`chapter_slice` instead: the normative projection of one chapter defined in
+[payloads](payloads.md). It is unrelated to `book_revision.reading_slices`,
+which are partial-coverage reading_book artifacts. The generic derivation key
+is unchanged: it still hashes the payload, which now holds the slice reference,
+so the key depends only on the chapter's own block IDs, text, roles, languages
+and title, on the book's default language, and on the other declared inputs.
+An edit, appended chapter or reordering elsewhere leaves the slice bytes, and
+therefore the key, unchanged; an edit inside the chapter changes them.
+`conformance/analysis-derivation-keys.json` proves both, plus the contrasting
+whole-book coupling.
+
+The party that builds the request, normally the Conductor, produces the slice
+from its accepted reading_book and grants it like any other artifact; only the
+slice and declared inputs are transferred. The processor reads no other part of
+the book. Outputs are segmentation, mentions and attribution version 2, which
+reference the slice instead of the reading_book. A host applies such a result
+to a reading_book R only if recomputing the slice of that chapter from R yields
+the referenced digest; block_ids and byte ranges then apply to R directly, and
+source ranges come from R's blocks and source_map. A result whose slice no
+longer matches is stale and is never re-placed by guessing. Equality of slice
+bytes is what lets the Conductor reuse a chapter's analysis across book
+revisions that changed other chapters.
+
+Text that legitimately crosses a chapter boundary is declared, never ambient.
+In slice mode `context` may hold `chapter_slice` excerpts (a contiguous run of
+blocks of another chapter) and other typed artifacts, but never reading_book,
+raw_book, source_snapshot or book_revision references; the schema rejects
+them. Context excerpts precede the analysed chapter in reading order and are
+listed in that order; following text is not supplied, so analysis cannot use
+material beyond the listening position. An excerpt's bytes enter the key, so an
+edit inside a declared excerpt changes the key and an edit elsewhere in that
+chapter does not. Cast knowledge from other chapters enters only through
+`cast_candidates`, `accepted_cast` and `prior_attribution`, which keep their
+own content identities: a book-wide `cast_candidates` changes whenever any
+chapter's mentions change, so a host wanting chapter-stable attribution keys
+passes candidates reconciled from the declared mention sets only. Likewise
+`constraints` in slice mode holds only corrections placed in that chapter; a
+book-wide corrections artifact would reintroduce cross-chapter coupling.
+
+Whole-book mode remains valid and unchanged for clients and processors that do
+not negotiate the feature.
+
+## Language per block and per utterance
+
+A reading_book version 1 has one `language`. Version 2, produced by
+`document.prepare` only when the request requires `reading.block_language.v1`,
+may tag a block with `language` and a byte range inside a block with
+`language_ranges`; anything untagged inherits the enclosing block, then book,
+language. Document owns detection. The engine stays fixed per book and the
+language is set per utterance: `conductor.plan`, under the same feature,
+emits Script version 2 in which every utterance carries exactly one effective
+language, splitting a segmentation span at a language boundary.
+`voice.prepare`, under the same feature, copies that value to
+`render_request.language` and to each context entry's `language`, instead of
+copying the voice-library entry's language. Synthesis identity already
+includes `language`, so retagging text changes the synthesis key
+(`conformance/derivation-keys.json`, case `utterance-language-change`).
+An engine or voice not advertised for the utterance language fails with
+`unsupported`; it never falls back to the voice's language. Choosing a book
+voice whose engine is advertised for every language present in the book is
+Conductor policy.
+
 ## Capability negotiation and errors
 
 `describe` returns the capability catalogue. It advertises only implemented

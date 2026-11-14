@@ -299,6 +299,24 @@
         "narrator",
         "unknown"
       ]
+    },
+    "language_range": {
+      "type": "object",
+      "description": "Half-open UTF-8 byte range of the containing block text whose language differs from the block's effective language.",
+      "properties": {
+        "range": {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "range",
+        "language"
+      ],
+      "additionalProperties": false
     }
   }
 }

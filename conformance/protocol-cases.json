@@ -1,5 +1,5 @@
 {
-  "wire_version": "1.1.0",
+  "wire_version": "1.2.0",
   "cases": [
     {
       "id": "immutable-idempotency",
@@ -301,6 +301,71 @@
         "The speaker correction remains active and effective.",
         "A fresh correction can redo an edit; an unknown or already inactive ID is invalid_input.",
         "Undo invalidates affected desired work while an already active take can finish its boundary."
+      ]
+    },
+    {
+      "id": "chapter-slice-key-isolation",
+      "area": "identity",
+      "invariant": "With cast.chapter_slice.v1 a chapter analysis key depends only on that chapter slice, declared context slices and its other declared inputs; an edit in another chapter leaves it unchanged.",
+      "actions": [
+        "derive key for cast.segment ch1 from slice(R0, ch1)",
+        "edit block b3 in ch2 giving R1",
+        "derive key from slice(R1, ch1)",
+        "edit block b1 in ch1 giving R2",
+        "derive key from slice(R2, ch1)"
+      ],
+      "expected": [
+        "slice(R1, ch1) is byte-identical to slice(R0, ch1); same key; existing segmentation reused for R1",
+        "slice(R2, ch1) differs; new key"
+      ]
+    },
+    {
+      "id": "chapter-slice-recomputation",
+      "area": "artifacts",
+      "invariant": "A chapter_slice is the deterministic projection of a named reading_book chapter; any holder of the reading book can recompute and verify it.",
+      "actions": [
+        "receive analysis result whose chapter_slice digest is D",
+        "recompute slice(R, chapter_id) from the current accepted reading book"
+      ],
+      "expected": [
+        "digest equal to D: result applies to R through block_id",
+        "digest differs: result is stale for R; never applied by guessing"
+      ]
+    },
+    {
+      "id": "chapter-slice-without-feature",
+      "area": "negotiation",
+      "invariant": "A processor that does not advertise cast.chapter_slice.v1 rejects a chapter-slice request.",
+      "actions": [
+        "send cast.segment with chapter_slice and required feature cast.chapter_slice.v1 to a processor advertising none"
+      ],
+      "expected": [
+        "unsupported",
+        "no whole-book fallback"
+      ]
+    },
+    {
+      "id": "utterance-language-boundary",
+      "area": "conductor",
+      "invariant": "With reading.block_language.v1 every script utterance has exactly one effective language; conductor.plan splits a segmentation span at a language boundary instead of choosing one language for mixed text.",
+      "actions": [
+        "plan a span covering a French incise and an English language_range in one block"
+      ],
+      "expected": [
+        "two utterances, each with its own language",
+        "utterance ranges never straddle a language boundary"
+      ]
+    },
+    {
+      "id": "utterance-language-not-qualified",
+      "area": "negotiation",
+      "invariant": "voice.prepare uses the utterance language, never the voice-library language, and rejects languages the bound engine is not advertised for.",
+      "actions": [
+        "prepare an utterance with language en for a voice whose engine advertises only fr"
+      ],
+      "expected": [
+        "unsupported",
+        "no silent fallback to the voice language"
       ]
     }
   ]

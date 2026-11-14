@@ -7,7 +7,10 @@
       "const": "whisperbook.script"
     },
     "schema_version": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "reading_book": {
       "allOf": [
@@ -103,6 +106,10 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 9007199254740991
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": [
@@ -155,5 +162,54 @@
     "chapter_id",
     "utterances"
   ],
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "utterances": {
+            "items": {
+              "properties": {
+                "language": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 2
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "utterances": {
+            "items": {
+              "required": [
+                "language"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "description": "Version 2 (feature reading.block_language.v1) requires utterances[].language, the effective reading language of the utterance range; voice.prepare copies it to render_request.language."
 }

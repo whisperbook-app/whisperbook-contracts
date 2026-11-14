@@ -7,7 +7,10 @@
       "const": "whisperbook.reading_book"
     },
     "schema_version": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "raw_book": {
       "allOf": [
@@ -85,6 +88,17 @@
               "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
             },
             "minItems": 0
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1
+          },
+          "language_ranges": {
+            "type": "array",
+            "items": {
+              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/language_range"
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -195,5 +209,32 @@
     "coverage",
     "source_map"
   ],
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "blocks": {
+            "items": {
+              "properties": {
+                "language": false,
+                "language_ranges": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "description": "Version 1 has one book language. Version 2 (feature reading.block_language.v1) adds optional blocks[].language and blocks[].language_ranges; absent values inherit the book language."
 }

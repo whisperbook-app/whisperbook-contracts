@@ -119,6 +119,38 @@
       ],
       "advertised_features": [],
       "expected": "unsupported"
+    },
+    {
+      "required_features": [
+        "cast.chapter_slice.v1"
+      ],
+      "advertised_features": [
+        "cast.chapter_slice.v1"
+      ],
+      "expected": "accept"
+    },
+    {
+      "required_features": [
+        "cast.chapter_slice.v1"
+      ],
+      "advertised_features": [],
+      "expected": "unsupported"
+    },
+    {
+      "required_features": [
+        "reading.block_language.v1"
+      ],
+      "advertised_features": [
+        "reading.block_language.v1"
+      ],
+      "expected": "accept"
+    },
+    {
+      "required_features": [
+        "reading.block_language.v1"
+      ],
+      "advertised_features": [],
+      "expected": "unsupported"
     }
   ],
   "version_cases": [

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/artifacts/chapter_slice.schema.json",
+  "description": "Deterministic projection of one chapter (extent chapter) or a contiguous run of its blocks (extent excerpt) of a reading_book, for chapter-sized Cast analysis (feature cast.chapter_slice.v1). It deliberately carries no reference to the parent reading_book.",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.chapter_slice"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "chapter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "extent": {
+      "enum": [
+        "chapter",
+        "excerpt"
+      ]
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "block_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "narration",
+              "dialogue",
+              "heading",
+              "note",
+              "furniture",
+              "unknown"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1
+          },
+          "language_ranges": {
+            "type": "array",
+            "items": {
+              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/language_range"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "block_id",
+          "text",
+          "role"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "chapter_id",
+    "title",
+    "language",
+    "extent",
+    "blocks"
+  ],
+  "additionalProperties": true
+}

@@ -39,6 +39,7 @@
     "whisperbook.book_revision",
     "whisperbook.export_snapshot",
     "whisperbook.cast_snapshot",
-    "whisperbook.pronunciation_intents"
+    "whisperbook.pronunciation_intents",
+    "whisperbook.chapter_slice"
   ]
 }

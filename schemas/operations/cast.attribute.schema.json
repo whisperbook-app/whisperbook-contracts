@@ -17,6 +17,20 @@
         }
       ]
     },
+    "chapter_slice": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.chapter_slice"
+            }
+          }
+        }
+      ]
+    },
     "segmentation": {
       "allOf": [
         {
@@ -85,9 +99,49 @@
     }
   },
   "required": [
-    "reading_book",
     "segmentation",
     "cast_candidates"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "required": [
+        "reading_book"
+      ]
+    },
+    {
+      "required": [
+        "chapter_slice"
+      ]
+    }
+  ],
+  "if": {
+    "required": [
+      "chapter_slice"
+    ]
+  },
+  "then": {
+    "properties": {
+      "context": {
+        "items": {
+          "not": {
+            "properties": {
+              "schema_id": {
+                "enum": [
+                  "whisperbook.reading_book",
+                  "whisperbook.raw_book",
+                  "whisperbook.source_snapshot",
+                  "whisperbook.book_revision"
+                ]
+              }
+            },
+            "required": [
+              "schema_id"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "description": "Whole-book mode names reading_book. Chapter-slice mode (required feature cast.chapter_slice.v1) names chapter_slice instead; its context may not carry whole-book artifacts."
 }

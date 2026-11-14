@@ -40,6 +40,11 @@ advertised Conductor features and snapshot schema version 2; legacy snapshot
 version 1 remains available for validation. See [Conductor API](docs/conductor-api.md)
 for migration and exact semantics.
 
+Proposed wire 1.2.0 (unreleased) adds chapter-sized analysis inputs
+(`cast.chapter_slice.v1`) and per-block language (`reading.block_language.v1`),
+both additive and negotiated. See [protocol](docs/protocol.md#chapter-sized-analysis-inputs)
+and [compatibility](docs/compatibility.md).
+
 Own specification and validation code: [MIT](LICENSE). This release is
 unpublished; the schema `$id` URLs are stable identifiers resolved from local
 files, not an assertion that an online registry is deployed.

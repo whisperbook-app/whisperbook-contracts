@@ -1,0 +1,109 @@
+{
+  "schema_id": "whisperbook.attribution",
+  "schema_version": 2,
+  "chapter_slice": {
+    "schema_id": "whisperbook.chapter_slice",
+    "schema_version": 1,
+    "sha256": "e68bd0570b77e3136b1272ed43552aa316765e137ff0d0c42003a512ba537312",
+    "media_type": "application/json",
+    "byte_length": 541
+  },
+  "segmentation": {
+    "schema_id": "whisperbook.segmentation",
+    "schema_version": 2,
+    "sha256": "ca96868c7d423042557a1ab91c35fe905388922a838b33ed0a86115978999565",
+    "media_type": "application/json",
+    "byte_length": 695
+  },
+  "cast_candidates": {
+    "schema_id": "whisperbook.cast_candidates",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "decisions": [
+    {
+      "span_id": "s1",
+      "speaker_kind": "narrator",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": [
+        {
+          "block_id": "b1",
+          "range": {
+            "start": 0,
+            "end": 36
+          }
+        }
+      ]
+    },
+    {
+      "span_id": "s2",
+      "speaker_kind": "candidate",
+      "candidate_id": "c-inconnu",
+      "confidence": 0.9,
+      "alternatives": [],
+      "evidence": [
+        {
+          "block_id": "b2",
+          "range": {
+            "start": 27,
+            "end": 42
+          }
+        }
+      ]
+    },
+    {
+      "span_id": "s3",
+      "speaker_kind": "narrator",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": [
+        {
+          "block_id": "b2",
+          "range": {
+            "start": 25,
+            "end": 43
+          }
+        }
+      ]
+    },
+    {
+      "span_id": "s4",
+      "speaker_kind": "candidate",
+      "candidate_id": "c-inconnu",
+      "confidence": null,
+      "alternatives": [
+        {
+          "candidate_id": "c-elle",
+          "confidence": null
+        }
+      ],
+      "evidence": [
+        {
+          "block_id": "b2",
+          "range": {
+            "start": 27,
+            "end": 42
+          }
+        }
+      ]
+    },
+    {
+      "span_id": "s5",
+      "speaker_kind": "narrator",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": [
+        {
+          "block_id": "b4",
+          "range": {
+            "start": 0,
+            "end": 22
+          }
+        }
+      ]
+    }
+  ]
+}

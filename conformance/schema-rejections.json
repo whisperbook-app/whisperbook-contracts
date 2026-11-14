@@ -4268,6 +4268,1620 @@
         "contiguous_ready_utterances": 0,
         "chapter_selection": []
       }
+    },
+    {
+      "id": "cast.segment-reading_book-and-chapter_slice",
+      "schema": "invocation.schema.json",
+      "instance": {
+        "execution_id": "execution-1",
+        "attempt_id": "attempt-1",
+        "request": {
+          "operation_id": "cast.segment",
+          "operation_version": 1,
+          "payload": {
+            "chapter_slice": {
+              "schema_id": "whisperbook.chapter_slice",
+              "schema_version": 1,
+              "sha256": "e68bd0570b77e3136b1272ed43552aa316765e137ff0d0c42003a512ba537312",
+              "media_type": "application/json",
+              "byte_length": 541
+            },
+            "chapter_id": "ch1",
+            "reading_book": {
+              "schema_id": "whisperbook.reading_book",
+              "schema_version": 2,
+              "sha256": "4255ee84017e1ca45b90dd1c72caf4e5d912c08bd93b478fd47d1a009944d52f",
+              "media_type": "application/json",
+              "byte_length": 1688
+            }
+          },
+          "input_artifacts": [
+            {
+              "schema_id": "whisperbook.chapter_slice",
+              "schema_version": 1,
+              "sha256": "e68bd0570b77e3136b1272ed43552aa316765e137ff0d0c42003a512ba537312",
+              "media_type": "application/json",
+              "byte_length": 541
+            },
+            {
+              "schema_id": "whisperbook.reading_book",
+              "schema_version": 2,
+              "sha256": "4255ee84017e1ca45b90dd1c72caf4e5d912c08bd93b478fd47d1a009944d52f",
+              "media_type": "application/json",
+              "byte_length": 1688
+            }
+          ],
+          "required_features": [
+            "cast.chapter_slice.v1"
+          ],
+          "execution_profile": {
+            "profile_id": "default",
+            "adapter_id": "example-adapter",
+            "adapter_version": "0.1.0",
+            "model_assets": [],
+            "settings": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "cast.segment-chapter_slice-without-feature",
+      "schema": "invocation.schema.json",
+      "instance": {
+        "execution_id": "execution-1",
+        "attempt_id": "attempt-1",
+        "request": {
+          "operation_id": "cast.segment",
+          "operation_version": 1,
+          "payload": {
+            "chapter_slice": {
+              "schema_id": "whisperbook.chapter_slice",
+              "schema_version": 1,
+              "sha256": "e68bd0570b77e3136b1272ed43552aa316765e137ff0d0c42003a512ba537312",
+              "media_type": "application/json",
+              "byte_length": 541
+            },
+            "chapter_id": "ch1"
+          },
+          "input_artifacts": [
+            {
+              "schema_id": "whisperbook.chapter_slice",
+              "schema_version": 1,
+              "sha256": "e68bd0570b77e3136b1272ed43552aa316765e137ff0d0c42003a512ba537312",
+              "media_type": "application/json",
+              "byte_length": 541
+            }
+          ],
+          "required_features": [],
+          "execution_profile": {
+            "profile_id": "default",
+            "adapter_id": "example-adapter",
+            "adapter_version": "0.1.0",
+            "model_assets": [],
+            "settings": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "cast.attribute-slice-mode-whole-book-context",
+      "schema": "invocation.schema.json",
+      "instance": {
+        "execution_id": "execution-1",
+        "attempt_id": "attempt-1",
+        "request": {
+          "operation_id": "cast.attribute",
+          "operation_version": 1,
+          "payload": {
+            "chapter_slice": {
+              "schema_id": "whisperbook.chapter_slice",
+              "schema_version": 1,
+              "sha256": "d2517c8898f12634e9584c9085f96ee69703dc20d3aaf07d7726686fd6855d65",
+              "media_type": "application/json",
+              "byte_length": 220
+            },
+            "segmentation": {
+              "schema_id": "whisperbook.segmentation",
+              "schema_version": 2,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "media_type": "application/json",
+              "byte_length": 0
+            },
+            "cast_candidates": {
+              "schema_id": "whisperbook.cast_candidates",
+              "schema_version": 1,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "media_type": "application/json",
+              "byte_length": 0
+            },
+            "context": [
+              {
+                "schema_id": "whisperbook.reading_book",
+                "schema_version": 2,
+                "sha256": "4255ee84017e1ca45b90dd1c72caf4e5d912c08bd93b478fd47d1a009944d52f",
+                "media_type": "application/json",
+                "byte_length": 1688
+              }
+            ]
+          },
+          "input_artifacts": [
+            {
+              "schema_id": "whisperbook.chapter_slice",
+              "schema_version": 1,
+              "sha256": "d2517c8898f12634e9584c9085f96ee69703dc20d3aaf07d7726686fd6855d65",
+              "media_type": "application/json",
+              "byte_length": 220
+            },
+            {
+              "schema_id": "whisperbook.segmentation",
+              "schema_version": 2,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "media_type": "application/json",
+              "byte_length": 0
+            },
+            {
+              "schema_id": "whisperbook.cast_candidates",
+              "schema_version": 1,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "media_type": "application/json",
+              "byte_length": 0
+            },
+            {
+              "schema_id": "whisperbook.chapter_slice",
+              "schema_version": 1,
+              "sha256": "de045b5e05acec1a06da09102dd6b764456d8079ed171ea2bfe91edb475fd19d",
+              "media_type": "application/json",
+              "byte_length": 302
+            },
+            {
+              "schema_id": "whisperbook.reading_book",
+              "schema_version": 2,
+              "sha256": "4255ee84017e1ca45b90dd1c72caf4e5d912c08bd93b478fd47d1a009944d52f",
+              "media_type": "application/json",
+              "byte_length": 1688
+            }
+          ],
+          "required_features": [
+            "cast.chapter_slice.v1"
+          ],
+          "execution_profile": {
+            "profile_id": "default",
+            "adapter_id": "example-adapter",
+            "adapter_version": "0.1.0",
+            "model_assets": [],
+            "settings": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "segmentation-v2-references-reading_book",
+      "schema": "artifacts/segmentation.schema.json",
+      "instance": {
+        "schema_id": "whisperbook.segmentation",
+        "schema_version": 2,
+        "chapter_slice": {
+          "schema_id": "whisperbook.chapter_slice",
+          "schema_version": 1,
+          "sha256": "e68bd0570b77e3136b1272ed43552aa316765e137ff0d0c42003a512ba537312",
+          "media_type": "application/json",
+          "byte_length": 541
+        },
+        "chapter_id": "ch1",
+        "spans": [
+          {
+            "span_id": "s1",
+            "block_id": "b1",
+            "range": {
+              "start": 0,
+              "end": 36
+            },
+            "kind": "narration"
+          },
+          {
+            "span_id": "s2",
+            "block_id": "b2",
+            "range": {
+              "start": 0,
+              "end": 25
+            },
+            "kind": "dialogue"
+          },
+          {
+            "span_id": "s3",
+            "block_id": "b2",
+            "range": {
+              "start": 25,
+              "end": 43
+            },
+            "kind": "narration"
+          },
+          {
+            "span_id": "s4",
+            "block_id": "b3",
+            "range": {
+              "start": 0,
+              "end": 28
+            },
+            "kind": "dialogue"
+          },
+          {
+            "span_id": "s5",
+            "block_id": "b4",
+            "range": {
+              "start": 0,
+              "end": 22
+            },
+            "kind": "narration"
+          }
+        ],
+        "reading_book": {
+          "schema_id": "whisperbook.reading_book",
+          "schema_version": 2,
+          "sha256": "4255ee84017e1ca45b90dd1c72caf4e5d912c08bd93b478fd47d1a009944d52f",
+          "media_type": "application/json",
+          "byte_length": 1688
+        }
+      }
+    },
+    {
+      "id": "segmentation-v2-requires-chapter_slice",
+      "schema": "artifacts/segmentation.schema.json",
+      "instance": {
+        "schema_id": "whisperbook.segmentation",
+        "schema_version": 2,
+        "chapter_id": "ch1",
+        "spans": [
+          {
+            "span_id": "s1",
+            "block_id": "b1",
+            "range": {
+              "start": 0,
+              "end": 36
+            },
+            "kind": "narration"
+          },
+          {
+            "span_id": "s2",
+            "block_id": "b2",
+            "range": {
+              "start": 0,
+              "end": 25
+            },
+            "kind": "dialogue"
+          },
+          {
+            "span_id": "s3",
+            "block_id": "b2",
+            "range": {
+              "start": 25,
+              "end": 43
+            },
+            "kind": "narration"
+          },
+          {
+            "span_id": "s4",
+            "block_id": "b3",
+            "range": {
+              "start": 0,
+              "end": 28
+            },
+            "kind": "dialogue"
+          },
+          {
+            "span_id": "s5",
+            "block_id": "b4",
+            "range": {
+              "start": 0,
+              "end": 22
+            },
+            "kind": "narration"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mentions-v1-requires-reading_book",
+      "schema": "artifacts/mentions.schema.json",
+      "instance": {
+        "schema_id": "whisperbook.mentions",
+        "schema_version": 1,
+        "chapter_slice": {
+          "schema_id": "whisperbook.chapter_slice",
+          "schema_version": 1,
+          "sha256": "e68bd0570b77e3136b1272ed43552aa316765e137ff0d0c42003a512ba537312",
+          "media_type": "application/json",
+          "byte_length": 541
+        },
+        "segmentation": {
+          "schema_id": "whisperbook.segmentation",
+          "schema_version": 2,
+          "sha256": "ca96868c7d423042557a1ab91c35fe905388922a838b33ed0a86115978999565",
+          "media_type": "application/json",
+          "byte_length": 695
+        },
+        "chapter_id": "ch1",
+        "mentions": [
+          {
+            "mention_id": "m1",
+            "block_id": "b2",
+            "range": {
+              "start": 17,
+              "end": 22
+            },
+            "text": "Madam",
+            "kind": "description"
+          },
+          {
+            "mention_id": "m2",
+            "block_id": "b2",
+            "range": {
+              "start": 31,
+              "end": 42
+            },
+            "text": "l’inconnu",
+            "kind": "description"
+          },
+          {
+            "mention_id": "m3",
+            "block_id": "b4",
+            "range": {
+              "start": 0,
+              "end": 4
+            },
+            "text": "Elle",
+            "kind": "pronoun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chapter_slice-block-is-closed",
+      "schema": "artifacts/chapter_slice.schema.json",
+      "instance": {
+        "schema_id": "whisperbook.chapter_slice",
+        "schema_version": 1,
+        "chapter_id": "ch1",
+        "title": "Le quai",
+        "language": "fr",
+        "extent": "chapter",
+        "blocks": [
+          {
+            "block_id": "b1",
+            "text": "Le train entra en gare à l’heure.",
+            "role": "narration",
+            "source_ranges": [
+              {
+                "start": 0,
+                "end": 1
+              }
+            ]
+          },
+          {
+            "block_id": "b2",
+            "text": "« Good evening, Madam », dit l’inconnu.",
+            "role": "dialogue",
+            "language_ranges": [
+              {
+                "range": {
+                  "start": 0,
+                  "end": 25
+                },
+                "language": "en"
+              }
+            ]
+          },
+          {
+            "block_id": "b3",
+            "text": "Is this the train to Calais?",
+            "role": "dialogue",
+            "language": "en"
+          },
+          {
+            "block_id": "b4",
+            "text": "Elle ne répondit pas.",
+            "role": "narration"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chapter_slice-unknown-extent",
+      "schema": "artifacts/chapter_slice.schema.json",
+      "instance": {
+        "schema_id": "whisperbook.chapter_slice",
+        "schema_version": 1,
+        "chapter_id": "ch1",
+        "title": "Le quai",
+        "language": "fr",
+        "extent": "book",
+        "blocks": [
+          {
+            "block_id": "b1",
+            "text": "Le train entra en gare à l’heure.",
+            "role": "narration"
+          },
+          {
+            "block_id": "b2",
+            "text": "« Good evening, Madam », dit l’inconnu.",
+            "role": "dialogue",
+            "language_ranges": [
+              {
+                "range": {
+                  "start": 0,
+                  "end": 25
+                },
+                "language": "en"
+              }
+            ]
+          },
+          {
+            "block_id": "b3",
+            "text": "Is this the train to Calais?",
+            "role": "dialogue",
+            "language": "en"
+          },
+          {
+            "block_id": "b4",
+            "text": "Elle ne répondit pas.",
+            "role": "narration"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reading_book-v1-block-language",
+      "schema": "artifacts/reading_book.schema.json",
+      "instance": {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 1,
+        "raw_book": {
+          "schema_id": "whisperbook.raw_book",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "language": "fr",
+        "chapters": [
+          {
+            "chapter_id": "ch1",
+            "title": "Le quai",
+            "block_ids": [
+              "b1",
+              "b2",
+              "b3",
+              "b4"
+            ]
+          },
+          {
+            "chapter_id": "ch2",
+            "title": "La ville",
+            "block_ids": [
+              "b5"
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "b1",
+            "text": "Le train entra en gare à l’heure.",
+            "role": "narration",
+            "source_ranges": [
+              {
+                "start": 0,
+                "end": 36
+              }
+            ]
+          },
+          {
+            "block_id": "b2",
+            "text": "« Good evening, Madam », dit l’inconnu.",
+            "role": "dialogue",
+            "language_ranges": [
+              {
+                "range": {
+                  "start": 0,
+                  "end": 25
+                },
+                "language": "en"
+              }
+            ],
+            "source_ranges": [
+              {
+                "start": 38,
+                "end": 81
+              }
+            ]
+          },
+          {
+            "block_id": "b3",
+            "text": "Is this the train to Calais?",
+            "role": "dialogue",
+            "language": "en",
+            "source_ranges": [
+              {
+                "start": 83,
+                "end": 111
+              }
+            ]
+          },
+          {
+            "block_id": "b4",
+            "text": "Elle ne répondit pas.",
+            "role": "narration",
+            "source_ranges": [
+              {
+                "start": 113,
+                "end": 135
+              }
+            ]
+          },
+          {
+            "block_id": "b5",
+            "text": "Calais dormait sous la pluie.",
+            "role": "narration",
+            "source_ranges": [
+              {
+                "start": 137,
+                "end": 166
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "status": "complete"
+        },
+        "source_map": [
+          {
+            "block_id": "b1",
+            "reading_range": {
+              "start": 0,
+              "end": 36
+            },
+            "raw_block_id": "b1",
+            "raw_range": {
+              "start": 0,
+              "end": 36
+            }
+          },
+          {
+            "block_id": "b2",
+            "reading_range": {
+              "start": 0,
+              "end": 43
+            },
+            "raw_block_id": "b2",
+            "raw_range": {
+              "start": 0,
+              "end": 43
+            }
+          },
+          {
+            "block_id": "b3",
+            "reading_range": {
+              "start": 0,
+              "end": 28
+            },
+            "raw_block_id": "b3",
+            "raw_range": {
+              "start": 0,
+              "end": 28
+            }
+          },
+          {
+            "block_id": "b4",
+            "reading_range": {
+              "start": 0,
+              "end": 22
+            },
+            "raw_block_id": "b4",
+            "raw_range": {
+              "start": 0,
+              "end": 22
+            }
+          },
+          {
+            "block_id": "b5",
+            "reading_range": {
+              "start": 0,
+              "end": 29
+            },
+            "raw_block_id": "b5",
+            "raw_range": {
+              "start": 0,
+              "end": 29
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "reading_book-v2-empty-block-language",
+      "schema": "artifacts/reading_book.schema.json",
+      "instance": {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 2,
+        "raw_book": {
+          "schema_id": "whisperbook.raw_book",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "language": "fr",
+        "chapters": [
+          {
+            "chapter_id": "ch1",
+            "title": "Le quai",
+            "block_ids": [
+              "b1",
+              "b2",
+              "b3",
+              "b4"
+            ]
+          },
+          {
+            "chapter_id": "ch2",
+            "title": "La ville",
+            "block_ids": [
+              "b5"
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "b1",
+            "text": "Le train entra en gare à l’heure.",
+            "role": "narration",
+            "source_ranges": [
+              {
+                "start": 0,
+                "end": 36
+              }
+            ]
+          },
+          {
+            "block_id": "b2",
+            "text": "« Good evening, Madam », dit l’inconnu.",
+            "role": "dialogue",
+            "language_ranges": [
+              {
+                "range": {
+                  "start": 0,
+                  "end": 25
+                },
+                "language": "en"
+              }
+            ],
+            "source_ranges": [
+              {
+                "start": 38,
+                "end": 81
+              }
+            ]
+          },
+          {
+            "block_id": "b3",
+            "text": "Is this the train to Calais?",
+            "role": "dialogue",
+            "language": "",
+            "source_ranges": [
+              {
+                "start": 83,
+                "end": 111
+              }
+            ]
+          },
+          {
+            "block_id": "b4",
+            "text": "Elle ne répondit pas.",
+            "role": "narration",
+            "source_ranges": [
+              {
+                "start": 113,
+                "end": 135
+              }
+            ]
+          },
+          {
+            "block_id": "b5",
+            "text": "Calais dormait sous la pluie.",
+            "role": "narration",
+            "source_ranges": [
+              {
+                "start": 137,
+                "end": 166
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "status": "complete"
+        },
+        "source_map": [
+          {
+            "block_id": "b1",
+            "reading_range": {
+              "start": 0,
+              "end": 36
+            },
+            "raw_block_id": "b1",
+            "raw_range": {
+              "start": 0,
+              "end": 36
+            }
+          },
+          {
+            "block_id": "b2",
+            "reading_range": {
+              "start": 0,
+              "end": 43
+            },
+            "raw_block_id": "b2",
+            "raw_range": {
+              "start": 0,
+              "end": 43
+            }
+          },
+          {
+            "block_id": "b3",
+            "reading_range": {
+              "start": 0,
+              "end": 28
+            },
+            "raw_block_id": "b3",
+            "raw_range": {
+              "start": 0,
+              "end": 28
+            }
+          },
+          {
+            "block_id": "b4",
+            "reading_range": {
+              "start": 0,
+              "end": 22
+            },
+            "raw_block_id": "b4",
+            "raw_range": {
+              "start": 0,
+              "end": 22
+            }
+          },
+          {
+            "block_id": "b5",
+            "reading_range": {
+              "start": 0,
+              "end": 29
+            },
+            "raw_block_id": "b5",
+            "raw_range": {
+              "start": 0,
+              "end": 29
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "reading_book-v2-empty-language_ranges",
+      "schema": "artifacts/reading_book.schema.json",
+      "instance": {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 2,
+        "raw_book": {
+          "schema_id": "whisperbook.raw_book",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "language": "fr",
+        "chapters": [
+          {
+            "chapter_id": "ch1",
+            "title": "Le quai",
+            "block_ids": [
+              "b1",
+              "b2",
+              "b3",
+              "b4"
+            ]
+          },
+          {
+            "chapter_id": "ch2",
+            "title": "La ville",
+            "block_ids": [
+              "b5"
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "b1",
+            "text": "Le train entra en gare à l’heure.",
+            "role": "narration",
+            "source_ranges": [
+              {
+                "start": 0,
+                "end": 36
+              }
+            ],
+            "language_ranges": []
+          },
+          {
+            "block_id": "b2",
+            "text": "« Good evening, Madam », dit l’inconnu.",
+            "role": "dialogue",
+            "language_ranges": [
+              {
+                "range": {
+                  "start": 0,
+                  "end": 25
+                },
+                "language": "en"
+              }
+            ],
+            "source_ranges": [
+              {
+                "start": 38,
+                "end": 81
+              }
+            ]
+          },
+          {
+            "block_id": "b3",
+            "text": "Is this the train to Calais?",
+            "role": "dialogue",
+            "language": "en",
+            "source_ranges": [
+              {
+                "start": 83,
+                "end": 111
+              }
+            ]
+          },
+          {
+            "block_id": "b4",
+            "text": "Elle ne répondit pas.",
+            "role": "narration",
+            "source_ranges": [
+              {
+                "start": 113,
+                "end": 135
+              }
+            ]
+          },
+          {
+            "block_id": "b5",
+            "text": "Calais dormait sous la pluie.",
+            "role": "narration",
+            "source_ranges": [
+              {
+                "start": 137,
+                "end": 166
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "status": "complete"
+        },
+        "source_map": [
+          {
+            "block_id": "b1",
+            "reading_range": {
+              "start": 0,
+              "end": 36
+            },
+            "raw_block_id": "b1",
+            "raw_range": {
+              "start": 0,
+              "end": 36
+            }
+          },
+          {
+            "block_id": "b2",
+            "reading_range": {
+              "start": 0,
+              "end": 43
+            },
+            "raw_block_id": "b2",
+            "raw_range": {
+              "start": 0,
+              "end": 43
+            }
+          },
+          {
+            "block_id": "b3",
+            "reading_range": {
+              "start": 0,
+              "end": 28
+            },
+            "raw_block_id": "b3",
+            "raw_range": {
+              "start": 0,
+              "end": 28
+            }
+          },
+          {
+            "block_id": "b4",
+            "reading_range": {
+              "start": 0,
+              "end": 22
+            },
+            "raw_block_id": "b4",
+            "raw_range": {
+              "start": 0,
+              "end": 22
+            }
+          },
+          {
+            "block_id": "b5",
+            "reading_range": {
+              "start": 0,
+              "end": 29
+            },
+            "raw_block_id": "b5",
+            "raw_range": {
+              "start": 0,
+              "end": 29
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "reading_book-v2-language_range-is-closed",
+      "schema": "artifacts/reading_book.schema.json",
+      "instance": {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 2,
+        "raw_book": {
+          "schema_id": "whisperbook.raw_book",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "language": "fr",
+        "chapters": [
+          {
+            "chapter_id": "ch1",
+            "title": "Le quai",
+            "block_ids": [
+              "b1",
+              "b2",
+              "b3",
+              "b4"
+            ]
+          },
+          {
+            "chapter_id": "ch2",
+            "title": "La ville",
+            "block_ids": [
+              "b5"
+            ]
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "b1",
+            "text": "Le train entra en gare à l’heure.",
+            "role": "narration",
+            "source_ranges": [
+              {
+                "start": 0,
+                "end": 36
+              }
+            ]
+          },
+          {
+            "block_id": "b2",
+            "text": "« Good evening, Madam », dit l’inconnu.",
+            "role": "dialogue",
+            "language_ranges": [
+              {
+                "range": {
+                  "start": 0,
+                  "end": 25
+                },
+                "language": "en",
+                "confidence": 0.9
+              }
+            ],
+            "source_ranges": [
+              {
+                "start": 38,
+                "end": 81
+              }
+            ]
+          },
+          {
+            "block_id": "b3",
+            "text": "Is this the train to Calais?",
+            "role": "dialogue",
+            "language": "en",
+            "source_ranges": [
+              {
+                "start": 83,
+                "end": 111
+              }
+            ]
+          },
+          {
+            "block_id": "b4",
+            "text": "Elle ne répondit pas.",
+            "role": "narration",
+            "source_ranges": [
+              {
+                "start": 113,
+                "end": 135
+              }
+            ]
+          },
+          {
+            "block_id": "b5",
+            "text": "Calais dormait sous la pluie.",
+            "role": "narration",
+            "source_ranges": [
+              {
+                "start": 137,
+                "end": 166
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "status": "complete"
+        },
+        "source_map": [
+          {
+            "block_id": "b1",
+            "reading_range": {
+              "start": 0,
+              "end": 36
+            },
+            "raw_block_id": "b1",
+            "raw_range": {
+              "start": 0,
+              "end": 36
+            }
+          },
+          {
+            "block_id": "b2",
+            "reading_range": {
+              "start": 0,
+              "end": 43
+            },
+            "raw_block_id": "b2",
+            "raw_range": {
+              "start": 0,
+              "end": 43
+            }
+          },
+          {
+            "block_id": "b3",
+            "reading_range": {
+              "start": 0,
+              "end": 28
+            },
+            "raw_block_id": "b3",
+            "raw_range": {
+              "start": 0,
+              "end": 28
+            }
+          },
+          {
+            "block_id": "b4",
+            "reading_range": {
+              "start": 0,
+              "end": 22
+            },
+            "raw_block_id": "b4",
+            "raw_range": {
+              "start": 0,
+              "end": 22
+            }
+          },
+          {
+            "block_id": "b5",
+            "reading_range": {
+              "start": 0,
+              "end": 29
+            },
+            "raw_block_id": "b5",
+            "raw_range": {
+              "start": 0,
+              "end": 29
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "script-v2-utterance-requires-language",
+      "schema": "artifacts/script.schema.json",
+      "instance": {
+        "schema_id": "whisperbook.script",
+        "schema_version": 2,
+        "reading_book": {
+          "schema_id": "whisperbook.reading_book",
+          "schema_version": 2,
+          "sha256": "4255ee84017e1ca45b90dd1c72caf4e5d912c08bd93b478fd47d1a009944d52f",
+          "media_type": "application/json",
+          "byte_length": 1688
+        },
+        "segmentation": {
+          "schema_id": "whisperbook.segmentation",
+          "schema_version": 2,
+          "sha256": "ca96868c7d423042557a1ab91c35fe905388922a838b33ed0a86115978999565",
+          "media_type": "application/json",
+          "byte_length": 695
+        },
+        "attribution": {
+          "schema_id": "whisperbook.attribution",
+          "schema_version": 2,
+          "sha256": "10b1a63aec86f3791e432c459b5d4c34bd637f485fa02cd58d3239ef758e2f46",
+          "media_type": "application/json",
+          "byte_length": 1477
+        },
+        "voice_assignment": {
+          "schema_id": "whisperbook.voice_assignment",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "chapter_id": "ch1",
+        "utterances": [
+          {
+            "utterance_id": "u1",
+            "block_id": "b1",
+            "range": {
+              "start": 0,
+              "end": 36
+            },
+            "text": "Le train entra en gare à l’heure.",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 300,
+            "language": "fr"
+          },
+          {
+            "utterance_id": "u2",
+            "block_id": "b2",
+            "range": {
+              "start": 0,
+              "end": 25
+            },
+            "text": "« Good evening, Madam »",
+            "speaker_kind": "candidate",
+            "candidate_id": "c-inconnu",
+            "voice_id": "inconnu",
+            "pause_after_ms": 300
+          },
+          {
+            "utterance_id": "u3",
+            "block_id": "b2",
+            "range": {
+              "start": 25,
+              "end": 43
+            },
+            "text": ", dit l’inconnu.",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 300,
+            "language": "fr"
+          },
+          {
+            "utterance_id": "u4",
+            "block_id": "b3",
+            "range": {
+              "start": 0,
+              "end": 28
+            },
+            "text": "Is this the train to Calais?",
+            "speaker_kind": "candidate",
+            "candidate_id": "c-inconnu",
+            "voice_id": "inconnu",
+            "pause_after_ms": 300,
+            "language": "en"
+          },
+          {
+            "utterance_id": "u5",
+            "block_id": "b4",
+            "range": {
+              "start": 0,
+              "end": 22
+            },
+            "text": "Elle ne répondit pas.",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 300,
+            "language": "fr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "script-v1-utterance-language",
+      "schema": "artifacts/script.schema.json",
+      "instance": {
+        "schema_id": "whisperbook.script",
+        "schema_version": 1,
+        "reading_book": {
+          "schema_id": "whisperbook.reading_book",
+          "schema_version": 2,
+          "sha256": "4255ee84017e1ca45b90dd1c72caf4e5d912c08bd93b478fd47d1a009944d52f",
+          "media_type": "application/json",
+          "byte_length": 1688
+        },
+        "segmentation": {
+          "schema_id": "whisperbook.segmentation",
+          "schema_version": 2,
+          "sha256": "ca96868c7d423042557a1ab91c35fe905388922a838b33ed0a86115978999565",
+          "media_type": "application/json",
+          "byte_length": 695
+        },
+        "attribution": {
+          "schema_id": "whisperbook.attribution",
+          "schema_version": 2,
+          "sha256": "10b1a63aec86f3791e432c459b5d4c34bd637f485fa02cd58d3239ef758e2f46",
+          "media_type": "application/json",
+          "byte_length": 1477
+        },
+        "voice_assignment": {
+          "schema_id": "whisperbook.voice_assignment",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "chapter_id": "ch1",
+        "utterances": [
+          {
+            "utterance_id": "u1",
+            "block_id": "b1",
+            "range": {
+              "start": 0,
+              "end": 36
+            },
+            "text": "Le train entra en gare à l’heure.",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 300,
+            "language": "fr"
+          },
+          {
+            "utterance_id": "u2",
+            "block_id": "b2",
+            "range": {
+              "start": 0,
+              "end": 25
+            },
+            "text": "« Good evening, Madam »",
+            "speaker_kind": "candidate",
+            "candidate_id": "c-inconnu",
+            "voice_id": "inconnu",
+            "pause_after_ms": 300,
+            "language": "en"
+          },
+          {
+            "utterance_id": "u3",
+            "block_id": "b2",
+            "range": {
+              "start": 25,
+              "end": 43
+            },
+            "text": ", dit l’inconnu.",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 300,
+            "language": "fr"
+          },
+          {
+            "utterance_id": "u4",
+            "block_id": "b3",
+            "range": {
+              "start": 0,
+              "end": 28
+            },
+            "text": "Is this the train to Calais?",
+            "speaker_kind": "candidate",
+            "candidate_id": "c-inconnu",
+            "voice_id": "inconnu",
+            "pause_after_ms": 300,
+            "language": "en"
+          },
+          {
+            "utterance_id": "u5",
+            "block_id": "b4",
+            "range": {
+              "start": 0,
+              "end": 22
+            },
+            "text": "Elle ne répondit pas.",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 300,
+            "language": "fr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice.prepare-script-v2-without-feature",
+      "schema": "invocation.schema.json",
+      "instance": {
+        "execution_id": "execution-1",
+        "attempt_id": "attempt-1",
+        "request": {
+          "operation_id": "voice.prepare",
+          "operation_version": 1,
+          "payload": {
+            "script": {
+              "schema_id": "whisperbook.script",
+              "schema_version": 2,
+              "sha256": "0e6a7cd60e40c1ae6bda9a439e7769cff5321cfe59330fff35d4791418c67890",
+              "media_type": "application/json",
+              "byte_length": 1897
+            },
+            "utterance_id": "u4"
+          },
+          "input_artifacts": [
+            {
+              "schema_id": "whisperbook.script",
+              "schema_version": 2,
+              "sha256": "0e6a7cd60e40c1ae6bda9a439e7769cff5321cfe59330fff35d4791418c67890",
+              "media_type": "application/json",
+              "byte_length": 1897
+            },
+            {
+              "schema_id": "whisperbook.reading_book",
+              "schema_version": 2,
+              "sha256": "4255ee84017e1ca45b90dd1c72caf4e5d912c08bd93b478fd47d1a009944d52f",
+              "media_type": "application/json",
+              "byte_length": 1688
+            },
+            {
+              "schema_id": "whisperbook.segmentation",
+              "schema_version": 2,
+              "sha256": "ca96868c7d423042557a1ab91c35fe905388922a838b33ed0a86115978999565",
+              "media_type": "application/json",
+              "byte_length": 695
+            },
+            {
+              "schema_id": "whisperbook.attribution",
+              "schema_version": 2,
+              "sha256": "10b1a63aec86f3791e432c459b5d4c34bd637f485fa02cd58d3239ef758e2f46",
+              "media_type": "application/json",
+              "byte_length": 1477
+            },
+            {
+              "schema_id": "whisperbook.chapter_slice",
+              "schema_version": 1,
+              "sha256": "e68bd0570b77e3136b1272ed43552aa316765e137ff0d0c42003a512ba537312",
+              "media_type": "application/json",
+              "byte_length": 541
+            },
+            {
+              "schema_id": "whisperbook.cast_candidates",
+              "schema_version": 1,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "media_type": "application/json",
+              "byte_length": 0
+            },
+            {
+              "schema_id": "whisperbook.voice_assignment",
+              "schema_version": 1,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "media_type": "application/json",
+              "byte_length": 0
+            }
+          ],
+          "required_features": [],
+          "execution_profile": {
+            "profile_id": "default",
+            "adapter_id": "example-adapter",
+            "adapter_version": "0.1.0",
+            "model_assets": [],
+            "settings": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "conductor.plan-reading_book-v2-without-feature",
+      "schema": "invocation.schema.json",
+      "instance": {
+        "execution_id": "execution-1",
+        "attempt_id": "attempt-1",
+        "request": {
+          "operation_id": "conductor.plan",
+          "operation_version": 1,
+          "payload": {
+            "reading_book": {
+              "schema_id": "whisperbook.reading_book",
+              "schema_version": 2,
+              "sha256": "4255ee84017e1ca45b90dd1c72caf4e5d912c08bd93b478fd47d1a009944d52f",
+              "media_type": "application/json",
+              "byte_length": 1688
+            },
+            "segmentation": {
+              "schema_id": "whisperbook.segmentation",
+              "schema_version": 2,
+              "sha256": "ca96868c7d423042557a1ab91c35fe905388922a838b33ed0a86115978999565",
+              "media_type": "application/json",
+              "byte_length": 695
+            },
+            "attribution": {
+              "schema_id": "whisperbook.attribution",
+              "schema_version": 2,
+              "sha256": "10b1a63aec86f3791e432c459b5d4c34bd637f485fa02cd58d3239ef758e2f46",
+              "media_type": "application/json",
+              "byte_length": 1477
+            },
+            "voice_assignment": {
+              "schema_id": "whisperbook.voice_assignment",
+              "schema_version": 1,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "media_type": "application/json",
+              "byte_length": 0
+            }
+          },
+          "input_artifacts": [
+            {
+              "schema_id": "whisperbook.reading_book",
+              "schema_version": 2,
+              "sha256": "4255ee84017e1ca45b90dd1c72caf4e5d912c08bd93b478fd47d1a009944d52f",
+              "media_type": "application/json",
+              "byte_length": 1688
+            },
+            {
+              "schema_id": "whisperbook.voice_assignment",
+              "schema_version": 1,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "media_type": "application/json",
+              "byte_length": 0
+            },
+            {
+              "schema_id": "whisperbook.segmentation",
+              "schema_version": 2,
+              "sha256": "ca96868c7d423042557a1ab91c35fe905388922a838b33ed0a86115978999565",
+              "media_type": "application/json",
+              "byte_length": 695
+            },
+            {
+              "schema_id": "whisperbook.chapter_slice",
+              "schema_version": 1,
+              "sha256": "e68bd0570b77e3136b1272ed43552aa316765e137ff0d0c42003a512ba537312",
+              "media_type": "application/json",
+              "byte_length": 541
+            },
+            {
+              "schema_id": "whisperbook.attribution",
+              "schema_version": 2,
+              "sha256": "10b1a63aec86f3791e432c459b5d4c34bd637f485fa02cd58d3239ef758e2f46",
+              "media_type": "application/json",
+              "byte_length": 1477
+            },
+            {
+              "schema_id": "whisperbook.cast_candidates",
+              "schema_version": 1,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "media_type": "application/json",
+              "byte_length": 0
+            }
+          ],
+          "required_features": [
+            "cast.chapter_slice.v1"
+          ],
+          "execution_profile": {
+            "profile_id": "default",
+            "adapter_id": "example-adapter",
+            "adapter_version": "0.1.0",
+            "model_assets": [],
+            "settings": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "conductor.plan-segmentation-v2-without-feature",
+      "schema": "invocation.schema.json",
+      "instance": {
+        "execution_id": "execution-1",
+        "attempt_id": "attempt-1",
+        "request": {
+          "operation_id": "conductor.plan",
+          "operation_version": 1,
+          "payload": {
+            "reading_book": {
+              "schema_id": "whisperbook.reading_book",
+              "schema_version": 2,
+              "sha256": "4255ee84017e1ca45b90dd1c72caf4e5d912c08bd93b478fd47d1a009944d52f",
+              "media_type": "application/json",
+              "byte_length": 1688
+            },
+            "segmentation": {
+              "schema_id": "whisperbook.segmentation",
+              "schema_version": 2,
+              "sha256": "ca96868c7d423042557a1ab91c35fe905388922a838b33ed0a86115978999565",
+              "media_type": "application/json",
+              "byte_length": 695
+            },
+            "attribution": {
+              "schema_id": "whisperbook.attribution",
+              "schema_version": 2,
+              "sha256": "10b1a63aec86f3791e432c459b5d4c34bd637f485fa02cd58d3239ef758e2f46",
+              "media_type": "application/json",
+              "byte_length": 1477
+            },
+            "voice_assignment": {
+              "schema_id": "whisperbook.voice_assignment",
+              "schema_version": 1,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "media_type": "application/json",
+              "byte_length": 0
+            }
+          },
+          "input_artifacts": [
+            {
+              "schema_id": "whisperbook.reading_book",
+              "schema_version": 2,
+              "sha256": "4255ee84017e1ca45b90dd1c72caf4e5d912c08bd93b478fd47d1a009944d52f",
+              "media_type": "application/json",
+              "byte_length": 1688
+            },
+            {
+              "schema_id": "whisperbook.voice_assignment",
+              "schema_version": 1,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "media_type": "application/json",
+              "byte_length": 0
+            },
+            {
+              "schema_id": "whisperbook.segmentation",
+              "schema_version": 2,
+              "sha256": "ca96868c7d423042557a1ab91c35fe905388922a838b33ed0a86115978999565",
+              "media_type": "application/json",
+              "byte_length": 695
+            },
+            {
+              "schema_id": "whisperbook.chapter_slice",
+              "schema_version": 1,
+              "sha256": "e68bd0570b77e3136b1272ed43552aa316765e137ff0d0c42003a512ba537312",
+              "media_type": "application/json",
+              "byte_length": 541
+            },
+            {
+              "schema_id": "whisperbook.attribution",
+              "schema_version": 2,
+              "sha256": "10b1a63aec86f3791e432c459b5d4c34bd637f485fa02cd58d3239ef758e2f46",
+              "media_type": "application/json",
+              "byte_length": 1477
+            },
+            {
+              "schema_id": "whisperbook.cast_candidates",
+              "schema_version": 1,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "media_type": "application/json",
+              "byte_length": 0
+            }
+          ],
+          "required_features": [
+            "reading.block_language.v1"
+          ],
+          "execution_profile": {
+            "profile_id": "default",
+            "adapter_id": "example-adapter",
+            "adapter_version": "0.1.0",
+            "model_assets": [],
+            "settings": {}
+          }
+        }
+      }
     }
   ]
 }

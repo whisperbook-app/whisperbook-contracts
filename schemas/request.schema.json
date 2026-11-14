@@ -340,6 +340,167 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "enum": [
+              "cast.segment",
+              "cast.mentions",
+              "cast.attribute"
+            ]
+          },
+          "payload": {
+            "type": "object",
+            "required": [
+              "chapter_slice"
+            ]
+          }
+        },
+        "required": [
+          "operation_id",
+          "payload"
+        ]
+      },
+      "then": {
+        "properties": {
+          "required_features": {
+            "contains": {
+              "const": "cast.chapter_slice.v1"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "conductor.plan"
+          },
+          "payload": {
+            "type": "object",
+            "anyOf": [
+              {
+                "required": [
+                  "segmentation"
+                ],
+                "properties": {
+                  "segmentation": {
+                    "properties": {
+                      "schema_version": {
+                        "const": 2
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "required": [
+                  "attribution"
+                ],
+                "properties": {
+                  "attribution": {
+                    "properties": {
+                      "schema_version": {
+                        "const": 2
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "operation_id",
+          "payload"
+        ]
+      },
+      "then": {
+        "properties": {
+          "required_features": {
+            "contains": {
+              "const": "cast.chapter_slice.v1"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "conductor.plan"
+          },
+          "payload": {
+            "type": "object",
+            "required": [
+              "reading_book"
+            ],
+            "properties": {
+              "reading_book": {
+                "properties": {
+                  "schema_version": {
+                    "const": 2
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "operation_id",
+          "payload"
+        ]
+      },
+      "then": {
+        "properties": {
+          "required_features": {
+            "contains": {
+              "const": "reading.block_language.v1"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "voice.prepare"
+          },
+          "payload": {
+            "type": "object",
+            "required": [
+              "script"
+            ],
+            "properties": {
+              "script": {
+                "properties": {
+                  "schema_version": {
+                    "const": 2
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "operation_id",
+          "payload"
+        ]
+      },
+      "then": {
+        "properties": {
+          "required_features": {
+            "contains": {
+              "const": "reading.block_language.v1"
+            }
+          }
+        }
+      }
     }
   ]
 }

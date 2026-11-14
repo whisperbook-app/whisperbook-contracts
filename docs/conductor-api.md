@@ -36,6 +36,13 @@ The unused draft `conductor-view` schema is deprecated and now aliases the real
 `conductor-snapshot`. The old single readiness string was never the live API.
 Applications consume `conductor-observation` for the complete observe response.
 
+Under the proposed wire 1.2.0 feature `reading.block_language.v1`
+([compatibility](compatibility.md)), snapshot `reading` may be a version-2
+reading_book; clients check its `schema_version`. An utterance's
+`voice_binding.language` is the language the voice is asked to speak for that
+utterance, which is then the Script utterance language rather than the
+voice-library language. Neither changes the snapshot schema version.
+
 ## Readiness, selected audio and listening
 
 Each snapshot.utterances entry has an accepted logical_utterance_id, its current
