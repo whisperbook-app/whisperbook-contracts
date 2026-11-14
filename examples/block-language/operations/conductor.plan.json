@@ -8,84 +8,70 @@
       "reading_book": {
         "schema_id": "whisperbook.reading_book",
         "schema_version": 2,
-        "sha256": "4255ee84017e1ca45b90dd1c72caf4e5d912c08bd93b478fd47d1a009944d52f",
+        "sha256": "027100c88070a11035f8f533e21471e447758cb025b4a0227406ba29b36569e0",
         "media_type": "application/json",
-        "byte_length": 1688
+        "byte_length": 2097
       },
       "segmentation": {
         "schema_id": "whisperbook.segmentation",
         "schema_version": 2,
-        "sha256": "ca96868c7d423042557a1ab91c35fe905388922a838b33ed0a86115978999565",
+        "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
         "media_type": "application/json",
-        "byte_length": 695
+        "byte_length": 777
       },
       "attribution": {
         "schema_id": "whisperbook.attribution",
         "schema_version": 2,
-        "sha256": "10b1a63aec86f3791e432c459b5d4c34bd637f485fa02cd58d3239ef758e2f46",
+        "sha256": "f8da55c511b06af8aa8242696dc5efae8a20fa27d6524ac512da0c1ee7ad6f75",
         "media_type": "application/json",
-        "byte_length": 1477
+        "byte_length": 1619
       },
       "voice_assignment": {
         "schema_id": "whisperbook.voice_assignment",
         "schema_version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "sha256": "73001c00b8079392fd01680bf31106cb85971869c803958c1f23898c8a9f832c",
         "media_type": "application/json",
-        "byte_length": 0
+        "byte_length": 675
       }
     },
     "input_artifacts": [
       {
         "schema_id": "whisperbook.reading_book",
         "schema_version": 2,
-        "sha256": "4255ee84017e1ca45b90dd1c72caf4e5d912c08bd93b478fd47d1a009944d52f",
+        "sha256": "027100c88070a11035f8f533e21471e447758cb025b4a0227406ba29b36569e0",
         "media_type": "application/json",
-        "byte_length": 1688
-      },
-      {
-        "schema_id": "whisperbook.voice_assignment",
-        "schema_version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "media_type": "application/json",
-        "byte_length": 0
+        "byte_length": 2097
       },
       {
         "schema_id": "whisperbook.segmentation",
         "schema_version": 2,
-        "sha256": "ca96868c7d423042557a1ab91c35fe905388922a838b33ed0a86115978999565",
+        "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
         "media_type": "application/json",
-        "byte_length": 695
-      },
-      {
-        "schema_id": "whisperbook.chapter_slice",
-        "schema_version": 1,
-        "sha256": "e68bd0570b77e3136b1272ed43552aa316765e137ff0d0c42003a512ba537312",
-        "media_type": "application/json",
-        "byte_length": 541
+        "byte_length": 777
       },
       {
         "schema_id": "whisperbook.attribution",
         "schema_version": 2,
-        "sha256": "10b1a63aec86f3791e432c459b5d4c34bd637f485fa02cd58d3239ef758e2f46",
+        "sha256": "f8da55c511b06af8aa8242696dc5efae8a20fa27d6524ac512da0c1ee7ad6f75",
         "media_type": "application/json",
-        "byte_length": 1477
+        "byte_length": 1619
       },
       {
-        "schema_id": "whisperbook.cast_candidates",
+        "schema_id": "whisperbook.voice_assignment",
         "schema_version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "sha256": "73001c00b8079392fd01680bf31106cb85971869c803958c1f23898c8a9f832c",
         "media_type": "application/json",
-        "byte_length": 0
+        "byte_length": 675
       }
     ],
     "required_features": [
-      "reading.block_language.v1",
-      "cast.chapter_slice.v1"
+      "cast.chapter_slice.v1",
+      "reading.block_language.v1"
     ],
     "execution_profile": {
       "profile_id": "default",
-      "adapter_id": "example-adapter",
-      "adapter_version": "0.1.0",
+      "adapter_id": "example-conductor",
+      "adapter_version": "0.2.0",
       "model_assets": [],
       "settings": {}
     }

@@ -151,6 +151,42 @@
       ],
       "advertised_features": [],
       "expected": "unsupported"
+    },
+    {
+      "required_features": [
+        "conductor.cast_analysis.v1"
+      ],
+      "advertised_features": [
+        "conductor.cast_analysis.v1"
+      ],
+      "expected": "accept"
+    },
+    {
+      "required_features": [
+        "conductor.cast_analysis.v1"
+      ],
+      "advertised_features": [
+        "conductor.snapshot.v2"
+      ],
+      "expected": "unsupported"
+    },
+    {
+      "required_features": [
+        "conductor.voice_languages.v1"
+      ],
+      "advertised_features": [
+        "conductor.voice_languages.v1"
+      ],
+      "expected": "accept"
+    },
+    {
+      "required_features": [
+        "conductor.voice_languages.v1"
+      ],
+      "advertised_features": [
+        "conductor.snapshot.v2"
+      ],
+      "expected": "unsupported"
     }
   ],
   "version_cases": [

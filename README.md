@@ -1,7 +1,7 @@
 # Whisperbook contracts
 
-Language-neutral wire v1.1.0 contracts for independently released Whisperbook
-repositories. This repository contains JSON Schema 2020-12 schemas, normative
+Language-neutral wire contracts for independently released Whisperbook
+repositories: wire 1.2.0, an unreleased proposal on top of 1.1.0. This repository contains JSON Schema 2020-12 schemas, normative
 documentation, examples and conformance vectors. It contains no production
 SDK, storage implementation, dispatcher, scheduler, transport, or inference
 runtime. Schema-generated DTOs and third-party libraries are permitted;
@@ -40,10 +40,12 @@ advertised Conductor features and snapshot schema version 2; legacy snapshot
 version 1 remains available for validation. See [Conductor API](docs/conductor-api.md)
 for migration and exact semantics.
 
-Proposed wire 1.2.0 (unreleased) adds chapter-sized analysis inputs
-(`cast.chapter_slice.v1`) and per-block language (`reading.block_language.v1`),
-both additive and negotiated. See [protocol](docs/protocol.md#chapter-sized-analysis-inputs)
-and [compatibility](docs/compatibility.md).
+Wire 1.2.0 (unreleased proposal) adds chapter-sized analysis inputs
+(`cast.chapter_slice.v1`), per-block and per-utterance language
+(`reading.block_language.v1`), per-profile languages, dereferenced grants and
+the Conductor's Cast-analysis and voice-language surface, all additive and
+negotiated. See [compatibility](docs/compatibility.md) and the
+[changelog](CHANGELOG.md).
 
 Own specification and validation code: [MIT](LICENSE). This release is
 unpublished; the schema `$id` URLs are stable identifiers resolved from local

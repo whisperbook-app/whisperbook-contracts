@@ -95,6 +95,16 @@
               "variant_id"
             ],
             "additionalProperties": false
+          },
+          "required_features": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Features the dispatched request must require; omitted when there are none, as in 1.1.0."
           }
         },
         "required": [
@@ -163,6 +173,12 @@
     },
     "note": {
       "type": "string"
+    },
+    "analysis": {
+      "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json#/$defs/analysis"
+    },
+    "voice_language_policy": {
+      "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json#/$defs/voice_language_policy"
     }
   },
   "required": [
@@ -174,5 +190,337 @@
     "render_dependency_order",
     "note"
   ],
-  "additionalProperties": true
+  "additionalProperties": true,
+  "$defs": {
+    "voice_language_policy": {
+      "type": "object",
+      "description": "Book-voice language policy (feature conductor.voice_languages.v1); see docs/conductor-api.md.",
+      "properties": {
+        "status": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "unverified"
+          ]
+        },
+        "book_language": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text_languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "voice_languages": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "missing_languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "read_as_by_chapter": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "required": [
+        "status",
+        "book_language",
+        "text_languages",
+        "voice_languages",
+        "missing_languages",
+        "read_as_by_chapter"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unverified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "voice_languages": {
+                "type": "null"
+              },
+              "missing_languages": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "supported"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "voice_languages": {
+                "type": "array"
+              },
+              "missing_languages": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unsupported"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "voice_languages": {
+                "type": "array"
+              },
+              "missing_languages": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "read_as_by_chapter": {
+                "maxProperties": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "analysis": {
+      "type": "object",
+      "description": "Cast analysis wanted by the Conductor (feature conductor.cast_analysis.v1); see docs/conductor-api.md.",
+      "properties": {
+        "mode": {
+          "enum": [
+            "whole_book",
+            "chapter_slice",
+            "unavailable"
+          ]
+        },
+        "missing_input_versions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "operation_id": {
+                "enum": [
+                  "cast.segment",
+                  "cast.mentions",
+                  "cast.reconcile",
+                  "cast.attribute"
+                ]
+              },
+              "schema_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "operation_id",
+              "schema_id",
+              "version"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "requests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "chapter_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "derivation_key": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "request": {
+                "allOf": [
+                  {
+                    "$ref": "https://whisperbook.dev/contracts/v1/request.schema.json"
+                  },
+                  {
+                    "properties": {
+                      "operation_id": {
+                        "enum": [
+                          "cast.segment",
+                          "cast.mentions",
+                          "cast.reconcile",
+                          "cast.attribute"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "chapter_id",
+              "derivation_key",
+              "request"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "ready": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "chapter_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "segmentation": {
+                "allOf": [
+                  {
+                    "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                  },
+                  {
+                    "properties": {
+                      "schema_id": {
+                        "const": "whisperbook.segmentation"
+                      }
+                    }
+                  }
+                ]
+              },
+              "mentions": {
+                "allOf": [
+                  {
+                    "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                  },
+                  {
+                    "properties": {
+                      "schema_id": {
+                        "const": "whisperbook.mentions"
+                      }
+                    }
+                  }
+                ]
+              },
+              "cast_candidates": {
+                "allOf": [
+                  {
+                    "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                  },
+                  {
+                    "properties": {
+                      "schema_id": {
+                        "const": "whisperbook.cast_candidates"
+                      }
+                    }
+                  }
+                ]
+              },
+              "attribution": {
+                "allOf": [
+                  {
+                    "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                  },
+                  {
+                    "properties": {
+                      "schema_id": {
+                        "const": "whisperbook.attribution"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "chapter_id",
+              "segmentation",
+              "mentions",
+              "cast_candidates",
+              "attribution"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "mode",
+        "requests",
+        "ready"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "unavailable"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "missing_input_versions"
+        ],
+        "properties": {
+          "requests": {
+            "maxItems": 0
+          },
+          "ready": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "missing_input_versions"
+          ]
+        }
+      }
+    }
+  }
 }

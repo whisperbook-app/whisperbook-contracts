@@ -98,10 +98,10 @@
     {
       "id": "scoped-transitive-grants",
       "area": "artifacts",
-      "invariant": "Every resolved nested reference must occur as a full matching tuple in input_artifacts.",
+      "invariant": "Every reference an operation dereferences must occur as a full matching tuple in input_artifacts; a reference contained in a granted artifact grants nothing.",
       "actions": [
-        "grant render_request only",
-        "resolve nested script"
+        "grant render_request only to voice.synthesize",
+        "dereference render_request.script"
       ],
       "expected": [
         "invalid_input",
@@ -359,13 +359,190 @@
     {
       "id": "utterance-language-not-qualified",
       "area": "negotiation",
-      "invariant": "voice.prepare uses the utterance language, never the voice-library language, and rejects languages the bound engine is not advertised for.",
+      "invariant": "voice.prepare renders read_as when present, else the utterance language, never the voice-library language, and rejects a render language its profile entry does not advertise.",
       "actions": [
         "prepare an utterance with language en for a voice whose engine advertises only fr"
       ],
       "expected": [
         "unsupported",
         "no silent fallback to the voice language"
+      ]
+    },
+    {
+      "id": "dereferenced-grants",
+      "area": "artifacts",
+      "invariant": "With grants.dereferenced.v1 a processor requires grants for exactly the references its operation dereferences (docs/payloads.md); nested references outside that set are neither granted nor transferred.",
+      "actions": [
+        "send slice-mode cast.attribute for ch2 granting the ch2 slice, segmentation, cast_candidates, its mention sets, context, constraints and accepted_cast",
+        "ch1 slice and the correction source snapshot are absent from the store"
+      ],
+      "expected": [
+        "completed",
+        "no read of an ungranted reference",
+        "see conformance/dereferenced-grants.json"
+      ]
+    },
+    {
+      "id": "unsupported-artifact-version",
+      "area": "negotiation",
+      "invariant": "A reference whose schema_version the reader does not advertise is unsupported, checked before its bytes are read; bytes whose embedded schema identity differs from the reference are integrity_failure.",
+      "actions": [
+        "send cast.segment whole-book naming reading_book version 2 to a processor advertising reading_book [1]"
+      ],
+      "expected": [
+        "terminal failed event with unsupported",
+        "never a process exit without an event"
+      ]
+    },
+    {
+      "id": "feature-token-omitted",
+      "area": "negotiation",
+      "invariant": "A request naming chapter_slice or a version-2 artifact without the token the request schema requires violates the request schema: every processor answers invalid_input. unsupported is reserved for a feature, version, profile or language the processor does not implement.",
+      "actions": [
+        "send voice.prepare naming Script version 2 without reading.block_language.v1",
+        "send cast.segment naming chapter_slice without cast.chapter_slice.v1",
+        "send conductor.plan naming segmentation version 2 without cast.chapter_slice.v1"
+      ],
+      "expected": [
+        "invalid_input from Voice, Cast and Conductor alike",
+        "no output"
+      ]
+    },
+    {
+      "id": "analysis-mode-unavailable",
+      "area": "conductor",
+      "invariant": "A host checks input_schema_versions and features before planning; when the accepted reading is version 2 and the Cast processor advertises neither cast.chapter_slice.v1 nor reading_book version 2, no analysis request is planned.",
+      "actions": [
+        "accept reading_book version 2",
+        "set_cast_processor whose capabilities list reading_book [1] and no cast.chapter_slice.v1"
+      ],
+      "expected": [
+        "analysis_mode unavailable",
+        "work.analysis lists the missing input versions and no request"
+      ]
+    },
+    {
+      "id": "mention-sets-as-set",
+      "area": "cast",
+      "invariant": "cast.reconcile writes mention_sets in ascending sha256 order whatever the request order; a host compares them with its request as a set.",
+      "actions": [
+        "send cast.reconcile with mention_sets [ch1, ch2] whose digests descend"
+      ],
+      "expected": [
+        "cast_candidates.mention_sets is [ch2, ch1]",
+        "adopt_analysis accepts it"
+      ]
+    },
+    {
+      "id": "slice-evidence-resolution",
+      "area": "conductor",
+      "invariant": "Slice-mode mentions and attribution evidence resolve by block_id and range in a reading whose projection of that chapter reproduces the referenced slice digest; source anchors come from that reading. Evidence whose slice does not match yields no anchor.",
+      "actions": [
+        "accept_cast with candidate evidence in mentions version 2 of ch1",
+        "the accepted reading reproduces the ch1 slice"
+      ],
+      "expected": [
+        "characters receive anchors through the reading source_map",
+        "no read of mentions.reading_book"
+      ]
+    },
+    {
+      "id": "slice-constraints-speaker-by-span",
+      "area": "cast",
+      "invariant": "In slice mode constraints carry speaker corrections only, each placed on the span whose span_id equals its logical_target_id; anchors and quotes never place it. A host may omit constraints.",
+      "actions": [
+        "send slice-mode cast.attribute with a speaker correction targeting c2-s1",
+        "send one with a text correction"
+      ],
+      "expected": [
+        "only span c2-s1 is governed",
+        "the text correction is invalid_input"
+      ]
+    },
+    {
+      "id": "context-excerpt-disjoint",
+      "area": "cast",
+      "invariant": "A context excerpt contains no block of the analysed slice.",
+      "actions": [
+        "send slice-mode cast.attribute for ch1 with an excerpt naming b4 of ch1"
+      ],
+      "expected": [
+        "invalid_input"
+      ]
+    },
+    {
+      "id": "profile-entry-identity",
+      "area": "negotiation",
+      "invariant": "A profile entry is identified by its complete execution_profile tuple; each accepted setting value is its own entry; entry languages, else operation languages, bound what the entry speaks. See conformance/capability-profiles.json.",
+      "actions": [
+        "request voice.prepare for an en utterance with the french-only entry of a multilingual adapter"
+      ],
+      "expected": [
+        "unsupported",
+        "no fallback to another entry"
+      ]
+    },
+    {
+      "id": "feature-per-profile-entry",
+      "area": "negotiation",
+      "invariant": "A host infers feature support for an entry only from that entry features; never from another entry with the same profile_id. A request requiring a feature its entry does not honour is unsupported.",
+      "actions": [
+        "require reading.block_language.v1 with the prior adapter_version entry whose features are []"
+      ],
+      "expected": [
+        "unsupported"
+      ]
+    },
+    {
+      "id": "read-as-book-language",
+      "area": "conductor",
+      "invariant": "A Script version 2 utterance in a language the book voice profile does not advertise carries read_as equal to the book language; voice.prepare renders read_as. The synthesis key follows the render language, not the text tag.",
+      "actions": [
+        "book fr, voice profile languages [fr], utterance language en",
+        "prepare it"
+      ],
+      "expected": [
+        "utterance read_as fr",
+        "render_request.language fr",
+        "read_as_by_chapter counts it",
+        "see derivation-keys text-language-retag-read-as"
+      ]
+    },
+    {
+      "id": "book-language-unsupported",
+      "area": "conductor",
+      "invariant": "If the book voice profile does not advertise the book language there is no fallback: all voice work is withheld and the policy names the book language as missing.",
+      "actions": [
+        "book fr, voice profile languages [en]"
+      ],
+      "expected": [
+        "voice_language_policy.status unsupported",
+        "missing_languages [fr]",
+        "no voice work item"
+      ]
+    },
+    {
+      "id": "split-span-ids-and-pauses",
+      "area": "conductor",
+      "invariant": "A span within one language keeps the utterance id, range and pause that version-1 planning gives it; a split span yields one utterance per language run whose ids derive from their ranges, and only the last part keeps the span pause.",
+      "actions": [
+        "plan b5 whose narration span contains an English quoted sign"
+      ],
+      "expected": [
+        "three utterances fr, en, fr",
+        "pauses 0, 0, span pause"
+      ]
+    },
+    {
+      "id": "tagging-is-best-effort",
+      "area": "compatibility",
+      "invariant": "Language tagging is best-effort and precision-first: an untagged passage is in the enclosing language by inheritance, which is not a claim that it was checked.",
+      "actions": [
+        "prepare a French book containing the three-word quote « Good evening, Madam »"
+      ],
+      "expected": [
+        "the quote may stay untagged",
+        "no consumer treats absence of a tag as evidence"
       ]
     }
   ]

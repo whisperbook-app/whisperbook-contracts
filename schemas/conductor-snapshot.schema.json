@@ -1146,6 +1146,9 @@
               "uniqueItems": true
             }
           ]
+        },
+        "voice_language_policy": {
+          "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json#/$defs/voice_language_policy"
         }
       },
       "required": [

@@ -57,6 +57,7 @@ def check_example(path):
     elif 'events' in parts: name = 'event.schema.json'
     else: name = path.stem + '.schema.json'
     validate(name, value)
+    check_cast_candidates(value, str(path))
     check(True, str(path))
 
 
@@ -87,6 +88,7 @@ def check_fixture(language):
             value = json.loads(data)
             validate('artifacts/' + name + '.schema.json', value)
             check(rfc8785.dumps(value) == data, f'{language}: canonical stored bytes {name}')
+            check_cast_candidates(value, language)
             for dependency in artifact_refs(value):
                 check(rfc8785.dumps(dependency) in grants, f'{language}: granted transitive dependency of {name}')
     # Exact source and projection bytes in the authored corpus, including accented characters.
@@ -124,54 +126,331 @@ def chapter_slice(reading_book, chapter_id, first=None, last=None):
 
 
 def effective_languages(book_language, block):
-    """Per-byte effective language of a version-2 block, after checking its language ranges."""
+    """Per-byte effective language of a version-2 block, after checking its canonical language ranges."""
     data = block['text'].encode('utf-8')
     block_language = block.get('language', book_language)
     check(block_language != book_language or 'language' not in block, 'block language is not redundant')
     languages = [block_language] * len(data)
-    previous_end = 0
+    previous = None
     for item in block.get('language_ranges', []):
         span = item['range']
-        check(previous_end <= span['start'] < span['end'] <= len(data), 'language ranges ordered, nonempty, in bounds')
+        check((previous['range']['end'] if previous else 0) <= span['start'] < span['end'] <= len(data),
+              'language ranges ordered, nonempty, in bounds')
         data[span['start']:span['end']].decode('utf-8')
         check(item['language'] != block_language, 'language range is not redundant')
+        check(not previous or previous['range']['end'] < span['start'] or previous['language'] != item['language'],
+              'adjacent language ranges never share a language')
         languages[span['start']:span['end']] = [item['language']] * (span['end'] - span['start'])
-        previous_end = span['end']
+        previous = item
     return languages
 
 
-def check_block_language_examples():
-    base = ROOT / 'examples'
-    book = json.loads((base / 'block-language/artifacts/reading_book.json').read_text())
-    slice_value = json.loads((base / 'chapter-slices/artifacts/chapter_slice.json').read_text())
-    check(chapter_slice(book, slice_value['chapter_id']) == slice_value, 'example chapter_slice is the projection of the example book')
-    excerpt = json.loads((base / 'chapter-slices/artifacts/excerpt/chapter_slice.json').read_text())
-    ids = [b['block_id'] for b in excerpt['blocks']]
-    check(chapter_slice(book, excerpt['chapter_id'], ids[0], ids[-1]) == excerpt, 'example excerpt is the projection of the example book')
-    segmentation = json.loads((base / 'chapter-slices/artifacts/segmentation.json').read_text())
-    check(segmentation['chapter_slice'] == json_ref(slice_value), 'example segmentation binds the exact slice')
-    for operation in ('cast.segment', 'cast.mentions'):
-        request = json.loads((base / f'chapter-slices/operations/{operation}.json').read_text())['request']
-        check(request['payload']['chapter_slice'] == json_ref(slice_value), f'example {operation} names the exact slice')
-    attribute = json.loads((base / 'chapter-slices/operations/cast.attribute.json').read_text())['request']['payload']
-    check(attribute['chapter_slice'] == json_ref(chapter_slice(book, 'ch2')), 'example cast.attribute names the ch2 slice')
-    check(attribute['context'] == [json_ref(excerpt)], 'example cast.attribute declares its context excerpt')
+def canonical_ranges(languages, block_language):
+    """The one representation of per-byte languages: maximal runs that differ from the block language."""
+    ranges = []
+    for i, language in enumerate(languages):
+        if language == block_language:
+            continue
+        if ranges and ranges[-1]['range']['end'] == i and ranges[-1]['language'] == language:
+            ranges[-1]['range']['end'] = i + 1
+        else:
+            ranges.append({'range': {'start': i, 'end': i + 1}, 'language': language})
+    return ranges
+
+
+def project_block_language(book_language, block, edits):
+    """docs/payloads.md: replacement text takes the language of the last byte it replaces; an insertion takes the
+    language of the byte that follows it, or the block language at the end of the block."""
+    data = block['text'].encode('utf-8')
+    languages = effective_languages(book_language, block)
+    block_language = block.get('language', book_language)
+    out, out_languages, cursor = b'', [], 0
+    for edit in edits:
+        start, end = edit['range']['start'], edit['range']['end']
+        check(cursor <= start <= end <= len(data), 'projection edits ascend without overlap')
+        replacement = edit['replacement'].encode('utf-8')
+        language = languages[end - 1] if start < end else (languages[start] if start < len(data) else block_language)
+        out += data[cursor:start] + replacement
+        out_languages += languages[cursor:start] + [language] * len(replacement)
+        cursor = end
+    out += data[cursor:]
+    out_languages += languages[cursor:]
+    projected = {'text': out.decode('utf-8')}
+    if 'language' in block:
+        projected['language'] = block['language']
+    ranges = canonical_ranges(out_languages, block_language)
+    if ranges:
+        projected['language_ranges'] = ranges
+    return projected
+
+
+def check_language_projection():
+    vectors = json.loads((ROOT / 'conformance' / 'language-projection.json').read_text())
+    for case in vectors['cases']:
+        projected = project_block_language(vectors['book_language'], case['block'], case['edits'])
+        check(projected == case['expected'], case['id'] + ': replacement language follows the projection rule')
+        effective_languages(vectors['book_language'], projected)
+
+
+def ascii_lower(tag):
+    return ''.join(chr(ord(c) + 32) if 'A' <= c <= 'Z' else c for c in tag)
+
+
+def tag_supported(requested, advertised):
+    """Exact, ASCII case-insensitive language tag match; no prefix or region fallback."""
+    return ascii_lower(requested) in {ascii_lower(tag) for tag in advertised}
+
+
+PROFILE_KEYS = ('profile_id', 'adapter_id', 'adapter_version', 'model_assets', 'settings')
+
+
+def profile_identity(entry):
+    return rfc8785.dumps({k: entry[k] for k in PROFILE_KEYS})
+
+
+def check_capabilities(capabilities, name):
+    validate('capabilities.schema.json', capabilities)
+    for operation in capabilities['operations']:
+        seen = set()
+        for entry in operation['profiles']:
+            identity = profile_identity(entry)
+            check(identity not in seen, f'{name}: {operation["operation_id"]} profile entries are distinct tuples')
+            seen.add(identity)
+            languages = entry.get('languages', [])
+            check(all(tag_supported(tag, operation['languages']) for tag in languages),
+                  f'{name}: profile languages are operation languages')
+            check(len({ascii_lower(tag) for tag in languages}) == len(languages), f'{name}: profile languages distinct')
+            check(set(entry.get('features', [])) <= set(operation['features']), f'{name}: profile features are operation features')
+
+
+def advertised_entry(operation, profile):
+    matches = [e for e in operation['profiles'] if profile_identity(e) == profile_identity(profile)]
+    check(len(matches) <= 1, 'a request profile matches at most one entry')
+    return matches[0] if matches else None
+
+
+def check_capability_profiles():
+    vectors = json.loads((ROOT / 'conformance' / 'capability-profiles.json').read_text())
+    for case in vectors['tag_cases']:
+        check(tag_supported(case['requested'], case['advertised']) == (case['expected'] == 'match'), 'tag match ' + case['id'])
+    check_capabilities(vectors['capabilities'], 'capability-profiles')
+    operations = {o['operation_id']: o for o in vectors['capabilities']['operations']}
+    for case in vectors['cases']:
+        operation = operations[case['operation_id']]
+        entry = advertised_entry(operation, case['profile'])
+        if entry is None:
+            outcome = 'unsupported'
+        elif 'language' in case:
+            outcome = 'accept' if tag_supported(case['language'], entry.get('languages', operation['languages'])) else 'unsupported'
+        else:
+            feature = case['required_feature']
+            if feature not in operation['features']:
+                outcome = 'unsupported'
+            elif 'features' in entry:
+                outcome = 'accept' if feature in entry['features'] else 'unsupported'
+            else:
+                outcome = 'not_inferable'
+        check(outcome == case['expected'], 'capability profile case ' + case['id'])
+
+
+CAST_ANALYSIS = ('cast.segment', 'cast.mentions', 'cast.attribute')
+CLOSURE_OPERATIONS = ('document.capture', 'document.extract', 'document.prepare', 'document.reconcile',
+                      'cast.reconcile', 'cast.describe', 'voice.suggest')
+
+
+def unique_refs(refs):
+    out, seen = [], set()
+    for r in refs:
+        key = rfc8785.dumps(r)
+        if key not in seen:
+            seen.add(key); out.append(r)
+    return out
+
+
+def closure(refs, index):
+    """Transitive reference closure over the artifacts present in index (absent ones are leaves)."""
+    out, queue = [], list(refs)
+    while queue:
+        r = queue.pop(0)
+        if r in out:
+            continue
+        out.append(r)
+        if r['sha256'] in index:
+            queue.extend(artifact_refs(index[r['sha256']]))
+    return out
+
+
+def dereferenced_set(request, index):
+    """docs/payloads.md: the references an operation dereferences, besides profile model assets."""
+    operation, payload = request['operation_id'], request['payload']
+    direct = list(artifact_refs(payload))
+    get = lambda r: index[r['sha256']]
+
+    def prepare_set(script_ref):
+        script = get(script_ref)
+        refs = [script_ref, script['reading_book'], script['voice_assignment'], get(script['voice_assignment'])['voice_library']]
+        return refs + ([script['pronunciations']] if 'pronunciations' in script else [])
+
+    if operation in CLOSURE_OPERATIONS or (operation in CAST_ANALYSIS and 'chapter_slice' not in payload):
+        refs = closure(direct, index)
+    elif operation in ('cast.segment', 'cast.mentions', 'conductor.plan'):
+        refs = direct
+    elif operation == 'cast.attribute':
+        refs = direct + get(payload['cast_candidates'])['mention_sets']
+    elif operation == 'voice.prepare':
+        refs = prepare_set(payload['script'])
+    elif operation == 'voice.synthesize':
+        refs = direct + prepare_set(get(payload['render_request'])['script'])
+    elif operation == 'voice.timing':
+        refs = direct + [get(payload['take'])['audio']]
+    else:  # voice.export
+        takes = [get(t) for t in payload['takes']]
+        refs = direct + [t['audio'] for t in takes] + [t['render_request'] for t in takes] + prepare_set(payload['script'])
+    return unique_refs(refs + request['execution_profile']['model_assets'])
+
+
+def check_grants(request, index, name):
+    """Grants are exactly the dereferenced set: sufficient, and nothing nested beyond it."""
+    wanted = {rfc8785.dumps(r) for r in dereferenced_set(request, index)}
+    granted = {rfc8785.dumps(r) for r in request['input_artifacts']}
+    check(granted == wanted, f'{name}: grants are exactly the dereferenced set')
+
+
+def check_slice_request(request, index, name):
+    """Slice mode: context excerpts hold no block of the analysed slice; constraints place by span id only."""
+    payload = request['payload']
+    analysed = {b['block_id'] for b in index[payload['chapter_slice']['sha256']]['blocks']}
+    for item in payload.get('context', []):
+        if item['schema_id'] == 'whisperbook.chapter_slice':
+            excerpt = index[item['sha256']]
+            check(excerpt['extent'] == 'excerpt' and not analysed & {b['block_id'] for b in excerpt['blocks']},
+                  f'{name}: context excerpt contains no block of the analysed slice')
+    if 'constraints' in payload:
+        spans = {s['span_id'] for s in index[payload['segmentation']['sha256']]['spans']}
+        for correction in index[payload['constraints']['sha256']]['corrections']:
+            check(correction['kind'] == 'speaker' and correction['logical_target_id'] in spans,
+                  f'{name}: slice-mode constraint targets a span id of the request segmentation')
+
+
+def check_dereferenced_grants():
+    vectors = json.loads((ROOT / 'conformance' / 'dereferenced-grants.json').read_text())
+    index = {}
+    for artifact in vectors['artifacts']:
+        validate('artifacts/' + artifact['schema_id'].split('.', 1)[1] + '.schema.json', artifact)
+        index[json_ref(artifact)['sha256']] = artifact
+        check_cast_candidates(artifact, 'dereferenced-grants')
+    for case in vectors['cases']:
+        request = case['request']
+        validate('request.schema.json', request)
+        check_grants(request, index, case['id'])
+        full = closure(list(artifact_refs(request['payload'])), index)
+        granted = {rfc8785.dumps(r) for r in request['input_artifacts']}
+        other = [r for r in full if r['schema_id'] == 'whisperbook.chapter_slice' and r['sha256'] in index
+                 and index[r['sha256']]['extent'] == 'chapter' and index[r['sha256']]['chapter_id'] != case['analysed_chapter_id']]
+        check(bool(other) and not any(rfc8785.dumps(r) in granted for r in other),
+              case['id'] + ': another chapter slice is reachable but not granted')
+        check(len(full) > len(granted), case['id'] + ': the transitive closure is strictly larger than the grants')
+        if request['operation_id'] in CAST_ANALYSIS and 'chapter_slice' in request['payload']:
+            check_slice_request(request, index, case['id'])
+
+
+def check_script(script, index, name):
+    """Script version 2: one effective text language per utterance, read_as rule, split ids and pauses."""
+    book = index[script['reading_book']['sha256']]
     languages = {b['block_id']: effective_languages(book['language'], b) for b in book['blocks']}
     texts = {b['block_id']: b['text'].encode('utf-8') for b in book['blocks']}
-    script = json.loads((base / 'block-language/artifacts/script.json').read_text())
-    check(script['reading_book'] == json_ref(book), 'example script binds the example book')
-    for utterance in script['utterances']:
-        span = utterance['range']
-        check(texts[utterance['block_id']][span['start']:span['end']].decode('utf-8') == utterance['text'], 'utterance text')
-        check(set(languages[utterance['block_id']][span['start']:span['end']]) == {utterance['language']},
-              'utterance has one effective language and does not straddle a language boundary')
-    render = json.loads((base / 'block-language/artifacts/render_request.json').read_text())
-    check(render['script'] == json_ref(script), 'example render_request binds the example script')
-    utterance = next(u for u in script['utterances'] if u['utterance_id'] == render['utterance_id'])
-    check(render['language'] == utterance['language'], 'render_request.language is the utterance language')
-    library = json.loads((base / 'block-language/artifacts/voice_library.json').read_text())
-    voice = next(v for v in library['voices'] if v['voice_id'] == render['voice_id'])
-    check(voice['language'] != render['language'], 'example renders another language than the library entry')
+    for u in script['utterances']:
+        span = u['range']
+        check(texts[u['block_id']][span['start']:span['end']].decode('utf-8') == u['text'], f'{name}: utterance text')
+        check(set(languages[u['block_id']][span['start']:span['end']]) == {u['language']},
+              f'{name}: utterance language is the one effective text language of its range')
+        if 'read_as' in u:
+            check(u['read_as'] != u['language'] and u['read_as'] == book['language'],
+                  f'{name}: read_as differs from language and is the book language')
+    check(len({u['utterance_id'] for u in script['utterances']}) == len(script['utterances']), f'{name}: unique utterance ids')
+    if script['segmentation']['sha256'] not in index:
+        return
+    for span in index[script['segmentation']['sha256']]['spans']:
+        parts = [u for u in script['utterances'] if u['block_id'] == span['block_id']
+                 and span['range']['start'] <= u['range']['start'] and u['range']['end'] <= span['range']['end']]
+        check(parts and parts[0]['range']['start'] == span['range']['start'] and parts[-1]['range']['end'] == span['range']['end']
+              and all(a['range']['end'] == b['range']['start'] and a['language'] != b['language'] for a, b in zip(parts, parts[1:])),
+              f'{name}: span {span["span_id"]} splits only at language boundaries, contiguously')
+        check(all(p['pause_after_ms'] == 0 for p in parts[:-1]), f'{name}: only the last part of a split span pauses')
+
+
+def check_cast_candidates(value, name):
+    """E1: cast_candidates.mention_sets are in ascending sha256 order whatever the request order."""
+    if value.get('schema_id') == 'whisperbook.cast_candidates':
+        digests = [r['sha256'] for r in value['mention_sets']]
+        check(digests == sorted(digests), f'{name}: cast_candidates mention_sets ascend by sha256')
+
+
+def check_feature_examples():
+    """examples/block-language, examples/chapter-slices and examples/conductor-analysis form one artifact graph."""
+    base = ROOT / 'examples'
+    index, capabilities, invocations, renders, scripts = {}, [], [], [], []
+    for directory in ('block-language', 'chapter-slices', 'conductor-analysis'):
+        for path in sorted((base / directory).rglob('*.json')):
+            value = json.loads(path.read_text())
+            parts = path.relative_to(base).parts
+            if 'artifacts' in parts:
+                index[json_ref(value)['sha256']] = value
+                renders += [value] if value['schema_id'] == 'whisperbook.render_request' else []
+                scripts += [(path, value)] if value['schema_id'] == 'whisperbook.script' else []
+            elif 'operations' in parts:
+                invocations.append((path, value['request']))
+            elif path.stem == 'capabilities':
+                capabilities.append((path, value))
+    for path, value in capabilities:
+        check_capabilities(value, str(path))
+    book = json.loads((base / 'block-language/artifacts/reading_book.json').read_text())
+    for value in index.values():
+        if value['schema_id'] == 'whisperbook.chapter_slice':
+            ids = [b['block_id'] for b in value['blocks']]
+            run = (ids[0], ids[-1]) if value['extent'] == 'excerpt' else (None, None)
+            check(chapter_slice(book, value['chapter_id'], *run) == value, 'example slice is the projection of the example book')
+    for path, script in scripts:
+        check_script(script, index, str(path))
+    for render in renders:
+        script = index[render['script']['sha256']]
+        utterances = {u['utterance_id']: u for u in script['utterances']}
+        u = utterances[render['utterance_id']]
+        check(render['language'] == u.get('read_as', u['language']), 'render_request.language is read_as, else language')
+        for item in render.get('context', []):
+            check(any(c['text'] == item['text'] and item['language'] == c.get('read_as', c['language']) for c in utterances.values()),
+                  'render context language is that utterance render language')
+    for path, request in invocations:
+        validate('request.schema.json', request)
+        check_grants(request, index, str(path))
+        if request['operation_id'] in CAST_ANALYSIS and 'chapter_slice' in request['payload']:
+            check_slice_request(request, index, str(path))
+    work = json.loads((base / 'conductor-analysis/conductor-work.json').read_text())
+    for item in work['analysis']['requests']:
+        request = item['request']
+        projection = {k: request[k] for k in ('operation_id', 'operation_version', 'payload', 'execution_profile')}
+        projection['required_features'] = sorted(set(request['required_features']))
+        check(digest(rfc8785.dumps(projection)) == item['derivation_key'], 'analysis request derivation key')
+        check_grants(request, index, 'analysis work request')
+        basis = request['payload'].get('chapter_slice')
+        check(basis is None or index[basis['sha256']]['chapter_id'] == item['chapter_id'], 'analysis request chapter')
+    for item in work['work']:
+        # E4: the item names every feature its request must require; the request schema enforces the version-2 tokens.
+        validate('request.schema.json', {'operation_id': item['operation_id'], 'operation_version': item['operation_version'],
+                                         'payload': item['payload'], 'input_artifacts': [],
+                                         'required_features': item.get('required_features', []),
+                                         'execution_profile': item['execution_profile']})
+        check(True, 'voice work item carries its required features')
+    for value in index.values():
+        check_cast_candidates(value, 'feature example')
+    policy = work['voice_language_policy']
+    read_as = {}
+    for _, script in scripts:
+        if any('read_as' in u for u in script['utterances']):
+            read_as[script['chapter_id']] = sum('read_as' in u for u in script['utterances'])
+    check(policy['read_as_by_chapter'] == read_as, 'read_as_by_chapter counts the effective scripts')
+    check(sorted(set(policy['text_languages'])) == sorted({l for b in book['blocks'] for l in effective_languages(book['language'], b)}),
+          'text_languages are the languages of the accepted reading')
 
 
 def check_analysis_keys():
@@ -199,6 +478,9 @@ def check_analysis_keys():
             if item['use'] == 'chapter_slice':
                 check(payload['chapter_slice'] == item['ref'] and item['chapter_id'] == case['chapter_id'], case['id'] + ' primary slice')
             else:
+                analysed = {b['block_id'] for s in case['slices'] if s['use'] == 'chapter_slice' for b in s['content']['blocks']}
+                check(not analysed & {b['block_id'] for b in item['content']['blocks']},
+                      case['id'] + ' context excerpt contains no block of the analysed slice')
                 context.append(item['ref'])
         if case['slices']:
             check(payload.get('context', []) == context, case['id'] + ' declared context slices')
@@ -212,6 +494,22 @@ def check_analysis_keys():
             check(case['derivation_key'] == baselines[case['group']], case['id'] + ' unaffected by edits outside its inputs')
         else:
             check(case['derivation_key'] != baselines[case['group']], case['id'] + ' changes with its own inputs')
+
+
+def check_conductor_editing_capabilities():
+    """Capabilities recorded by set_cast_processor/set_voice_capabilities follow the profile rules."""
+    for case in json.loads((ROOT / 'conformance' / 'conductor-editing.json').read_text())['cases']:
+        instance = case['instance']
+        if case['schema'] != 'conductor-command.schema.json' or 'capabilities' not in instance.get('payload', {}):
+            continue
+        capabilities = instance['payload']['capabilities']
+        check_capabilities(capabilities, case['id'])
+        if instance['type'] == 'set_cast_processor':
+            profile = instance['payload']['profile']
+            operations = {o['operation_id']: o for o in capabilities['operations']}
+            check(all(name in operations and advertised_entry(operations[name], profile) is not None
+                      for name in ('cast.segment', 'cast.mentions', 'cast.reconcile', 'cast.attribute')),
+                  case['id'] + ': pinned Cast profile is an advertised entry of every analysis operation')
 
 
 def main():
@@ -280,12 +578,21 @@ def main():
             'required_features': sorted(set(case['required_features'])),
         }
         check(projected == case['projection'], case['id'] + ' effective-content projection')
+        utterance = case.get('script_utterance')
+        if utterance is not None:
+            # render_request.language is read_as when present, else the utterance (text) language.
+            check(render['language'] == utterance.get('read_as', utterance['language'])
+                  and utterance.get('read_as') != utterance['language'], case['id'] + ' render language from the Script utterance')
         if case['expected_relation'] == 'same':
             check(case['derivation_key'] == baseline, case['id'] + ' unaffected by provenance/display change')
         elif case['expected_relation'] == 'different':
             check(case['derivation_key'] != baseline, case['id'] + ' changes for semantic work')
     check_analysis_keys()
-    check_block_language_examples()
+    check_feature_examples()
+    check_dereferenced_grants()
+    check_language_projection()
+    check_capability_profiles()
+    check_conductor_editing_capabilities()
     for language in ('en', 'fr'):
         check_fixture(language)
     validate('conformance-cases.schema.json', json.loads((ROOT / 'conformance' / 'protocol-cases.json').read_text()))

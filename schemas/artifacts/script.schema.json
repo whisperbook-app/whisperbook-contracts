@@ -110,6 +110,11 @@
           "language": {
             "type": "string",
             "minLength": 1
+          },
+          "read_as": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Version 2 only: the render language when it differs from language. Set only by the Conductor, only to the reading_book language, and only when the book voice profile does not advertise language."
           }
         },
         "required": [
@@ -180,7 +185,8 @@
           "utterances": {
             "items": {
               "properties": {
-                "language": false
+                "language": false,
+                "read_as": false
               }
             }
           }
@@ -211,5 +217,5 @@
       }
     }
   ],
-  "description": "Version 2 (feature reading.block_language.v1) requires utterances[].language, the effective reading language of the utterance range; voice.prepare copies it to render_request.language."
+  "description": "Version 2 (feature reading.block_language.v1) requires utterances[].language, the effective reading language of the utterance text, and allows read_as; voice.prepare copies read_as when present, else language, to render_request.language."
 }

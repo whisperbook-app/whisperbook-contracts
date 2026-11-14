@@ -1,4 +1,4 @@
-# Wire v1.0.0 protocol
+# Wire protocol (1.2.0, unreleased proposal)
 
 ## Boundary and ownership
 
@@ -60,7 +60,11 @@ engine_text, language, voice_binding {engine_id,preset_id,model_assets}, exact
 execution_profile, output_settings, context, variant_id and sorted unique
 required_features. output_settings contains every render_request.settings key
 except reserved profile_hash/effective_key identity helpers. Absent context is
-normalized to an empty array. Script/whole-book hashes, realized-map provenance,
+normalized to an empty array. `language` is the render language:
+`render_request.language`, which is the Script utterance `read_as` when present
+and its `language` otherwise. Setting `read_as` therefore changes the key, and
+retagging the text language alone does not while the render language is
+unchanged (vector `text-language-retag-read-as`). Script/whole-book hashes, realized-map provenance,
 script-local utterance_id and display voice_id are excluded. Exact engine preset
 and asset digests identify the effective voice. Hosts keep accepted logical
 utterance IDs stable across unrelated Script updates. The derivation vectors
@@ -76,18 +80,29 @@ book-adoption guarantee is claimed.
 
 ## Explicit dependencies and scope
 
-A request names typed payload references and `input_artifacts` grants. Before
-execution, the adapter validates that every directly or transitively resolved
-reference, including profile/model assets, is in that explicit grant set as a
-full matching tuple. A reference contained in an authorized artifact does not
-implicitly grant its target. An adapter must not enumerate unrelated store
-objects, query a host library database, or read undeclared chapters or model
-files. A denied declared dependency is invalid_input; mismatched existing
+A request names typed payload references and `input_artifacts` grants. A
+processor dereferences (reads the bytes of) only its operation's
+**dereferenced set**, stated per operation in [payloads](payloads.md#dereferenced-references),
+plus the execution profile's model assets. Before execution it validates that
+each of them is granted as a full matching tuple. A reference nested inside a
+granted artifact that the operation does not dereference is compared, copied or
+recorded by value only: it need not be granted or transferred, and its absence
+from the store is not an error. A reference contained in an authorized artifact
+never grants its target. An adapter must not enumerate unrelated store objects,
+query a host library database, or read undeclared chapters or model files. A
+denied dereferenced reference is invalid_input; mismatched existing
 bytes/metadata is integrity_failure. Missing authorized content is unavailable.
-Extra grants are not semantic inputs merely because they are present. Any
-reference actually used must be represented by the typed effective payload or
-its transitive inputs. A worker transfers only this closure, never an entire
-book library/store. Model assets and neighbor context are explicit inputs.
+Extra grants are allowed and are not semantic inputs merely because they are
+present. Every reference in an output names another output of the same
+execution or a dereferenced input, so verifying outputs needs nothing else.
+A worker transfers only granted objects, never an entire book library/store.
+
+An operation that advertises the capability token `grants.dereferenced.v1` in
+its `features` accepts any grant set containing its dereferenced set. The token
+is never placed in `required_features`. Without it a host grants the transitive
+closure of the payload references, as in 1.1.0; that superset stays valid for
+every processor. `conformance/dereferenced-grants.json` shows a slice-mode
+cast.attribute request whose grants hold no other chapter's slice.
 
 Coverage `partial` means incomplete evidence/work, never permission to erase
 omitted source content. Complete book revisions enumerate ordered slices,
@@ -113,32 +128,43 @@ therefore the key, unchanged; an edit inside the chapter changes them.
 whole-book coupling.
 
 The party that builds the request, normally the Conductor, produces the slice
-from its accepted reading_book and grants it like any other artifact; only the
-slice and declared inputs are transferred. The processor reads no other part of
-the book. Outputs are segmentation, mentions and attribution version 2, which
-reference the slice instead of the reading_book. A host applies such a result
-to a reading_book R only if recomputing the slice of that chapter from R yields
-the referenced digest; block_ids and byte ranges then apply to R directly, and
-source ranges come from R's blocks and source_map. A result whose slice no
-longer matches is stale and is never re-placed by guessing. Equality of slice
+from its accepted reading_book and grants it like any other artifact. The
+processor reads no other part of the book. Outputs are segmentation, mentions
+and attribution version 2, which reference the slice instead of the
+reading_book. A host resolves anything that names a slice (an adopted result,
+candidate evidence in version-2 mentions when it accepts a cast, attribution
+evidence) against a reading_book R only if recomputing the slice of that
+chapter from R yields the referenced digest; block_ids and byte ranges then
+apply to R directly, and source ranges and character anchors come from R's
+blocks and source_map. A result whose slice no longer matches is stale and is
+never re-placed by guessing; such evidence yields no anchor. Equality of slice
 bytes is what lets the Conductor reuse a chapter's analysis across book
 revisions that changed other chapters.
 
 Text that legitimately crosses a chapter boundary is declared, never ambient.
-In slice mode `context` may hold `chapter_slice` excerpts (a contiguous run of
-blocks of another chapter) and other typed artifacts, but never reading_book,
-raw_book, source_snapshot or book_revision references; the schema rejects
-them. Context excerpts precede the analysed chapter in reading order and are
+In slice mode `context` may hold `chapter_slice` excerpts and other typed
+artifacts, but never reading_book, raw_book, source_snapshot or book_revision
+references; the schema rejects them. An excerpt contains no block of the
+analysed slice. Excerpts precede the analysed chapter in reading order and are
 listed in that order; following text is not supplied, so analysis cannot use
 material beyond the listening position. An excerpt's bytes enter the key, so an
 edit inside a declared excerpt changes the key and an edit elsewhere in that
-chapter does not. Cast knowledge from other chapters enters only through
-`cast_candidates`, `accepted_cast` and `prior_attribution`, which keep their
-own content identities: a book-wide `cast_candidates` changes whenever any
-chapter's mentions change, so a host wanting chapter-stable attribution keys
-passes candidates reconciled from the declared mention sets only. Likewise
-`constraints` in slice mode holds only corrections placed in that chapter; a
-book-wide corrections artifact would reintroduce cross-chapter coupling.
+chapter does not.
+
+Cast knowledge from other chapters enters only through `cast_candidates`,
+`accepted_cast` and `prior_attribution`, which keep their own content
+identities. Known limitation: `cast.reconcile` is book-wide, so any change to
+any chapter's slice changes that chapter's mentions, then `cast_candidates`,
+then the attribution key of every chapter. Segmentation and mentions of
+unchanged chapters are reused; attribution reruns for all chapters.
+
+In slice mode `constraints` carries speaker corrections only (any other kind is
+invalid_input), each governing the one span of the request's segmentation
+whose `span_id` equals its `logical_target_id`. A slice has no source ranges,
+so anchors and quotes never place a constraint; they are carried by value and
+not dereferenced. A host need not pass constraints at all: it may apply speaker
+corrections to adopted attribution itself, as the Conductor does for every
+accepted correction.
 
 Whole-book mode remains valid and unchanged for clients and processors that do
 not negotiate the feature.
@@ -149,33 +175,67 @@ A reading_book version 1 has one `language`. Version 2, produced by
 `document.prepare` only when the request requires `reading.block_language.v1`,
 may tag a block with `language` and a byte range inside a block with
 `language_ranges`; anything untagged inherits the enclosing block, then book,
-language. Document owns detection. The engine stays fixed per book and the
-language is set per utterance: `conductor.plan`, under the same feature,
-emits Script version 2 in which every utterance carries exactly one effective
-language, splitting a segmentation span at a language boundary.
-`voice.prepare`, under the same feature, copies that value to
-`render_request.language` and to each context entry's `language`, instead of
-copying the voice-library entry's language. Synthesis identity already
-includes `language`, so retagging text changes the synthesis key
-(`conformance/derivation-keys.json`, case `utterance-language-change`).
-An engine or voice not advertised for the utterance language fails with
-`unsupported`; it never falls back to the voice's language. Choosing a book
-voice whose engine is advertised for every language present in the book is
-Conductor policy.
+language. Document owns detection, which is best-effort and precision-first:
+a short quote or a name may stay untagged, and absence of a tag is not a claim
+that the text was checked. `conductor.plan`, under the same feature, emits
+Script version 2 in which every utterance carries exactly one `language`, the
+language of its text, splitting a segmentation span at a language boundary.
+
+The engine stays fixed per book. A passage the book voice cannot speak is read
+in the book language, explicitly and without blocking: the Conductor sets the
+utterance `read_as` to the book language when the book voice's profile entry
+does not advertise the utterance `language`. Nobody else sets `read_as`, and
+`conductor.plan`, whose output depends only on its payload, never emits it; it
+appears in the effective Script the Conductor hands to Voice. If the profile
+does not advertise the book language itself there is no fallback: the
+Conductor withholds voice work and reports the missing language
+([Conductor API](conductor-api.md#voice-languages)). `voice.prepare`, under the
+same feature, copies `read_as` when present, else `language`, to
+`render_request.language` and to each context entry's `language`. Voice never
+falls back: a render language its profile entry does not advertise fails
+`unsupported`.
 
 ## Capability negotiation and errors
 
 `describe` returns the capability catalogue. It advertises only implemented
 operations, exact operation/artifact schema versions, features, languages,
 media types and exact profiles. A required feature is semantic and mandatory.
-Unknown required features, unsupported language/format/model/profile version,
-or settings that an implementation cannot interpret produce unsupported.
-They never cause a silent model/format fallback. Invalid payload structure,
-missing declared scope/grants or impossible ranges produce invalid_input.
+
+A profile entry is identified by its complete execution_profile tuple
+(profile_id, adapter_id, adapter_version, model_assets, settings); the same
+profile_id may occur in several entries, for example one per adapter_version.
+There is no setting-enum mechanism: each accepted value of a setting is its own
+entry. A request's execution_profile selects the entry equal to it. An entry
+may list `languages`, the exact tags it can speak or analyse, a subset of the
+operation `languages`; absent means all of them. Language tags compare exactly,
+ASCII case-insensitively, with no prefix or region fallback (`fr` does not
+match `fr-FR`, nor `en-GB` match `en`). An entry may list `features`, the
+operation features it honours. A host infers that an entry honours a feature
+only from that entry's `features`, never from another entry, in particular not
+from a prior-version entry with the same profile_id; a request requiring a
+feature its entry does not honour fails unsupported.
+`conformance/capability-profiles.json` holds the vectors.
+
+A host plans a request only if the processor advertises the operation version,
+the required features, and every artifact version the request will make it
+dereference (`input_schema_versions`). A processor still checks: a reference
+whose `schema_version` it does not advertise is unsupported, decided from the
+reference before its bytes are read. Bytes whose embedded schema identity
+differs from their reference are integrity_failure. Unknown required features,
+unsupported language/format/model/profile version, or settings that an
+implementation cannot interpret also produce unsupported. They never cause a
+silent model/format fallback. A request that violates the request schema is
+invalid_input, checked first: this includes a request naming `chapter_slice` or
+a version-2 artifact without the feature token the schema requires. Invalid
+payload structure, missing declared scope/grants or impossible ranges also
+produce invalid_input.
 Retryable resource/availability failures use resource_exhausted or unavailable.
 Revision, immutable-ID or fence mismatch uses conflict. Invalid bytes use
 integrity_failure. Explicit cancellation uses cancelled. Errors contain code,
-message and retryable; stdout never contains debug prose or stack traces.
+message and retryable; stdout never contains debug prose or stack traces. Once
+an Invocation has been read, every refusal, including one raised while opening
+the store or checking grants, is a terminal `failed` event with its typed
+error; a process exit without a terminal event is never an answer.
 A diagnostic audio adapter declares diagnostic in capabilities and provenance;
 it cannot serve as narration quality evidence.
 

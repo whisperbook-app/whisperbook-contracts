@@ -1,7 +1,7 @@
 {
   "wire_version": "1.2.0",
-  "adapter_id": "example-adapter",
-  "adapter_version": "0.1.0",
+  "adapter_id": "example-cast",
+  "adapter_version": "0.2.0",
   "diagnostic": false,
   "operations": [
     {
@@ -22,6 +22,12 @@
             1,
             2
           ]
+        },
+        {
+          "schema_id": "whisperbook.corrections",
+          "versions": [
+            1
+          ]
         }
       ],
       "output_schema_versions": [
@@ -34,7 +40,8 @@
         }
       ],
       "features": [
-        "cast.chapter_slice.v1"
+        "cast.chapter_slice.v1",
+        "grants.dereferenced.v1"
       ],
       "languages": [
         "en",
@@ -46,8 +53,8 @@
       "profiles": [
         {
           "profile_id": "default",
-          "adapter_id": "example-adapter",
-          "adapter_version": "0.1.0",
+          "adapter_id": "example-cast",
+          "adapter_version": "0.2.0",
           "model_assets": [],
           "settings": {}
         }
@@ -78,6 +85,12 @@
             1,
             2
           ]
+        },
+        {
+          "schema_id": "whisperbook.corrections",
+          "versions": [
+            1
+          ]
         }
       ],
       "output_schema_versions": [
@@ -90,7 +103,8 @@
         }
       ],
       "features": [
-        "cast.chapter_slice.v1"
+        "cast.chapter_slice.v1",
+        "grants.dereferenced.v1"
       ],
       "languages": [
         "en",
@@ -102,8 +116,62 @@
       "profiles": [
         {
           "profile_id": "default",
-          "adapter_id": "example-adapter",
-          "adapter_version": "0.1.0",
+          "adapter_id": "example-cast",
+          "adapter_version": "0.2.0",
+          "model_assets": [],
+          "settings": {}
+        }
+      ]
+    },
+    {
+      "operation_id": "cast.reconcile",
+      "operation_versions": [
+        1
+      ],
+      "input_schema_versions": [
+        {
+          "schema_id": "whisperbook.mentions",
+          "versions": [
+            1,
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.cast_snapshot",
+          "versions": [
+            1
+          ]
+        },
+        {
+          "schema_id": "whisperbook.corrections",
+          "versions": [
+            1
+          ]
+        }
+      ],
+      "output_schema_versions": [
+        {
+          "schema_id": "whisperbook.cast_candidates",
+          "versions": [
+            1
+          ]
+        }
+      ],
+      "features": [
+        "grants.dereferenced.v1"
+      ],
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "media_types": [
+        "application/json"
+      ],
+      "profiles": [
+        {
+          "profile_id": "default",
+          "adapter_id": "example-cast",
+          "adapter_version": "0.2.0",
           "model_assets": [],
           "settings": {}
         }
@@ -136,9 +204,35 @@
           ]
         },
         {
+          "schema_id": "whisperbook.mentions",
+          "versions": [
+            1,
+            2
+          ]
+        },
+        {
           "schema_id": "whisperbook.cast_candidates",
           "versions": [
             1
+          ]
+        },
+        {
+          "schema_id": "whisperbook.cast_snapshot",
+          "versions": [
+            1
+          ]
+        },
+        {
+          "schema_id": "whisperbook.corrections",
+          "versions": [
+            1
+          ]
+        },
+        {
+          "schema_id": "whisperbook.attribution",
+          "versions": [
+            1,
+            2
           ]
         }
       ],
@@ -152,7 +246,8 @@
         }
       ],
       "features": [
-        "cast.chapter_slice.v1"
+        "cast.chapter_slice.v1",
+        "grants.dereferenced.v1"
       ],
       "languages": [
         "en",
@@ -164,8 +259,62 @@
       "profiles": [
         {
           "profile_id": "default",
-          "adapter_id": "example-adapter",
-          "adapter_version": "0.1.0",
+          "adapter_id": "example-cast",
+          "adapter_version": "0.2.0",
+          "model_assets": [],
+          "settings": {}
+        }
+      ]
+    },
+    {
+      "operation_id": "cast.describe",
+      "operation_versions": [
+        1
+      ],
+      "input_schema_versions": [
+        {
+          "schema_id": "whisperbook.cast_candidates",
+          "versions": [
+            1
+          ]
+        },
+        {
+          "schema_id": "whisperbook.mentions",
+          "versions": [
+            1,
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.cast_snapshot",
+          "versions": [
+            1
+          ]
+        }
+      ],
+      "output_schema_versions": [
+        {
+          "schema_id": "whisperbook.character_sheet",
+          "versions": [
+            1
+          ]
+        }
+      ],
+      "features": [
+        "grants.dereferenced.v1"
+      ],
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "media_types": [
+        "application/json"
+      ],
+      "profiles": [
+        {
+          "profile_id": "default",
+          "adapter_id": "example-cast",
+          "adapter_version": "0.2.0",
           "model_assets": [],
           "settings": {}
         }

@@ -887,6 +887,60 @@
         "regeneration_pending"
       ],
       "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "analysis_mode": {
+          "enum": [
+            "whole_book",
+            "chapter_slice",
+            "unavailable"
+          ]
+        }
+      },
+      "required": [
+        "analysis_mode"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "derivation_key": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "operation_id": {
+          "enum": [
+            "cast.segment",
+            "cast.mentions",
+            "cast.reconcile",
+            "cast.attribute"
+          ]
+        },
+        "output": {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        }
+      },
+      "required": [
+        "derivation_key",
+        "operation_id",
+        "output"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "voice_language_policy": {
+          "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json#/$defs/voice_language_policy"
+        }
+      },
+      "required": [
+        "voice_language_policy"
+      ],
+      "additionalProperties": false
     }
   ]
 }

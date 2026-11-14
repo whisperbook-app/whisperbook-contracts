@@ -5882,6 +5882,2438 @@
           }
         }
       }
+    },
+    {
+      "id": "chapter_slice-unknown-top-level-field",
+      "schema": "artifacts/chapter_slice.schema.json",
+      "instance": {
+        "schema_id": "whisperbook.chapter_slice",
+        "schema_version": 1,
+        "chapter_id": "ch1",
+        "title": "Le quai",
+        "language": "fr",
+        "extent": "chapter",
+        "blocks": [
+          {
+            "block_id": "b1",
+            "text": "Le train entra en gare à l’heure.",
+            "role": "narration"
+          },
+          {
+            "block_id": "b2",
+            "text": "« I am afraid we have missed the last train », dit Hugo.",
+            "role": "dialogue",
+            "language_ranges": [
+              {
+                "range": {
+                  "start": 0,
+                  "end": 47
+                },
+                "language": "en"
+              }
+            ]
+          },
+          {
+            "block_id": "b3",
+            "text": "Is this the train to Calais?",
+            "role": "dialogue",
+            "language": "en"
+          },
+          {
+            "block_id": "b4",
+            "text": "Mathilde ne répondit pas.",
+            "role": "narration"
+          },
+          {
+            "block_id": "b5",
+            "text": "Sur le quai, une affiche annonçait « The last train to the coast leaves at midnight » en lettres rouges.",
+            "role": "narration",
+            "language_ranges": [
+              {
+                "range": {
+                  "start": 36,
+                  "end": 88
+                },
+                "language": "en"
+              }
+            ]
+          }
+        ],
+        "reading_book": {
+          "schema_id": "whisperbook.reading_book",
+          "schema_version": 2,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        }
+      }
+    },
+    {
+      "id": "capabilities-profile-empty-languages",
+      "schema": "capabilities.schema.json",
+      "instance": {
+        "wire_version": "1.2.0",
+        "adapter_id": "example-voice",
+        "adapter_version": "0.2.0",
+        "diagnostic": false,
+        "operations": [
+          {
+            "operation_id": "voice.prepare",
+            "operation_versions": [
+              1
+            ],
+            "input_schema_versions": [
+              {
+                "schema_id": "whisperbook.script",
+                "versions": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "schema_id": "whisperbook.reading_book",
+                "versions": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "schema_id": "whisperbook.voice_assignment",
+                "versions": [
+                  1
+                ]
+              },
+              {
+                "schema_id": "whisperbook.voice_library",
+                "versions": [
+                  1
+                ]
+              }
+            ],
+            "output_schema_versions": [
+              {
+                "schema_id": "whisperbook.render_request",
+                "versions": [
+                  1
+                ]
+              },
+              {
+                "schema_id": "whisperbook.realized_text_map",
+                "versions": [
+                  1
+                ]
+              }
+            ],
+            "features": [
+              "reading.block_language.v1",
+              "grants.dereferenced.v1"
+            ],
+            "languages": [
+              "en",
+              "fr"
+            ],
+            "media_types": [
+              "application/json"
+            ],
+            "profiles": [
+              {
+                "profile_id": "default",
+                "adapter_id": "example-voice",
+                "adapter_version": "0.2.0",
+                "model_assets": [],
+                "settings": {}
+              },
+              {
+                "profile_id": "french-only",
+                "adapter_id": "example-voice",
+                "adapter_version": "0.2.0",
+                "model_assets": [],
+                "settings": {},
+                "languages": []
+              }
+            ]
+          },
+          {
+            "operation_id": "voice.synthesize",
+            "operation_versions": [
+              1
+            ],
+            "input_schema_versions": [
+              {
+                "schema_id": "whisperbook.render_request",
+                "versions": [
+                  1
+                ]
+              },
+              {
+                "schema_id": "whisperbook.script",
+                "versions": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "output_schema_versions": [
+              {
+                "schema_id": "whisperbook.take",
+                "versions": [
+                  1
+                ]
+              }
+            ],
+            "features": [
+              "grants.dereferenced.v1"
+            ],
+            "languages": [
+              "en",
+              "fr"
+            ],
+            "media_types": [
+              "application/json"
+            ],
+            "profiles": [
+              {
+                "profile_id": "default",
+                "adapter_id": "example-voice",
+                "adapter_version": "0.2.0",
+                "model_assets": [],
+                "settings": {}
+              },
+              {
+                "profile_id": "french-only",
+                "adapter_id": "example-voice",
+                "adapter_version": "0.2.0",
+                "model_assets": [],
+                "settings": {},
+                "languages": [
+                  "fr"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "capabilities-profile-languages-not-tags",
+      "schema": "capabilities.schema.json",
+      "instance": {
+        "wire_version": "1.2.0",
+        "adapter_id": "example-voice",
+        "adapter_version": "0.2.0",
+        "diagnostic": false,
+        "operations": [
+          {
+            "operation_id": "voice.prepare",
+            "operation_versions": [
+              1
+            ],
+            "input_schema_versions": [
+              {
+                "schema_id": "whisperbook.script",
+                "versions": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "schema_id": "whisperbook.reading_book",
+                "versions": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "schema_id": "whisperbook.voice_assignment",
+                "versions": [
+                  1
+                ]
+              },
+              {
+                "schema_id": "whisperbook.voice_library",
+                "versions": [
+                  1
+                ]
+              }
+            ],
+            "output_schema_versions": [
+              {
+                "schema_id": "whisperbook.render_request",
+                "versions": [
+                  1
+                ]
+              },
+              {
+                "schema_id": "whisperbook.realized_text_map",
+                "versions": [
+                  1
+                ]
+              }
+            ],
+            "features": [
+              "reading.block_language.v1",
+              "grants.dereferenced.v1"
+            ],
+            "languages": [
+              "en",
+              "fr"
+            ],
+            "media_types": [
+              "application/json"
+            ],
+            "profiles": [
+              {
+                "profile_id": "default",
+                "adapter_id": "example-voice",
+                "adapter_version": "0.2.0",
+                "model_assets": [],
+                "settings": {}
+              },
+              {
+                "profile_id": "french-only",
+                "adapter_id": "example-voice",
+                "adapter_version": "0.2.0",
+                "model_assets": [],
+                "settings": {},
+                "languages": [
+                  "fr",
+                  "fr"
+                ]
+              }
+            ]
+          },
+          {
+            "operation_id": "voice.synthesize",
+            "operation_versions": [
+              1
+            ],
+            "input_schema_versions": [
+              {
+                "schema_id": "whisperbook.render_request",
+                "versions": [
+                  1
+                ]
+              },
+              {
+                "schema_id": "whisperbook.script",
+                "versions": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "output_schema_versions": [
+              {
+                "schema_id": "whisperbook.take",
+                "versions": [
+                  1
+                ]
+              }
+            ],
+            "features": [
+              "grants.dereferenced.v1"
+            ],
+            "languages": [
+              "en",
+              "fr"
+            ],
+            "media_types": [
+              "application/json"
+            ],
+            "profiles": [
+              {
+                "profile_id": "default",
+                "adapter_id": "example-voice",
+                "adapter_version": "0.2.0",
+                "model_assets": [],
+                "settings": {}
+              },
+              {
+                "profile_id": "french-only",
+                "adapter_id": "example-voice",
+                "adapter_version": "0.2.0",
+                "model_assets": [],
+                "settings": {},
+                "languages": [
+                  "fr"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "request-profile-carries-languages",
+      "schema": "invocation.schema.json",
+      "instance": {
+        "execution_id": "execution-1",
+        "attempt_id": "attempt-1",
+        "request": {
+          "operation_id": "voice.prepare",
+          "operation_version": 1,
+          "payload": {
+            "script": {
+              "schema_id": "whisperbook.script",
+              "schema_version": 2,
+              "sha256": "544fdebed573544a93e70f38a34b7f0c81795ba70e7260cf5e76980323169e1c",
+              "media_type": "application/json",
+              "byte_length": 2568
+            },
+            "utterance_id": "u-s4"
+          },
+          "input_artifacts": [
+            {
+              "schema_id": "whisperbook.script",
+              "schema_version": 2,
+              "sha256": "544fdebed573544a93e70f38a34b7f0c81795ba70e7260cf5e76980323169e1c",
+              "media_type": "application/json",
+              "byte_length": 2568
+            },
+            {
+              "schema_id": "whisperbook.reading_book",
+              "schema_version": 2,
+              "sha256": "027100c88070a11035f8f533e21471e447758cb025b4a0227406ba29b36569e0",
+              "media_type": "application/json",
+              "byte_length": 2097
+            },
+            {
+              "schema_id": "whisperbook.voice_assignment",
+              "schema_version": 1,
+              "sha256": "73001c00b8079392fd01680bf31106cb85971869c803958c1f23898c8a9f832c",
+              "media_type": "application/json",
+              "byte_length": 675
+            },
+            {
+              "schema_id": "whisperbook.voice_library",
+              "schema_version": 1,
+              "sha256": "75943fb295171109a37ba80f16613eab9270352f228a28d9d3b107899bc644a5",
+              "media_type": "application/json",
+              "byte_length": 309
+            }
+          ],
+          "required_features": [
+            "reading.block_language.v1"
+          ],
+          "execution_profile": {
+            "profile_id": "french-only",
+            "adapter_id": "example-voice",
+            "adapter_version": "0.2.0",
+            "model_assets": [],
+            "settings": {},
+            "languages": [
+              "fr"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "script-v1-utterance-read_as",
+      "schema": "artifacts/script.schema.json",
+      "instance": {
+        "schema_id": "whisperbook.script",
+        "schema_version": 1,
+        "reading_book": {
+          "schema_id": "whisperbook.reading_book",
+          "schema_version": 2,
+          "sha256": "027100c88070a11035f8f533e21471e447758cb025b4a0227406ba29b36569e0",
+          "media_type": "application/json",
+          "byte_length": 2097
+        },
+        "segmentation": {
+          "schema_id": "whisperbook.segmentation",
+          "schema_version": 2,
+          "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
+          "media_type": "application/json",
+          "byte_length": 777
+        },
+        "attribution": {
+          "schema_id": "whisperbook.attribution",
+          "schema_version": 2,
+          "sha256": "f8da55c511b06af8aa8242696dc5efae8a20fa27d6524ac512da0c1ee7ad6f75",
+          "media_type": "application/json",
+          "byte_length": 1619
+        },
+        "voice_assignment": {
+          "schema_id": "whisperbook.voice_assignment",
+          "schema_version": 1,
+          "sha256": "73001c00b8079392fd01680bf31106cb85971869c803958c1f23898c8a9f832c",
+          "media_type": "application/json",
+          "byte_length": 675
+        },
+        "chapter_id": "ch1",
+        "utterances": [
+          {
+            "utterance_id": "u-s1",
+            "block_id": "b1",
+            "range": {
+              "start": 0,
+              "end": 36
+            },
+            "text": "Le train entra en gare à l’heure.",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 300
+          },
+          {
+            "utterance_id": "u-s2",
+            "block_id": "b2",
+            "range": {
+              "start": 0,
+              "end": 47
+            },
+            "text": "« I am afraid we have missed the last train »",
+            "speaker_kind": "candidate",
+            "candidate_id": "c-hugo",
+            "voice_id": "hugo",
+            "pause_after_ms": 300,
+            "read_as": "fr"
+          },
+          {
+            "utterance_id": "u-s3",
+            "block_id": "b2",
+            "range": {
+              "start": 47,
+              "end": 58
+            },
+            "text": ", dit Hugo.",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 300
+          },
+          {
+            "utterance_id": "u-s4",
+            "block_id": "b3",
+            "range": {
+              "start": 0,
+              "end": 28
+            },
+            "text": "Is this the train to Calais?",
+            "speaker_kind": "candidate",
+            "candidate_id": "c-hugo",
+            "voice_id": "hugo",
+            "pause_after_ms": 300,
+            "read_as": "fr"
+          },
+          {
+            "utterance_id": "u-s5",
+            "block_id": "b4",
+            "range": {
+              "start": 0,
+              "end": 26
+            },
+            "text": "Mathilde ne répondit pas.",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 300
+          },
+          {
+            "utterance_id": "u-s6a",
+            "block_id": "b5",
+            "range": {
+              "start": 0,
+              "end": 36
+            },
+            "text": "Sur le quai, une affiche annonçait ",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 0
+          },
+          {
+            "utterance_id": "u-s6b",
+            "block_id": "b5",
+            "range": {
+              "start": 36,
+              "end": 88
+            },
+            "text": "« The last train to the coast leaves at midnight »",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 0,
+            "read_as": "fr"
+          },
+          {
+            "utterance_id": "u-s6c",
+            "block_id": "b5",
+            "range": {
+              "start": 88,
+              "end": 107
+            },
+            "text": " en lettres rouges.",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 300
+          }
+        ]
+      }
+    },
+    {
+      "id": "script-v2-empty-read_as",
+      "schema": "artifacts/script.schema.json",
+      "instance": {
+        "schema_id": "whisperbook.script",
+        "schema_version": 2,
+        "reading_book": {
+          "schema_id": "whisperbook.reading_book",
+          "schema_version": 2,
+          "sha256": "027100c88070a11035f8f533e21471e447758cb025b4a0227406ba29b36569e0",
+          "media_type": "application/json",
+          "byte_length": 2097
+        },
+        "segmentation": {
+          "schema_id": "whisperbook.segmentation",
+          "schema_version": 2,
+          "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
+          "media_type": "application/json",
+          "byte_length": 777
+        },
+        "attribution": {
+          "schema_id": "whisperbook.attribution",
+          "schema_version": 2,
+          "sha256": "f8da55c511b06af8aa8242696dc5efae8a20fa27d6524ac512da0c1ee7ad6f75",
+          "media_type": "application/json",
+          "byte_length": 1619
+        },
+        "voice_assignment": {
+          "schema_id": "whisperbook.voice_assignment",
+          "schema_version": 1,
+          "sha256": "73001c00b8079392fd01680bf31106cb85971869c803958c1f23898c8a9f832c",
+          "media_type": "application/json",
+          "byte_length": 675
+        },
+        "chapter_id": "ch1",
+        "utterances": [
+          {
+            "utterance_id": "u-s1",
+            "block_id": "b1",
+            "range": {
+              "start": 0,
+              "end": 36
+            },
+            "text": "Le train entra en gare à l’heure.",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 300,
+            "language": "fr"
+          },
+          {
+            "utterance_id": "u-s2",
+            "block_id": "b2",
+            "range": {
+              "start": 0,
+              "end": 47
+            },
+            "text": "« I am afraid we have missed the last train »",
+            "speaker_kind": "candidate",
+            "candidate_id": "c-hugo",
+            "voice_id": "hugo",
+            "pause_after_ms": 300,
+            "language": "en",
+            "read_as": ""
+          },
+          {
+            "utterance_id": "u-s3",
+            "block_id": "b2",
+            "range": {
+              "start": 47,
+              "end": 58
+            },
+            "text": ", dit Hugo.",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 300,
+            "language": "fr"
+          },
+          {
+            "utterance_id": "u-s4",
+            "block_id": "b3",
+            "range": {
+              "start": 0,
+              "end": 28
+            },
+            "text": "Is this the train to Calais?",
+            "speaker_kind": "candidate",
+            "candidate_id": "c-hugo",
+            "voice_id": "hugo",
+            "pause_after_ms": 300,
+            "language": "en",
+            "read_as": "fr"
+          },
+          {
+            "utterance_id": "u-s5",
+            "block_id": "b4",
+            "range": {
+              "start": 0,
+              "end": 26
+            },
+            "text": "Mathilde ne répondit pas.",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 300,
+            "language": "fr"
+          },
+          {
+            "utterance_id": "u-s6a",
+            "block_id": "b5",
+            "range": {
+              "start": 0,
+              "end": 36
+            },
+            "text": "Sur le quai, une affiche annonçait ",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 0,
+            "language": "fr"
+          },
+          {
+            "utterance_id": "u-s6b",
+            "block_id": "b5",
+            "range": {
+              "start": 36,
+              "end": 88
+            },
+            "text": "« The last train to the coast leaves at midnight »",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 0,
+            "language": "en",
+            "read_as": "fr"
+          },
+          {
+            "utterance_id": "u-s6c",
+            "block_id": "b5",
+            "range": {
+              "start": 88,
+              "end": 107
+            },
+            "text": " en lettres rouges.",
+            "speaker_kind": "narrator",
+            "voice_id": "narratrice",
+            "pause_after_ms": 300,
+            "language": "fr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "work-analysis-non-cast-request",
+      "schema": "conductor-work.schema.json",
+      "instance": {
+        "schema_version": 1,
+        "book_id": "book-1",
+        "revision": 7,
+        "runnable": true,
+        "work": [
+          {
+            "logical_utterance_id": "lu-ch1-b3",
+            "script_utterance_id": "u-s4",
+            "wanted_key": "492305643f385e8b8f979d338c5a49daf6cfbe0ce9f2a27f56089e5141c71064",
+            "semantic_key": "b14c77ed8831401b54680931bf76636ebc98b903d0fe405ad97a086645bf5af4",
+            "key_phase": "semantic",
+            "placement_epoch": 1,
+            "priority": 0,
+            "operation_id": "voice.prepare",
+            "operation_version": 1,
+            "payload": {
+              "script": {
+                "schema_id": "whisperbook.script",
+                "schema_version": 2,
+                "sha256": "544fdebed573544a93e70f38a34b7f0c81795ba70e7260cf5e76980323169e1c",
+                "media_type": "application/json",
+                "byte_length": 2568
+              },
+              "utterance_id": "u-s4"
+            },
+            "execution_profile": {
+              "profile_id": "french-only",
+              "adapter_id": "example-voice",
+              "adapter_version": "0.2.0",
+              "model_assets": [],
+              "settings": {}
+            },
+            "dependency_scope": {
+              "text": "Is this the train to Calais?",
+              "logical_character_id": "lc-hugo",
+              "voice_id": "hugo",
+              "variant_id": "original"
+            },
+            "required_features": [
+              "reading.block_language.v1"
+            ]
+          }
+        ],
+        "render_dependency_order": [
+          "voice.prepare",
+          "voice.synthesize",
+          "voice.timing"
+        ],
+        "note": "Chapter 1 is analysed; chapter 2 waits for attribution. English passages of chapter 1 are read in French.",
+        "analysis": {
+          "mode": "chapter_slice",
+          "requests": [
+            {
+              "chapter_id": "ch2",
+              "derivation_key": "06376a4aeb6be60cad652eb9057400bd5db2ebcf63bd8a0f837867cbbfe2be9b",
+              "request": {
+                "operation_id": "voice.prepare",
+                "operation_version": 1,
+                "payload": {
+                  "script": {
+                    "schema_id": "whisperbook.script",
+                    "schema_version": 2,
+                    "sha256": "544fdebed573544a93e70f38a34b7f0c81795ba70e7260cf5e76980323169e1c",
+                    "media_type": "application/json",
+                    "byte_length": 2568
+                  },
+                  "utterance_id": "u-s4"
+                },
+                "input_artifacts": [
+                  {
+                    "schema_id": "whisperbook.script",
+                    "schema_version": 2,
+                    "sha256": "544fdebed573544a93e70f38a34b7f0c81795ba70e7260cf5e76980323169e1c",
+                    "media_type": "application/json",
+                    "byte_length": 2568
+                  },
+                  {
+                    "schema_id": "whisperbook.reading_book",
+                    "schema_version": 2,
+                    "sha256": "027100c88070a11035f8f533e21471e447758cb025b4a0227406ba29b36569e0",
+                    "media_type": "application/json",
+                    "byte_length": 2097
+                  },
+                  {
+                    "schema_id": "whisperbook.voice_assignment",
+                    "schema_version": 1,
+                    "sha256": "73001c00b8079392fd01680bf31106cb85971869c803958c1f23898c8a9f832c",
+                    "media_type": "application/json",
+                    "byte_length": 675
+                  },
+                  {
+                    "schema_id": "whisperbook.voice_library",
+                    "schema_version": 1,
+                    "sha256": "75943fb295171109a37ba80f16613eab9270352f228a28d9d3b107899bc644a5",
+                    "media_type": "application/json",
+                    "byte_length": 309
+                  }
+                ],
+                "required_features": [
+                  "reading.block_language.v1"
+                ],
+                "execution_profile": {
+                  "profile_id": "french-only",
+                  "adapter_id": "example-voice",
+                  "adapter_version": "0.2.0",
+                  "model_assets": [],
+                  "settings": {}
+                }
+              }
+            }
+          ],
+          "ready": [
+            {
+              "chapter_id": "ch1",
+              "segmentation": {
+                "schema_id": "whisperbook.segmentation",
+                "schema_version": 2,
+                "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
+                "media_type": "application/json",
+                "byte_length": 777
+              },
+              "mentions": {
+                "schema_id": "whisperbook.mentions",
+                "schema_version": 2,
+                "sha256": "26dd33aab222ceae5e2fdea9ba102e31fdd1267b00aea9e6ec394ac7c52f8947",
+                "media_type": "application/json",
+                "byte_length": 681
+              },
+              "cast_candidates": {
+                "schema_id": "whisperbook.cast_candidates",
+                "schema_version": 1,
+                "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                "media_type": "application/json",
+                "byte_length": 1236
+              },
+              "attribution": {
+                "schema_id": "whisperbook.attribution",
+                "schema_version": 2,
+                "sha256": "f8da55c511b06af8aa8242696dc5efae8a20fa27d6524ac512da0c1ee7ad6f75",
+                "media_type": "application/json",
+                "byte_length": 1619
+              }
+            }
+          ]
+        },
+        "voice_language_policy": {
+          "status": "supported",
+          "book_language": "fr",
+          "text_languages": [
+            "en",
+            "fr"
+          ],
+          "voice_languages": [
+            "fr"
+          ],
+          "missing_languages": [],
+          "read_as_by_chapter": {
+            "ch1": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "work-analysis-unavailable-with-requests",
+      "schema": "conductor-work.schema.json",
+      "instance": {
+        "schema_version": 1,
+        "book_id": "book-1",
+        "revision": 7,
+        "runnable": true,
+        "work": [
+          {
+            "logical_utterance_id": "lu-ch1-b3",
+            "script_utterance_id": "u-s4",
+            "wanted_key": "492305643f385e8b8f979d338c5a49daf6cfbe0ce9f2a27f56089e5141c71064",
+            "semantic_key": "b14c77ed8831401b54680931bf76636ebc98b903d0fe405ad97a086645bf5af4",
+            "key_phase": "semantic",
+            "placement_epoch": 1,
+            "priority": 0,
+            "operation_id": "voice.prepare",
+            "operation_version": 1,
+            "payload": {
+              "script": {
+                "schema_id": "whisperbook.script",
+                "schema_version": 2,
+                "sha256": "544fdebed573544a93e70f38a34b7f0c81795ba70e7260cf5e76980323169e1c",
+                "media_type": "application/json",
+                "byte_length": 2568
+              },
+              "utterance_id": "u-s4"
+            },
+            "execution_profile": {
+              "profile_id": "french-only",
+              "adapter_id": "example-voice",
+              "adapter_version": "0.2.0",
+              "model_assets": [],
+              "settings": {}
+            },
+            "dependency_scope": {
+              "text": "Is this the train to Calais?",
+              "logical_character_id": "lc-hugo",
+              "voice_id": "hugo",
+              "variant_id": "original"
+            },
+            "required_features": [
+              "reading.block_language.v1"
+            ]
+          }
+        ],
+        "render_dependency_order": [
+          "voice.prepare",
+          "voice.synthesize",
+          "voice.timing"
+        ],
+        "note": "Chapter 1 is analysed; chapter 2 waits for attribution. English passages of chapter 1 are read in French.",
+        "analysis": {
+          "mode": "unavailable",
+          "requests": [
+            {
+              "chapter_id": "ch2",
+              "derivation_key": "06376a4aeb6be60cad652eb9057400bd5db2ebcf63bd8a0f837867cbbfe2be9b",
+              "request": {
+                "operation_id": "cast.attribute",
+                "operation_version": 1,
+                "payload": {
+                  "chapter_slice": {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "e437e584bf2f12960269c968be3f29b8d758c0154bc25842b17b67410c6d274f",
+                    "media_type": "application/json",
+                    "byte_length": 231
+                  },
+                  "segmentation": {
+                    "schema_id": "whisperbook.segmentation",
+                    "schema_version": 2,
+                    "sha256": "0bdec24a402ff064bbcdddc3bb66feb3918b5c6e92abc5df3f16c066d1471f2e",
+                    "media_type": "application/json",
+                    "byte_length": 375
+                  },
+                  "cast_candidates": {
+                    "schema_id": "whisperbook.cast_candidates",
+                    "schema_version": 1,
+                    "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                    "media_type": "application/json",
+                    "byte_length": 1236
+                  },
+                  "accepted_cast": {
+                    "schema_id": "whisperbook.cast_snapshot",
+                    "schema_version": 1,
+                    "sha256": "d7306d8b919566f9c3f7eb8996197b20050c9391539129b0b7357a741d63c5a2",
+                    "media_type": "application/json",
+                    "byte_length": 475
+                  },
+                  "context": [
+                    {
+                      "schema_id": "whisperbook.chapter_slice",
+                      "schema_version": 1,
+                      "sha256": "abb9eb43cde828389cc20a9adf7f1a8e58e79bbc5bf1ef307e3c54279312ff8c",
+                      "media_type": "application/json",
+                      "byte_length": 438
+                    }
+                  ],
+                  "constraints": {
+                    "schema_id": "whisperbook.corrections",
+                    "schema_version": 1,
+                    "sha256": "d343ec1157ec788ba341f6c6d152e59b35e4296dd77e1dc20037bc71dda12716",
+                    "media_type": "application/json",
+                    "byte_length": 524
+                  }
+                },
+                "input_artifacts": [
+                  {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "e437e584bf2f12960269c968be3f29b8d758c0154bc25842b17b67410c6d274f",
+                    "media_type": "application/json",
+                    "byte_length": 231
+                  },
+                  {
+                    "schema_id": "whisperbook.segmentation",
+                    "schema_version": 2,
+                    "sha256": "0bdec24a402ff064bbcdddc3bb66feb3918b5c6e92abc5df3f16c066d1471f2e",
+                    "media_type": "application/json",
+                    "byte_length": 375
+                  },
+                  {
+                    "schema_id": "whisperbook.cast_candidates",
+                    "schema_version": 1,
+                    "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                    "media_type": "application/json",
+                    "byte_length": 1236
+                  },
+                  {
+                    "schema_id": "whisperbook.mentions",
+                    "schema_version": 2,
+                    "sha256": "26dd33aab222ceae5e2fdea9ba102e31fdd1267b00aea9e6ec394ac7c52f8947",
+                    "media_type": "application/json",
+                    "byte_length": 681
+                  },
+                  {
+                    "schema_id": "whisperbook.mentions",
+                    "schema_version": 2,
+                    "sha256": "e81474641edece3b8472732a63f811447ae57a21415ddf1585768a9cf600d900",
+                    "media_type": "application/json",
+                    "byte_length": 587
+                  },
+                  {
+                    "schema_id": "whisperbook.cast_snapshot",
+                    "schema_version": 1,
+                    "sha256": "d7306d8b919566f9c3f7eb8996197b20050c9391539129b0b7357a741d63c5a2",
+                    "media_type": "application/json",
+                    "byte_length": 475
+                  },
+                  {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "abb9eb43cde828389cc20a9adf7f1a8e58e79bbc5bf1ef307e3c54279312ff8c",
+                    "media_type": "application/json",
+                    "byte_length": 438
+                  },
+                  {
+                    "schema_id": "whisperbook.corrections",
+                    "schema_version": 1,
+                    "sha256": "d343ec1157ec788ba341f6c6d152e59b35e4296dd77e1dc20037bc71dda12716",
+                    "media_type": "application/json",
+                    "byte_length": 524
+                  }
+                ],
+                "required_features": [
+                  "cast.chapter_slice.v1"
+                ],
+                "execution_profile": {
+                  "profile_id": "default",
+                  "adapter_id": "example-cast",
+                  "adapter_version": "0.2.0",
+                  "model_assets": [],
+                  "settings": {}
+                }
+              }
+            }
+          ],
+          "ready": [
+            {
+              "chapter_id": "ch1",
+              "segmentation": {
+                "schema_id": "whisperbook.segmentation",
+                "schema_version": 2,
+                "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
+                "media_type": "application/json",
+                "byte_length": 777
+              },
+              "mentions": {
+                "schema_id": "whisperbook.mentions",
+                "schema_version": 2,
+                "sha256": "26dd33aab222ceae5e2fdea9ba102e31fdd1267b00aea9e6ec394ac7c52f8947",
+                "media_type": "application/json",
+                "byte_length": 681
+              },
+              "cast_candidates": {
+                "schema_id": "whisperbook.cast_candidates",
+                "schema_version": 1,
+                "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                "media_type": "application/json",
+                "byte_length": 1236
+              },
+              "attribution": {
+                "schema_id": "whisperbook.attribution",
+                "schema_version": 2,
+                "sha256": "f8da55c511b06af8aa8242696dc5efae8a20fa27d6524ac512da0c1ee7ad6f75",
+                "media_type": "application/json",
+                "byte_length": 1619
+              }
+            }
+          ],
+          "missing_input_versions": [
+            {
+              "operation_id": "cast.segment",
+              "schema_id": "whisperbook.reading_book",
+              "version": 2
+            }
+          ]
+        },
+        "voice_language_policy": {
+          "status": "supported",
+          "book_language": "fr",
+          "text_languages": [
+            "en",
+            "fr"
+          ],
+          "voice_languages": [
+            "fr"
+          ],
+          "missing_languages": [],
+          "read_as_by_chapter": {
+            "ch1": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "work-analysis-missing-versions-outside-unavailable",
+      "schema": "conductor-work.schema.json",
+      "instance": {
+        "schema_version": 1,
+        "book_id": "book-1",
+        "revision": 7,
+        "runnable": true,
+        "work": [
+          {
+            "logical_utterance_id": "lu-ch1-b3",
+            "script_utterance_id": "u-s4",
+            "wanted_key": "492305643f385e8b8f979d338c5a49daf6cfbe0ce9f2a27f56089e5141c71064",
+            "semantic_key": "b14c77ed8831401b54680931bf76636ebc98b903d0fe405ad97a086645bf5af4",
+            "key_phase": "semantic",
+            "placement_epoch": 1,
+            "priority": 0,
+            "operation_id": "voice.prepare",
+            "operation_version": 1,
+            "payload": {
+              "script": {
+                "schema_id": "whisperbook.script",
+                "schema_version": 2,
+                "sha256": "544fdebed573544a93e70f38a34b7f0c81795ba70e7260cf5e76980323169e1c",
+                "media_type": "application/json",
+                "byte_length": 2568
+              },
+              "utterance_id": "u-s4"
+            },
+            "execution_profile": {
+              "profile_id": "french-only",
+              "adapter_id": "example-voice",
+              "adapter_version": "0.2.0",
+              "model_assets": [],
+              "settings": {}
+            },
+            "dependency_scope": {
+              "text": "Is this the train to Calais?",
+              "logical_character_id": "lc-hugo",
+              "voice_id": "hugo",
+              "variant_id": "original"
+            },
+            "required_features": [
+              "reading.block_language.v1"
+            ]
+          }
+        ],
+        "render_dependency_order": [
+          "voice.prepare",
+          "voice.synthesize",
+          "voice.timing"
+        ],
+        "note": "Chapter 1 is analysed; chapter 2 waits for attribution. English passages of chapter 1 are read in French.",
+        "analysis": {
+          "mode": "chapter_slice",
+          "requests": [
+            {
+              "chapter_id": "ch2",
+              "derivation_key": "06376a4aeb6be60cad652eb9057400bd5db2ebcf63bd8a0f837867cbbfe2be9b",
+              "request": {
+                "operation_id": "cast.attribute",
+                "operation_version": 1,
+                "payload": {
+                  "chapter_slice": {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "e437e584bf2f12960269c968be3f29b8d758c0154bc25842b17b67410c6d274f",
+                    "media_type": "application/json",
+                    "byte_length": 231
+                  },
+                  "segmentation": {
+                    "schema_id": "whisperbook.segmentation",
+                    "schema_version": 2,
+                    "sha256": "0bdec24a402ff064bbcdddc3bb66feb3918b5c6e92abc5df3f16c066d1471f2e",
+                    "media_type": "application/json",
+                    "byte_length": 375
+                  },
+                  "cast_candidates": {
+                    "schema_id": "whisperbook.cast_candidates",
+                    "schema_version": 1,
+                    "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                    "media_type": "application/json",
+                    "byte_length": 1236
+                  },
+                  "accepted_cast": {
+                    "schema_id": "whisperbook.cast_snapshot",
+                    "schema_version": 1,
+                    "sha256": "d7306d8b919566f9c3f7eb8996197b20050c9391539129b0b7357a741d63c5a2",
+                    "media_type": "application/json",
+                    "byte_length": 475
+                  },
+                  "context": [
+                    {
+                      "schema_id": "whisperbook.chapter_slice",
+                      "schema_version": 1,
+                      "sha256": "abb9eb43cde828389cc20a9adf7f1a8e58e79bbc5bf1ef307e3c54279312ff8c",
+                      "media_type": "application/json",
+                      "byte_length": 438
+                    }
+                  ],
+                  "constraints": {
+                    "schema_id": "whisperbook.corrections",
+                    "schema_version": 1,
+                    "sha256": "d343ec1157ec788ba341f6c6d152e59b35e4296dd77e1dc20037bc71dda12716",
+                    "media_type": "application/json",
+                    "byte_length": 524
+                  }
+                },
+                "input_artifacts": [
+                  {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "e437e584bf2f12960269c968be3f29b8d758c0154bc25842b17b67410c6d274f",
+                    "media_type": "application/json",
+                    "byte_length": 231
+                  },
+                  {
+                    "schema_id": "whisperbook.segmentation",
+                    "schema_version": 2,
+                    "sha256": "0bdec24a402ff064bbcdddc3bb66feb3918b5c6e92abc5df3f16c066d1471f2e",
+                    "media_type": "application/json",
+                    "byte_length": 375
+                  },
+                  {
+                    "schema_id": "whisperbook.cast_candidates",
+                    "schema_version": 1,
+                    "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                    "media_type": "application/json",
+                    "byte_length": 1236
+                  },
+                  {
+                    "schema_id": "whisperbook.mentions",
+                    "schema_version": 2,
+                    "sha256": "26dd33aab222ceae5e2fdea9ba102e31fdd1267b00aea9e6ec394ac7c52f8947",
+                    "media_type": "application/json",
+                    "byte_length": 681
+                  },
+                  {
+                    "schema_id": "whisperbook.mentions",
+                    "schema_version": 2,
+                    "sha256": "e81474641edece3b8472732a63f811447ae57a21415ddf1585768a9cf600d900",
+                    "media_type": "application/json",
+                    "byte_length": 587
+                  },
+                  {
+                    "schema_id": "whisperbook.cast_snapshot",
+                    "schema_version": 1,
+                    "sha256": "d7306d8b919566f9c3f7eb8996197b20050c9391539129b0b7357a741d63c5a2",
+                    "media_type": "application/json",
+                    "byte_length": 475
+                  },
+                  {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "abb9eb43cde828389cc20a9adf7f1a8e58e79bbc5bf1ef307e3c54279312ff8c",
+                    "media_type": "application/json",
+                    "byte_length": 438
+                  },
+                  {
+                    "schema_id": "whisperbook.corrections",
+                    "schema_version": 1,
+                    "sha256": "d343ec1157ec788ba341f6c6d152e59b35e4296dd77e1dc20037bc71dda12716",
+                    "media_type": "application/json",
+                    "byte_length": 524
+                  }
+                ],
+                "required_features": [
+                  "cast.chapter_slice.v1"
+                ],
+                "execution_profile": {
+                  "profile_id": "default",
+                  "adapter_id": "example-cast",
+                  "adapter_version": "0.2.0",
+                  "model_assets": [],
+                  "settings": {}
+                }
+              }
+            }
+          ],
+          "ready": [
+            {
+              "chapter_id": "ch1",
+              "segmentation": {
+                "schema_id": "whisperbook.segmentation",
+                "schema_version": 2,
+                "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
+                "media_type": "application/json",
+                "byte_length": 777
+              },
+              "mentions": {
+                "schema_id": "whisperbook.mentions",
+                "schema_version": 2,
+                "sha256": "26dd33aab222ceae5e2fdea9ba102e31fdd1267b00aea9e6ec394ac7c52f8947",
+                "media_type": "application/json",
+                "byte_length": 681
+              },
+              "cast_candidates": {
+                "schema_id": "whisperbook.cast_candidates",
+                "schema_version": 1,
+                "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                "media_type": "application/json",
+                "byte_length": 1236
+              },
+              "attribution": {
+                "schema_id": "whisperbook.attribution",
+                "schema_version": 2,
+                "sha256": "f8da55c511b06af8aa8242696dc5efae8a20fa27d6524ac512da0c1ee7ad6f75",
+                "media_type": "application/json",
+                "byte_length": 1619
+              }
+            }
+          ],
+          "missing_input_versions": [
+            {
+              "operation_id": "cast.segment",
+              "schema_id": "whisperbook.reading_book",
+              "version": 2
+            }
+          ]
+        },
+        "voice_language_policy": {
+          "status": "supported",
+          "book_language": "fr",
+          "text_languages": [
+            "en",
+            "fr"
+          ],
+          "voice_languages": [
+            "fr"
+          ],
+          "missing_languages": [],
+          "read_as_by_chapter": {
+            "ch1": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "work-policy-unverified-with-voice-languages",
+      "schema": "conductor-work.schema.json",
+      "instance": {
+        "schema_version": 1,
+        "book_id": "book-1",
+        "revision": 7,
+        "runnable": true,
+        "work": [
+          {
+            "logical_utterance_id": "lu-ch1-b3",
+            "script_utterance_id": "u-s4",
+            "wanted_key": "492305643f385e8b8f979d338c5a49daf6cfbe0ce9f2a27f56089e5141c71064",
+            "semantic_key": "b14c77ed8831401b54680931bf76636ebc98b903d0fe405ad97a086645bf5af4",
+            "key_phase": "semantic",
+            "placement_epoch": 1,
+            "priority": 0,
+            "operation_id": "voice.prepare",
+            "operation_version": 1,
+            "payload": {
+              "script": {
+                "schema_id": "whisperbook.script",
+                "schema_version": 2,
+                "sha256": "544fdebed573544a93e70f38a34b7f0c81795ba70e7260cf5e76980323169e1c",
+                "media_type": "application/json",
+                "byte_length": 2568
+              },
+              "utterance_id": "u-s4"
+            },
+            "execution_profile": {
+              "profile_id": "french-only",
+              "adapter_id": "example-voice",
+              "adapter_version": "0.2.0",
+              "model_assets": [],
+              "settings": {}
+            },
+            "dependency_scope": {
+              "text": "Is this the train to Calais?",
+              "logical_character_id": "lc-hugo",
+              "voice_id": "hugo",
+              "variant_id": "original"
+            },
+            "required_features": [
+              "reading.block_language.v1"
+            ]
+          }
+        ],
+        "render_dependency_order": [
+          "voice.prepare",
+          "voice.synthesize",
+          "voice.timing"
+        ],
+        "note": "Chapter 1 is analysed; chapter 2 waits for attribution. English passages of chapter 1 are read in French.",
+        "analysis": {
+          "mode": "chapter_slice",
+          "requests": [
+            {
+              "chapter_id": "ch2",
+              "derivation_key": "06376a4aeb6be60cad652eb9057400bd5db2ebcf63bd8a0f837867cbbfe2be9b",
+              "request": {
+                "operation_id": "cast.attribute",
+                "operation_version": 1,
+                "payload": {
+                  "chapter_slice": {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "e437e584bf2f12960269c968be3f29b8d758c0154bc25842b17b67410c6d274f",
+                    "media_type": "application/json",
+                    "byte_length": 231
+                  },
+                  "segmentation": {
+                    "schema_id": "whisperbook.segmentation",
+                    "schema_version": 2,
+                    "sha256": "0bdec24a402ff064bbcdddc3bb66feb3918b5c6e92abc5df3f16c066d1471f2e",
+                    "media_type": "application/json",
+                    "byte_length": 375
+                  },
+                  "cast_candidates": {
+                    "schema_id": "whisperbook.cast_candidates",
+                    "schema_version": 1,
+                    "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                    "media_type": "application/json",
+                    "byte_length": 1236
+                  },
+                  "accepted_cast": {
+                    "schema_id": "whisperbook.cast_snapshot",
+                    "schema_version": 1,
+                    "sha256": "d7306d8b919566f9c3f7eb8996197b20050c9391539129b0b7357a741d63c5a2",
+                    "media_type": "application/json",
+                    "byte_length": 475
+                  },
+                  "context": [
+                    {
+                      "schema_id": "whisperbook.chapter_slice",
+                      "schema_version": 1,
+                      "sha256": "abb9eb43cde828389cc20a9adf7f1a8e58e79bbc5bf1ef307e3c54279312ff8c",
+                      "media_type": "application/json",
+                      "byte_length": 438
+                    }
+                  ],
+                  "constraints": {
+                    "schema_id": "whisperbook.corrections",
+                    "schema_version": 1,
+                    "sha256": "d343ec1157ec788ba341f6c6d152e59b35e4296dd77e1dc20037bc71dda12716",
+                    "media_type": "application/json",
+                    "byte_length": 524
+                  }
+                },
+                "input_artifacts": [
+                  {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "e437e584bf2f12960269c968be3f29b8d758c0154bc25842b17b67410c6d274f",
+                    "media_type": "application/json",
+                    "byte_length": 231
+                  },
+                  {
+                    "schema_id": "whisperbook.segmentation",
+                    "schema_version": 2,
+                    "sha256": "0bdec24a402ff064bbcdddc3bb66feb3918b5c6e92abc5df3f16c066d1471f2e",
+                    "media_type": "application/json",
+                    "byte_length": 375
+                  },
+                  {
+                    "schema_id": "whisperbook.cast_candidates",
+                    "schema_version": 1,
+                    "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                    "media_type": "application/json",
+                    "byte_length": 1236
+                  },
+                  {
+                    "schema_id": "whisperbook.mentions",
+                    "schema_version": 2,
+                    "sha256": "26dd33aab222ceae5e2fdea9ba102e31fdd1267b00aea9e6ec394ac7c52f8947",
+                    "media_type": "application/json",
+                    "byte_length": 681
+                  },
+                  {
+                    "schema_id": "whisperbook.mentions",
+                    "schema_version": 2,
+                    "sha256": "e81474641edece3b8472732a63f811447ae57a21415ddf1585768a9cf600d900",
+                    "media_type": "application/json",
+                    "byte_length": 587
+                  },
+                  {
+                    "schema_id": "whisperbook.cast_snapshot",
+                    "schema_version": 1,
+                    "sha256": "d7306d8b919566f9c3f7eb8996197b20050c9391539129b0b7357a741d63c5a2",
+                    "media_type": "application/json",
+                    "byte_length": 475
+                  },
+                  {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "abb9eb43cde828389cc20a9adf7f1a8e58e79bbc5bf1ef307e3c54279312ff8c",
+                    "media_type": "application/json",
+                    "byte_length": 438
+                  },
+                  {
+                    "schema_id": "whisperbook.corrections",
+                    "schema_version": 1,
+                    "sha256": "d343ec1157ec788ba341f6c6d152e59b35e4296dd77e1dc20037bc71dda12716",
+                    "media_type": "application/json",
+                    "byte_length": 524
+                  }
+                ],
+                "required_features": [
+                  "cast.chapter_slice.v1"
+                ],
+                "execution_profile": {
+                  "profile_id": "default",
+                  "adapter_id": "example-cast",
+                  "adapter_version": "0.2.0",
+                  "model_assets": [],
+                  "settings": {}
+                }
+              }
+            }
+          ],
+          "ready": [
+            {
+              "chapter_id": "ch1",
+              "segmentation": {
+                "schema_id": "whisperbook.segmentation",
+                "schema_version": 2,
+                "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
+                "media_type": "application/json",
+                "byte_length": 777
+              },
+              "mentions": {
+                "schema_id": "whisperbook.mentions",
+                "schema_version": 2,
+                "sha256": "26dd33aab222ceae5e2fdea9ba102e31fdd1267b00aea9e6ec394ac7c52f8947",
+                "media_type": "application/json",
+                "byte_length": 681
+              },
+              "cast_candidates": {
+                "schema_id": "whisperbook.cast_candidates",
+                "schema_version": 1,
+                "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                "media_type": "application/json",
+                "byte_length": 1236
+              },
+              "attribution": {
+                "schema_id": "whisperbook.attribution",
+                "schema_version": 2,
+                "sha256": "f8da55c511b06af8aa8242696dc5efae8a20fa27d6524ac512da0c1ee7ad6f75",
+                "media_type": "application/json",
+                "byte_length": 1619
+              }
+            }
+          ]
+        },
+        "voice_language_policy": {
+          "status": "unverified",
+          "book_language": "fr",
+          "text_languages": [
+            "en",
+            "fr"
+          ],
+          "voice_languages": [
+            "fr"
+          ],
+          "missing_languages": [],
+          "read_as_by_chapter": {
+            "ch1": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "work-policy-unsupported-without-missing-language",
+      "schema": "conductor-work.schema.json",
+      "instance": {
+        "schema_version": 1,
+        "book_id": "book-1",
+        "revision": 7,
+        "runnable": true,
+        "work": [
+          {
+            "logical_utterance_id": "lu-ch1-b3",
+            "script_utterance_id": "u-s4",
+            "wanted_key": "492305643f385e8b8f979d338c5a49daf6cfbe0ce9f2a27f56089e5141c71064",
+            "semantic_key": "b14c77ed8831401b54680931bf76636ebc98b903d0fe405ad97a086645bf5af4",
+            "key_phase": "semantic",
+            "placement_epoch": 1,
+            "priority": 0,
+            "operation_id": "voice.prepare",
+            "operation_version": 1,
+            "payload": {
+              "script": {
+                "schema_id": "whisperbook.script",
+                "schema_version": 2,
+                "sha256": "544fdebed573544a93e70f38a34b7f0c81795ba70e7260cf5e76980323169e1c",
+                "media_type": "application/json",
+                "byte_length": 2568
+              },
+              "utterance_id": "u-s4"
+            },
+            "execution_profile": {
+              "profile_id": "french-only",
+              "adapter_id": "example-voice",
+              "adapter_version": "0.2.0",
+              "model_assets": [],
+              "settings": {}
+            },
+            "dependency_scope": {
+              "text": "Is this the train to Calais?",
+              "logical_character_id": "lc-hugo",
+              "voice_id": "hugo",
+              "variant_id": "original"
+            },
+            "required_features": [
+              "reading.block_language.v1"
+            ]
+          }
+        ],
+        "render_dependency_order": [
+          "voice.prepare",
+          "voice.synthesize",
+          "voice.timing"
+        ],
+        "note": "Chapter 1 is analysed; chapter 2 waits for attribution. English passages of chapter 1 are read in French.",
+        "analysis": {
+          "mode": "chapter_slice",
+          "requests": [
+            {
+              "chapter_id": "ch2",
+              "derivation_key": "06376a4aeb6be60cad652eb9057400bd5db2ebcf63bd8a0f837867cbbfe2be9b",
+              "request": {
+                "operation_id": "cast.attribute",
+                "operation_version": 1,
+                "payload": {
+                  "chapter_slice": {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "e437e584bf2f12960269c968be3f29b8d758c0154bc25842b17b67410c6d274f",
+                    "media_type": "application/json",
+                    "byte_length": 231
+                  },
+                  "segmentation": {
+                    "schema_id": "whisperbook.segmentation",
+                    "schema_version": 2,
+                    "sha256": "0bdec24a402ff064bbcdddc3bb66feb3918b5c6e92abc5df3f16c066d1471f2e",
+                    "media_type": "application/json",
+                    "byte_length": 375
+                  },
+                  "cast_candidates": {
+                    "schema_id": "whisperbook.cast_candidates",
+                    "schema_version": 1,
+                    "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                    "media_type": "application/json",
+                    "byte_length": 1236
+                  },
+                  "accepted_cast": {
+                    "schema_id": "whisperbook.cast_snapshot",
+                    "schema_version": 1,
+                    "sha256": "d7306d8b919566f9c3f7eb8996197b20050c9391539129b0b7357a741d63c5a2",
+                    "media_type": "application/json",
+                    "byte_length": 475
+                  },
+                  "context": [
+                    {
+                      "schema_id": "whisperbook.chapter_slice",
+                      "schema_version": 1,
+                      "sha256": "abb9eb43cde828389cc20a9adf7f1a8e58e79bbc5bf1ef307e3c54279312ff8c",
+                      "media_type": "application/json",
+                      "byte_length": 438
+                    }
+                  ],
+                  "constraints": {
+                    "schema_id": "whisperbook.corrections",
+                    "schema_version": 1,
+                    "sha256": "d343ec1157ec788ba341f6c6d152e59b35e4296dd77e1dc20037bc71dda12716",
+                    "media_type": "application/json",
+                    "byte_length": 524
+                  }
+                },
+                "input_artifacts": [
+                  {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "e437e584bf2f12960269c968be3f29b8d758c0154bc25842b17b67410c6d274f",
+                    "media_type": "application/json",
+                    "byte_length": 231
+                  },
+                  {
+                    "schema_id": "whisperbook.segmentation",
+                    "schema_version": 2,
+                    "sha256": "0bdec24a402ff064bbcdddc3bb66feb3918b5c6e92abc5df3f16c066d1471f2e",
+                    "media_type": "application/json",
+                    "byte_length": 375
+                  },
+                  {
+                    "schema_id": "whisperbook.cast_candidates",
+                    "schema_version": 1,
+                    "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                    "media_type": "application/json",
+                    "byte_length": 1236
+                  },
+                  {
+                    "schema_id": "whisperbook.mentions",
+                    "schema_version": 2,
+                    "sha256": "26dd33aab222ceae5e2fdea9ba102e31fdd1267b00aea9e6ec394ac7c52f8947",
+                    "media_type": "application/json",
+                    "byte_length": 681
+                  },
+                  {
+                    "schema_id": "whisperbook.mentions",
+                    "schema_version": 2,
+                    "sha256": "e81474641edece3b8472732a63f811447ae57a21415ddf1585768a9cf600d900",
+                    "media_type": "application/json",
+                    "byte_length": 587
+                  },
+                  {
+                    "schema_id": "whisperbook.cast_snapshot",
+                    "schema_version": 1,
+                    "sha256": "d7306d8b919566f9c3f7eb8996197b20050c9391539129b0b7357a741d63c5a2",
+                    "media_type": "application/json",
+                    "byte_length": 475
+                  },
+                  {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "abb9eb43cde828389cc20a9adf7f1a8e58e79bbc5bf1ef307e3c54279312ff8c",
+                    "media_type": "application/json",
+                    "byte_length": 438
+                  },
+                  {
+                    "schema_id": "whisperbook.corrections",
+                    "schema_version": 1,
+                    "sha256": "d343ec1157ec788ba341f6c6d152e59b35e4296dd77e1dc20037bc71dda12716",
+                    "media_type": "application/json",
+                    "byte_length": 524
+                  }
+                ],
+                "required_features": [
+                  "cast.chapter_slice.v1"
+                ],
+                "execution_profile": {
+                  "profile_id": "default",
+                  "adapter_id": "example-cast",
+                  "adapter_version": "0.2.0",
+                  "model_assets": [],
+                  "settings": {}
+                }
+              }
+            }
+          ],
+          "ready": [
+            {
+              "chapter_id": "ch1",
+              "segmentation": {
+                "schema_id": "whisperbook.segmentation",
+                "schema_version": 2,
+                "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
+                "media_type": "application/json",
+                "byte_length": 777
+              },
+              "mentions": {
+                "schema_id": "whisperbook.mentions",
+                "schema_version": 2,
+                "sha256": "26dd33aab222ceae5e2fdea9ba102e31fdd1267b00aea9e6ec394ac7c52f8947",
+                "media_type": "application/json",
+                "byte_length": 681
+              },
+              "cast_candidates": {
+                "schema_id": "whisperbook.cast_candidates",
+                "schema_version": 1,
+                "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                "media_type": "application/json",
+                "byte_length": 1236
+              },
+              "attribution": {
+                "schema_id": "whisperbook.attribution",
+                "schema_version": 2,
+                "sha256": "f8da55c511b06af8aa8242696dc5efae8a20fa27d6524ac512da0c1ee7ad6f75",
+                "media_type": "application/json",
+                "byte_length": 1619
+              }
+            }
+          ]
+        },
+        "voice_language_policy": {
+          "status": "unsupported",
+          "book_language": "fr",
+          "text_languages": [
+            "en",
+            "fr"
+          ],
+          "voice_languages": [
+            "fr"
+          ],
+          "missing_languages": [],
+          "read_as_by_chapter": {}
+        }
+      }
+    },
+    {
+      "id": "work-item-empty-required-features",
+      "schema": "conductor-work.schema.json",
+      "instance": {
+        "schema_version": 1,
+        "book_id": "book-1",
+        "revision": 7,
+        "runnable": true,
+        "work": [
+          {
+            "logical_utterance_id": "lu-ch1-b3",
+            "script_utterance_id": "u-s4",
+            "wanted_key": "492305643f385e8b8f979d338c5a49daf6cfbe0ce9f2a27f56089e5141c71064",
+            "semantic_key": "b14c77ed8831401b54680931bf76636ebc98b903d0fe405ad97a086645bf5af4",
+            "key_phase": "semantic",
+            "placement_epoch": 1,
+            "priority": 0,
+            "operation_id": "voice.prepare",
+            "operation_version": 1,
+            "payload": {
+              "script": {
+                "schema_id": "whisperbook.script",
+                "schema_version": 2,
+                "sha256": "544fdebed573544a93e70f38a34b7f0c81795ba70e7260cf5e76980323169e1c",
+                "media_type": "application/json",
+                "byte_length": 2568
+              },
+              "utterance_id": "u-s4"
+            },
+            "execution_profile": {
+              "profile_id": "french-only",
+              "adapter_id": "example-voice",
+              "adapter_version": "0.2.0",
+              "model_assets": [],
+              "settings": {}
+            },
+            "dependency_scope": {
+              "text": "Is this the train to Calais?",
+              "logical_character_id": "lc-hugo",
+              "voice_id": "hugo",
+              "variant_id": "original"
+            },
+            "required_features": []
+          }
+        ],
+        "render_dependency_order": [
+          "voice.prepare",
+          "voice.synthesize",
+          "voice.timing"
+        ],
+        "note": "Chapter 1 is analysed; chapter 2 waits for attribution. English passages of chapter 1 are read in French.",
+        "analysis": {
+          "mode": "chapter_slice",
+          "requests": [
+            {
+              "chapter_id": "ch2",
+              "derivation_key": "06376a4aeb6be60cad652eb9057400bd5db2ebcf63bd8a0f837867cbbfe2be9b",
+              "request": {
+                "operation_id": "cast.attribute",
+                "operation_version": 1,
+                "payload": {
+                  "chapter_slice": {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "e437e584bf2f12960269c968be3f29b8d758c0154bc25842b17b67410c6d274f",
+                    "media_type": "application/json",
+                    "byte_length": 231
+                  },
+                  "segmentation": {
+                    "schema_id": "whisperbook.segmentation",
+                    "schema_version": 2,
+                    "sha256": "0bdec24a402ff064bbcdddc3bb66feb3918b5c6e92abc5df3f16c066d1471f2e",
+                    "media_type": "application/json",
+                    "byte_length": 375
+                  },
+                  "cast_candidates": {
+                    "schema_id": "whisperbook.cast_candidates",
+                    "schema_version": 1,
+                    "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                    "media_type": "application/json",
+                    "byte_length": 1236
+                  },
+                  "accepted_cast": {
+                    "schema_id": "whisperbook.cast_snapshot",
+                    "schema_version": 1,
+                    "sha256": "d7306d8b919566f9c3f7eb8996197b20050c9391539129b0b7357a741d63c5a2",
+                    "media_type": "application/json",
+                    "byte_length": 475
+                  },
+                  "context": [
+                    {
+                      "schema_id": "whisperbook.chapter_slice",
+                      "schema_version": 1,
+                      "sha256": "abb9eb43cde828389cc20a9adf7f1a8e58e79bbc5bf1ef307e3c54279312ff8c",
+                      "media_type": "application/json",
+                      "byte_length": 438
+                    }
+                  ],
+                  "constraints": {
+                    "schema_id": "whisperbook.corrections",
+                    "schema_version": 1,
+                    "sha256": "d343ec1157ec788ba341f6c6d152e59b35e4296dd77e1dc20037bc71dda12716",
+                    "media_type": "application/json",
+                    "byte_length": 524
+                  }
+                },
+                "input_artifacts": [
+                  {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "e437e584bf2f12960269c968be3f29b8d758c0154bc25842b17b67410c6d274f",
+                    "media_type": "application/json",
+                    "byte_length": 231
+                  },
+                  {
+                    "schema_id": "whisperbook.segmentation",
+                    "schema_version": 2,
+                    "sha256": "0bdec24a402ff064bbcdddc3bb66feb3918b5c6e92abc5df3f16c066d1471f2e",
+                    "media_type": "application/json",
+                    "byte_length": 375
+                  },
+                  {
+                    "schema_id": "whisperbook.cast_candidates",
+                    "schema_version": 1,
+                    "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                    "media_type": "application/json",
+                    "byte_length": 1236
+                  },
+                  {
+                    "schema_id": "whisperbook.mentions",
+                    "schema_version": 2,
+                    "sha256": "26dd33aab222ceae5e2fdea9ba102e31fdd1267b00aea9e6ec394ac7c52f8947",
+                    "media_type": "application/json",
+                    "byte_length": 681
+                  },
+                  {
+                    "schema_id": "whisperbook.mentions",
+                    "schema_version": 2,
+                    "sha256": "e81474641edece3b8472732a63f811447ae57a21415ddf1585768a9cf600d900",
+                    "media_type": "application/json",
+                    "byte_length": 587
+                  },
+                  {
+                    "schema_id": "whisperbook.cast_snapshot",
+                    "schema_version": 1,
+                    "sha256": "d7306d8b919566f9c3f7eb8996197b20050c9391539129b0b7357a741d63c5a2",
+                    "media_type": "application/json",
+                    "byte_length": 475
+                  },
+                  {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "schema_version": 1,
+                    "sha256": "abb9eb43cde828389cc20a9adf7f1a8e58e79bbc5bf1ef307e3c54279312ff8c",
+                    "media_type": "application/json",
+                    "byte_length": 438
+                  },
+                  {
+                    "schema_id": "whisperbook.corrections",
+                    "schema_version": 1,
+                    "sha256": "d343ec1157ec788ba341f6c6d152e59b35e4296dd77e1dc20037bc71dda12716",
+                    "media_type": "application/json",
+                    "byte_length": 524
+                  }
+                ],
+                "required_features": [
+                  "cast.chapter_slice.v1"
+                ],
+                "execution_profile": {
+                  "profile_id": "default",
+                  "adapter_id": "example-cast",
+                  "adapter_version": "0.2.0",
+                  "model_assets": [],
+                  "settings": {}
+                }
+              }
+            }
+          ],
+          "ready": [
+            {
+              "chapter_id": "ch1",
+              "segmentation": {
+                "schema_id": "whisperbook.segmentation",
+                "schema_version": 2,
+                "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
+                "media_type": "application/json",
+                "byte_length": 777
+              },
+              "mentions": {
+                "schema_id": "whisperbook.mentions",
+                "schema_version": 2,
+                "sha256": "26dd33aab222ceae5e2fdea9ba102e31fdd1267b00aea9e6ec394ac7c52f8947",
+                "media_type": "application/json",
+                "byte_length": 681
+              },
+              "cast_candidates": {
+                "schema_id": "whisperbook.cast_candidates",
+                "schema_version": 1,
+                "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+                "media_type": "application/json",
+                "byte_length": 1236
+              },
+              "attribution": {
+                "schema_id": "whisperbook.attribution",
+                "schema_version": 2,
+                "sha256": "f8da55c511b06af8aa8242696dc5efae8a20fa27d6524ac512da0c1ee7ad6f75",
+                "media_type": "application/json",
+                "byte_length": 1619
+              }
+            }
+          ]
+        },
+        "voice_language_policy": {
+          "status": "supported",
+          "book_language": "fr",
+          "text_languages": [
+            "en",
+            "fr"
+          ],
+          "voice_languages": [
+            "fr"
+          ],
+          "missing_languages": [],
+          "read_as_by_chapter": {
+            "ch1": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "set_cast_processor-requires-capabilities",
+      "schema": "conductor-command.schema.json",
+      "instance": {
+        "command_id": "set_cast_processor-1",
+        "book_id": "book-1",
+        "expected_revision": 3,
+        "type": "set_cast_processor",
+        "payload": {
+          "profile": {
+            "profile_id": "default",
+            "adapter_id": "example-cast",
+            "adapter_version": "0.2.0",
+            "model_assets": [],
+            "settings": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "set_cast_processor-unknown-field",
+      "schema": "conductor-command.schema.json",
+      "instance": {
+        "command_id": "set_cast_processor-1",
+        "book_id": "book-1",
+        "expected_revision": 3,
+        "type": "set_cast_processor",
+        "payload": {
+          "profile": {
+            "profile_id": "default",
+            "adapter_id": "example-cast",
+            "adapter_version": "0.2.0",
+            "model_assets": [],
+            "settings": {}
+          },
+          "capabilities": {
+            "wire_version": "1.2.0",
+            "adapter_id": "example-cast",
+            "adapter_version": "0.2.0",
+            "diagnostic": false,
+            "operations": [
+              {
+                "operation_id": "cast.segment",
+                "operation_versions": [
+                  1
+                ],
+                "input_schema_versions": [
+                  {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "versions": [
+                      1
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.reading_book",
+                    "versions": [
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.corrections",
+                    "versions": [
+                      1
+                    ]
+                  }
+                ],
+                "output_schema_versions": [
+                  {
+                    "schema_id": "whisperbook.segmentation",
+                    "versions": [
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                "features": [
+                  "cast.chapter_slice.v1",
+                  "grants.dereferenced.v1"
+                ],
+                "languages": [
+                  "en",
+                  "fr"
+                ],
+                "media_types": [
+                  "application/json"
+                ],
+                "profiles": [
+                  {
+                    "profile_id": "default",
+                    "adapter_id": "example-cast",
+                    "adapter_version": "0.2.0",
+                    "model_assets": [],
+                    "settings": {}
+                  }
+                ]
+              },
+              {
+                "operation_id": "cast.mentions",
+                "operation_versions": [
+                  1
+                ],
+                "input_schema_versions": [
+                  {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "versions": [
+                      1
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.reading_book",
+                    "versions": [
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.segmentation",
+                    "versions": [
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.corrections",
+                    "versions": [
+                      1
+                    ]
+                  }
+                ],
+                "output_schema_versions": [
+                  {
+                    "schema_id": "whisperbook.mentions",
+                    "versions": [
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                "features": [
+                  "cast.chapter_slice.v1",
+                  "grants.dereferenced.v1"
+                ],
+                "languages": [
+                  "en",
+                  "fr"
+                ],
+                "media_types": [
+                  "application/json"
+                ],
+                "profiles": [
+                  {
+                    "profile_id": "default",
+                    "adapter_id": "example-cast",
+                    "adapter_version": "0.2.0",
+                    "model_assets": [],
+                    "settings": {}
+                  }
+                ]
+              },
+              {
+                "operation_id": "cast.reconcile",
+                "operation_versions": [
+                  1
+                ],
+                "input_schema_versions": [
+                  {
+                    "schema_id": "whisperbook.mentions",
+                    "versions": [
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.cast_snapshot",
+                    "versions": [
+                      1
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.corrections",
+                    "versions": [
+                      1
+                    ]
+                  }
+                ],
+                "output_schema_versions": [
+                  {
+                    "schema_id": "whisperbook.cast_candidates",
+                    "versions": [
+                      1
+                    ]
+                  }
+                ],
+                "features": [
+                  "grants.dereferenced.v1"
+                ],
+                "languages": [
+                  "en",
+                  "fr"
+                ],
+                "media_types": [
+                  "application/json"
+                ],
+                "profiles": [
+                  {
+                    "profile_id": "default",
+                    "adapter_id": "example-cast",
+                    "adapter_version": "0.2.0",
+                    "model_assets": [],
+                    "settings": {}
+                  }
+                ]
+              },
+              {
+                "operation_id": "cast.attribute",
+                "operation_versions": [
+                  1
+                ],
+                "input_schema_versions": [
+                  {
+                    "schema_id": "whisperbook.chapter_slice",
+                    "versions": [
+                      1
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.reading_book",
+                    "versions": [
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.segmentation",
+                    "versions": [
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.mentions",
+                    "versions": [
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.cast_candidates",
+                    "versions": [
+                      1
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.cast_snapshot",
+                    "versions": [
+                      1
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.corrections",
+                    "versions": [
+                      1
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.attribution",
+                    "versions": [
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                "output_schema_versions": [
+                  {
+                    "schema_id": "whisperbook.attribution",
+                    "versions": [
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                "features": [
+                  "cast.chapter_slice.v1",
+                  "grants.dereferenced.v1"
+                ],
+                "languages": [
+                  "en",
+                  "fr"
+                ],
+                "media_types": [
+                  "application/json"
+                ],
+                "profiles": [
+                  {
+                    "profile_id": "default",
+                    "adapter_id": "example-cast",
+                    "adapter_version": "0.2.0",
+                    "model_assets": [],
+                    "settings": {}
+                  }
+                ]
+              },
+              {
+                "operation_id": "cast.describe",
+                "operation_versions": [
+                  1
+                ],
+                "input_schema_versions": [
+                  {
+                    "schema_id": "whisperbook.cast_candidates",
+                    "versions": [
+                      1
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.mentions",
+                    "versions": [
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "schema_id": "whisperbook.cast_snapshot",
+                    "versions": [
+                      1
+                    ]
+                  }
+                ],
+                "output_schema_versions": [
+                  {
+                    "schema_id": "whisperbook.character_sheet",
+                    "versions": [
+                      1
+                    ]
+                  }
+                ],
+                "features": [
+                  "grants.dereferenced.v1"
+                ],
+                "languages": [
+                  "en",
+                  "fr"
+                ],
+                "media_types": [
+                  "application/json"
+                ],
+                "profiles": [
+                  {
+                    "profile_id": "default",
+                    "adapter_id": "example-cast",
+                    "adapter_version": "0.2.0",
+                    "model_assets": [],
+                    "settings": {}
+                  }
+                ]
+              }
+            ]
+          },
+          "mode": "chapter_slice"
+        }
+      }
+    },
+    {
+      "id": "adopt_analysis-voice-operation",
+      "schema": "conductor-command.schema.json",
+      "instance": {
+        "command_id": "adopt_analysis-1",
+        "book_id": "book-1",
+        "expected_revision": 2,
+        "type": "adopt_analysis",
+        "payload": {
+          "operation_id": "voice.prepare",
+          "derivation_key": "06376a4aeb6be60cad652eb9057400bd5db2ebcf63bd8a0f837867cbbfe2be9b",
+          "output": {
+            "schema_id": "whisperbook.attribution",
+            "schema_version": 2,
+            "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+            "media_type": "application/json",
+            "byte_length": 1460
+          },
+          "input_artifacts": [
+            {
+              "schema_id": "whisperbook.attribution",
+              "schema_version": 2,
+              "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+              "media_type": "application/json",
+              "byte_length": 1460
+            }
+          ]
+        }
+      }
     }
   ]
 }

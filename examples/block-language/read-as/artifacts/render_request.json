@@ -1,0 +1,36 @@
+{
+  "schema_id": "whisperbook.render_request",
+  "schema_version": 1,
+  "script": {
+    "schema_id": "whisperbook.script",
+    "schema_version": 2,
+    "sha256": "544fdebed573544a93e70f38a34b7f0c81795ba70e7260cf5e76980323169e1c",
+    "media_type": "application/json",
+    "byte_length": 2568
+  },
+  "realized_text_map": {
+    "schema_id": "whisperbook.realized_text_map",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "utterance_id": "u-s4",
+  "engine_text": "Is this the train to Calais?",
+  "voice_id": "hugo",
+  "engine_id": "example-neural",
+  "preset_id": "m2",
+  "language": "fr",
+  "model_assets": [],
+  "settings": {
+    "sample_rate": 24000
+  },
+  "variant_id": "original",
+  "context": [
+    {
+      "text": "Mathilde ne répondit pas.",
+      "position": "after",
+      "language": "fr"
+    }
+  ]
+}

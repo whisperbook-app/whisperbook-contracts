@@ -1,5 +1,5 @@
 {
-  "wire_version": "1.0.0",
+  "wire_version": "1.2.0",
   "operation_ids": [
     "document.capture",
     "document.extract",

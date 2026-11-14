@@ -1,32 +1,44 @@
 # Changelog
 
-## Proposed 1.2.0 — unreleased
+## 1.2.0 — unreleased proposal
 
-Additive, negotiated; no existing operation version or version-1 artifact changes.
-This file has no 1.1.0 entry although docs/compatibility.md and README.md
-describe wire 1.1.0 (chapter selection, correction undo, snapshot v2), and
-VERSION still reads 1.0.0. That drift is left for the release owner.
+Additive and negotiated: no existing operation version, version-1 artifact,
+request, derivation key or stored byte changes meaning. `VERSION` reads 1.2.0
+for this proposal; implementations report `wire_version` "1.2.0".
 
-- Chapter-sized analysis inputs (feature `cast.chapter_slice.v1`): new artifact
-  `chapter_slice`, the normative per-chapter projection of a reading_book.
-  `cast.segment`, `cast.mentions` and `cast.attribute` accept it in place of
-  `reading_book`, so their derivation keys no longer change when another
-  chapter changes. Declared context excerpts carry cross-chapter text; whole-book
-  artifacts are rejected as context in this mode. Segmentation, mentions and
-  attribution version 2 reference the slice. New vectors in
-  `conformance/analysis-derivation-keys.json`.
-- Language per block (feature `reading.block_language.v1`): reading_book
-  version 2 adds optional `blocks[].language` and in-block `language_ranges`;
-  Script version 2 requires one `language` per utterance; voice.prepare sets
-  `render_request.language` from it rather than from the voice library.
-  New synthesis key case `utterance-language-change`.
-- Request and derivation-identity schemas require the matching feature token
-  whenever a payload uses the new shapes. Schema rejections, feature
-  negotiation fixtures and protocol scenarios cover both features; examples in
-  `examples/chapter-slices/` and `examples/block-language/`.
-- `tooling/validate.py` resolves example schemas from nested `artifacts/` and
-  `operations/` directories, recomputes slices and analysis keys, and checks
-  the language examples semantically.
+- Chapter-sized analysis inputs (`cast.chapter_slice.v1`): artifact
+  `chapter_slice` (closed), the normative per-chapter projection of a
+  reading_book; segmentation, mentions and attribution version 2. Context
+  excerpts hold no block of the analysed slice. Slice-mode `constraints` carry
+  speaker corrections placed by span id. Evidence in version-2 artifacts
+  resolves through slice recomputation. `cast_candidates.mention_sets` ascends
+  by digest. Known limitation: attribution reruns for every chapter when any
+  chapter's slice changes.
+- Language per block and per utterance (`reading.block_language.v1`):
+  reading_book version 2 tags (best-effort), Script version 2 `language` (text)
+  and `read_as` (render, set by the Conductor), split ids and pauses, language
+  of replacement text. Vectors `language-projection.json` and key case
+  `text-language-retag-read-as`.
+- Capability profile entries may list `languages` and `features`; entry
+  identity, exact ASCII case-insensitive tag matching, `capability-profiles.json`.
+- Dereferenced grants (`grants.dereferenced.v1`): per-operation dereferenced
+  sets in payloads.md; `dereferenced-grants.json`.
+- Conductor surface (`conductor.cast_analysis.v1`, `conductor.voice_languages.v1`):
+  commands `set_cast_processor`, `adopt_analysis`, `set_voice_capabilities`;
+  work `analysis` and `voice_language_policy` (also in snapshot version 2);
+  voice work items name their `required_features`.
+- Errors: an unadvertised artifact version is `unsupported`; a request missing
+  a schema-required token is `invalid_input`; every refusal after reading an
+  Invocation is a terminal `failed` event.
+- `tooling/validate.py` checks all of the above on examples and vectors.
+
+## 1.1.0
+
+- Conductor commands `set_chapter_selection` and `undo_correction`, negotiated
+  by `conductor.chapter_selection.v1` and `conductor.undo_correction.v1`.
+- Snapshot `schema_version:2` (`conductor.snapshot.v2`): `chapter_selection`,
+  correction `active`, and accepted-character source `anchors`; snapshot
+  version 1 retained in `conductor-snapshot-v1.schema.json`.
 
 ## 1.0.0 — unreleased
 

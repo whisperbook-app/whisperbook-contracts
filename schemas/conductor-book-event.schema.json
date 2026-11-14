@@ -1312,6 +1312,135 @@
         "payload"
       ],
       "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "type": {
+          "const": "set_cast_processor"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "analysis_mode": {
+              "enum": [
+                "whole_book",
+                "chapter_slice",
+                "unavailable"
+              ]
+            }
+          },
+          "required": [
+            "analysis_mode"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cursor",
+        "revision",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "type": {
+          "const": "adopt_analysis"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "derivation_key": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "operation_id": {
+              "enum": [
+                "cast.segment",
+                "cast.mentions",
+                "cast.reconcile",
+                "cast.attribute"
+              ]
+            },
+            "output": {
+              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            }
+          },
+          "required": [
+            "derivation_key",
+            "operation_id",
+            "output"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cursor",
+        "revision",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "type": {
+          "const": "set_voice_capabilities"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "voice_language_policy": {
+              "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json#/$defs/voice_language_policy"
+            }
+          },
+          "required": [
+            "voice_language_policy"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cursor",
+        "revision",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
     }
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "wire_version": "1.2.0",
+  "adapter_id": "example-document",
+  "adapter_version": "0.2.0",
+  "diagnostic": false,
+  "operations": [
+    {
+      "operation_id": "document.prepare",
+      "operation_versions": [
+        1
+      ],
+      "input_schema_versions": [
+        {
+          "schema_id": "whisperbook.raw_book",
+          "versions": [
+            1
+          ]
+        }
+      ],
+      "output_schema_versions": [
+        {
+          "schema_id": "whisperbook.reading_book",
+          "versions": [
+            1,
+            2
+          ]
+        }
+      ],
+      "features": [
+        "reading.block_language.v1"
+      ],
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "media_types": [
+        "application/json"
+      ],
+      "profiles": [
+        {
+          "profile_id": "default",
+          "adapter_id": "example-document",
+          "adapter_version": "0.2.0",
+          "model_assets": [],
+          "settings": {},
+          "features": [
+            "reading.block_language.v1"
+          ]
+        },
+        {
+          "profile_id": "default",
+          "adapter_id": "example-document",
+          "adapter_version": "0.1.0",
+          "model_assets": [],
+          "settings": {},
+          "features": []
+        }
+      ]
+    }
+  ]
+}

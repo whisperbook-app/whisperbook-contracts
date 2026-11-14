@@ -129,7 +129,7 @@
           "profiles": {
             "type": "array",
             "items": {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/execution_profile"
+              "$ref": "https://whisperbook.dev/contracts/v1/capabilities.schema.json#/$defs/profile_entry"
             },
             "minItems": 1
           }
@@ -159,5 +159,63 @@
     "operations",
     "diagnostic"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "profile_entry": {
+      "type": "object",
+      "properties": {
+        "profile_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_assets": {
+          "type": "array",
+          "items": {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          },
+          "minItems": 0
+        },
+        "settings": {
+          "type": "object"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1,
+          "description": "Exact language tags this entry can speak or analyse: a subset of the operation languages. Absent means all of them."
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 0,
+          "description": "Operation features this entry honours: a subset of the operation features. Absent makes no per-entry claim."
+        }
+      },
+      "required": [
+        "profile_id",
+        "adapter_id",
+        "adapter_version",
+        "model_assets",
+        "settings"
+      ],
+      "additionalProperties": false,
+      "description": "An advertised profile entry. Its identity is the complete execution_profile tuple (profile_id, adapter_id, adapter_version, model_assets, settings); languages and features are capability-only and never part of a request execution_profile."
+    }
+  }
 }

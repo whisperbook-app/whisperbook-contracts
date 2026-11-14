@@ -1,5 +1,5 @@
 {
-  "wire_version": "1.0.0",
+  "wire_version": "1.2.0",
   "adapter_id": "example-adapter",
   "adapter_version": "0.1.0",
   "diagnostic": true,

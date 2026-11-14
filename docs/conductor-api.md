@@ -39,9 +39,15 @@ Applications consume `conductor-observation` for the complete observe response.
 Under the proposed wire 1.2.0 feature `reading.block_language.v1`
 ([compatibility](compatibility.md)), snapshot `reading` may be a version-2
 reading_book; clients check its `schema_version`. An utterance's
-`voice_binding.language` is the language the voice is asked to speak for that
-utterance, which is then the Script utterance language rather than the
-voice-library language. Neither changes the snapshot schema version.
+`voice_binding.language` is its render language, the `language` of the
+synthesis identity behind `wanted_key`: `read_as` when present, else the
+Script utterance language, and for a version-1 Script the voice-library
+language. This settles, without a new snapshot version, what the field always
+held: every book a 1.1.0 Conductor can produce has a version-1 Script, for which
+render and voice-library language coincide, so no existing value changes. A
+different value appears only in books whose reading is version 2, which a
+client already detects from `reading.schema_version`. The text language is in
+the Script (`script_refs`); the voice's own language is in its library entry.
 
 ## Readiness, selected audio and listening
 
@@ -140,11 +146,86 @@ render_dependency_order and descriptive note. Each intention pins logical and
 script-local utterance IDs, wanted_key/semantic_key, key_phase semantic/realized,
 placement_epoch, priority, operation/version, exact typed prepare/synthesize
 payload, profile and bounded dependency_scope. A host constructs an Invocation
-and explicit full transitive input_artifacts grants before dispatch. A work
-intention is not authorization to enumerate the artifact store. The prepare
+and the `input_artifacts` grants of the operation's dereferenced set
+([protocol](protocol.md#explicit-dependencies-and-scope)) before dispatch, with
+exactly the item's `required_features`. An item names them whenever the request
+needs any, for example `reading.block_language.v1` for a version-2 Script, and
+omits the field when there are none. A work intention is not authorization to
+enumerate the artifact store. The prepare
 phase has no final audio key yet; after realization the exact synthesis key
 controls adoption. Thermal/background conditions can make work non-runnable
 without losing accepted intentions.
+
+## Cast analysis
+
+Under `conductor.cast_analysis.v1` the Conductor plans Cast analysis; a host
+that orchestrates Cast itself and accepts results with `accept_artifacts`
+remains valid and never sends these commands. `set_cast_processor
+{profile,capabilities}` pins the Cast profile and that processor's `describe`
+output: `capabilities` validates as capabilities, its adapter_id and
+adapter_version equal the profile's, and the profile is an advertised entry of
+cast.segment, cast.mentions, cast.reconcile and cast.attribute; otherwise
+invalid_input. It returns `{analysis_mode}`:
+
+- `chapter_slice` when segment, mentions and attribute advertise
+  `cast.chapter_slice.v1` (on the pinned entry, if it lists `features`),
+  `chapter_slice` version 1 input, version-2 segmentation input for mentions and
+  attribute, and version-2 output; and reconcile and attribute accept mentions
+  version 2;
+- otherwise `whole_book` when all four advertise the accepted reading_book
+  version as input (and, for mentions and attribute, segmentation version 1);
+- otherwise `unavailable`: nothing is planned and work lists
+  `missing_input_versions`, for example a version-2 reading with a processor
+  that advertises neither slices nor reading_book version 2.
+
+The mode is recomputed when the reading changes. Work then carries
+`analysis:{mode,requests,ready}`. Each request is `{chapter_id|null,
+derivation_key,request}`, where `request` is a complete Request with its
+`required_features` and grants (the dereferenced set when the operation
+advertises `grants.dereferenced.v1`, otherwise the closure), dispatchable
+unchanged; every artifact it names is in the store when work returns. Requests
+are wanted analysis without an adopted result, in dependency order: per chapter
+segment then mentions; one book-wide reconcile over every chapter's mention set
+once all exist; then per chapter attribute, with the chapter's speaker
+corrections as span-targeted `constraints` in slice mode. `ready` lists
+chapters whose four results are adopted for the current text.
+
+`adopt_analysis {operation_id,derivation_key,output,input_artifacts}` adopts a
+result for a currently wanted key of that operation. The output must have the
+mode's schema version and the request's chapter, its slice must recompute from
+the accepted reading (or its reading_book equal it in whole-book mode), and its
+links must equal the request's, `mention_sets` compared as a set. A key no
+longer wanted or a slice that no longer matches is `conflict` and never
+re-placed; a malformed output is invalid_input. Like adopt_take it may carry an
+older expected_revision, the key being the guard; a second, different output for
+an adopted key is `conflict`. It returns `{derivation_key,operation_id,output}`.
+
+## Voice languages
+
+Under `conductor.voice_languages.v1`, `set_voice_capabilities {capabilities}`
+records the `describe` output of the pinned Voice adapter (same adapter_id and
+adapter_version, pinned profile advertised by voice.prepare and
+voice.synthesize; otherwise invalid_input) and returns
+`{voice_language_policy}`. The voice languages are the languages of the pinned
+profile entry, else its operation's, for both operations. The policy, also in
+work and in snapshot version 2 as optional `voice_language_policy`, is
+`{status,book_language,text_languages,voice_languages,missing_languages,
+read_as_by_chapter}`:
+
+- `supported`: the book language is advertised. Each Script version 2
+  utterance whose language is not advertised gets `read_as` equal to the book
+  language in the effective Script; `read_as_by_chapter` counts them per chapter
+  with an accepted Script, so an app can tell the listener.
+- `unsupported`: the book language itself is not advertised. No voice work is
+  planned and `missing_languages` is `[book_language]`, so the listener picks
+  another voice.
+- `unverified`: no matching capabilities are recorded (`voice_languages` null).
+  Nothing is withheld and no `read_as` is set; Voice may still fail
+  `unsupported`.
+
+`text_languages` lists every language of the accepted reading. After
+`set_profile` the policy is recomputed for the new profile, and is `unverified`
+when the recorded capabilities do not advertise it.
 
 ## Local C/JSON adapter
 
