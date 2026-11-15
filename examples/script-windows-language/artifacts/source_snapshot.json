@@ -1,0 +1,14 @@
+{
+  "schema_id": "whisperbook.source_snapshot",
+  "schema_version": 1,
+  "source_name": "authored-window-language.txt",
+  "media_type": "text/plain",
+  "language": "fr",
+  "content": {
+    "schema_id": "whisperbook.source_bytes",
+    "schema_version": 1,
+    "sha256": "a67db65f2428ac72d378be5d087bef4a276d67b63565bc15c35942cc0bef4cb9",
+    "media_type": "text/plain",
+    "byte_length": 140
+  }
+}

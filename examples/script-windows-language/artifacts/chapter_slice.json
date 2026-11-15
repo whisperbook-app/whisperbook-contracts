@@ -1,0 +1,40 @@
+{
+  "schema_id": "whisperbook.chapter_slice",
+  "schema_version": 1,
+  "chapter_id": "chapitre-lettre",
+  "title": "La lettre",
+  "language": "fr",
+  "extent": "chapter",
+  "blocks": [
+    {
+      "block_id": "c0",
+      "text": "Élise ouvrit la lettre. Elle lut à voix basse.",
+      "role": "narration"
+    },
+    {
+      "block_id": "c1",
+      "text": "« Dear Élise, come home soon. » Sa voix tremblait.",
+      "role": "dialogue",
+      "language_ranges": [
+        {
+          "range": {
+            "start": 3,
+            "end": 31
+          },
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "block_id": "c2",
+      "text": "Yours, Tom 😀.",
+      "role": "dialogue",
+      "language": "en"
+    },
+    {
+      "block_id": "c3",
+      "text": "Elle replia la page.",
+      "role": "narration"
+    }
+  ]
+}

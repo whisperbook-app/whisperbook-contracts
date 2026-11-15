@@ -1,0 +1,68 @@
+{
+  "schema_id": "whisperbook.segmentation",
+  "schema_version": 2,
+  "chapter_slice": {
+    "schema_id": "whisperbook.chapter_slice",
+    "schema_version": 1,
+    "sha256": "86725721930a279cbb26ff5b9eca64210ccd7f283b8f47e3dcfe304ad81cd38a",
+    "media_type": "application/json",
+    "byte_length": 563
+  },
+  "chapter_id": "chapitre-lettre",
+  "spans": [
+    {
+      "span_id": "t3-0",
+      "block_id": "c3",
+      "range": {
+        "start": 0,
+        "end": 20
+      },
+      "kind": "narration"
+    },
+    {
+      "span_id": "t1-1",
+      "block_id": "c1",
+      "range": {
+        "start": 35,
+        "end": 53
+      },
+      "kind": "narration"
+    },
+    {
+      "span_id": "t0-1",
+      "block_id": "c0",
+      "range": {
+        "start": 25,
+        "end": 48
+      },
+      "kind": "narration"
+    },
+    {
+      "span_id": "t2-0",
+      "block_id": "c2",
+      "range": {
+        "start": 0,
+        "end": 16
+      },
+      "kind": "dialogue"
+    },
+    {
+      "span_id": "t1-0",
+      "block_id": "c1",
+      "range": {
+        "start": 0,
+        "end": 35
+      },
+      "kind": "dialogue"
+    },
+    {
+      "span_id": "t0-0",
+      "block_id": "c0",
+      "range": {
+        "start": 0,
+        "end": 25
+      },
+      "kind": "narration"
+    }
+  ]
+}

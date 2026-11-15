@@ -1,0 +1,152 @@
+{
+  "command_id": "authored-window-voice-capabilities",
+  "book_id": "authored-window-language-book",
+  "expected_revision": 8,
+  "type": "set_voice_capabilities",
+  "payload": {
+    "capabilities": {
+      "wire_version": "1.2.0",
+      "adapter_id": "example-voice",
+      "adapter_version": "0.2.0",
+      "diagnostic": false,
+      "operations": [
+        {
+          "operation_id": "voice.prepare",
+          "operation_versions": [
+            1
+          ],
+          "input_schema_versions": [
+            {
+              "schema_id": "whisperbook.script",
+              "versions": [
+                1,
+                2
+              ]
+            },
+            {
+              "schema_id": "whisperbook.reading_book",
+              "versions": [
+                1,
+                2
+              ]
+            },
+            {
+              "schema_id": "whisperbook.voice_assignment",
+              "versions": [
+                1
+              ]
+            },
+            {
+              "schema_id": "whisperbook.voice_library",
+              "versions": [
+                1
+              ]
+            }
+          ],
+          "output_schema_versions": [
+            {
+              "schema_id": "whisperbook.render_request",
+              "versions": [
+                1
+              ]
+            },
+            {
+              "schema_id": "whisperbook.realized_text_map",
+              "versions": [
+                1
+              ]
+            }
+          ],
+          "features": [
+            "reading.block_language.v1",
+            "grants.dereferenced.v1"
+          ],
+          "languages": [
+            "en",
+            "fr"
+          ],
+          "media_types": [
+            "application/json"
+          ],
+          "profiles": [
+            {
+              "profile_id": "default",
+              "adapter_id": "example-voice",
+              "adapter_version": "0.2.0",
+              "model_assets": [],
+              "settings": {}
+            },
+            {
+              "profile_id": "french-only",
+              "adapter_id": "example-voice",
+              "adapter_version": "0.2.0",
+              "model_assets": [],
+              "settings": {},
+              "languages": [
+                "fr"
+              ]
+            }
+          ]
+        },
+        {
+          "operation_id": "voice.synthesize",
+          "operation_versions": [
+            1
+          ],
+          "input_schema_versions": [
+            {
+              "schema_id": "whisperbook.render_request",
+              "versions": [
+                1
+              ]
+            },
+            {
+              "schema_id": "whisperbook.script",
+              "versions": [
+                1,
+                2
+              ]
+            }
+          ],
+          "output_schema_versions": [
+            {
+              "schema_id": "whisperbook.take",
+              "versions": [
+                1
+              ]
+            }
+          ],
+          "features": [
+            "grants.dereferenced.v1"
+          ],
+          "languages": [
+            "en",
+            "fr"
+          ],
+          "media_types": [
+            "application/json"
+          ],
+          "profiles": [
+            {
+              "profile_id": "default",
+              "adapter_id": "example-voice",
+              "adapter_version": "0.2.0",
+              "model_assets": [],
+              "settings": {}
+            },
+            {
+              "profile_id": "french-only",
+              "adapter_id": "example-voice",
+              "adapter_version": "0.2.0",
+              "model_assets": [],
+              "settings": {},
+              "languages": [
+                "fr"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

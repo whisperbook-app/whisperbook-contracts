@@ -9,6 +9,7 @@ for this proposal; implementations report `wire_version` "1.2.0".
 - Bounded Script windows (`conductor.script_windows.v1`): distinct stateless
   `conductor.plan_window` v1, `script_fragment` v1 around an ordinary frozen
   Script v1, typed adoption, disjoint out-of-order intervals and explicit gaps.
+  Version-2 inputs since round 6 (below).
   Negotiated snapshot-head v3, bounded revision-bound pages and command receipt
   references preserve legacy full responses. `docs/script-windows.md` and
   authored `conformance/script-windows.json` define the proposal; runtime and
@@ -132,6 +133,50 @@ Revised in contract round 5 (still the 1.2.0 proposal; `VERSION` unchanged):
   snapshot example is the snapshot of a switched book; schema rejections for
   the payload, the result, the event and the flag. `tooling/validate.py`
   checks them.
+
+Revised in contract round 6 (still the 1.2.0 proposal; `VERSION` unchanged):
+
+- Window planning accepts version-2 inputs on operation version 1, by required
+  features as `conductor.plan` does: version-2 segmentation and attribution
+  under `cast.chapter_slice.v1`, bound by slice recomputation, and a version-2
+  reading_book under `reading.block_language.v1`. This replaces the sentence
+  of this same unreleased proposal that left version-2 planning to a future
+  operation version. There is no operation version 2.
+- The canonical sequence is the `conductor.plan` sequence of the four inputs
+  under the same input features, including the split of a span at a language
+  boundary. The plan key keeps its `semantics` string and formula, and no
+  existing plan key changes.
+- A `conductor.plan_window` request naming a version-1 reading_book must not
+  require `reading.block_language.v1` (`invalid_input`, request and
+  derivation-identity schemas). The plan key excludes required features, so
+  for this operation the four references must determine the Script version.
+  `conductor.plan` has no such rule.
+- `script_fragment` version 2: identical to version 1 except that its `script`
+  reference is version 2. The manifest version equals the version of its
+  Script, which is the version of the reading_book; a version-1 reading with
+  version-2 analysis keeps a version-1 Script and manifest. The schema file
+  validates both versions.
+- Adoption accepts a version-2 manifest when the Conductor advertises
+  `reading.block_language.v1` on `conductor.plan_window` and the book's accepted
+  reading is the version-2 reading_book it names; otherwise `unsupported`
+  (feature), `invalid_input` (versions that do not agree) or `conflict` (stale
+  basis).
+- `conductor.voice_languages.v1` in window books: `set_voice_capabilities` is
+  valid, `read_as` is set in the effective Script of each fragment, the head
+  reports the policy, `read_as_by_chapter` is partial for a chapter that is not
+  completely covered, and an effective Script may exceed `max_script_bytes` by
+  its `read_as` members.
+- Version-1 inputs, outputs and every existing vector are unchanged. A
+  processor that advertises only `conductor.script_windows.v1` on
+  `conductor.plan_window` answers `unsupported` to the new requests and stays
+  conformant.
+- `conformance/script-windows.json` gains `version_2_inputs`; examples
+  `script-windows-language/`; schema rejections for the tokens and the
+  manifest versions. `tooling/validate_script_windows.py` recomputes them.
+- Not part of this round: character identity in window books, where the
+  existing refusals stand, and Cast analysis planned by the Conductor in
+  window books, which stays unspecified. A host that runs Cast itself and
+  accepts the results with `accept_artifacts` supplies the analysis.
 
 Deprecated in the 1.2.0 proposal (no shape, stored byte or request changes):
 

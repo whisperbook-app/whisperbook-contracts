@@ -25,7 +25,8 @@ implementations never import this repository's validation tooling.
    [slice-reconcile](conformance/slice-reconcile.json).
    [Script windows](docs/script-windows.md) specifies fixed-size planning,
    explicit coverage and the negotiated bounded book reader; its authored
-   [vectors](conformance/script-windows.json) retain ordinary Script v1 rendering.
+   [vectors](conformance/script-windows.json) retain ordinary Script rendering,
+   version 2 for a language-tagged reading.
 
 Repository-local specification verification:
 

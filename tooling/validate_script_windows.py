@@ -13,7 +13,11 @@ class Refusal(Exception):
     pass
 
 
-def check_script_windows(root, validate, check, json_ref):
+SLICES, LANGUAGE = 'cast.chapter_slice.v1', 'reading.block_language.v1'
+PROFILE_KEYS = ('profile_id', 'adapter_id', 'adapter_version', 'model_assets', 'settings')
+
+
+def check_script_windows(root, validate, check, json_ref, chapter_slice, effective_languages, tag_supported):
     fixture = json.loads((root / 'conformance/script-windows.json').read_text())
     feature = 'conductor.script_windows.v1'
     fields = ('reading_book', 'segmentation', 'attribution', 'voice_assignment')
@@ -21,18 +25,28 @@ def check_script_windows(root, validate, check, json_ref):
     sha = lambda value: hashlib.sha256(rfc8785.dumps(value)).hexdigest()
     plan_key = lambda inputs: sha({'semantics': 'whisperbook.conductor.plan_window.v1', 'inputs': inputs})
 
-    def full_script(inputs, graph=index):
+    def full_script(inputs, graph=index, features=()):
+        """The conductor.plan sequence of the four inputs under the request's required input features."""
+        version_2 = {'reading_book': LANGUAGE, 'segmentation': SLICES, 'attribution': SLICES}
+
         def get(name):
             reference = inputs[name]
-            if reference['schema_version'] != 1:
+            if reference['schema_version'] != 1 and not (reference['schema_version'] == 2 and version_2.get(name) in features):
                 raise Refusal('unsupported')
             value = graph[reference['sha256']]
             if json_ref(value) != reference:
                 raise Refusal('integrity_failure')
             return value
         reading, segmentation, attribution, assignment = [get(name) for name in fields]
-        if (segmentation['reading_book'] != inputs['reading_book'] or
-                attribution['reading_book'] != inputs['reading_book'] or
+
+        def bound(analysis):
+            # Version 1 names the reading_book. Version 2 names the chapter slice, which must be the normative
+            # projection of this reading_book's chapter: recomputed, never read.
+            if analysis['schema_version'] == 1:
+                return analysis['reading_book'] == inputs['reading_book']
+            return (any(c['chapter_id'] == segmentation['chapter_id'] for c in reading['chapters']) and
+                    analysis['chapter_slice'] == json_ref(chapter_slice(reading, segmentation['chapter_id'])))
+        if (not bound(segmentation) or not bound(attribution) or
                 attribution['segmentation'] != inputs['segmentation'] or
                 attribution['cast_candidates'] != assignment['cast_candidates']):
             raise Refusal('invalid_input')
@@ -45,27 +59,53 @@ def check_script_windows(root, validate, check, json_ref):
                 or set(decisions) != set(span_ids)):
             raise Refusal('invalid_input')
         voices = {a['candidate_id']: a['voice_id'] for a in assignment['assignments'] if a['speaker_kind'] == 'candidate'}
-        utterances = []
+        utterances, runs = [], {}
         for span in sorted(segmentation['spans'], key=lambda s: (block_order[s['block_id']], s['range']['start'])):
             decision = decisions[span['span_id']]
             text = blocks[span['block_id']][span['range']['start']:span['range']['end']].decode('utf-8')
             if not text:
                 raise Refusal('invalid_input')
-            identity = {'chapter': chapter['chapter_id'], 'span': span['span_id'], 'block': span['block_id'], 'range': span['range']}
             voice = voices[decision['candidate_id']] if decision['speaker_kind'] == 'candidate' else assignment['narrator_voice_id']
-            row = {'utterance_id': 'u-' + sha(identity)[:24], 'block_id': span['block_id'], 'range': span['range'],
-                   'text': text, 'speaker_kind': decision['speaker_kind'], 'voice_id': voice, 'pause_after_ms': 250}
-            if 'candidate_id' in decision:
-                row['candidate_id'] = decision['candidate_id']
-            if utterances and row['block_id'] == utterances[-1]['block_id'] and utterances[-1]['range']['end'] > row['range']['start']:
+            if utterances and span['block_id'] == utterances[-1]['block_id'] and utterances[-1]['range']['end'] > span['range']['start']:
                 raise Refusal('invalid_input')
-            utterances.append(row)
-        return {'schema_id': 'whisperbook.script', 'schema_version': 1, **inputs,
+            # Without the language feature a span is one utterance. With it, one utterance per language run in text
+            # order: each id from that part's range, the span's pause on the last part and 0 on the others.
+            parts = [(span['range'], None)]
+            if LANGUAGE in features:
+                if span['block_id'] not in runs:
+                    block = next(b for b in reading['blocks'] if b['block_id'] == span['block_id'])
+                    runs[span['block_id']] = effective_languages(reading['language'], block)
+                languages, parts, start = runs[span['block_id']], [], span['range']['start']
+                for at in range(start + 1, span['range']['end'] + 1):
+                    if at == span['range']['end'] or languages[at] != languages[start]:
+                        parts.append(({'start': start, 'end': at}, languages[start]))
+                        start = at
+            for number, (part, language) in enumerate(parts):
+                identity = {'chapter': chapter['chapter_id'], 'span': span['span_id'], 'block': span['block_id'], 'range': part}
+                row = {'utterance_id': 'u-' + sha(identity)[:24], 'block_id': span['block_id'], 'range': part,
+                       'text': blocks[span['block_id']][part['start']:part['end']].decode('utf-8'),
+                       'speaker_kind': decision['speaker_kind'], 'voice_id': voice,
+                       'pause_after_ms': 250 if number == len(parts) - 1 else 0}
+                if 'candidate_id' in decision:
+                    row['candidate_id'] = decision['candidate_id']
+                if language is not None:
+                    row['language'] = language
+                utterances.append(row)
+        return {'schema_id': 'whisperbook.script', 'schema_version': 2 if LANGUAGE in features else 1, **inputs,
                 'chapter_id': chapter['chapter_id'], 'utterances': utterances}
 
-    def select(payload, graph=index):
+    def window_features(payload, required):
+        """The window request rule (request and derivation-identity schemas): the four references determine the
+        input features a valid request requires, hence the Script version. The plan key excludes required features."""
+        language = payload['reading_book']['schema_version'] == 2
+        slices = any(payload[k]['schema_version'] == 2 for k in ('segmentation', 'attribution'))
+        if feature not in required or language != (LANGUAGE in required) or (slices and SLICES not in required):
+            raise Refusal('invalid_input')
+        return tuple(token for token in (SLICES, LANGUAGE) if token in required)
+
+    def select(payload, graph=index, required=(feature,)):
         inputs = {k: payload[k] for k in fields}
-        whole = full_script(inputs, graph)
+        whole = full_script(inputs, graph, window_features(payload, required))
         key = plan_key(inputs)
         if 'cursor' in payload:
             if payload['cursor']['plan_key'] != key:
@@ -358,3 +398,404 @@ def check_script_windows(root, validate, check, json_ref):
         raise AssertionError('head accepted as legacy snapshot')
     for name, expected in fixture['legacy_sha256'].items():
         check(hashlib.sha256((root / name).read_bytes()).hexdigest() == expected, 'legacy bytes retained ' + name)
+
+    # ---------------------------------------------------------------- version-2 inputs (docs/script-windows.md)
+    section = fixture['version_2_inputs']
+    graph = dict(index)
+    for artifact in section['artifacts']:
+        validate('artifacts/' + artifact['schema_id'].split('.', 1)[1] + '.schema.json', artifact)
+        graph[json_ref(artifact)['sha256']] = artifact
+        check(True, 'version-2 window fixture artifact schema ' + artifact['schema_id'])
+    check(hashlib.sha256(section['source_utf8'].encode()).hexdigest() == section['source_bytes']['sha256'],
+          'version-2 window authored source identity')
+    size = lambda value: len(rfc8785.dumps(value))
+    rows = lambda script: [(u['utterance_id'], u['block_id'], u['range']['start'], u['range']['end'], u['text'],
+                            u.get('language')) for u in script['utterances']]
+    # The language token is required exactly with a version-2 reading; the slice token at least with version-2 analysis.
+    follows = lambda inputs, required: (refusal(lambda: window_features(inputs, required)) is None
+                                        and (LANGUAGE in required) == (inputs['reading_book']['schema_version'] == 2))
+    input_features = lambda required: tuple(token for token in (SLICES, LANGUAGE) if token in required)
+
+    def schema_refuses(schema, instance):
+        try:
+            validate(schema, instance)
+        except Exception:
+            return True
+        return False
+
+    def request_refusal(request):
+        """The request and derivation-identity schemas agree with each other and with the window request rule."""
+        outcomes = {schema_refuses('request.schema.json', request),
+                    schema_refuses('derivation-identity.schema.json', {k: v for k, v in request.items() if k != 'input_artifacts'}),
+                    refusal(lambda: window_features(request['payload'], request['required_features'])) == 'invalid_input'}
+        check(len(outcomes) == 1, 'request schema, derivation-identity schema and the window request rule agree')
+        return 'invalid_input' if outcomes.pop() else None
+
+    plans = {plan['id']: plan for plan in section['plans']}
+    check(len({plan['plan_key'] for plan in plans.values()} | {fixture['plan_key']}) == len(plans) + 1,
+          'different input references never share a plan key')
+    for name, plan in plans.items():
+        inputs, whole = plan['inputs'], plan['whole_script']
+        check(follows(inputs, plan['required_features']), name + ': the four references determine the required input features')
+        check(full_script(inputs, graph, input_features(plan['required_features'])) == whole,
+              name + ': canonical sequence is the conductor.plan sequence under the same input features')
+        validate('artifacts/script.schema.json', whole)
+        check(json_ref(whole) == plan['whole_script_ref'], name + ': frozen full Script ref')
+        check(plan_key(inputs) == plan['plan_key'], name + ': plan_key preimage is unchanged, of the four references only')
+        reading = graph[inputs['reading_book']['sha256']]
+        check(whole['schema_version'] == reading['schema_version'] == inputs['reading_book']['schema_version'],
+              name + ': the Script version is the reading_book version')
+        segmentation = graph[inputs['segmentation']['sha256']]
+        check(len({u['utterance_id'] for u in whole['utterances']}) == len(whole['utterances']), name + ': unique utterance ids')
+        split = {}
+        for span in segmentation['spans']:
+            parts = [u for u in whole['utterances'] if u['block_id'] == span['block_id']
+                     and span['range']['start'] <= u['range']['start'] and u['range']['end'] <= span['range']['end']]
+            check(parts and parts[0]['range']['start'] == span['range']['start'] and parts[-1]['range']['end'] == span['range']['end']
+                  and all(a['range']['end'] == b['range']['start'] for a, b in zip(parts, parts[1:])),
+                  name + ': the utterances of a span cover it contiguously')
+            check(all(u['pause_after_ms'] == 0 for u in parts[:-1]) and parts[-1]['pause_after_ms'] == 250,
+                  name + ': only the last part of a span carries its pause')
+            if whole['schema_version'] == 2:
+                block = next(b for b in reading['blocks'] if b['block_id'] == span['block_id'])
+                languages = effective_languages(reading['language'], block)
+                check(all(set(languages[u['range']['start']:u['range']['end']]) == {u['language']} for u in parts)
+                      and all(a['language'] != b['language'] for a, b in zip(parts, parts[1:])),
+                      name + ': one text language per utterance; a span splits only at a language boundary')
+            else:
+                check(len(parts) == 1 and 'language' not in parts[0], name + ': a version-1 Script splits no span and tags no language')
+            if len(parts) > 1:
+                split[span['span_id']] = len(parts)
+        check(split == plan['split_spans'], name + ': spans split at a language boundary')
+        if 'same_rows_as' in plan:
+            other = fixture if plan['same_rows_as'] == 'version-1-fixture' else plans[plan['same_rows_as']]
+            check(whole['utterances'] == other['whole_script']['utterances'] and plan['plan_key'] != other['plan_key'],
+                  name + ': the analysis version or reading revision changes the plan key, not a row')
+    check(any(plan['split_spans'] for plan in plans.values()), 'a version-2 reading splits a span at a language boundary')
+
+    windows = {window['id']: window for window in section['windows']}
+    joined = {}
+    for name, window in windows.items():
+        request, manifest, script, plan = window['request'], window['fragment'], window['script'], plans[window['plan']]
+        whole = plan['whole_script']
+        check(request_refusal(request) is None, name + ': request valid in both schemas')
+        check(follows(plan['inputs'], request['required_features']) and sorted(request['required_features']) == sorted(plan['required_features']),
+              name + ': required features follow the references')
+        selected, end = select(request['payload'], graph, request['required_features'])
+        check(selected == script and end == manifest['end_ordinal'], name + ': longest prefix under both budgets')
+        validate('artifacts/script.schema.json', script)
+        validate('artifacts/script_fragment.schema.json', manifest)
+        check(json_ref(script) == manifest['script'] == window['script_ref'], name + ': exact Script bytes/ref')
+        check(json_ref(manifest) == window['fragment_ref'], name + ': manifest bytes/ref')
+        graph[window['script_ref']['sha256']], graph[window['fragment_ref']['sha256']] = script, manifest
+        check(manifest['inputs'] == plan['inputs'] and manifest['plan_key'] == plan_key(manifest['inputs']) == plan['plan_key'],
+              name + ': exact immutable inputs')
+        check(manifest['schema_version'] == script['schema_version'] == manifest['script']['schema_version']
+              == manifest['inputs']['reading_book']['schema_version'], name + ': manifest, Script and reading_book versions are equal')
+        start, end, total = (manifest[k] for k in ('start_ordinal', 'end_ordinal', 'total_utterances'))
+        check(0 <= start <= end <= total == len(whole['utterances']) and script['utterances'] == whole['utterances'][start:end],
+              name + ': every selected utterance is byte-identical to its full-plan row')
+        check(rows(script) == rows(whole)[start:end], name + ': ids, texts and languages equal the full-plan rows')
+        check(manifest['status'] == ('final' if end == total else 'partial'), name + ': final is only end-of-sequence')
+        check(manifest['next_cursor'] == (None if end == total else {'plan_key': plan['plan_key'], 'ordinal': end}), name + ': next cursor exact')
+        limit, items = request['payload']['max_script_bytes'], request['payload']['max_utterances']
+        check(len(script['utterances']) <= items <= 64 and size(script) <= limit <= 131072, name + ': hard caps')
+        check(set(rfc8785.dumps(r) for r in request['input_artifacts']) == set(rfc8785.dumps(r) for r in manifest['inputs'].values()),
+              name + ': grants are the four payload references; a chapter slice is recomputed, not read')
+        following = {**whole, 'utterances': whole['utterances'][start:end + 1]}
+        stopped = ('end' if end == total else 'max_utterances' if end - start == items else
+                   'max_script_bytes' if size(following) > limit else None)
+        check(stopped == window['stopped_by'], name + ': what ended the window')
+        if end < total:
+            segmentation = graph[plan['inputs']['segmentation']['sha256']]
+            last, following = whole['utterances'][end - 1], whole['utterances'][end]
+            inside = [s['span_id'] for s in segmentation['spans'] if s['block_id'] == last['block_id'] == following['block_id']
+                      and s['range']['start'] <= last['range']['start'] and following['range']['end'] <= s['range']['end']]
+            check(inside == ([window['ends_inside_split_span']] if 'ends_inside_split_span' in window else []),
+                  name + ': a window may end between the parts of a split span')
+            if inside:
+                check(last['pause_after_ms'] == 0 and last['language'] != following['language'],
+                      name + ': a part before the boundary keeps its own row, language and zero pause')
+        joined.setdefault(window['plan'], []).append(window)
+    check(any(w['stopped_by'] == 'max_script_bytes' and 'ends_inside_split_span' in w for w in windows.values()),
+          'a byte limit falls inside a split span')
+    check(any(w['fragment']['schema_version'] == 1 and w['fragment']['inputs']['segmentation']['schema_version'] == 2
+              == w['fragment']['inputs']['attribution']['schema_version'] for w in windows.values()),
+          'a version-1 reading with slice-bound analysis keeps a version-1 Script and manifest')
+    fixed = [w for w in joined['language-slices'] if w['stopped_by'] != 'max_script_bytes']
+    check([u for w in fixed for u in w['script']['utterances']] == plans['language-slices']['whole_script']['utterances'],
+          'concatenated version-2 windows exactly equal the full-plan rows')
+    check(all(a['fragment']['next_cursor'] == b['request']['payload'].get('cursor') for a, b in zip(fixed, fixed[1:])),
+          'each version-2 window continues from the cursor of the one before')
+
+    # The same four version-1 references, without and with the language token: why the token is refused here.
+    case = section['redundant_language_token']
+    plain, tagged = case['without_token'], case['with_token']
+    inputs = {k: plain['payload'][k] for k in fields}
+    check(plain['payload'] == tagged['payload'] and plain['execution_profile'] == tagged['execution_profile']
+          and set(tagged['required_features']) - set(plain['required_features']) == {LANGUAGE},
+          'redundant token: the two requests differ only by the language token')
+    check(inputs['reading_book']['schema_version'] == 1 and plan_key(inputs) == case['plan_key'] == fixture['plan_key'],
+          'redundant token: both requests have the one plan key of the existing version-1 vectors')
+    check(request_refusal(plain) is None, 'redundant token: the request without the token stays valid')
+    script, end = select(plain['payload'])
+    check({'script_version': script['schema_version'], 'end_ordinal': end} == case['expected_without_token'],
+          'redundant token: version-1 references plan a version-1 Script')
+    check(request_refusal(tagged) == case['expected'] == 'invalid_input', 'redundant token: refused by both schemas')
+    check(refusal(lambda: select(tagged['payload'], required=tagged['required_features'])) == 'invalid_input',
+          'redundant token: window planning refuses it before planning')
+    # What conductor.plan emits for these references under the token: the same ids, other bytes, another version.
+    other = full_script(inputs, features=(LANGUAGE,))
+    check(other == case['conductor_plan_with_token'] and other['schema_version'] == 2, 'redundant token: conductor.plan emits Script version 2 under the token')
+    check([u['utterance_id'] for u in other['utterances']] == [u['utterance_id'] for u in fixture['whole_script']['utterances']]
+          and other['utterances'] != fixture['whole_script']['utterances'], 'redundant token: equal ids, rows that are not byte-identical')
+    limit = plain['payload']['max_script_bytes']
+    fits = size({**other, 'utterances': other['utterances'][:1]}) <= limit
+    check({'script_version': other['schema_version'], 'selection': 'accept' if fits else 'resource_exhausted'} == case['expected_if_allowed'],
+          'redundant token: one plan key would name two Script versions and two selections')
+
+    for case in section['planning_rejections']:
+        request = case['request']
+        if case['stage'] == 'schema':
+            check(request_refusal(request) == case['expected'], 'version-2 window schema refusal ' + case['id'])
+        else:
+            check(request_refusal(request) is None, 'version-2 window request is schema-valid ' + case['id'])
+            check(refusal(lambda: select(request['payload'], graph, request['required_features'])) == case['expected'],
+                  'version-2 window typed refusal ' + case['id'])
+
+    def negotiate(request, capabilities):
+        """docs/protocol.md: the request schema first, then operation version, profile entry, features and versions."""
+        if request_refusal(request):
+            return 'invalid_input'
+        operation = next((o for o in capabilities['operations'] if o['operation_id'] == request['operation_id']), None)
+        profile = request['execution_profile']
+        entry = operation and next((e for e in operation['profiles'] if all(e[k] == profile[k] for k in PROFILE_KEYS)), None)
+        if not entry or request['operation_version'] not in operation['operation_versions']:
+            return 'unsupported'
+        if any(token not in operation['features'] or token not in entry.get('features', operation['features'])
+               for token in request['required_features']):
+            return 'unsupported'
+        versions = {item['schema_id']: item['versions'] for item in operation['input_schema_versions']}
+        if any(request['payload'][k]['schema_version'] not in versions.get(request['payload'][k]['schema_id'], []) for k in fields):
+            return 'unsupported'
+        return 'accept'
+
+    advertised = {}
+    for case in section['negotiation_cases']:
+        capabilities = advertised.setdefault(case['capabilities'], json.loads((root / case['capabilities']).read_text()))
+        validate('capabilities.schema.json', capabilities)
+        check(all(set(entry.get('features', [])) <= set(operation['features'])
+                  for operation in capabilities['operations'] for entry in operation['profiles']),
+              'profile features are operation features ' + case['capabilities'])
+        check(negotiate(case['request'], capabilities) == case['expected'], 'version-2 window negotiation ' + case['id'])
+        if 'same_outputs_as_fixture_window' in case:
+            window = fixture['windows'][case['same_outputs_as_fixture_window']]
+            check(case['request']['payload'] == window['request']['payload']
+                  and select(case['request']['payload'], required=case['request']['required_features'])
+                  == (window['script'], window['fragment']['end_ordinal']),
+                  'the slice token with version-1 analysis changes no output byte')
+    old_window = next(o for o in advertised['examples/script-windows/capabilities.json']['operations'] if o['operation_id'] == 'conductor.plan_window')
+    check(not {SLICES, LANGUAGE} & set(old_window['features']) and all(item['versions'] == [1] for item in
+          old_window['input_schema_versions'] + old_window['output_schema_versions']),
+          'a processor advertising only the window token with version-1 inputs is unchanged')
+    new_window = next(o for o in advertised[section['example']['directory'] + '/capabilities.json']['operations'] if o['operation_id'] == 'conductor.plan_window')
+    outputs = {item['schema_id']: item['versions'] for item in new_window['output_schema_versions']}
+    check({SLICES, LANGUAGE, feature} <= set(new_window['features']) and outputs['whisperbook.script'] == [1, 2]
+          == outputs['whisperbook.script_fragment'], 'a language processor advertises both features and both output versions')
+
+    def manifest_refusal(manifest, script):
+        """Malformed content: the manifest version is its Script's version, which is its reading_book's version."""
+        versions = {manifest['schema_version'], manifest['script']['schema_version'], script['schema_version'],
+                    manifest['inputs']['reading_book']['schema_version']}
+        return None if len(versions) == 1 and versions <= {1, 2} else 'invalid_input'
+
+    for case in section['manifest_version_cases']:
+        manifest, script = case['fragment'], case['script']
+        validate('artifacts/script.schema.json', script)
+        check(json_ref(script) == manifest['script'], case['id'] + ': the manifest names exact existing Script bytes')
+        check(schema_refuses('artifacts/script_fragment.schema.json', manifest) == (case['expected_schema'] == 'reject'),
+              case['id'] + ': manifest schema outcome')
+        check(manifest_refusal(manifest, script) == case['expected'], 'manifest version rule ' + case['id'])
+    check(any(case['expected_schema'] == 'accept' for case in section['manifest_version_cases']),
+          'the version-1 manifest schema cannot express that its reading_book is version 1')
+    by_id = dict(windows, **{'version-1-fixture-%d' % number: window for number, window in enumerate(fixture['windows'])})
+    for window in by_id.values():
+        check(manifest_refusal(window['fragment'], window['script']) is None, 'every planned manifest satisfies the version rule')
+
+    def adopt(book, window):
+        """Fragment adoption of one manifest; raises the typed refusal and leaves the book unchanged."""
+        manifest, script = window['fragment'], window['script']
+        if feature not in book['features'] or (manifest['schema_version'] == 2 and LANGUAGE not in book['features']) or (
+                any(manifest['inputs'][k]['schema_version'] == 2 for k in ('segmentation', 'attribution'))
+                and SLICES not in book['features']):
+            raise Refusal('unsupported')
+        if manifest_refusal(manifest, script) or manifest['plan_key'] != plan_key(manifest['inputs']):
+            raise Refusal('invalid_input')
+        if manifest['inputs'] != book['accepted_inputs']:
+            raise Refusal('conflict')
+        if window['fragment_ref'] in [w['fragment_ref'] for w in book['adopted']]:
+            return 0
+        start, end = manifest['start_ordinal'], manifest['end_ordinal']
+        if any(start < w['fragment']['end_ordinal'] and end > w['fragment']['start_ordinal'] for w in book['adopted']):
+            raise Refusal('conflict')
+        book['adopted'].append(window)
+        return end - start
+
+    def coverage(adopted):
+        frontier = 0
+        for window in sorted(adopted, key=lambda w: w['fragment']['start_ordinal']):
+            if window['fragment']['start_ordinal'] == frontier:
+                frontier = window['fragment']['end_ordinal']
+        total = adopted[0]['fragment']['total_utterances'] if adopted else None
+        return frontier, total, bool(adopted) and frontier == total
+
+    outcomes = {}
+    for case in section['adoption_cases']:
+        book = {'features': case['features'], 'accepted_inputs': case['accepted_inputs'], 'adopted': []}
+        added, error = [], None
+        for name in case['windows']:
+            before = list(book['adopted'])
+            error = refusal(lambda: added.append(adopt(book, by_id[name])))
+            if error:
+                check(book['adopted'] == before, 'adoption refusal changes no coverage ' + case['id'])
+                break
+        through, total, complete = coverage(book['adopted'])
+        check(error == case.get('expected_error'), 'version-2 adoption typed outcome ' + case['id'])
+        check((added, through, total, complete) == (case['expected_added'], case['expected_through'], case['expected_total'],
+                                                    case['expected_coverage_complete']), 'version-2 adoption interval union ' + case['id'])
+        check(len({(w['fragment']['schema_version'], w['fragment']['plan_key']) for w in book['adopted']}) <= 1,
+              'one plan key per chapter, so one manifest version ' + case['id'])
+        outcomes[case['id']] = (book, added, through, total, complete)
+    check({case.get('expected_error') for case in section['adoption_cases']} == {None, 'conflict', 'unsupported'},
+          'adoption vectors cover acceptance, a stale basis and an unadvertised feature')
+
+    # read_as in the effective Script of each adopted fragment, and the per-chapter count of covered utterances.
+    head_base = json.loads((root / 'examples/script-windows/head/conductor-window-reader.json').read_text())
+    work_base = json.loads((root / 'examples/script-windows/page/conductor-window-reader.json').read_text())
+
+    def effective_script(script, book_language, voice_languages):
+        """Voice languages: under a supported policy an utterance in a language the voice does not advertise is read
+        in the book language. Only read_as is added; the text language stays."""
+        changed = deepcopy(script)
+        if voice_languages is not None and tag_supported(book_language, voice_languages) and script['schema_version'] == 2:
+            for utterance in changed['utterances']:
+                if not tag_supported(utterance['language'], voice_languages):
+                    utterance['read_as'] = book_language
+        return changed
+
+    voice_outcomes = {}
+    for case in section['voice_cases']:
+        plan, name = plans[case['plan']], 'voice ' + case['id']
+        reading = graph[plan['inputs']['reading_book']['sha256']]
+        book_language, voices = reading['language'], case['voice_languages']
+        status = ('unverified' if voices is None else 'supported' if tag_supported(book_language, voices) else 'unsupported')
+        check(status == case['expected_status'], name + ': policy status')
+        adopted = [windows[w] for w in case['adopted']]
+        check(all(w['plan'] == case['plan'] for w in adopted), name + ': fragments of one plan basis')
+        expected = {item['window']: item for item in case['expected_effective']}
+        count = 0
+        for window in adopted:
+            script = effective_script(window['script'], book_language, voices)
+            validate('artifacts/script.schema.json', script)
+            count += sum('read_as' in u for u in script['utterances'])
+            if window['id'] in expected:
+                item = expected[window['id']]
+                check(script == item['script'] and json_ref(script) == item['script_ref'] != window['fragment']['script'],
+                      name + ': read_as in the effective Script of the fragment, not in the planner output')
+                check([{k: v for k, v in u.items() if k != 'read_as'} for u in script['utterances']] == window['script']['utterances']
+                      and all(u['read_as'] == book_language != u['language'] for u in script['utterances'] if 'read_as' in u),
+                      name + ': the effective Script differs only by read_as, the book language')
+            else:
+                check(script == window['script'], name + ': no read_as, the effective Script is the planner output')
+        check(set(expected) <= set(case['adopted']), name + ': effective Scripts are those of adopted fragments')
+        through, total, complete = coverage(adopted)
+        whole = effective_script(plan['whole_script'], book_language, voices)
+        chapter_count = sum('read_as' in u for u in whole['utterances'])
+        check((count, chapter_count, complete) == (case['expected_read_as'], case['chapter_read_as'], case['expected_coverage_complete']),
+              name + ': read_as counts covered utterances only')
+        check(count <= chapter_count and (not complete or count == chapter_count),
+              name + ': the count of a chapter that is not completely covered is partial')
+        if 'expected_policy' in case:
+            policy = case['expected_policy']
+            texts = sorted({language for block in reading['blocks'] for language in effective_languages(book_language, block)})
+            check(policy == {'status': status, 'book_language': book_language, 'text_languages': texts, 'voice_languages': voices,
+                             'missing_languages': [book_language] if status == 'unsupported' else [],
+                             'read_as_by_chapter': {plan['whole_script']['chapter_id']: count} if count else {}},
+                  name + ': voice_language_policy of the window book')
+            validate('conductor-window-reader.schema.json', {**head_base, 'voice_language_policy': policy})
+        check(('withheld' if status == 'unsupported' else 'planned') == case['expected_voice_work'], name + ': voice work')
+        if status == 'unsupported':
+            page = {**work_base, 'collection': 'work', 'chapter_id': None, 'items': [], 'next_cursor': None, 'has_more': False,
+                    'runnable': True}
+            validate('conductor-window-reader.schema.json', page)
+            check(count == 0 and page['items'] == [], name + ': no voice work is planned and page(work) is empty')
+        if 'effective_exceeds_max_script_bytes' in case:
+            window = windows[case['effective_exceeds_max_script_bytes']]
+            limit = window['request']['payload']['max_script_bytes']
+            check(size(window['script']) <= limit < size(expected[window['id']]['script']) and window['fragment']['script']['byte_length'] <= limit,
+                  name + ': the limit is on the planner output; the effective Script may exceed it by read_as')
+        voice_outcomes[case['id']] = (status, count, expected)
+    check({case['expected_status'] for case in section['voice_cases']} == {'supported', 'unsupported', 'unverified'},
+          'voice vectors cover the three policy states')
+
+    # examples/script-windows-language is the flow of these vectors: plan, adopt, record the voice, read the head.
+    example = section['example']
+    base = root / example['directory']
+    load = lambda *parts: json.loads(base.joinpath(*parts).read_text())
+    window = windows[example['window']]
+    check(load('operations', 'conductor.plan_window.json')['request'] == window['request'], 'example request is the vector request')
+    check(load('artifacts', 'script.json') == window['script'] and load('artifacts', 'script_fragment.json') == window['fragment'],
+          'example outputs are the vector Script and version-2 manifest')
+    check(window['fragment']['schema_version'] == 2, 'the example manifest is version 2')
+    for path in sorted((base / 'artifacts').glob('*.json')):
+        value = json.loads(path.read_text())
+        check(graph.get(json_ref(value)['sha256']) == value, 'example artifact is a vector artifact ' + path.name)
+    command, result = load('conductor-command.json'), load('conductor-command-result.json')
+    event, receipt = load('conductor-book-event.json'), load('conductor-receipt.json')
+    book, added, through, total, complete = outcomes[example['adoption_case']]
+    check([w['id'] for w in book['adopted']] == [example['window']], 'the example adopts the example window')
+    check(command['type'] == 'adopt_script_fragment' and command['payload']['fragment'] == window['fragment_ref'],
+          'example command adopts the version-2 manifest')
+    granted = {rfc8785.dumps(r) for r in command['payload']['input_artifacts']}
+    check({rfc8785.dumps(r) for r in [window['fragment_ref'], window['script_ref'], *window['fragment']['inputs'].values()]} <= granted
+          and not any(r['schema_id'] == 'whisperbook.chapter_slice' for r in command['payload']['input_artifacts']),
+          'adoption grants the manifest, its Script and the four inputs; the slice is recomputed')
+    check(result == {'fragment': window['fragment_ref'], 'chapter_id': window['fragment']['chapter_id'],
+                     'plan_key': window['fragment']['plan_key'], 'accepted_through': through, 'total_utterances': total,
+                     'coverage_complete': complete, 'added_utterance_count': added[0]}, 'example adoption result')
+    check(event['type'] == command['type'] and event['payload'] == result and receipt['result'] == result and receipt['accepted']
+          and (receipt['command_id'], receipt['book_id']) == (command['command_id'], command['book_id'])
+          and (receipt['revision'], receipt['event_cursor']) == (event['revision'], event['cursor'])
+          and event['revision'] > command['expected_revision'], 'example adoption event and receipt')
+    status, count, effective = voice_outcomes[example['voice_case']]
+    voice_case = next(c for c in section['voice_cases'] if c['id'] == example['voice_case'])
+    check(voice_case['adopted'] == [example['window']], 'the example voice case covers the adopted example window')
+    check(load('effective', 'artifacts', 'script.json') == effective[example['window']]['script'],
+          'example effective Script carries read_as for the fragment')
+    voice, voice_result = load('voice', 'conductor-command.json'), load('voice', 'conductor-command-result.json')
+    voice_event, voice_receipt = load('voice', 'conductor-book-event.json'), load('voice', 'conductor-receipt.json')
+    head = load('head', 'conductor-window-reader.json')
+    check(voice['type'] == 'set_voice_capabilities' and voice['book_id'] == command['book_id'] == head['book_id']
+          and voice['expected_revision'] >= receipt['revision'], 'set_voice_capabilities is sent to the window book')
+    entries = [[e for e in o['profiles'] if all(e[k] == head['profile'][k] for k in PROFILE_KEYS)]
+               for o in voice['payload']['capabilities']['operations'] if o['operation_id'] in ('voice.prepare', 'voice.synthesize')]
+    check(len(entries) == 2 and all(len(found) == 1 and found[0]['languages'] == voice_case['voice_languages'] for found in entries),
+          'voice languages are those of the pinned profile entry for both operations')
+    check(voice_result == {'voice_language_policy': voice_case['expected_policy']} == voice_event['payload'] == voice_receipt['result']
+          and voice_event['type'] == voice['type'] and (voice_receipt['revision'], voice_receipt['event_cursor'])
+          == (voice_event['revision'], voice_event['cursor']), 'example set_voice_capabilities result, event and receipt')
+    check(head['voice_language_policy'] == voice_case['expected_policy'] and head['language'] == voice_case['expected_policy']['book_language'],
+          'head reports the voice language policy of the window book')
+    check(head['script_mode'] == 'windowed' and head['counts']['fragments'] == len(book['adopted'])
+          and head['counts']['utterances'] == sum(added) == head['counts']['readiness']
+          and head['reading_book'] == window['fragment']['inputs']['reading_book'] and head['reading_book']['schema_version'] == 2
+          and (head['revision'], head['event_cursor']) == (voice_receipt['revision'], voice_receipt['event_cursor']),
+          'head describes the window book after adoption and the voice command')
+    locator = head['planning_locator']
+    check(head['counts']['reading_blocks'] == len(graph[head['reading_book']['sha256']]['blocks'])
+          and locator['chapter_id'] == window['fragment']['chapter_id'] and 0 <= locator['ordinal'] < total
+          and not any(w['fragment']['start_ordinal'] <= locator['ordinal'] < w['fragment']['end_ordinal'] for w in book['adopted']),
+          'head counts follow the adopted coverage and the pending planning target is uncovered')
+    check(load('head', 'conductor-local-response.json') == {'ok': True, 'result': head}
+          and size({'ok': True, 'result': head}) <= load('head', 'conductor-local-call.json')['max_bytes'],
+          'bounded head with the policy fits its response budget')

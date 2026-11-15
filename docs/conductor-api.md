@@ -541,6 +541,13 @@ read_as_by_chapter}`:
 `set_profile` the policy is recomputed for the new profile, and is `unverified`
 when the recorded capabilities do not advertise it.
 
+A window book follows the same rules, fragment by fragment
+([Script windows](script-windows.md#voice-languages-and-read_as)): the command
+is valid there, the bounded `head` reports the policy, and `read_as` is set in
+the effective Script of each adopted fragment. `read_as_by_chapter` then counts
+covered utterances only, so for a chapter that is not completely covered it is
+partial.
+
 ## Local C/JSON adapter
 
 conductor-local-call and conductor-local-response describe the versioned local

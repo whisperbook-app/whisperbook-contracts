@@ -1,0 +1,76 @@
+{
+  "schema_id": "whisperbook.script",
+  "schema_version": 2,
+  "reading_book": {
+    "schema_id": "whisperbook.reading_book",
+    "schema_version": 2,
+    "sha256": "22b4173e497f7f1f0bdbe8e374505dcb061a13365c0a55a96f76330aa3513fd7",
+    "media_type": "application/json",
+    "byte_length": 1429
+  },
+  "segmentation": {
+    "schema_id": "whisperbook.segmentation",
+    "schema_version": 2,
+    "sha256": "cb612ecb165a1be1468bd326a0bf1867181673f1f7a5f78f5cf5db9d64c3ef4b",
+    "media_type": "application/json",
+    "byte_length": 801
+  },
+  "attribution": {
+    "schema_id": "whisperbook.attribution",
+    "schema_version": 2,
+    "sha256": "4a191bede912bce7878a3d6073c098b25db60bf2eb0dc3e63bc5d4402118acc1",
+    "media_type": "application/json",
+    "byte_length": 1311
+  },
+  "voice_assignment": {
+    "schema_id": "whisperbook.voice_assignment",
+    "schema_version": 1,
+    "sha256": "e6f217fca1169ef0778f5a392d0b34f8438c7357b4691056ffcded6a56759273",
+    "media_type": "application/json",
+    "byte_length": 602
+  },
+  "chapter_id": "chapitre-lettre",
+  "utterances": [
+    {
+      "utterance_id": "u-8c0e6505ff4542a2e6d4a1ff",
+      "block_id": "c1",
+      "range": {
+        "start": 3,
+        "end": 31
+      },
+      "text": "Dear Élise, come home soon.",
+      "speaker_kind": "candidate",
+      "candidate_id": "cand-elise",
+      "voice_id": "fr-elise",
+      "pause_after_ms": 0,
+      "language": "en"
+    },
+    {
+      "utterance_id": "u-a63984b7093d48109ae11e61",
+      "block_id": "c1",
+      "range": {
+        "start": 31,
+        "end": 35
+      },
+      "text": " » ",
+      "speaker_kind": "candidate",
+      "candidate_id": "cand-elise",
+      "voice_id": "fr-elise",
+      "pause_after_ms": 250,
+      "language": "fr"
+    },
+    {
+      "utterance_id": "u-6fdbb584adea361f801cf19c",
+      "block_id": "c1",
+      "range": {
+        "start": 35,
+        "end": 53
+      },
+      "text": "Sa voix tremblait.",
+      "speaker_kind": "narrator",
+      "voice_id": "fr-authored",
+      "pause_after_ms": 250,
+      "language": "fr"
+    }
+  ]
+}

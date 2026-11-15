@@ -266,7 +266,9 @@ unsupported language/format/model/profile version, or settings that an
 implementation cannot interpret also produce unsupported. They never cause a
 silent model/format fallback. A request that violates the request schema is
 invalid_input, checked first: this includes a request naming `chapter_slice` or
-a version-2 artifact without the feature token the schema requires. Invalid
+a version-2 artifact without the feature token the schema requires, and a
+conductor.plan_window request requiring `reading.block_language.v1` with a
+version-1 reading_book. Invalid
 payload structure, missing declared scope/grants or impossible ranges also
 produce invalid_input.
 Retryable resource/availability failures use resource_exhausted or unavailable.

@@ -1,0 +1,71 @@
+{
+  "schema_id": "whisperbook.attribution",
+  "schema_version": 2,
+  "chapter_slice": {
+    "schema_id": "whisperbook.chapter_slice",
+    "schema_version": 1,
+    "sha256": "86725721930a279cbb26ff5b9eca64210ccd7f283b8f47e3dcfe304ad81cd38a",
+    "media_type": "application/json",
+    "byte_length": 563
+  },
+  "segmentation": {
+    "schema_id": "whisperbook.segmentation",
+    "schema_version": 2,
+    "sha256": "cb612ecb165a1be1468bd326a0bf1867181673f1f7a5f78f5cf5db9d64c3ef4b",
+    "media_type": "application/json",
+    "byte_length": 801
+  },
+  "cast_candidates": {
+    "schema_id": "whisperbook.cast_candidates",
+    "schema_version": 1,
+    "sha256": "6df211afef1c38c4b2e7149dab7a4e9d0beebe32f03d9051a317cdebddd8119a",
+    "media_type": "application/json",
+    "byte_length": 176
+  },
+  "decisions": [
+    {
+      "span_id": "t0-0",
+      "speaker_kind": "narrator",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": []
+    },
+    {
+      "span_id": "t0-1",
+      "speaker_kind": "narrator",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": []
+    },
+    {
+      "span_id": "t1-0",
+      "speaker_kind": "candidate",
+      "candidate_id": "cand-elise",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": []
+    },
+    {
+      "span_id": "t1-1",
+      "speaker_kind": "narrator",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": []
+    },
+    {
+      "span_id": "t2-0",
+      "speaker_kind": "candidate",
+      "candidate_id": "cand-elise",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": []
+    },
+    {
+      "span_id": "t3-0",
+      "speaker_kind": "narrator",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": []
+    }
+  ]
+}

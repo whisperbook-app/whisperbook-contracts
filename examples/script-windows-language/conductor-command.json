@@ -1,0 +1,87 @@
+{
+  "command_id": "authored-adopt-language-window",
+  "book_id": "authored-window-language-book",
+  "expected_revision": 7,
+  "type": "adopt_script_fragment",
+  "payload": {
+    "fragment": {
+      "schema_id": "whisperbook.script_fragment",
+      "schema_version": 2,
+      "sha256": "c81baa83d580dbe7594409ba6a66e1a4e5c524670214e41bf61432481eb7b9d7",
+      "media_type": "application/json",
+      "byte_length": 1364
+    },
+    "input_artifacts": [
+      {
+        "schema_id": "whisperbook.source_snapshot",
+        "schema_version": 1,
+        "sha256": "23da6d4425addb6c91705ec8b4bc7d3d05d702a9b4423d00f99e2a875c24a6f4",
+        "media_type": "application/json",
+        "byte_length": 339
+      },
+      {
+        "schema_id": "whisperbook.raw_book",
+        "schema_version": 1,
+        "sha256": "472710654d23288ef7588c078eb63dd60cffed5a9c2329d8872611c1a133a965",
+        "media_type": "application/json",
+        "byte_length": 917
+      },
+      {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 2,
+        "sha256": "22b4173e497f7f1f0bdbe8e374505dcb061a13365c0a55a96f76330aa3513fd7",
+        "media_type": "application/json",
+        "byte_length": 1429
+      },
+      {
+        "schema_id": "whisperbook.segmentation",
+        "schema_version": 2,
+        "sha256": "cb612ecb165a1be1468bd326a0bf1867181673f1f7a5f78f5cf5db9d64c3ef4b",
+        "media_type": "application/json",
+        "byte_length": 801
+      },
+      {
+        "schema_id": "whisperbook.cast_candidates",
+        "schema_version": 1,
+        "sha256": "6df211afef1c38c4b2e7149dab7a4e9d0beebe32f03d9051a317cdebddd8119a",
+        "media_type": "application/json",
+        "byte_length": 176
+      },
+      {
+        "schema_id": "whisperbook.attribution",
+        "schema_version": 2,
+        "sha256": "4a191bede912bce7878a3d6073c098b25db60bf2eb0dc3e63bc5d4402118acc1",
+        "media_type": "application/json",
+        "byte_length": 1311
+      },
+      {
+        "schema_id": "whisperbook.voice_library",
+        "schema_version": 1,
+        "sha256": "3de913ed26a6aedc9fa671a0f8b4fc51451413a8a1d5274272dc5f6670e14e9b",
+        "media_type": "application/json",
+        "byte_length": 322
+      },
+      {
+        "schema_id": "whisperbook.voice_assignment",
+        "schema_version": 1,
+        "sha256": "e6f217fca1169ef0778f5a392d0b34f8438c7357b4691056ffcded6a56759273",
+        "media_type": "application/json",
+        "byte_length": 602
+      },
+      {
+        "schema_id": "whisperbook.script",
+        "schema_version": 2,
+        "sha256": "06d7c732acc5f75b731a4cb738b86592c7aa3e87b0ff4e3f802358b7466d6b57",
+        "media_type": "application/json",
+        "byte_length": 1580
+      },
+      {
+        "schema_id": "whisperbook.script_fragment",
+        "schema_version": 2,
+        "sha256": "c81baa83d580dbe7594409ba6a66e1a4e5c524670214e41bf61432481eb7b9d7",
+        "media_type": "application/json",
+        "byte_length": 1364
+      }
+    ]
+  }
+}

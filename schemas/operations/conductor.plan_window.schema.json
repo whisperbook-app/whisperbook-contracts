@@ -121,5 +121,5 @@
       }
     }
   ],
-  "description": "Stateless fixed window of the ordinary canonical chapter utterance sequence. Version 1 advertises version-1 inputs and emits an ordinary Script v1. No cumulative prefix; see docs/script-windows.md."
+  "description": "Stateless fixed window of the ordinary canonical chapter utterance sequence. Version-2 segmentation and attribution need the required feature cast.chapter_slice.v1; a version-2 reading_book needs reading.block_language.v1 and yields a Script version 2, and a version-1 reading_book must not require that token (request and derivation-identity schemas). No cumulative prefix; see docs/script-windows.md."
 }

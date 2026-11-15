@@ -7,7 +7,10 @@
       "const": "whisperbook.script_fragment"
     },
     "schema_version": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "inputs": {
       "type": "object",
@@ -158,7 +161,10 @@
               "const": "application/json"
             },
             "schema_version": {
-              "const": 1
+              "enum": [
+                1,
+                2
+              ]
             },
             "byte_length": {
               "maximum": 131072
@@ -322,7 +328,64 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "script": {
+            "properties": {
+              "schema_version": {
+                "const": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 2
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "script": {
+            "properties": {
+              "schema_version": {
+                "const": 2
+              }
+            }
+          },
+          "inputs": {
+            "properties": {
+              "reading_book": {
+                "properties": {
+                  "schema_version": {
+                    "const": 2
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ],
-  "description": "Required sequencing/coverage is carried by this manifest, never hidden in Script v1 metadata. Half-open ordinals index the complete unchanged canonical utterance sequence. Cross-field equality, exact Script contents and progress are normative semantic checks."
+  "description": "Required sequencing/coverage is carried by this manifest, never hidden in Script metadata. Half-open ordinals index the complete unchanged canonical utterance sequence. The manifest version equals the version of the Script it binds: version 2 (feature reading.block_language.v1) is identical to version 1 except that its script reference is version 2, and its inputs then name a version-2 reading_book. Cross-field equality, exact Script contents, progress, and for version 1 that the reading_book is version 1, are normative semantic checks."
 }

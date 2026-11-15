@@ -1,0 +1,133 @@
+{
+  "schema_id": "whisperbook.reading_book",
+  "schema_version": 2,
+  "raw_book": {
+    "schema_id": "whisperbook.raw_book",
+    "schema_version": 1,
+    "sha256": "472710654d23288ef7588c078eb63dd60cffed5a9c2329d8872611c1a133a965",
+    "media_type": "application/json",
+    "byte_length": 917
+  },
+  "language": "fr",
+  "chapters": [
+    {
+      "chapter_id": "chapitre-lettre",
+      "title": "La lettre",
+      "block_ids": [
+        "c0",
+        "c1",
+        "c2",
+        "c3"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "c0",
+      "text": "Élise ouvrit la lettre. Elle lut à voix basse.",
+      "role": "narration",
+      "source_ranges": [
+        {
+          "start": 0,
+          "end": 48
+        }
+      ]
+    },
+    {
+      "block_id": "c1",
+      "text": "« Dear Élise, come home soon. » Sa voix tremblait.",
+      "role": "dialogue",
+      "language_ranges": [
+        {
+          "range": {
+            "start": 3,
+            "end": 31
+          },
+          "language": "en"
+        }
+      ],
+      "source_ranges": [
+        {
+          "start": 49,
+          "end": 102
+        }
+      ]
+    },
+    {
+      "block_id": "c2",
+      "text": "Yours, Tom 😀.",
+      "role": "dialogue",
+      "language": "en",
+      "source_ranges": [
+        {
+          "start": 103,
+          "end": 119
+        }
+      ]
+    },
+    {
+      "block_id": "c3",
+      "text": "Elle replia la page.",
+      "role": "narration",
+      "source_ranges": [
+        {
+          "start": 120,
+          "end": 140
+        }
+      ]
+    }
+  ],
+  "source_map": [
+    {
+      "block_id": "c0",
+      "reading_range": {
+        "start": 0,
+        "end": 48
+      },
+      "raw_block_id": "r0",
+      "raw_range": {
+        "start": 0,
+        "end": 48
+      }
+    },
+    {
+      "block_id": "c1",
+      "reading_range": {
+        "start": 0,
+        "end": 53
+      },
+      "raw_block_id": "r1",
+      "raw_range": {
+        "start": 0,
+        "end": 53
+      }
+    },
+    {
+      "block_id": "c2",
+      "reading_range": {
+        "start": 0,
+        "end": 16
+      },
+      "raw_block_id": "r2",
+      "raw_range": {
+        "start": 0,
+        "end": 16
+      }
+    },
+    {
+      "block_id": "c3",
+      "reading_range": {
+        "start": 0,
+        "end": 20
+      },
+      "raw_block_id": "r3",
+      "raw_range": {
+        "start": 0,
+        "end": 20
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete"
+  }
+}

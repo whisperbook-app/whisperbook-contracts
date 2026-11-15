@@ -57,8 +57,10 @@ not use it.
 |---|---|---|
 | `cast.chapter_slice.v1` | cast.segment, cast.mentions, cast.attribute | Required: payload names `chapter_slice` instead of `reading_book`; outputs are segmentation/mentions/attribution version 2 |
 | `cast.chapter_slice.v1` | conductor.plan | Required: accepts version-2 segmentation and attribution and binds them through slice recomputation |
+| `cast.chapter_slice.v1` | conductor.plan_window | Required: accepts version-2 segmentation and attribution and binds them through slice recomputation, as conductor.plan |
 | `reading.block_language.v1` | document.prepare | Required: emits reading_book version 2 with block and in-block language tags |
 | `reading.block_language.v1` | conductor.plan | Required: accepts reading_book version 2; emits Script version 2 with one text language per utterance |
+| `reading.block_language.v1` | conductor.plan_window | Required with a version-2 reading_book, and only then: emits Script version 2 and `script_fragment` version 2 over the conductor.plan sequence |
 | `reading.block_language.v1` | voice.prepare | Required: accepts Script version 2; render language is `read_as`, else the utterance language |
 | `grants.dereferenced.v1` | any operation | Capability only, never required: accepts grants of the operation's dereferenced set |
 | `conductor.cast_analysis.v1` | conductor.plan | Capability only: commands `set_cast_processor`, `adopt_analysis`; work `analysis` |
@@ -68,20 +70,31 @@ not use it.
 
 The `conductor.script_windows.v1` proposal adds the required token on the new
 `conductor.plan_window` v1 operation, producing `script_fragment` v1 and Script
-v1. The same token on `conductor.plan` is capability-only for fragment adoption
+v1 from a version-1 reading_book. The same token on `conductor.plan` is
+capability-only for fragment adoption
 and separate head/page/command_bounded calls, with explicit snapshot-head v3
 negotiation. [Script windows](script-windows.md) defines the complete opt-in
 surface. It changes no legacy Script/plan/snapshot/work/synthesis or identity
-semantics. A window book rejects old observe/work. Version-2 reading/analysis is
-unsupported in plan_window v1; language information is never downcast.
+semantics. A window book rejects old observe/work. Version-2 inputs are
+accepted on the same operation version under the two required features in the
+table. A processor that does not advertise them on `conductor.plan_window`
+answers `unsupported` to a request that requires them and stays conformant
+with version-1 inputs; language information is never downcast.
 
-A request naming `chapter_slice`, and a conductor.plan request naming
-version-2 segmentation or attribution, must require `cast.chapter_slice.v1`; a
-conductor.plan request naming a version-2 reading_book and a voice.prepare
+A request naming `chapter_slice`, and a conductor.plan or conductor.plan_window
+request naming version-2 segmentation or attribution, must require
+`cast.chapter_slice.v1`; a conductor.plan or conductor.plan_window request
+naming a version-2 reading_book and a voice.prepare
 request naming a version-2 Script must require `reading.block_language.v1`.
 The request and derivation-identity schemas enforce these rules, so a request
 that omits the token is invalid_input everywhere, and an old processor given a
-valid request answers `unsupported` through feature checking. Clients check the
+valid request answers `unsupported` through feature checking. A
+conductor.plan_window request naming a version-1 reading_book must not require
+`reading.block_language.v1`, under the same schemas: its plan key excludes
+required features, so the four references must determine the Script version
+([Script windows](script-windows.md#version-2-inputs)). conductor.plan has no
+such rule, and the plan key formula and every existing plan key are unchanged.
+Clients check the
 capability-only Conductor tokens before sending the commands, as for 1.1.0.
 
 The new artifact `chapter_slice` and the version-2 artifacts are advertised

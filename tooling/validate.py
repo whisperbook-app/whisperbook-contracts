@@ -1328,7 +1328,7 @@ def main():
     check_identity_examples()
     check_books_not_switched()
     check_prefix_work()
-    check_script_windows(ROOT, validate, check, json_ref)
+    check_script_windows(ROOT, validate, check, json_ref, chapter_slice, effective_languages, tag_supported)
     check_utterance_anchor(ROOT, validate, check)
     for language in ('en', 'fr'):
         check_fixture(language)

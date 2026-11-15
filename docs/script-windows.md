@@ -31,10 +31,10 @@ The closed payload has the four complete original references `reading_book`,
 (default and maximum 64, minimum 1) and `max_script_bytes` (default and maximum
 131072, minimum 1). Defaults are operational defaults: generic request identity
 still hashes the actual closed payload, so omitted and explicit defaults need
-not have equal request keys. Version 1 of this operation advertises version-1
-inputs only and emits an ordinary Script v1. A version-2 reading/analysis is
-unsupported; no language information is discarded or downcast. A future
-operation version may add version-2 planning. Optional semantic inputs of
+not have equal request keys. With version-1 inputs the operation emits an
+ordinary Script v1. Version-2 inputs are accepted on this same operation
+version under required features ([below](#version-2-inputs)); no language
+information is discarded or downcast. Optional semantic inputs of
 conductor.plan are deliberately absent; supplying constraints, context,
 pronunciations or accepted_cast to this operation is invalid_input, never ignored.
 
@@ -44,11 +44,54 @@ hash checks are unchanged. Without `grants.dereferenced.v1` the host supplies
 the transitive closure as before; with it the direct set suffices. This is not
 permission to omit validation of any byte the processor reads.
 
+### Version-2 inputs
+
+Operation version 1 also accepts version-2 inputs under two required features,
+by the rules of `conductor.plan` ([compatibility](compatibility.md)). There is
+no operation version 2.
+
+- Under `cast.chapter_slice.v1` it accepts version-2 segmentation and
+  attribution. Each names a `chapter_slice` instead of the reading_book and is
+  bound by recomputing the slice of its chapter from the payload `reading_book`
+  ([protocol](protocol.md#chapter-sized-analysis-inputs)), as `conductor.plan`
+  does. A slice that does not recompute is invalid_input, like any input link
+  that does not match. The slice is not dereferenced and need not be granted.
+- Under `reading.block_language.v1` it accepts a version-2 reading_book.
+
+A request naming a version-2 segmentation or attribution must require
+`cast.chapter_slice.v1`. A request naming a version-2 reading_book must require
+`reading.block_language.v1`. A request naming a version-1 reading_book must not
+require `reading.block_language.v1`. The request and derivation-identity
+schemas enforce the three rules, so a request that breaks one is invalid_input
+everywhere. `conductor.script_windows.v1` stays required on every request.
+
+The third rule belongs to this operation only. `conductor.plan` emits a Script
+version 2 under that token whatever the version of the reading_book, and its
+derivation key holds the required features. `plan_key` excludes them, so for
+window planning the four references must determine the Script version.
+Requiring `cast.chapter_slice.v1` with version-1 segmentation and attribution
+stays valid: the token changes no output byte.
+
+A processor that does not advertise one of the two features on
+`conductor.plan_window` answers unsupported to a request that requires it,
+through ordinary feature checking. A Conductor that advertises only
+`conductor.script_windows.v1` on this operation, with version-1 inputs and
+outputs, is fully conformant and needs no change. A processor that accepts
+version-2 inputs advertises the tokens on the operation and its profile
+entries and version 2 of those inputs in `input_schema_versions`; for
+`reading.block_language.v1` it also advertises versions 1 and 2 of `script` and
+`script_fragment` in `output_schema_versions`.
+
 ## Exact sequence, cursor and byte limit
 
-The canonical sequence is exactly the sequence ordinary version-1
-conductor.plan produces from these four inputs: chapter block order, then
-ascending byte ranges. Validate the entire input semantics as for full planning
+The canonical sequence is exactly the sequence conductor.plan produces from
+these four inputs under the same required input features
+(`cast.chapter_slice.v1`, `reading.block_language.v1`): chapter block order,
+then ascending byte ranges. For version-1 inputs it is the sequence of ordinary
+version-1 conductor.plan, as before. For a version-2 reading it includes the
+split of a span at a language boundary: one utterance per language run, each
+with its own id, language and pause ([payloads](payloads.md), `script`).
+Validate the entire input semantics as for full planning
 (including unknown/duplicate decisions, overlaps, references and voice bindings)
 even when the bad row lies outside the requested window. Output selection must
 not turn an invalid full plan into a successful partial one. Implementations may
@@ -63,26 +106,44 @@ stream validation; they need not construct a full Script before selecting rows.
 The strings above stand for objects, not string encodings of references. Limits,
 cursor, grants, execution/attempt IDs and producer profile are excluded. The
 versioned semantics fix this sequence; outputs from different implementations
-must satisfy that same sequence. The ordinary request key still pins the
+must satisfy that same sequence. The `semantics` string and the formula are the
+same for version-2 inputs. This is sound because the four full references
+determine which input features a valid request requires
+([above](#version-2-inputs)), hence the sequence and the Script version: equal
+references never yield two sequences, and an input of another version is
+another reference. No existing plan key changes.
+The ordinary request key still pins the
 operation profile and required features. Cursor `plan_key` must equal the
 recomputed value (else conflict); its ordinal is the next canonical utterance
 index. `start_ordinal` addresses that same sequence without a prior cursor,
 allowing explicit distant requests. An ordinal greater than total is invalid_input.
 
 Select the longest contiguous prefix beginning there that fits both limits.
-`max_script_bytes` measures the entire RFC 8785 UTF-8 Script artifact, including
+`max_script_bytes` measures the entire RFC 8785 UTF-8 Script artifact the
+operation emits, whatever its version, including
 its fixed metadata, not characters or just text. Every selected utterance is
 byte-identical to its full-plan row: same chapter/span/block/range-derived id,
-text, speaker, global Cast/assignment references, voice and pause. Never split,
+text, speaker, global Cast/assignment references, voice and pause, and in a
+Script version 2 the same language. Never split,
 retag, renumber, skip a large utterance or invent a chapter to make it fit.
+A window may end between two parts of a span that the full plan split at a
+language boundary; the parts are never merged, or split further, to fit. Like
+conductor.plan, this operation never emits `read_as`.
 If even one next utterance and the metadata cannot fit, return resource_exhausted
 and no successful empty partial window. A too-small limit for the fixed empty
 Script also returns resource_exhausted. An empty canonical sequence at ordinal 0,
 or an explicit ordinal equal to total, may emit an empty final Script if it fits.
 
 The emitted Script is a frozen rendering carrier for this explicit set of
-utterances. Completeness is asserted only by `script_fragment` v1, never by an
-ignored extension on Script v1. The manifest binds the four inputs, plan_key,
+utterances. Completeness is asserted only by the `script_fragment` manifest,
+never by an ignored extension on the Script. The manifest's version equals the
+version of the Script it binds, which is the version of the reading_book. A
+version-1 reading_book yields a Script v1 and a `script_fragment` v1, also when
+segmentation and attribution are version 2. A version-2 reading_book yields a
+Script version 2 and a `script_fragment` version 2, which is identical to
+version 1 except that its `script` reference is version 2. One plan key
+therefore never yields two manifest versions.
+The manifest binds the four inputs, plan_key,
 original chapter_id, half-open `[start_ordinal,end_ordinal)`, total_utterances,
 Script reference and status. Its Script's four refs equal `inputs` exactly.
 Status is `final` iff end equals total, with next_cursor null; otherwise status
@@ -93,7 +154,8 @@ submit their inner Script through legacy accept_artifacts. Once a chapter is in
 window mode, whole-Script replacement is unsupported; a known emitted/supplied
 fragment-inner Script ref is also refused by the legacy path. There is an
 explicit compatibility limit: before any manifest/known-inner association, an
-ordinary bare Script v1 has no marker identifying its producer. Its acceptance
+ordinary bare Script, of either version, has no marker identifying its
+producer. Its acceptance
 continues to follow legacy rules. This feature does not promise universal
 pre-manifest identification or silently revalidate every legacy Script as a
 whole-plan result. A host ignoring the routing rule cannot obtain partial-coverage
@@ -111,7 +173,8 @@ BookCommand/receipt/revision transaction rules, including expected_revision.
 The manifest and inner Script must be granted, available and fully verified,
 with their required validation inputs; extra grants do not change semantics.
 The Conductor validates exact input links and canonical sequence/interval,
-ordinary Script v1 structure, accepted reading placements, Cast acceptance and
+ordinary Script structure of the manifest's version, accepted reading
+placements, Cast acceptance and
 scoped voice bindings just as for ordinary Script acceptance. Unsupported
 versions/features reject. A malformed manifest/content is invalid_input;
 bytes/ref/canonical mismatches are integrity_failure; a manifest whose input
@@ -123,6 +186,29 @@ that still-current basis merely by arriving. A reading/analysis/assignment
 change explicitly invalidates the old coverage basis before replacement.
 Adopting a window into a chapter already represented by a complete legacy Script
 is conflict in this vertical slice; existing legacy chapters/takes are retained.
+
+Manifests from [version-2 inputs](#version-2-inputs) follow the same rules, with
+these additions and no other change to this section:
+
+- A Conductor accepts a `script_fragment` version 2 only if it advertises
+  `reading.block_language.v1` on `conductor.plan_window`, and a manifest whose
+  inputs name version-2 segmentation or attribution only if it advertises
+  `cast.chapter_slice.v1` there. Otherwise the command is rejected as
+  unsupported, like any unsupported version or feature. The same tokens in its
+  `conductor.plan` features do not say this: there they are about whole Scripts.
+- Version-2 segmentation and attribution are bound to the accepted reading by
+  slice recomputation, as in planning.
+- A manifest whose version is not the version of the Script it binds, or whose
+  Script version is not the version of its reading_book, is malformed:
+  invalid_input. The schema states both for version 2. The version-1 schema
+  does not pin the version of its reading_book, so for version 1 the second is
+  a semantic check.
+- A version-2 manifest is adopted only into a book whose accepted reading is
+  the version-2 reading_book it names. Sent to a book whose accepted reading is
+  another one, for example a version-1 reading, it is conflict by the
+  stale-basis rule above.
+- A chapter's plan basis is one plan key, and one plan key has one Script
+  version, so one chapter never mixes manifest versions.
 
 Disjoint windows may arrive out of order. Exact already-adopted manifest refs
 are idempotent: a new command adds zero utterances; retrying the original command
@@ -160,6 +246,31 @@ take rejection keep their existing semantics. Export must prove complete intende
 coverage and exact takes, or explicitly export a declared partial selection;
 this feature does not add a Voice export API or permit a partial Script to be
 reported as complete chapter/book export.
+
+## Voice languages and `read_as`
+
+`conductor.voice_languages.v1`
+([Conductor API](conductor-api.md#voice-languages)) applies to a window book by
+the rules it states for a whole-Script book; only what follows is specific to
+windows. `set_voice_capabilities` is valid in a window book, and the optional
+`head.voice_language_policy` reports the policy.
+
+- Under a `supported` policy the rule for `read_as` applies to each utterance
+  of a version-2 window Script. The Conductor sets it in the effective Script
+  of that utterance's fragment, the Script its placements retain for prepare
+  ([above](#fragment-adoption-and-gaps)). The manifest and the Script the
+  planner emitted keep their bytes.
+- `read_as_by_chapter` counts covered utterances only, in chapters with an
+  accepted Script or adopted fragments. For a chapter that is not completely
+  covered the count is partial: it is the number of utterances planned so far
+  that are read in the book language, not the number the chapter holds, and it
+  can grow with a later adoption.
+- The effective Script of a fragment may exceed the `max_script_bytes` of its
+  request, and the 131072-byte cap, by its `read_as` members. The limit is
+  defined on the planner's output. Voice reads the effective Script from the
+  store; it is never delivered through a bounded reply.
+- Under an `unsupported` policy no voice work is planned, as for a whole-Script
+  book, and the `work` page is empty.
 
 ## Bounded local reader
 
@@ -213,6 +324,8 @@ coverage only. A full legacy Script establishes complete coverage; an unscripted
 chapter does not. `ordinal` is within the chapter's complete canonical sequence,
 not the fragment's local index. Uncovered stale historical placements remain
 retained privately and are not published as current covered utterances.
+A Script reference in an utterance row and a manifest reference in a fragments
+row may be version 2; clients check `schema_version`.
 Chapter filters are valid only for chapters, reading_blocks, utterances,
 readiness, work, fragments, analysis_requests and analysis_ready.
 
@@ -378,7 +491,12 @@ through this bounded call. The C ABI ownership functions remain unchanged.
 authored Unicode specification vectors, not an SDK or processor implementation.
 They cover full-plan ID equality, fixed windows, byte limits, distant adoption,
 gaps/overlaps/stale bases, duplicates, retained evidence, cursor resets, unknown
-features and unchanged legacy artifacts. Each independent repository owns its
+features and unchanged legacy artifacts. Under `version_2_inputs` they cover a
+language-tagged reading whose span splits at a language boundary, windows equal
+to the full-plan rows, a byte limit inside the split, slice-bound analysis over
+a version-1 reading, the plan keys, the version-2 manifest, the refused
+redundant token, negotiation and adoption refusals, and `read_as` with its
+partial count. Each independent repository owns its
 runtime conformance tests. Actual first speech and peak Java/native memory must
 be measured with real interfaces before claiming phone acceptance. Voice v1.1
 still may load the full ReadingBook/assignment; this contract changes no Voice

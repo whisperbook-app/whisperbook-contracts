@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "command_id": "authored-window-voice-capabilities",
+  "book_id": "authored-window-language-book",
+  "accepted": true,
+  "revision": 9,
+  "event_cursor": 10,
+  "result": {
+    "voice_language_policy": {
+      "status": "supported",
+      "book_language": "fr",
+      "text_languages": [
+        "en",
+        "fr"
+      ],
+      "voice_languages": [
+        "fr"
+      ],
+      "missing_languages": [],
+      "read_as_by_chapter": {
+        "chapitre-lettre": 1
+      }
+    }
+  }
+}

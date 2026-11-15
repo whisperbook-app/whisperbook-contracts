@@ -1,0 +1,159 @@
+{
+  "wire_version": "1.2.0",
+  "adapter_id": "whisperbook-conductor",
+  "adapter_version": "authored-proposal",
+  "operations": [
+    {
+      "operation_id": "conductor.plan",
+      "operation_versions": [
+        1
+      ],
+      "input_schema_versions": [
+        {
+          "schema_id": "whisperbook.reading_book",
+          "versions": [
+            1,
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.segmentation",
+          "versions": [
+            1,
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.attribution",
+          "versions": [
+            1,
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.voice_assignment",
+          "versions": [
+            1
+          ]
+        }
+      ],
+      "output_schema_versions": [
+        {
+          "schema_id": "whisperbook.script",
+          "versions": [
+            1,
+            2
+          ]
+        }
+      ],
+      "features": [
+        "conductor.script_windows.v1",
+        "cast.chapter_slice.v1",
+        "reading.block_language.v1",
+        "grants.dereferenced.v1",
+        "conductor.utterance_anchor.v1",
+        "conductor.voice_languages.v1"
+      ],
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "media_types": [
+        "application/json"
+      ],
+      "profiles": [
+        {
+          "profile_id": "default",
+          "adapter_id": "whisperbook-conductor",
+          "adapter_version": "1.0.0",
+          "model_assets": [],
+          "settings": {},
+          "features": [
+            "conductor.script_windows.v1",
+            "cast.chapter_slice.v1",
+            "reading.block_language.v1"
+          ]
+        }
+      ]
+    },
+    {
+      "operation_id": "conductor.plan_window",
+      "operation_versions": [
+        1
+      ],
+      "input_schema_versions": [
+        {
+          "schema_id": "whisperbook.reading_book",
+          "versions": [
+            1,
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.segmentation",
+          "versions": [
+            1,
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.attribution",
+          "versions": [
+            1,
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.voice_assignment",
+          "versions": [
+            1
+          ]
+        }
+      ],
+      "output_schema_versions": [
+        {
+          "schema_id": "whisperbook.script",
+          "versions": [
+            1,
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.script_fragment",
+          "versions": [
+            1,
+            2
+          ]
+        }
+      ],
+      "features": [
+        "conductor.script_windows.v1",
+        "cast.chapter_slice.v1",
+        "reading.block_language.v1",
+        "grants.dereferenced.v1"
+      ],
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "media_types": [
+        "application/json"
+      ],
+      "profiles": [
+        {
+          "profile_id": "default",
+          "adapter_id": "whisperbook-conductor",
+          "adapter_version": "1.0.0",
+          "model_assets": [],
+          "settings": {},
+          "features": [
+            "conductor.script_windows.v1",
+            "cast.chapter_slice.v1",
+            "reading.block_language.v1"
+          ]
+        }
+      ]
+    }
+  ],
+  "diagnostic": false
+}

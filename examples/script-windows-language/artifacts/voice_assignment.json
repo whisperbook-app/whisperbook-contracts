@@ -1,0 +1,26 @@
+{
+  "schema_id": "whisperbook.voice_assignment",
+  "schema_version": 1,
+  "cast_candidates": {
+    "schema_id": "whisperbook.cast_candidates",
+    "schema_version": 1,
+    "sha256": "6df211afef1c38c4b2e7149dab7a4e9d0beebe32f03d9051a317cdebddd8119a",
+    "media_type": "application/json",
+    "byte_length": 176
+  },
+  "voice_library": {
+    "schema_id": "whisperbook.voice_library",
+    "schema_version": 1,
+    "sha256": "3de913ed26a6aedc9fa671a0f8b4fc51451413a8a1d5274272dc5f6670e14e9b",
+    "media_type": "application/json",
+    "byte_length": 322
+  },
+  "assignments": [
+    {
+      "speaker_kind": "candidate",
+      "candidate_id": "cand-elise",
+      "voice_id": "fr-elise"
+    }
+  ],
+  "narrator_voice_id": "fr-authored"
+}
