@@ -1,0 +1,25 @@
+{
+  "command_id": "authored-accept-language-cast",
+  "book_id": "authored-window-language-book",
+  "expected_revision": 2,
+  "type": "accept_cast",
+  "payload": {
+    "proposal": {
+      "schema_id": "whisperbook.cast_candidates",
+      "schema_version": 1,
+      "sha256": "6df211afef1c38c4b2e7149dab7a4e9d0beebe32f03d9051a317cdebddd8119a",
+      "media_type": "application/json",
+      "byte_length": 176
+    },
+    "base_revision": 2,
+    "characters": [
+      {
+        "candidate_id": "cand-elise",
+        "logical_character_id": "elise",
+        "aliases": [
+          "Élise"
+        ]
+      }
+    ]
+  }
+}

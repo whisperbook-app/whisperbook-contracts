@@ -1,7 +1,7 @@
 {
   "command_id": "authored-adopt-language-window",
   "book_id": "authored-window-language-book",
-  "expected_revision": 7,
+  "expected_revision": 3,
   "type": "adopt_script_fragment",
   "payload": {
     "fragment": {
@@ -12,6 +12,13 @@
       "byte_length": 1364
     },
     "input_artifacts": [
+      {
+        "schema_id": "whisperbook.source_bytes",
+        "schema_version": 1,
+        "sha256": "a67db65f2428ac72d378be5d087bef4a276d67b63565bc15c35942cc0bef4cb9",
+        "media_type": "text/plain",
+        "byte_length": 140
+      },
       {
         "schema_id": "whisperbook.source_snapshot",
         "schema_version": 1,

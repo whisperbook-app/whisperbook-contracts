@@ -178,6 +178,48 @@ Revised in contract round 6 (still the 1.2.0 proposal; `VERSION` unchanged):
   window books, which stays unspecified. A host that runs Cast itself and
   accepts the results with `accept_artifacts` supplies the analysis.
 
+Revised in contract round 7 (still the 1.2.0 proposal; `VERSION` unchanged).
+Each point below is a rule proposed after the first implementation of round 6
+(Conductor 90123d2), where the text of round 6 was silent or its vectors and
+its example disagreed with that implementation:
+
+- `read_as_by_chapter`: under `supported`, one entry per chapter with an
+  accepted Script or with current fragments, 0 included; otherwise empty. The
+  text said "per chapter with an accepted Script" and the two validator
+  formulas dropped zero entries; they now write them. Vectors `policy_cases`
+  hold a zero entry for a window book and for a whole-Script book.
+- `set_voice_capabilities` is valid before the first fragment as after it:
+  recorded capabilities do not prevent a book from adopting a fragment, and
+  the policy does not depend on the order.
+- The head of a window book over a version-2 reading always reports
+  `voice_language_policy`. Over a version-1 reading it reports it only once
+  capabilities are recorded, so a version-1 window book in which nothing was
+  recorded keeps the bytes it published before this proposal.
+- `request_work` in a window book accepts `cast.chapter_slice.v1`,
+  `reading.block_language.v1` and `conductor.voice_languages.v1` beside the
+  tokens of 1.1.0 and the window token; any other token is `unsupported`.
+  Vectors `request_work`.
+- A chapter slice that does not recompute is `invalid_input` naming
+  `dependency_mismatch`, in window planning and at fragment adoption; it is
+  not the stale-basis `conflict`. Vectors `slice_mismatch`.
+- Order of refusals at fragment adoption, which the text did not state:
+  unsupported version or feature, versions that do not agree, the state of
+  the book (stale basis, another plan key than the current coverage, overlap),
+  then the content that needs the inputs read (a plan key that is not the key
+  of the manifest's inputs among it). The validator put the wrong plan key
+  before the stale basis; it now follows the Conductor. Vectors
+  `adoption_order`.
+- `examples/script-windows-language` is regenerated from Conductor 90123d2:
+  the receipts, results and book events of its five commands (`open/`,
+  `inputs/`, `cast/`, the adoption, `voice/`), the head and the cast snapshot
+  it names are real output. The authored head had an empty cast and counted
+  no character, binding, accepted artifact or work for a book whose covered
+  lines name a candidate and whose voice case plans work. The adoption
+  command now grants the source text, which the Conductor reads to verify the
+  manifest's closure. The validator checks the chain of revisions, that the
+  planning inputs were accepted, and that the published cast binds every
+  candidate a covered line names.
+
 Deprecated in the 1.2.0 proposal (no shape, stored byte or request changes):
 
 - `network_allowed` in the Conductor conditions carries no meaning: the

@@ -54,8 +54,9 @@ no operation version 2.
   attribution. Each names a `chapter_slice` instead of the reading_book and is
   bound by recomputing the slice of its chapter from the payload `reading_book`
   ([protocol](protocol.md#chapter-sized-analysis-inputs)), as `conductor.plan`
-  does. A slice that does not recompute is invalid_input, like any input link
-  that does not match. The slice is not dereferenced and need not be granted.
+  does. A slice that does not recompute is `invalid_input` naming
+  `dependency_mismatch`, like any input link that does not match. The slice is
+  not dereferenced and need not be granted.
 - Under `reading.block_language.v1` it accepts a version-2 reading_book.
 
 A request naming a version-2 segmentation or attribution must require
@@ -197,7 +198,10 @@ these additions and no other change to this section:
   unsupported, like any unsupported version or feature. The same tokens in its
   `conductor.plan` features do not say this: there they are about whole Scripts.
 - Version-2 segmentation and attribution are bound to the accepted reading by
-  slice recomputation, as in planning.
+  slice recomputation, as in planning. A slice that does not recompute is
+  `invalid_input` naming `dependency_mismatch` here too: it is an input link
+  that does not match, not a stale basis, which is about the references the
+  manifest names against those the book accepted.
 - A manifest whose version is not the version of the Script it binds, or whose
   Script version is not the version of its reading_book, is malformed:
   invalid_input. The schema states both for version 2. The version-1 schema
@@ -209,6 +213,26 @@ these additions and no other change to this section:
   stale-basis rule above.
 - A chapter's plan basis is one plan key, and one plan key has one Script
   version, so one chapter never mixes manifest versions.
+
+Order of refusals. A manifest can fail several of these checks at once. The
+refusal is then the first of this order:
+
+1. `unsupported`: a manifest or input version, or a feature, the Conductor does
+   not have. Decided from the references the manifest names.
+2. `invalid_input`: versions that do not agree (the manifest, its Script, its
+   reading_book). Decided from the manifest alone.
+3. `conflict`: the state of the book. A stale basis, a plan key other than the
+   one of the chapter's current coverage, an overlap with that coverage.
+4. `invalid_input`: the content, which needs the inputs read and the interval
+   recomputed. A `plan_key` that is not the key of the manifest's `inputs`,
+   an input link that does not match, an interval or a Script that is not the
+   canonical one.
+
+So a manifest whose plan key is wrong is `conflict` when its inputs are not the
+book's, or when the chapter has coverage under another key, and `invalid_input`
+otherwise: when its inputs are the book's and nothing in the chapter's coverage
+stands against it. Unequal versions are `invalid_input` whatever book the
+manifest is sent to. A version-1 manifest follows the same order.
 
 Disjoint windows may arrive out of order. Exact already-adopted manifest refs
 are idempotent: a new command adds zero utterances; retrying the original command
@@ -255,6 +279,19 @@ the rules it states for a whole-Script book; only what follows is specific to
 windows. `set_voice_capabilities` is valid in a window book, and the optional
 `head.voice_language_policy` reports the policy.
 
+- The command is valid before the first fragment as after it. Recorded
+  capabilities are no reason to refuse a fragment, the first one included, and
+  the policy does not depend on the order of the two.
+- The head of a window book over a version-2 reading always reports the
+  policy: `unverified` while no matching capabilities are recorded, as a
+  whole-Script book does. The head of a window book over a version-1 reading
+  reports it only once capabilities are recorded, and carries no
+  `voice_language_policy` until then. A version-1 window book in which nothing
+  was recorded therefore publishes what it published before this proposal,
+  byte for byte, the rule a book that is not switched to character identity
+  follows for its own bytes. While the head carries no policy, nothing is
+  withheld and no `read_as` is set.
+
 - Under a `supported` policy the rule for `read_as` applies to each utterance
   of a version-2 window Script. The Conductor sets it in the effective Script
   of that utterance's fragment, the Script its placements retain for prepare
@@ -264,13 +301,29 @@ windows. `set_voice_capabilities` is valid in a window book, and the optional
   accepted Script or adopted fragments. For a chapter that is not completely
   covered the count is partial: it is the number of utterances planned so far
   that are read in the book language, not the number the chapter holds, and it
-  can grow with a later adoption.
+  can grow with a later adoption. Under `supported` it has one entry per
+  chapter with an accepted Script or with current fragments, 0 included; a
+  chapter whose coverage was invalidated has none until a fragment of its new
+  plan is adopted. Under any other status it is empty.
 - The effective Script of a fragment may exceed the `max_script_bytes` of its
   request, and the 131072-byte cap, by its `read_as` members. The limit is
   defined on the planner's output. Voice reads the effective Script from the
   store; it is never delivered through a bounded reply.
 - Under an `unsupported` policy no voice work is planned, as for a whole-Script
   book, and the `work` page is empty.
+
+## Work features in a window book
+
+`request_work {scope,required_features}` names the features the client relies
+on for the work it asks for ([Conductor API](conductor-api.md#commands-events-and-work)).
+A window book accepts the tokens of the features it has: those of 1.1.0
+(`conductor.chapter_selection.v1`, `conductor.undo_correction.v1`,
+`conductor.snapshot.v2`), `conductor.script_windows.v1`, and since version-2
+inputs `cast.chapter_slice.v1`, `reading.block_language.v1` and
+`conductor.voice_languages.v1`. Any other token is `unsupported` and the
+command changes nothing: an unknown one, and the token of a feature a window
+book does not have, `conductor.cast_analysis.v1` and
+`conductor.character_identity.v1` among them.
 
 ## Bounded local reader
 
@@ -289,7 +342,8 @@ must be offered or the call returns unsupported. It returns snapshot version 3,
 view_type conductor.book_head: revision/cursor, immutable source/reading/Cast
 refs, cast_revision, profile, playback, playback_locator, planning_locator,
 conditions, selection mode, counts, contiguous readiness,
-book language and optional negotiated voice_language_policy. It carries no
+book language and optional negotiated voice_language_policy
+([when a window book reports it](#voice-languages-and-read_as)). It carries no
 ReadingBook/Script DOM or unbounded collection. A null selection remains `all`;
 `explicit` means each chapter page row's selected flag is authoritative, including
 an empty selected set. Counts and all pages describe that same accepted state.
@@ -496,7 +550,11 @@ language-tagged reading whose span splits at a language boundary, windows equal
 to the full-plan rows, a byte limit inside the split, slice-bound analysis over
 a version-1 reading, the plan keys, the version-2 manifest, the refused
 redundant token, negotiation and adoption refusals, and `read_as` with its
-partial count. Each independent repository owns its
+partial count; then the policy each kind of book reports with its zero
+entries, the work features of a window book, the order of refusals at
+adoption and the slice that does not recompute.
+`examples/script-windows-language` holds the receipts, events and head of a
+real Conductor replaying that flow. Each independent repository owns its
 runtime conformance tests. Actual first speech and peak Java/native memory must
 be measured with real interfaces before claiming phone acceptance. Voice v1.1
 still may load the full ReadingBook/assignment; this contract changes no Voice

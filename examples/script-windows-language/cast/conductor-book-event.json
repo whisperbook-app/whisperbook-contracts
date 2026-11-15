@@ -1,0 +1,35 @@
+{
+  "cursor": 3,
+  "revision": 3,
+  "type": "accept_cast",
+  "payload": {
+    "cast_snapshot": {
+      "bindings": [
+        {
+          "candidate_id": "cand-elise",
+          "cast_candidates": {
+            "byte_length": 176,
+            "media_type": "application/json",
+            "schema_id": "whisperbook.cast_candidates",
+            "schema_version": 1,
+            "sha256": "6df211afef1c38c4b2e7149dab7a4e9d0beebe32f03d9051a317cdebddd8119a"
+          },
+          "logical_character_id": "elise"
+        }
+      ],
+      "characters": [
+        {
+          "anchors": [],
+          "labels": [
+            "Élise"
+          ],
+          "logical_character_id": "elise"
+        }
+      ],
+      "redirects": [],
+      "revision_id": "authored-window-language-book:cast:1",
+      "schema_id": "whisperbook.cast_snapshot",
+      "schema_version": 1
+    }
+  }
+}

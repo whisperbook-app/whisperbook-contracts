@@ -1,17 +1,17 @@
 {
   "voice_language_policy": {
-    "status": "supported",
     "book_language": "fr",
+    "missing_languages": [],
+    "read_as_by_chapter": {
+      "chapitre-lettre": 1
+    },
+    "status": "supported",
     "text_languages": [
       "en",
       "fr"
     ],
     "voice_languages": [
       "fr"
-    ],
-    "missing_languages": [],
-    "read_as_by_chapter": {
-      "chapitre-lettre": 1
-    }
+    ]
   }
 }

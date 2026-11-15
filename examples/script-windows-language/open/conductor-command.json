@@ -1,0 +1,38 @@
+{
+  "command_id": "authored-open-language-book",
+  "book_id": "authored-window-language-book",
+  "expected_revision": 0,
+  "type": "open_book",
+  "payload": {
+    "source_snapshot": {
+      "schema_id": "whisperbook.source_snapshot",
+      "schema_version": 1,
+      "sha256": "23da6d4425addb6c91705ec8b4bc7d3d05d702a9b4423d00f99e2a875c24a6f4",
+      "media_type": "application/json",
+      "byte_length": 339
+    },
+    "profile": {
+      "profile_id": "french-only",
+      "adapter_id": "example-voice",
+      "adapter_version": "0.2.0",
+      "model_assets": [],
+      "settings": {}
+    },
+    "input_artifacts": [
+      {
+        "schema_id": "whisperbook.source_bytes",
+        "schema_version": 1,
+        "sha256": "a67db65f2428ac72d378be5d087bef4a276d67b63565bc15c35942cc0bef4cb9",
+        "media_type": "text/plain",
+        "byte_length": 140
+      },
+      {
+        "schema_id": "whisperbook.source_snapshot",
+        "schema_version": 1,
+        "sha256": "23da6d4425addb6c91705ec8b4bc7d3d05d702a9b4423d00f99e2a875c24a6f4",
+        "media_type": "application/json",
+        "byte_length": 339
+      }
+    ]
+  }
+}

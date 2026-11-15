@@ -1,7 +1,7 @@
 {
   "command_id": "authored-window-voice-capabilities",
   "book_id": "authored-window-language-book",
-  "expected_revision": 8,
+  "expected_revision": 4,
   "type": "set_voice_capabilities",
   "payload": {
     "capabilities": {

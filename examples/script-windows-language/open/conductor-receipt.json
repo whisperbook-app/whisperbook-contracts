@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "command_id": "authored-open-language-book",
+  "book_id": "authored-window-language-book",
+  "accepted": true,
+  "revision": 1,
+  "event_cursor": 1,
+  "result": {
+    "opened": true,
+    "profile_pinned": true
+  }
+}

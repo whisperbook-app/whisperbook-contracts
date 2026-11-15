@@ -1,20 +1,20 @@
 {
-  "cursor": 9,
-  "revision": 8,
+  "cursor": 4,
+  "revision": 4,
   "type": "adopt_script_fragment",
   "payload": {
+    "accepted_through": 0,
+    "added_utterance_count": 3,
+    "chapter_id": "chapitre-lettre",
+    "coverage_complete": false,
     "fragment": {
+      "byte_length": 1364,
+      "media_type": "application/json",
       "schema_id": "whisperbook.script_fragment",
       "schema_version": 2,
-      "sha256": "c81baa83d580dbe7594409ba6a66e1a4e5c524670214e41bf61432481eb7b9d7",
-      "media_type": "application/json",
-      "byte_length": 1364
+      "sha256": "c81baa83d580dbe7594409ba6a66e1a4e5c524670214e41bf61432481eb7b9d7"
     },
-    "chapter_id": "chapitre-lettre",
     "plan_key": "ca46fc0048b579b4d621abcd9c76842d21cc6eca004283c24df20817f7ff7557",
-    "accepted_through": 0,
-    "total_utterances": 8,
-    "coverage_complete": false,
-    "added_utterance_count": 3
+    "total_utterances": 8
   }
 }

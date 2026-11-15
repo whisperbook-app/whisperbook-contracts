@@ -17,7 +17,12 @@ SLICES, LANGUAGE = 'cast.chapter_slice.v1', 'reading.block_language.v1'
 PROFILE_KEYS = ('profile_id', 'adapter_id', 'adapter_version', 'model_assets', 'settings')
 
 
-def check_script_windows(root, validate, check, json_ref, chapter_slice, effective_languages, tag_supported):
+# The features a window book has, and may name in request_work (docs/script-windows.md#work-features-in-a-window-book).
+WINDOW_BOOK_FEATURES = ('conductor.chapter_selection.v1', 'conductor.undo_correction.v1', 'conductor.snapshot.v2',
+                        'conductor.script_windows.v1', SLICES, LANGUAGE, 'conductor.voice_languages.v1')
+
+
+def check_script_windows(root, validate, check, json_ref, chapter_slice, effective_languages, tag_supported, read_as_by_chapter):
     fixture = json.loads((root / 'conformance/script-windows.json').read_text())
     feature = 'conductor.script_windows.v1'
     fields = ('reading_book', 'segmentation', 'attribution', 'voice_assignment')
@@ -623,21 +628,30 @@ def check_script_windows(root, validate, check, json_ref, chapter_slice, effecti
         check(manifest_refusal(window['fragment'], window['script']) is None, 'every planned manifest satisfies the version rule')
 
     def adopt(book, window):
-        """Fragment adoption of one manifest; raises the typed refusal and leaves the book unchanged."""
+        """Fragment adoption of one manifest; raises the typed refusal and leaves the book unchanged. A manifest that
+        fails several checks gets the first refusal of this order (docs/script-windows.md, "Order of refusals")."""
         manifest, script = window['fragment'], window['script']
+        # 1. Versions and features, from the references.
         if feature not in book['features'] or (manifest['schema_version'] == 2 and LANGUAGE not in book['features']) or (
                 any(manifest['inputs'][k]['schema_version'] == 2 for k in ('segmentation', 'attribution'))
                 and SLICES not in book['features']):
             raise Refusal('unsupported')
-        if manifest_refusal(manifest, script) or manifest['plan_key'] != plan_key(manifest['inputs']):
+        # 2. Versions that do not agree, from the manifest alone.
+        if manifest_refusal(manifest, script):
             raise Refusal('invalid_input')
+        # 3. The state of the book: a stale basis, another plan key than the current coverage, an overlap.
         if manifest['inputs'] != book['accepted_inputs']:
+            raise Refusal('conflict')
+        if any(manifest['plan_key'] != w['fragment']['plan_key'] for w in book['adopted']):
             raise Refusal('conflict')
         if window['fragment_ref'] in [w['fragment_ref'] for w in book['adopted']]:
             return 0
         start, end = manifest['start_ordinal'], manifest['end_ordinal']
         if any(start < w['fragment']['end_ordinal'] and end > w['fragment']['start_ordinal'] for w in book['adopted']):
             raise Refusal('conflict')
+        # 4. The content, which needs the inputs read and the interval recomputed.
+        if manifest['plan_key'] != plan_key(manifest['inputs']):
+            raise Refusal('invalid_input')
         book['adopted'].append(window)
         return end - start
 
@@ -720,8 +734,11 @@ def check_script_windows(root, validate, check, json_ref, chapter_slice, effecti
             texts = sorted({language for block in reading['blocks'] for language in effective_languages(book_language, block)})
             check(policy == {'status': status, 'book_language': book_language, 'text_languages': texts, 'voice_languages': voices,
                              'missing_languages': [book_language] if status == 'unsupported' else [],
-                             'read_as_by_chapter': {plan['whole_script']['chapter_id']: count} if count else {}},
+                             'read_as_by_chapter': read_as_by_chapter(
+                                 status, voices, {plan['whole_script']['chapter_id']: [w['script'] for w in adopted]})},
                   name + ': voice_language_policy of the window book')
+            check(status != 'supported' or policy['read_as_by_chapter'] == {plan['whole_script']['chapter_id']: count},
+                  name + ': the entry of the chapter is the count of its covered utterances')
             validate('conductor-window-reader.schema.json', {**head_base, 'voice_language_policy': policy})
         check(('withheld' if status == 'unsupported' else 'planned') == case['expected_voice_work'], name + ': voice work')
         if status == 'unsupported':
@@ -737,6 +754,123 @@ def check_script_windows(root, validate, check, json_ref, chapter_slice, effecti
         voice_outcomes[case['id']] = (status, count, expected)
     check({case['expected_status'] for case in section['voice_cases']} == {'supported', 'unsupported', 'unverified'},
           'voice vectors cover the three policy states')
+
+    # The policy a book reports: per-chapter entries (zero included), the head of a window book, the order of recording.
+    def book_inputs(name):
+        """The four accepted inputs and the conductor.plan Script of a plan of this section, or of the version-1 vectors."""
+        source = fixture if name == 'version-1-fixture' else plans[name]
+        return source['inputs'], source['whole_script']
+
+    def texts_of(reading):
+        if reading['schema_version'] == 1:
+            return [reading['language']]
+        return sorted({language for block in reading['blocks'] for language in effective_languages(reading['language'], block)})
+
+    reported = {}
+    for case in section['policy_cases']['cases']:
+        name = 'policy ' + case['id']
+        inputs, whole = book_inputs(case['inputs'])
+        reading = graph[inputs['reading_book']['sha256']]
+        book_language, voices = reading['language'], case['voice_languages']
+        status = ('unverified' if voices is None else 'supported' if tag_supported(book_language, voices) else 'unsupported')
+        if case['book'] == 'window':
+            check((case['recorded'] is None) == (voices is None) and case['recorded'] in (None, 'before_first_fragment', 'after_adoption'),
+                  name + ': when the capabilities were recorded')
+            # Recorded capabilities are no reason to refuse a fragment, the first one included.
+            book = {'features': [feature, SLICES, LANGUAGE], 'accepted_inputs': inputs, 'adopted': [],
+                    'voice_languages': voices if case['recorded'] == 'before_first_fragment' else None}
+            check(case['adopted'] and all(refusal(lambda: adopt(book, by_id[w])) is None for w in case['adopted']),
+                  name + ': the windows are adopted, whenever the capabilities were recorded')
+            chapters = {whole['chapter_id']: [w['script'] for w in book['adopted']]}
+            # A window book over a version-1 reading reports a policy only once capabilities are recorded.
+            reports = reading['schema_version'] == 2 or voices is not None
+        else:
+            check(case['book'] == 'whole_script' and 'adopted' not in case, name + ': a whole-Script book accepts the plan Script')
+            chapters, reports = {whole['chapter_id']: [whole]}, True
+        policy = {'status': status, 'book_language': book_language, 'text_languages': texts_of(reading), 'voice_languages': voices,
+                  'missing_languages': [book_language] if status == 'unsupported' else [],
+                  'read_as_by_chapter': read_as_by_chapter(status, voices, chapters)} if reports else None
+        check(policy == case['expected_head_policy'], name + ': head.voice_language_policy')
+        if policy:
+            validate('conductor-window-reader.schema.json', {**head_base, 'voice_language_policy': policy})
+            check(status != 'supported' or set(policy['read_as_by_chapter']) == set(chapters),
+                  name + ': under supported every chapter with a Script or current fragments has an entry')
+            check(status == 'supported' or policy['read_as_by_chapter'] == {}, name + ': no entry under another status')
+        reported[case['id']] = (case, policy)
+    zero = lambda kind: any(case['book'] == kind and policy and 0 in policy['read_as_by_chapter'].values() for case, policy in reported.values())
+    check(zero('window') and zero('whole_script'), 'a zero entry is written for a window book and for a whole-Script book')
+    check(any(case['book'] == 'window' and policy is None for case, policy in reported.values())
+          and all(policy is not None for case, policy in reported.values()
+                  if case['book'] == 'whole_script' or graph[book_inputs(case['inputs'])[0]['reading_book']['sha256']]['schema_version'] == 2),
+          'only a window book over a version-1 reading with nothing recorded reports no policy')
+    orders = {}
+    for case, policy in reported.values():
+        if case['book'] == 'window' and case['recorded']:
+            orders.setdefault((case['inputs'], tuple(case['adopted']), tuple(case['voice_languages'])), {})[case['recorded']] = policy
+    check(any(len(found) == 2 and found['before_first_fragment'] == found['after_adoption'] for found in orders.values())
+          and any('before_first_fragment' in found for found in orders.values()),
+          'the policy does not depend on whether capabilities were recorded before the first fragment')
+
+    # request_work in a window book names the features the book has.
+    requested = section['request_work']
+    check(set(requested['book']['adopted']) <= set(by_id), 'request_work cases are sent to a window book')
+    for case in requested['cases']:
+        validate('conductor-command.schema.json', {'command_id': 'request-work-' + case['id'], 'book_id': 'authored-window-language-book',
+                                                   'expected_revision': 1, 'type': 'request_work',
+                                                   'payload': {'scope': {'chapter_ids': [], 'utterance_ids': []},
+                                                               'required_features': case['required_features']}})
+        check(('accept' if set(case['required_features']) <= set(WINDOW_BOOK_FEATURES) else 'unsupported') == case['expected'],
+              'request_work in a window book ' + case['id'])
+    check(all(any(case['required_features'] == [token] and case['expected'] == 'accept' for case in requested['cases'])
+              for token in (SLICES, LANGUAGE, 'conductor.voice_languages.v1')),
+          'a window book accepts each of the three tokens it has since version-2 inputs')
+
+    # Order of refusals at adoption.
+    ordered = section['adoption_order']
+    wrong = ordered['wrong_plan_key']
+    planned = windows[wrong['window']]
+    validate('artifacts/script_fragment.schema.json', wrong['fragment'])
+    check(json_ref(wrong['fragment']) == wrong['fragment_ref'] and wrong['fragment']['script'] == planned['script_ref']
+          and wrong['fragment']['plan_key'] == plans[wrong['plan_key_of']]['plan_key'] != plan_key(wrong['fragment']['inputs'])
+          and {k: v for k, v in wrong['fragment'].items() if k not in ('plan_key', 'next_cursor')}
+          == {k: v for k, v in planned['fragment'].items() if k not in ('plan_key', 'next_cursor')},
+          'the wrong-plan-key manifest is a planned window except for its plan key')
+    manifests = {'wrong_plan_key': {'fragment': wrong['fragment'], 'script': planned['script'], 'fragment_ref': wrong['fragment_ref']}}
+    manifests.update({case['id']: {'fragment': case['fragment'], 'script': case['script'], 'fragment_ref': json_ref(case['fragment'])}
+                      for case in section['manifest_version_cases']})
+    decided = {'versions': 'invalid_input', 'book': 'conflict', 'content': 'invalid_input'}
+    for case in ordered['cases']:
+        book = {'features': [feature, SLICES, LANGUAGE], 'accepted_inputs': book_inputs(case['inputs'])[0], 'adopted': []}
+        check(all(refusal(lambda: adopt(book, by_id[w])) is None for w in case['adopted']), 'adoption order setup ' + case['id'])
+        before = list(book['adopted'])
+        check(refusal(lambda: adopt(book, manifests[case['manifest']])) == case['expected'] == decided[case['decided_by']]
+              and book['adopted'] == before, 'adoption order ' + case['id'])
+    check({(case['manifest'], case['expected']) for case in ordered['cases']} >= {('wrong_plan_key', 'invalid_input'), ('wrong_plan_key', 'conflict')},
+          'one manifest is refused for its content or for the state of the book, the book first')
+
+    # A chapter slice that does not recompute is an input link that does not match, in planning and at adoption.
+    mismatch = section['slice_mismatch']
+    check(mismatch['names'] == 'dependency_mismatch', 'the refusal names dependency_mismatch')
+    for case in mismatch['cases']:
+        if case['stage'] == 'planning':
+            rejection = next(c for c in section['planning_rejections'] if c['id'] == case['planning_rejection'])
+            request = rejection['request']
+            check(rejection['expected'] == case['expected'] == refusal(lambda: select(request['payload'], graph, request['required_features'])),
+                  'slice mismatch in planning is invalid_input')
+            continue
+        manifest, script, inputs = case['fragment'], case['script'], case['accepted_inputs']
+        validate('artifacts/script_fragment.schema.json', manifest)
+        validate('artifacts/script.schema.json', script)
+        check(json_ref(manifest) == case['fragment_ref'] and json_ref(script) == case['script_ref'] == manifest['script']
+              and manifest['inputs'] == inputs and manifest['plan_key'] == plan_key(inputs)
+              and all(script[k] == inputs[k] for k in fields) and manifest_refusal(manifest, script) is None,
+              'slice mismatch adoption manifest is well formed over its inputs')
+        # The book accepts exactly these inputs, so the basis is not stale: the refusal is for the link.
+        book = {'features': [feature, SLICES, LANGUAGE], 'accepted_inputs': inputs, 'adopted': []}
+        check(manifest['inputs'] == book['accepted_inputs']
+              and refusal(lambda: full_script(inputs, graph, (SLICES,))) == case['expected'] == 'invalid_input',
+              'slice mismatch at adoption is invalid_input, not the stale-basis conflict')
+    check({case['stage'] for case in mismatch['cases']} == {'planning', 'adoption'}, 'slice mismatch vectors cover planning and adoption')
 
     # examples/script-windows-language is the flow of these vectors: plan, adopt, record the voice, read the head.
     example = section['example']
@@ -796,6 +930,35 @@ def check_script_windows(root, validate, check, json_ref, chapter_slice, effecti
           and locator['chapter_id'] == window['fragment']['chapter_id'] and 0 <= locator['ordinal'] < total
           and not any(w['fragment']['start_ordinal'] <= locator['ordinal'] < w['fragment']['end_ordinal'] for w in book['adopted']),
           'head counts follow the adopted coverage and the pending planning target is uncovered')
+    # The example is the output of a real replay: five commands on one book, each receipt following the one before.
+    revision = 0
+    for directory, kind in (('open', 'open_book'), ('inputs', 'accept_artifacts'), ('cast', 'accept_cast'),
+                            ('', 'adopt_script_fragment'), ('voice', 'set_voice_capabilities')):
+        step = [load(directory, 'conductor-' + part + '.json') for part in ('command', 'receipt', 'book-event', 'command-result')]
+        sent, answered, recorded, outcome = step
+        check(sent['type'] == kind == recorded['type'] and sent['book_id'] == head['book_id'] and sent['expected_revision'] == revision
+              and answered['accepted'] and (answered['command_id'], answered['book_id']) == (sent['command_id'], sent['book_id'])
+              and answered['result'] == outcome == recorded['payload'] and answered['revision'] > revision
+              and (answered['revision'], answered['event_cursor']) == (recorded['revision'], recorded['cursor']),
+              'example command follows the receipt before it: ' + kind)
+        revision = answered['revision']
+    check(head['revision'] == revision, 'the head is read after the last command of the example')
+    accepted = load('inputs', 'conductor-command-result.json')['accepted_artifacts']
+    check(all(r in accepted for r in window['fragment']['inputs'].values()) and head['counts']['accepted_artifacts'] >= len(accepted),
+          'the four planning inputs are accepted before the fragment is adopted')
+    # A covered line that names a candidate needs an accepted cast: the head publishes the cast that binds it.
+    cast = load('head', 'artifacts', 'cast_snapshot.json')
+    validate('artifacts/cast_snapshot.schema.json', cast)
+    check(json_ref(cast) == head['cast_snapshot_ref'] and load('cast', 'conductor-command-result.json')['cast_snapshot'] == cast,
+          'the head names the accepted cast snapshot, the one accept_cast returned')
+    named = {u['candidate_id'] for w in book['adopted'] for u in w['script']['utterances'] if u['speaker_kind'] == 'candidate'}
+    proposal = graph[window['fragment']['inputs']['attribution']['sha256']]['cast_candidates']
+    check(named and named <= {b['candidate_id'] for b in cast['bindings'] if b['cast_candidates'] == proposal}
+          and {b['logical_character_id'] for b in cast['bindings']} <= {c['logical_character_id'] for c in cast['characters']},
+          'every candidate a covered line names is bound to an accepted character in the published cast')
+    check(head['counts']['candidate_bindings'] == len(cast['bindings']) and head['counts']['characters'] >= len(cast['characters']),
+          'the head counts the bindings and characters of the published cast')
+    check((head['counts']['work'] > 0) == (voice_case['expected_voice_work'] == 'planned'), 'the head counts voice work when the voice case plans it')
     check(load('head', 'conductor-local-response.json') == {'ok': True, 'result': head}
           and size({'ok': True, 'result': head}) <= load('head', 'conductor-local-call.json')['max_bytes'],
           'bounded head with the policy fits its response budget')

@@ -203,6 +203,17 @@ def tag_supported(requested, advertised):
     return ascii_lower(requested) in {ascii_lower(tag) for tag in advertised}
 
 
+def read_as_by_chapter(status, voice_languages, chapters):
+    """docs/conductor-api.md#voice-languages. `chapters` maps a chapter to its planned Scripts: the accepted whole
+    Script, or the Scripts of its current fragments. Under `supported` every such chapter has an entry, the number
+    of its utterances read in the book language, zero included; under any other status the object is empty."""
+    if status != 'supported':
+        return {}
+    return {chapter: sum(script['schema_version'] == 2 and not tag_supported(utterance['language'], voice_languages)
+                         for script in scripts for utterance in script['utterances'])
+            for chapter, scripts in chapters.items()}
+
+
 PROFILE_KEYS = ('profile_id', 'adapter_id', 'adapter_version', 'model_assets', 'settings')
 
 
@@ -446,11 +457,14 @@ def check_feature_examples():
     for value in index.values():
         check_cast_candidates(value, 'feature example')
     policy = work['voice_language_policy']
-    read_as = {}
+    # The accepted Scripts are planner outputs, without read_as; the effective ones carry it.
+    accepted = {script['chapter_id']: [script] for _, script in scripts if not any('read_as' in u for u in script['utterances'])}
+    check(policy['read_as_by_chapter'] == read_as_by_chapter(policy['status'], policy['voice_languages'], accepted),
+          'read_as_by_chapter has one entry per chapter with an accepted Script under supported, zero included')
     for _, script in scripts:
         if any('read_as' in u for u in script['utterances']):
-            read_as[script['chapter_id']] = sum('read_as' in u for u in script['utterances'])
-    check(policy['read_as_by_chapter'] == read_as, 'read_as_by_chapter counts the effective scripts')
+            check(policy['read_as_by_chapter'].get(script['chapter_id']) == sum('read_as' in u for u in script['utterances']),
+                  'read_as_by_chapter counts the effective scripts')
     check(sorted(set(policy['text_languages'])) == sorted({l for b in book['blocks'] for l in effective_languages(book['language'], b)}),
           'text_languages are the languages of the accepted reading')
 
@@ -1328,7 +1342,7 @@ def main():
     check_identity_examples()
     check_books_not_switched()
     check_prefix_work()
-    check_script_windows(ROOT, validate, check, json_ref, chapter_slice, effective_languages, tag_supported)
+    check_script_windows(ROOT, validate, check, json_ref, chapter_slice, effective_languages, tag_supported, read_as_by_chapter)
     check_utterance_anchor(ROOT, validate, check)
     for language in ('en', 'fr'):
         check_fixture(language)

@@ -139,8 +139,12 @@ already active playback take may finish its utterance boundary.
 A receipt contains command_id, book_id, accepted, revision, event_cursor, typed
 result and an error on rejection. A rejected result is null. An accepted result
 is one of the exact shapes in conductor-command-result; no arbitrary object is
-accepted. Public errors use the seven normative protocol codes; a precise local
-reason may remain in message text. Receipts are idempotent by immutable command
+accepted. `request_work {scope,required_features}` names the features the
+client relies on for the work it asks for: a token of a feature the book does
+not have is `unsupported` and the command changes nothing
+([window books](script-windows.md#work-features-in-a-window-book)). Public
+errors use the seven normative protocol codes; a precise local reason may
+remain in message text. Receipts are idempotent by immutable command
 identity. Revisions and scoped take-adoption rules are in [protocol](protocol.md).
 
 Known limitation: the `accept_artifacts` result `{accepted_artifacts,
@@ -529,7 +533,10 @@ read_as_by_chapter}`:
 - `supported`: the book language is advertised. Each Script version 2
   utterance whose language is not advertised gets `read_as` equal to the book
   language in the effective Script; `read_as_by_chapter` counts them per chapter
-  with an accepted Script, so an app can tell the listener.
+  with an accepted Script, so an app can tell the listener. Every such chapter
+  has an entry, 0 when none of its utterances is read in the book language (a
+  version-1 Script always counts 0); under `unsupported` and `unverified` the
+  object is empty.
 - `unsupported`: the book language itself is not advertised. No voice work is
   planned and `missing_languages` is `[book_language]`, so the listener picks
   another voice.
@@ -546,7 +553,11 @@ A window book follows the same rules, fragment by fragment
 is valid there, the bounded `head` reports the policy, and `read_as` is set in
 the effective Script of each adopted fragment. `read_as_by_chapter` then counts
 covered utterances only, so for a chapter that is not completely covered it is
-partial.
+partial; a chapter with current fragments has its entry, 0 included. The
+command is valid before the first fragment as after it, and recorded
+capabilities do not prevent a book from adopting one. The head of a window
+book over a version-1 reading reports the policy only once capabilities are
+recorded; over a version-2 reading it always does.
 
 ## Local C/JSON adapter
 
