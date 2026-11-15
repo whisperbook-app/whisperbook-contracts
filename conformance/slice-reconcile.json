@@ -887,7 +887,7 @@
     ]
   },
   "prefix_analysis": {
-    "rule": "docs/conductor-api.md#cast-analysis: under conductor.character_identity.v1 chapter N is attributed against cast.reconcile over the mention sets of chapters 1..N, so an edit in chapter N+1 leaves every key of chapter N unchanged; one book-wide reconcile does not.",
+    "rule": "docs/conductor-api.md#cast-analysis: for a book switched to character identity chapter N is attributed against cast.reconcile over the mention sets of chapters 1..N, so an edit in chapter N+1 leaves every key of chapter N unchanged; the one book-wide reconcile of a book that is not switched does not.",
     "reading_books": {
       "original": {
         "schema_id": "whisperbook.reading_book",

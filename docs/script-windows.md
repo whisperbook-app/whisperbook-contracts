@@ -6,9 +6,13 @@ Script, synthesis identity, source chapter, Cast analysis, character identity,
 publication horizon, language policy, legacy snapshot or database layout.
 This is an unreleased contract, not a claim of implementation or phone acceptance.
 The window feature does not enable `conductor.character_identity.v1` or its
-identity/publication-horizon rules. Those rules apply only when that independent
-feature is separately negotiated; otherwise existing binding acceptance and
-publication behavior remain unchanged.
+identity/publication-horizon rules. Those rules apply only to a book switched
+by `enable_character_identity`
+([Conductor API](conductor-api.md#character-identity)). Until identity in
+window books is specified, a book that has adopted a fragment refuses that
+command and a switched book refuses `adopt_script_fragment`, both as
+unsupported; a window book therefore keeps the existing binding acceptance and
+publication behavior.
 
 ## Negotiation and inputs
 
@@ -134,8 +138,9 @@ corrections when effective scoped inputs match. Every placement retains the
 exact effective Script reference to use for prepare; a single latest Script per
 chapter is insufficient. Reading updates invalidate stale coverage without
 erasing retained source/old Script/take/correction evidence. Fragment adoption
-retains the existing heard-identity preservation rules and, where separately
-negotiated, the proposed character identity/horizon rules.
+retains the existing heard-identity preservation rules. The proposed character
+identity/horizon rules never apply to it: a switched book refuses fragments
+(see the rule at the top of this document).
 
 The result/event is `{fragment,chapter_id,plan_key,accepted_through,
 total_utterances,coverage_complete,added_utterance_count}`. `accepted_through`
@@ -255,9 +260,11 @@ field is not equivalent to null: clients consuming this unreleased head-v3
 contract must detect an incompatible producer instead of guessing a resume point.
 
 Candidate-binding rows retain both candidate id and full analysis ref as
-proposal provenance. Under separately negotiated `conductor.character_identity.v1`,
-the pair identifies the binding and the legacy id-only map is not authoritative.
-Without that feature, binding acceptance keeps the existing by-ID rules;
+proposal provenance. On a book switched to character identity
+([Conductor API](conductor-api.md#character-identity)), whose head carries the
+optional `character_identity: true`, the pair identifies the binding and the
+legacy id-only map is not authoritative. On a book that is not switched,
+binding acceptance keeps the existing by-ID rules;
 `conductor.script_windows.v1` alone does not strengthen identity semantics.
  Other uses are
 invalid_input. The no-filter order remains deterministic. Reading blocks retain

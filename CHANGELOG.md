@@ -44,7 +44,8 @@ for this proposal; implementations report `wire_version` "1.2.0".
   `separate_characters` with typed results and events; snapshot
   `identity_proposals`; derived speaker ids; chapter N attributed against
   `cast.reconcile` over chapters 1..N, so a later edit leaves its keys.
-  Vectors `character-identity.json`.
+  Vectors `character-identity.json`. Applied per book, not per Conductor,
+  since round 5 (below).
 - Slice-mode `cast.reconcile` groups name mentions by the processor's name key
   across chapter slices, keeps descriptions in their chapter, refuses mixed
   mention-set versions and grows without moving earlier evidence. Vectors
@@ -87,6 +88,45 @@ Revised in contract round 4 (still the 1.2.0 proposal; `VERSION` unchanged):
   echoes every accepted artifact, about 240 KB per command at chapter 12 of a
   novel; proposed direction, a result of only what the command added behind a
   feature token.
+
+Revised in contract round 5 (still the 1.2.0 proposal; `VERSION` unchanged):
+
+- Character identity is switched on per book. This reverses the earlier
+  wording of this same unreleased proposal, in which a Conductor advertising
+  `conductor.character_identity.v1` applied rules I1–I12 to every book and
+  what it did differently was "visible without a command". The token now says
+  that the Conductor can switch a book. No released Conductor advertised it,
+  so the token keeps its name.
+- New command `enable_character_identity` with the closed empty payload;
+  result and event `{changed}`. It is an ordinary BookCommand and one way:
+  sent again on a switched book it is accepted with `changed:false`. It is
+  refused with `unsupported` by a Conductor without the token and on a window
+  book, and with `conflict` when the accepted cast cannot be converted. A
+  switched book refuses `adopt_script_fragment` with `unsupported`. Both
+  window refusals stand until identity in window books is specified.
+- A book that is not switched behaves as under 1.1.0 for cast acceptance,
+  speakers and publication: bindings by candidate id, no derived speaker ids,
+  no `identity_proposals`, nothing withheld by the horizon, one book-wide
+  reconcile. `confirmed_merge`, `merge_characters` and `separate_characters`
+  are refused there with `unsupported`.
+- Switching converts an accepted cast: each character becomes a register
+  entry recognised by its anchors, bindings are kept, and the horizon is what
+  the heard evidence gives. A cast in which the anchors of one accepted
+  character hold those of another (I4) is not converted.
+- Snapshot version 2 and the bounded head gain the optional
+  `character_identity`, `true` only on a switched book; `identity_proposals`
+  is present exactly when it is. The version-1 snapshot schema is unchanged.
+- Cast analysis follows the book: one reconcile per chapter prefix for a
+  switched book, one book-wide reconcile otherwise. Work carries no flag; the
+  conductor-analysis example is the work of a switched book.
+- `docs/script-windows.md` states these rules where it said "separately
+  negotiated". The window fixture's pinned digest of
+  `conductor-snapshot.schema.json` follows the new optional field.
+- `character-identity.json` gains `book_cases`; examples
+  `character-identity/enable*` and `character-identity/head`; the identity
+  snapshot example is the snapshot of a switched book; schema rejections for
+  the payload, the result, the event and the flag. `tooling/validate.py`
+  checks them.
 
 Deprecated in the 1.2.0 proposal (no shape, stored byte or request changes):
 

@@ -1,0 +1,7 @@
+{
+  "command_id": "enable-identity-1",
+  "book_id": "book-1",
+  "expected_revision": 3,
+  "type": "enable_character_identity",
+  "payload": {}
+}

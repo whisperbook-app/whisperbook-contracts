@@ -213,16 +213,19 @@ unchanged; every artifact it names is in the store when work returns. Requests
 are wanted analysis without an adopted result, in dependency order: per chapter
 segment then mentions; then reconcile; then per chapter attribute, with the
 chapter's speaker corrections as span-targeted `constraints` in slice mode.
-Without `conductor.character_identity.v1` there is one book-wide reconcile
-(`chapter_id` null) over every chapter's mention set once all exist, and every
-chapter is attributed against it. With it, for each chapter N in reading order
+Reconcile follows the book ([Character identity](#character-identity)). For a
+book that is not switched there is one book-wide reconcile (`chapter_id` null)
+over every chapter's mention set once all exist, and every chapter is
+attributed against it. For a switched book, for each chapter N in reading order
 there is one reconcile (`chapter_id` N) over the mention sets of chapters 1..N,
 and N is attributed against its output; a chapter whose mentions are missing
 holds back the reconcile and attribution of every later chapter. Chapter N's
 keys then depend on nothing after N, so an edit in a later chapter neither
 changes them nor schedules work for N (`conformance/slice-reconcile.json`,
-`prefix_analysis`). `ready` lists chapters whose four results are adopted for
-the current text.
+`prefix_analysis`). Switching a book changes the wanted keys from the next
+work view on: a result adopted for a key that is still wanted stays adopted,
+and no result is converted. `ready` lists chapters whose four results are
+adopted for the current text.
 
 `adopt_analysis {operation_id,derivation_key,output,input_artifacts}` adopts a
 result for a currently wanted key of that operation. The output must have the
@@ -236,11 +239,15 @@ an adopted key is `conflict`. It returns `{derivation_key,operation_id,output}`.
 
 ## Character identity
 
-Under `conductor.character_identity.v1` the accepted characters are a register
-the Conductor keeps, and Cast candidates are derived groupings it recomputes
-whenever a reading, Script or the cast changes. The rules below (I1–I12) are
+Character identity is a property of a book. A Conductor advertising
+`conductor.character_identity.v1` can switch a book to the identity rules with
+`enable_character_identity`. The rules below (I1–I12) apply to a book only once
+it is switched; a book that is not switched keeps the 1.1.0 behaviour (see
+*Switching a book* below). On a switched book the accepted characters are a
+register the Conductor keeps, and Cast candidates are derived groupings it
+recomputes whenever a reading, Script or the cast changes. The rules are
 normative; `conformance/character-identity.json` states each as table cases,
-including every threshold.
+including every threshold, and the switching rules as `book_cases`.
 
 **Terms.** A *line* is a source range with a reading position: a candidate's
 evidence mention resolved to its source Anchor (for version-2 mentions through
@@ -377,11 +384,85 @@ an earlier line naming a label, or while none is named an earlier reached
 line, the line published before stays published with it until the horizon
 leaves that chapter, when (1) publishes both.
 
-**Wire surface.** The token is capability only, advertised in the
-`conductor.plan` features. A client checks it before sending the commands or
-`confirmed_merge` below and before relying on derived speaker ids; a Conductor
-without it rejects them as for any unadvertised command.
+**Switching a book.** `enable_character_identity` has exactly the payload
+`{}`. It is an ordinary BookCommand: the `expected_revision` guard, one
+receipt, idempotent by immutable command identity, and one book event of type
+`enable_character_identity` when accepted. It returns `{changed}` and its book
+event has the same payload. `changed` is `true` when this command switched the
+book and `false` when the book was already switched: a new command id on a
+switched book is accepted under the ordinary revision and event rules and
+changes nothing else. Retrying the command id that switched the book returns
+its receipt, with `changed` `true`, and no second event. There is no command
+to switch a book back; the register and the horizon only grow.
 
+The command is refused, and nothing changes:
+
+- by a Conductor that does not advertise the token: `unsupported`, as for any
+  unadvertised command;
+- on a window book, a book that has adopted a script fragment
+  ([Script windows](script-windows.md)): `unsupported`, whatever its cast. A
+  switched book in turn refuses `adopt_script_fragment` with `unsupported`, so
+  no book is both. Both refusals stand until identity in window books is
+  specified;
+- on a book whose accepted cast cannot be converted (*Conversion* below):
+  `conflict`.
+
+**A book that is not switched** behaves exactly as under wire 1.1.0 for cast
+acceptance, speakers and publication, whether or not its Conductor advertises
+the token:
+
+- `accept_cast` binds by candidate id, as the snapshot's `candidate_bindings`
+  map states; no rule of this section refuses or confirms a mapping;
+- no speaker id is derived (*Derived speaker ids* below);
+- nothing is withheld by the horizon: *Publication* does not apply, and an
+  accepted character shows the anchors and aliases 1.1.0 gives it;
+- the snapshot carries neither `character_identity` nor `identity_proposals`;
+- an `accept_cast` entry carrying `confirmed_merge`, whatever its value,
+  `merge_characters` and `separate_characters` are refused with `unsupported`
+  and change nothing;
+- Cast analysis holds one book-wide reconcile
+  ([Cast analysis](#cast-analysis));
+- every 1.1.0 command, result, event and snapshot keeps its bytes.
+
+**Conversion.** Switching a book that already has an accepted cast converts
+that cast in the same command, under the rules above and no other:
+
+- each accepted character becomes a register entry under its own id, with its
+  voice and with its aliases as the labels the host gave. Its lines are its
+  anchors at switching: they recognise it (I1) and stay published as lines
+  `accept_cast` published (*Known limits*). A character without anchors is
+  recognised only through its bindings;
+- each binding in `cast_snapshot.bindings` is kept as the explicit binding of
+  that candidate of that analysis (I1). From then on a candidate of another
+  analysis is not that character through an equal candidate id; it is the
+  character only when its counted lines hold the character's anchors;
+- the horizon is what the stored heard evidence gives (I7), and heard lines
+  and heard voices are kept (I10).
+
+Nothing else is stored at switching: derived identities, proposals and
+published values follow from the rules. The conversion takes each accepted
+character as accepted by `accept_cast` on a switched book. I4 refuses a new id
+for a candidate whose lines hold an accepted character, so a cast in which the
+anchors of one accepted character hold those of another cannot be converted:
+the command is refused as a whole with `conflict`, the book stays not switched
+and nothing changes. The command can be sent again once the cast is repaired.
+`book_cases` state the conversion on both sides of the *holds* threshold.
+
+**Wire surface.** The token is capability only, advertised in the
+`conductor.plan` features. It says that the Conductor can switch a book, not
+that any book is switched. A client checks it before sending
+`enable_character_identity`; a Conductor without it rejects that command, and
+the commands and `confirmed_merge` below, as for any unadvertised command. A
+client reads the book's `character_identity` flag before sending
+`confirmed_merge`, `merge_characters` or `separate_characters` and before
+relying on derived speaker ids. What follows describes a switched book.
+
+- *Flag.* Snapshot version 2 has the optional field `character_identity`,
+  present with the value `true` only on a switched book and absent otherwise.
+  The bounded `head` ([Script windows](script-windows.md)) has the same field.
+  A version-1 snapshot never carries it: as for selection and undo state, no
+  automatic version-1 projection may be made of a switched book
+  ([compatibility](compatibility.md)).
 - *Derived speaker ids.* A snapshot utterance's `logical_character_id`, and a
   work item's `dependency_scope.logical_character_id`, may name a derived
   identity: an id that is neither in `characters` nor `narrator`/`unknown`.
@@ -398,7 +479,7 @@ without it rejects them as for any unadvertised command.
   candidate ids of two analyses are a name, never a person, and may be bound to
   different characters. A host keys bindings by both. The snapshot's
   `candidate_bindings` map (by id alone) is a legacy projection and never
-  authoritative under the token.
+  authoritative on a switched book.
 - *Redirects.* `merge_characters` appends `{from_logical_character_id,
   to_logical_character_id}` and rewrites every earlier redirect to the merged
   id, so a `to` id is always an accepted character, a `from` id never is, and
@@ -420,7 +501,8 @@ without it rejects them as for any unadvertised command.
   resolved, in request order.
 - Their book events carry the result as payload.
 - *Snapshot `identity_proposals`* is present, possibly empty, in every version-2
-  snapshot of a Conductor advertising the token. It lists the reached
+  snapshot of a switched book and absent from every other snapshot. It lists
+  the reached
   proposals, one per pair (`shared_lines` preferred), ranked by basis
   (`shared_lines` first), then the number of heard parties (more first), then
   known-at, then the pair's ids, at most five. Each is `{parties, basis,
@@ -428,7 +510,9 @@ without it rejects them as for any unadvertised command.
   labels}` ordered by id (`heard`: accepted and one of its lines heard);
   `label`, the normalised label, only for `same_label`; `evidence`, the anchors
   of the reached lines it rests on, by source range. Proposals are
-  recomputed, never stored, and never become work.
+  recomputed, never stored, and never become work. The bounded
+  `identity_proposals` page collection of a book that is not switched is
+  empty.
 
 ## Voice languages
 

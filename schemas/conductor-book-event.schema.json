@@ -1566,6 +1566,44 @@
           "maximum": 9007199254740991
         },
         "type": {
+          "const": "enable_character_identity"
+        },
+        "payload": {
+          "description": "enable_character_identity (feature conductor.character_identity.v1): changed is true when this command switched the book to the identity rules and false when the book was already switched.",
+          "type": "object",
+          "properties": {
+            "changed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "changed"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cursor",
+        "revision",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "type": {
           "const": "adopt_script_fragment"
         },
         "payload": {

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "command_id": "enable-identity-1",
+  "book_id": "book-2",
+  "accepted": false,
+  "revision": 6,
+  "event_cursor": 6,
+  "result": null,
+  "error": {
+    "code": "conflict",
+    "message": "cast_not_convertible: the anchors of lc-marie hold those of lc-someone-else",
+    "retryable": false
+  }
+}

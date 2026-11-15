@@ -154,8 +154,8 @@ chapter does not.
 Cast knowledge from other chapters enters only through `cast_candidates`,
 `accepted_cast` and `prior_attribution`, which keep their own content
 identities. A host that attributes chapter N against candidates reconciled from
-the mention sets of chapters 1..N, as a Conductor advertising
-`conductor.character_identity.v1` does ([Conductor API](conductor-api.md#cast-analysis)),
+the mention sets of chapters 1..N, as a Conductor does for a book switched to
+character identity ([Conductor API](conductor-api.md#cast-analysis)),
 keeps every key of chapter N independent of later chapters. One book-wide
 reconcile instead makes every chapter's attribution key depend on every
 chapter's slice. `conformance/slice-reconcile.json` (`prefix_analysis`) shows
@@ -352,8 +352,8 @@ stale adoption. Completion in the execution ledger/cache is not book adoption.
 
 Corrections carry host logical_target_id and source snapshot plus position,
 quote and context. They survive re-extraction/replacement. speaker correction
-values are logical character IDs, never candidate IDs: accepted ones, or under
-`conductor.character_identity.v1` a current derived speaker id, which the
+values are logical character IDs, never candidate IDs: accepted ones, or on a
+book switched to character identity a current derived speaker id, which the
 correction accepts ([Conductor API](conductor-api.md#character-identity)); explicit
 cast_snapshot bindings resolve proposals. Unknown/ambiguous bindings remain
 unresolved. Corrections are ordered by made_at then correction_id for ties in a

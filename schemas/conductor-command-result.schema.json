@@ -1003,6 +1003,19 @@
       "additionalProperties": false
     },
     {
+      "description": "enable_character_identity (feature conductor.character_identity.v1): changed is true when this command switched the book to the identity rules and false when the book was already switched.",
+      "type": "object",
+      "properties": {
+        "changed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "changed"
+      ],
+      "additionalProperties": false
+    },
+    {
       "$ref": "https://whisperbook.dev/contracts/v1/conductor-fragment-result.schema.json"
     }
   ]

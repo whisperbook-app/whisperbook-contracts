@@ -781,6 +781,112 @@ def accept_cast_outcome(characters, candidate, mapping):
     return {'accepted': True}
 
 
+IDENTITY_FEATURE = 'conductor.character_identity.v1'
+WINDOWS_FEATURE = 'conductor.script_windows.v1'
+
+
+def convertible(characters):
+    """Conversion at switching: refused when the anchors of one accepted character hold those of another (I4)."""
+    return not any(holds(overlap(a['anchors'], b['anchors'])) for n, a in enumerate(characters) for b in characters[n + 1:])
+
+
+def book_command_outcome(book, command):
+    """Switching a book: the outcome of one command on a book, and its effect on the book, in vector terms.
+
+    Character identity is a property of the book: the token says the Conductor can switch one, the rules apply once
+    enable_character_identity switched it, and a book that is not switched keeps the 1.1.0 behaviour."""
+    refuse = lambda error, reason: {'accepted': False, 'error': error, 'reason': reason}
+    kind, switched = command['type'], book['character_identity']
+    identity_only = kind in ('enable_character_identity', 'merge_characters', 'separate_characters') or (
+        kind == 'accept_cast' and 'confirmed_merge' in command['mapping'])
+    if identity_only and IDENTITY_FEATURE not in book['features']:
+        return refuse('unsupported', 'not_advertised')
+    if kind == 'enable_character_identity':
+        if switched:
+            return {'accepted': True, 'changed': False}
+        if book['fragments']:
+            return refuse('unsupported', 'window_book')
+        if not convertible(book['characters']):
+            return refuse('conflict', 'cast_not_convertible')
+        book['character_identity'] = True
+        return {'accepted': True, 'changed': True}
+    if kind == 'adopt_script_fragment':
+        if WINDOWS_FEATURE not in book['features']:
+            return refuse('unsupported', 'not_advertised')
+        if switched:
+            return refuse('unsupported', 'switched_book')
+        book['fragments'] += 1
+        return {'accepted': True}
+    if kind == 'accept_cast':
+        if switched:
+            return accept_cast_outcome(book['characters'], command['candidate'], command['mapping'])
+        return refuse('unsupported', 'not_switched') if identity_only else {'accepted': True}
+    if not switched:
+        return refuse('unsupported', 'not_switched')
+    ids = (command['logical_character_ids'] if kind == 'separate_characters' else
+           [command['logical_character_id'], command['into_logical_character_id']])
+    if len(set(ids)) != 2 or not set(ids) <= {k['logical_character_id'] for k in book['characters']}:
+        return refuse('invalid_input', 'unknown_or_same_character')
+    return {'accepted': True}
+
+
+def wire_command(case_id, command, revision):
+    """The wire BookCommand a table command stands for, or None for adopt_script_fragment (a valid fragment)."""
+    kind = command['type']
+    if kind == 'enable_character_identity':
+        payload = {}
+    elif kind == 'accept_cast':
+        candidate = command['candidate']
+        proposal = {'schema_id': 'whisperbook.cast_candidates', 'schema_version': 1, 'sha256': digest(candidate['analysis'].encode()),
+                    'media_type': 'application/json', 'byte_length': 2}
+        entry = dict(command['mapping'], candidate_id=candidate['candidate_id'], aliases=candidate['labels'])
+        payload = {'proposal': proposal, 'base_revision': 0, 'characters': [entry]}
+    elif kind in ('merge_characters', 'separate_characters'):
+        payload = {k: v for k, v in command.items() if k.endswith(('logical_character_id', 'logical_character_ids'))}
+    else:
+        return None
+    return {'command_id': command['command_id'], 'book_id': case_id, 'expected_revision': revision, 'type': kind, 'payload': payload}
+
+
+def check_book_cases(vectors):
+    for case in vectors['book_cases']:
+        book = json.loads(json.dumps(case['book']))
+        check(IDENTITY_FEATURE in book['features'] or not book['character_identity'],
+              f'book {case["id"]}: only a Conductor advertising the token holds a switched book')
+        check(not (book['character_identity'] and book['fragments']), f'book {case["id"]}: a switched book is never a window book')
+        events, receipts = 0, {}
+        for n, command in enumerate(case['commands']):
+            name = f'book {case["id"]} command {n + 1}'
+            sent = {k: v for k, v in command.items() if k != 'expected'}
+            wire = wire_command(case['id'], command, events)
+            if wire is not None:
+                validate('conductor-command.schema.json', wire)
+            if command['command_id'] in receipts:  # a retry returns the first receipt: no second event, no effect
+                first, outcome = receipts[command['command_id']]
+                check(first == sent, name + ': a retry repeats the command')
+            else:
+                before = json.loads(json.dumps(book))
+                outcome = book_command_outcome(book, command)
+                receipts[command['command_id']] = (sent, outcome)
+                events += outcome['accepted']
+                check(outcome['accepted'] or book == before, name + ': a refusal changes nothing')
+                check(book['character_identity'] or not before['character_identity'], name + ': no command switches a book back')
+            state = {'character_identity': book['character_identity'], 'fragments': book['fragments'], 'events': events}
+            check(dict(outcome, book=state) == command['expected'], name)
+            receipt = {'schema_version': 1, 'command_id': command['command_id'], 'book_id': case['id'],
+                       'accepted': outcome['accepted'], 'revision': events, 'event_cursor': events, 'result': None}
+            if not outcome['accepted']:  # the code is one of the seven protocol codes
+                error = {'code': outcome['error'], 'message': outcome['reason'], 'retryable': False}
+                validate('conductor-receipt.schema.json', dict(receipt, error=error))
+            elif command['type'] == 'enable_character_identity':
+                result = {'changed': outcome['changed']}
+                validate('conductor-command-result.schema.json', result)
+                validate('conductor-receipt.schema.json', dict(receipt, result=result))
+                validate('conductor-book-event.schema.json', {'cursor': events, 'revision': events, 'type': command['type'],
+                                                              'payload': result})
+            check(True, name + ': wire shapes')
+
+
 def counted_lines(instances):
     """A grouping's counted lines (Terms): up to its using chapter; a description-only candidate's, in that chapter."""
     counted, labels = [], []
@@ -858,6 +964,7 @@ def check_character_identity():
             check(shuffled == (identities, proposals), case['id'] + ': independent of input order')
     for case in vectors['accept_cast_cases']:
         check(accept_cast_outcome(case['characters'], case['candidate'], case['mapping']) == case['expected'], 'accept_cast ' + case['id'])
+    check_book_cases(vectors)
     for case in vectors['publication_cases']:
         published = {}
         for name, steps in case['timelines'].items():
@@ -977,10 +1084,97 @@ def check_slice_reconcile():
                   case['id'] + ': ' + case['expected_relation'] + ' key after an edit in a later chapter')
 
 
+def snapshots_in(value):
+    """Every book snapshot inside an example or acceptance instance (a snapshot, an observation, a local response)."""
+    if isinstance(value, dict):
+        if {'schema_version', 'book_id', 'utterances', 'characters'} <= value.keys():
+            yield value
+        else:
+            for child in value.values():
+                yield from snapshots_in(child)
+
+
+def check_books_not_switched():
+    """A book that is not switched keeps the 1.1.0 surface: no flag, no identity_proposals, no derived speaker id."""
+    found = [(str(p.relative_to(ROOT)), s) for p in sorted((ROOT / 'examples').rglob('*.json'))
+             if 'artifacts' not in p.relative_to(ROOT).parts for s in snapshots_in(json.loads(p.read_text()))]
+    found += [(case['id'], s) for case in json.loads((ROOT / 'conformance' / 'conductor-editing.json').read_text())['cases']
+              for s in snapshots_in(case['instance'])]
+    check(sum(s.get('character_identity') is True for _, s in found) == 1 and len(found) > 5,
+          'the examples hold one switched book and several that are not switched')
+    for name, snapshot in found:
+        switched = snapshot.get('character_identity') is True
+        check(switched == ('character_identity' in snapshot) == ('identity_proposals' in snapshot),
+              name + ': the flag is true or absent, and identity_proposals is present only with it')
+        check(switched <= (snapshot['schema_version'] == 2), name + ': only a version-2 snapshot carries the flag')
+        derived = {u['logical_character_id'] for u in snapshot['utterances']} - set(snapshot['characters']) - {'narrator', 'unknown'}
+        check(switched or not derived, name + ': a book that is not switched names no derived speaker id')
+
+
+def check_switch_examples(base, snapshot):
+    """enable_character_identity: command, result, event and receipt; sent again; refused; the flag in snapshot and head."""
+    load = lambda *parts: json.loads(base.joinpath(*parts).read_text())
+    sent = []
+    for directory, changed in (('enable', True), ('enable-again', False)):
+        command, result = load(directory, 'conductor-command.json'), load(directory, 'conductor-command-result.json')
+        event, receipt = load(directory, 'conductor-book-event.json'), load(directory, 'conductor-receipt.json')
+        check(command['type'] == 'enable_character_identity' and command['payload'] == {} and command['book_id'] == snapshot['book_id'],
+              directory + ': the command has the empty payload')
+        check(result == {'changed': changed}, directory + ': changed says whether this command switched the book')
+        check(event['type'] == command['type'] and event['payload'] == result, directory + ': the event payload is the result')
+        check(receipt['accepted'] and receipt['result'] == result
+              and (receipt['command_id'], receipt['book_id']) == (command['command_id'], command['book_id'])
+              and (receipt['revision'], receipt['event_cursor']) == (event['revision'], event['cursor'])
+              and event['revision'] > command['expected_revision'], directory + ': one receipt and one event under the ordinary revision rules')
+        sent.append((command, event))
+    (first, switched_at), (again, _) = sent
+    check(first['command_id'] != again['command_id'] and switched_at['revision'] <= again['expected_revision'],
+          'changed is false for a new command id on the switched book')
+    check(switched_at['revision'] <= snapshot['revision'], 'the snapshot with the flag follows the switch')
+    for directory in ('accept-cast', 'merge', 'separate'):
+        command = load(directory, 'conductor-command.json')
+        check(command['book_id'] == snapshot['book_id'] and command['expected_revision'] >= switched_at['revision'],
+              directory + ': identity commands and confirmed_merge are sent to the switched book')
+    window_head = json.loads((ROOT / 'examples/script-windows/head/conductor-window-reader.json').read_text())
+    for directory, code in (('enable-window-book', 'unsupported'), ('enable-unconvertible-cast', 'conflict')):
+        command, receipt = load(directory, 'conductor-command.json'), load(directory, 'conductor-receipt.json')
+        check(command['type'] == 'enable_character_identity' and command['payload'] == {}
+              and (receipt['command_id'], receipt['book_id']) == (command['command_id'], command['book_id'])
+              and not receipt['accepted'] and receipt['result'] is None and receipt['error']['code'] == code
+              and receipt['revision'] == command['expected_revision'], directory + ': refused with ' + code + ', nothing changes')
+    refused = load('enable-window-book', 'conductor-receipt.json')
+    check(refused['book_id'] == window_head['book_id'] and window_head['counts']['fragments'] > 0
+          and 'character_identity' not in window_head
+          and (refused['revision'], refused['event_cursor']) == (window_head['revision'], window_head['event_cursor']),
+          'the refusing book is the window example book, which is not switched')
+    head = load('head', 'conductor-window-reader.json')
+    same = ('book_id', 'revision', 'event_cursor', 'compacted_through', 'source_snapshot', 'reading_book', 'cast_snapshot_ref',
+            'profile', 'playback', 'conditions', 'contiguous_ready_utterances', 'cast_revision')
+    check(all(head[k] == snapshot[k] for k in same) and head['language'] == snapshot['reading']['language'],
+          'the head and the snapshot describe the same revision of the same book')
+    check(head.get('character_identity') is True, 'the bounded head carries the flag of a switched book')
+    check(head['script_mode'] == 'whole' and head['counts']['fragments'] == 0, 'a switched book is not a window book')
+    counts = {'chapters': len(snapshot['reading']['chapters']), 'utterances': len(snapshot['utterances']),
+              'readiness': len(snapshot['readiness']), 'characters': len(snapshot['characters']),
+              'corrections': len(snapshot['corrections']), 'accepted_artifacts': len(snapshot['accepted_artifacts']),
+              'identity_proposals': len(snapshot['identity_proposals']), 'reading_blocks': len(snapshot['reading']['blocks']),
+              'candidate_bindings': len(snapshot['cast_snapshot']['bindings'])}
+    check(all(head['counts'][k] == v for k, v in counts.items()), 'head counts are those of the snapshot collections')
+    ids = [u['logical_utterance_id'] for u in snapshot['utterances']]
+    locator = head['playback_locator']
+    row = snapshot['utterances'][locator['utterance_offset']]
+    chapter = [u['logical_utterance_id'] for u in snapshot['utterances'] if u['chapter_id'] == locator['chapter_id']]
+    check(ids[locator['utterance_offset']] == snapshot['playback']['logical_utterance_id'] and row['chapter_id'] == locator['chapter_id']
+          and chapter[locator['ordinal']] == row['logical_utterance_id'], 'head playback locator names the snapshot playback utterance')
+
+
 def check_identity_examples():
-    """Snapshot identity_proposals, derived speaker ids, bindings and redirects; merge/separate commands and results."""
+    """A switched book: the flag, identity_proposals, derived speaker ids, bindings and redirects; the switching
+    command; merge/separate commands and results."""
     base = ROOT / 'examples' / 'character-identity'
     snapshot = json.loads((base / 'conductor-snapshot.json').read_text())
+    check(snapshot.get('character_identity') is True, 'the identity example is the snapshot of a switched book')
+    check_switch_examples(base, snapshot)
     characters, cast = snapshot['characters'], snapshot['cast_snapshot']
     redirected = {r['from_logical_character_id'] for r in cast['redirects']}
     check(all(r['to_logical_character_id'] in characters and r['from_logical_character_id'] not in characters
@@ -1022,7 +1216,8 @@ def check_identity_examples():
 
 
 def check_prefix_work():
-    """Under conductor.character_identity.v1, chapter N is attributed against candidates of chapters 1..N."""
+    """For a switched book, chapter N is attributed against candidates of chapters 1..N; the conductor-analysis
+    example is the work of a book switched by enable_character_identity (work itself carries no flag)."""
     base = ROOT / 'examples'
     index = {}
     for path in base.rglob('*.json'):
@@ -1030,7 +1225,7 @@ def check_prefix_work():
         if 'artifacts' in path.relative_to(base).parts:
             index[json_ref(value)['sha256']] = value
     conductor = json.loads((base / 'block-language/conductor/capabilities.json').read_text())
-    check('conductor.character_identity.v1' in conductor['operations'][0]['features'], 'example Conductor negotiates identity')
+    check('conductor.character_identity.v1' in conductor['operations'][0]['features'], 'example Conductor can switch a book to identity')
     book = json.loads((base / 'block-language/artifacts/reading_book.json').read_text())
     order = [c['chapter_id'] for c in book['chapters']]
     work = json.loads((base / 'conductor-analysis/conductor-work.json').read_text())
@@ -1130,6 +1325,7 @@ def main():
     check_character_identity()
     check_slice_reconcile()
     check_identity_examples()
+    check_books_not_switched()
     check_prefix_work()
     check_script_windows(ROOT, validate, check, json_ref)
     for language in ('en', 'fr'):

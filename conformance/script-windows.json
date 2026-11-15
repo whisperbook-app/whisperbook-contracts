@@ -2927,7 +2927,7 @@
   },
   "legacy_sha256": {
     "schemas/artifacts/script.schema.json": "9239d5f75791f94a38bdfb537edb56d60b0a38db8460a85bed200ba3fffa8c9e",
-    "schemas/conductor-snapshot.schema.json": "8f07f97b962784ca0ad01268c00497616e2d00da8ffae86d19511fbe8c0d7605",
+    "schemas/conductor-snapshot.schema.json": "fd012ac94d3a6fc057eca1bc5b16da12466e559ffaa657540063696d31601933",
     "schemas/conductor-snapshot-v1.schema.json": "b7de3c7f35111943d93a058e2585873e1d32e488013af1f084373bc2cfa3d22d",
     "schemas/conductor-observation.schema.json": "1a206ac7afcd80bb8a31fe667296f2b0a004713a2b842ec31fb4bd7d7084944a",
     "schemas/conductor-work.schema.json": "53a04ce930dff1984ed233be180f3f2f5e376db7609478a8ed19128639770045",

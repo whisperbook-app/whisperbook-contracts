@@ -497,6 +497,10 @@
               "type": "null"
             }
           ]
+        },
+        "character_identity": {
+          "description": "Feature conductor.character_identity.v1: present with the value true only on a book switched to the identity rules (docs/conductor-api.md#character-identity); absent otherwise.",
+          "const": true
         }
       },
       "required": [

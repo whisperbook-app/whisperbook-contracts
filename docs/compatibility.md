@@ -63,7 +63,7 @@ not use it.
 | `grants.dereferenced.v1` | any operation | Capability only, never required: accepts grants of the operation's dereferenced set |
 | `conductor.cast_analysis.v1` | conductor.plan | Capability only: commands `set_cast_processor`, `adopt_analysis`; work `analysis` |
 | `conductor.voice_languages.v1` | conductor.plan | Capability only: command `set_voice_capabilities`; `voice_language_policy`; `read_as` in effective Scripts |
-| `conductor.character_identity.v1` | conductor.plan | Capability only: identity rules I1–I12; `accept_cast` `confirmed_merge`; commands `merge_characters`, `separate_characters`; snapshot `identity_proposals`; derived speaker ids; one reconcile per chapter prefix |
+| `conductor.character_identity.v1` | conductor.plan | Capability only: command `enable_character_identity` switches a book to identity rules I1–I12. On a switched book only: `accept_cast` `confirmed_merge`; commands `merge_characters`, `separate_characters`; snapshot and head `character_identity`; snapshot `identity_proposals`; derived speaker ids; one reconcile per chapter prefix |
 
 The `conductor.script_windows.v1` proposal adds the required token on the new
 `conductor.plan_window` v1 operation, producing `script_fragment` v1 and Script
@@ -94,12 +94,28 @@ version. Once accepted, a version-2 reading_book can appear in Conductor
 snapshots as `reading`; snapshot clients check its `schema_version`.
 
 `conductor.character_identity.v1` changes nothing for a client that does not
-negotiate it: its commands and `confirmed_merge` are new, `identity_proposals` is
-an optional snapshot field, and every 1.1.0 command, result, event and snapshot
-keeps its bytes. What a Conductor advertising it does differently is visible
-without a command: utterances may name derived speaker ids that are not in
-`characters`, and analysis work holds one reconcile per chapter prefix. A client that
-cannot handle these must not open such a Conductor, as for snapshot version 2.
+negotiate it. The token says that the Conductor can switch a book to the
+identity rules; it switches none. A book is switched only by the command
+`enable_character_identity`, and a book that is not switched behaves as under
+1.1.0 for cast acceptance, speakers and publication, on a Conductor that
+advertises the token as on one that does not: bindings are by candidate id, no
+speaker id is derived, nothing is withheld by the listening horizon, analysis
+work holds one book-wide reconcile, and every 1.1.0 command, result, event and
+snapshot keeps its bytes. Its commands, `confirmed_merge` and the optional
+snapshot fields `character_identity` and `identity_proposals` are new;
+`confirmed_merge`, `merge_characters` and `separate_characters` are refused
+with `unsupported` on a book that is not switched.
+
+What a switched book does differently is stated by `character_identity: true`
+in its snapshot and its bounded head: utterances may name derived speaker ids
+that are not in `characters`, some cast mappings that 1.1.0 accepts are refused
+(I4), publication follows the listening horizon, and analysis work holds one
+reconcile per chapter prefix. Switching is one way. A host that switches a book
+must not give that book to a client that cannot handle these, and no automatic
+version-1 projection may be made of it, as for selection and undo state above.
+The command is refused on a window book, and a switched book refuses
+`adopt_script_fragment`, until identity in window books is specified
+([Conductor API](conductor-api.md#character-identity)).
 
 Slice-mode grouping in `cast.reconcile` ([protocol](protocol.md#reconciling-chapter-slices))
 belongs to `cast.chapter_slice.v1` and has no token of its own. Version-2

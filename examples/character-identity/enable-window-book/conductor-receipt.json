@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "command_id": "enable-identity-1",
+  "book_id": "authored-window-book",
+  "accepted": false,
+  "revision": 8,
+  "event_cursor": 9,
+  "result": null,
+  "error": {
+    "code": "unsupported",
+    "message": "character_identity_window_book: the book has adopted a script fragment",
+    "retryable": false
+  }
+}

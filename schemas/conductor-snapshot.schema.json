@@ -1152,12 +1152,16 @@
           "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json#/$defs/voice_language_policy"
         },
         "identity_proposals": {
-          "description": "Feature conductor.character_identity.v1: merge proposals the listener has reached, one per pair, ranked, at most five (docs/conductor-api.md#character-identity). Present, possibly empty, whenever the Conductor advertises the feature.",
+          "description": "Feature conductor.character_identity.v1: merge proposals the listener has reached, one per pair, ranked, at most five (docs/conductor-api.md#character-identity). Present, possibly empty, in every version-2 snapshot of a book switched to the identity rules; absent from a book that is not switched.",
           "type": "array",
           "items": {
             "$ref": "https://whisperbook.dev/contracts/v1/conductor-snapshot.schema.json#/$defs/identity_proposal"
           },
           "maxItems": 5
+        },
+        "character_identity": {
+          "description": "Feature conductor.character_identity.v1: present with the value true only on a book switched to the identity rules by enable_character_identity (docs/conductor-api.md#character-identity); absent on a book that is not switched, whose snapshot keeps its 1.1.0 bytes.",
+          "const": true
         }
       },
       "required": [
@@ -1192,7 +1196,15 @@
         "contiguous_ready_utterances",
         "chapter_selection"
       ],
-      "additionalProperties": true
+      "additionalProperties": true,
+      "dependentRequired": {
+        "character_identity": [
+          "identity_proposals"
+        ],
+        "identity_proposals": [
+          "character_identity"
+        ]
+      }
     }
   ],
   "$defs": {

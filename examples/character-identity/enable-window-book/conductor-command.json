@@ -1,0 +1,7 @@
+{
+  "command_id": "enable-identity-1",
+  "book_id": "authored-window-book",
+  "expected_revision": 8,
+  "type": "enable_character_identity",
+  "payload": {}
+}

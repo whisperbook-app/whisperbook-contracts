@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "command_id": "enable-identity-2",
+  "book_id": "book-1",
+  "accepted": true,
+  "revision": 15,
+  "event_cursor": 15,
+  "result": {
+    "changed": false
+  }
+}

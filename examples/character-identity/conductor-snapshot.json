@@ -870,6 +870,7 @@
   ],
   "contiguous_ready_utterances": 2,
   "chapter_selection": null,
+  "character_identity": true,
   "identity_proposals": [
     {
       "parties": [
