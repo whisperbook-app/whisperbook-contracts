@@ -1,0 +1,26 @@
+{
+  "command_id": "accept-7",
+  "book_id": "book-1",
+  "expected_revision": 14,
+  "type": "accept_cast",
+  "payload": {
+    "proposal": {
+      "schema_id": "whisperbook.cast_candidates",
+      "schema_version": 1,
+      "sha256": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "media_type": "application/json",
+      "byte_length": 1204
+    },
+    "base_revision": 2,
+    "characters": [
+      {
+        "candidate_id": "candidate-81d03b7e5a2c94f61e0b7d3a",
+        "logical_character_id": "lc-3c7e1d9a0b5f42e68a1d7c20",
+        "aliases": [
+          "Madame"
+        ],
+        "confirmed_merge": true
+      }
+    ]
+  }
+}

@@ -12,8 +12,8 @@ for this proposal; implementations report `wire_version` "1.2.0".
   excerpts hold no block of the analysed slice. Slice-mode `constraints` carry
   speaker corrections placed by span id. Evidence in version-2 artifacts
   resolves through slice recomputation. `cast_candidates.mention_sets` ascends
-  by digest. Known limitation: attribution reruns for every chapter when any
-  chapter's slice changes.
+  by digest. With one book-wide reconcile, attribution reruns for every chapter
+  when any chapter's slice changes; per-prefix reconcile (below) removes that.
 - Language per block and per utterance (`reading.block_language.v1`):
   reading_book version 2 tags (best-effort), Script version 2 `language` (text)
   and `read_as` (render, set by the Conductor), split ids and pauses, language
@@ -30,6 +30,20 @@ for this proposal; implementations report `wire_version` "1.2.0".
 - Errors: an unadvertised artifact version is `unsupported`; a request missing
   a schema-required token is `invalid_input`; every refusal after reading an
   Invocation is a terminal `failed` event.
+- Character identity (`conductor.character_identity.v1`, capability only): rules
+  I1–I12 in conductor-api.md (recognition by overlap of anchored lines, defined
+  thresholds, the listening horizon, no automatic merge of accepted
+  characters); `accept_cast` `confirmed_merge`; commands `merge_characters` and
+  `separate_characters` with typed results and events; snapshot
+  `identity_proposals`; derived speaker ids; chapter N attributed against
+  `cast.reconcile` over chapters 1..N, so a later edit leaves its keys.
+  Vectors `character-identity.json`.
+- Slice-mode `cast.reconcile` groups a name across chapter slices, keeps titles,
+  initials and descriptions in their chapter, refuses mixed mention-set
+  versions and grows without moving earlier evidence. Vectors
+  `slice-reconcile.json` hold real outputs, including prefix keys.
+- The chapter-slices, block-language and conductor-analysis examples are
+  regenerated from real Cast and Conductor outputs.
 - `tooling/validate.py` checks all of the above on examples and vectors.
 
 ## 1.1.0

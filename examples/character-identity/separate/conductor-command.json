@@ -1,0 +1,12 @@
+{
+  "command_id": "separate-1",
+  "book_id": "book-1",
+  "expected_revision": 14,
+  "type": "separate_characters",
+  "payload": {
+    "logical_character_ids": [
+      "lc-3c7e1d9a0b5f42e68a1d7c20",
+      "lc-9a40e6b2d18c5f3b7e2a6d41"
+    ]
+  }
+}

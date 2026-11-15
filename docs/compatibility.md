@@ -56,6 +56,7 @@ not use it.
 | `grants.dereferenced.v1` | any operation | Capability only, never required: accepts grants of the operation's dereferenced set |
 | `conductor.cast_analysis.v1` | conductor.plan | Capability only: commands `set_cast_processor`, `adopt_analysis`; work `analysis` |
 | `conductor.voice_languages.v1` | conductor.plan | Capability only: command `set_voice_capabilities`; `voice_language_policy`; `read_as` in effective Scripts |
+| `conductor.character_identity.v1` | conductor.plan | Capability only: identity rules I1–I12; `accept_cast` `confirmed_merge`; commands `merge_characters`, `separate_characters`; snapshot `identity_proposals`; derived speaker ids; one reconcile per chapter prefix |
 
 A request naming `chapter_slice`, and a conductor.plan request naming
 version-2 segmentation or attribution, must require `cast.chapter_slice.v1`; a
@@ -75,6 +76,24 @@ and otherwise reject it as `unsupported`. A host must not request version-2
 output from a producer whose downstream consumers have not advertised that
 version. Once accepted, a version-2 reading_book can appear in Conductor
 snapshots as `reading`; snapshot clients check its `schema_version`.
+
+`conductor.character_identity.v1` changes nothing for a client that does not
+negotiate it: its commands and `confirmed_merge` are new, `identity_proposals` is
+an optional snapshot field, and every 1.1.0 command, result, event and snapshot
+keeps its bytes. What a Conductor advertising it does differently is visible
+without a command: utterances may name derived speaker ids that are not in
+`characters`, and analysis work holds one reconcile per chapter prefix. A client that
+cannot handle these must not open such a Conductor, as for snapshot version 2.
+
+Slice-mode grouping in `cast.reconcile` ([protocol](protocol.md#reconciling-chapter-slices))
+belongs to `cast.chapter_slice.v1` and has no token of its own. Version-2
+mention sets exist only under this unreleased proposal, so no released output
+changes; reconcile over version-1 sets keeps its bytes; the input version is in
+the payload references, hence in the derivation key, so a slice-mode result is
+never confused with a whole-book one. A token would add identity only between
+builds of the proposal itself. Correctness does not depend on the grouping
+either: the Conductor recognises people by their lines (I1), so a processor
+that groups less yields more proposals, never a wrong identity.
 
 Capability profile entries may add `languages` and `features`; entries without
 them keep their 1.1.0 meaning (all operation languages, no per-entry feature

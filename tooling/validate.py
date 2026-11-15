@@ -512,6 +512,482 @@ def check_conductor_editing_capabilities():
                   case['id'] + ': pinned Cast profile is an advertised entry of every analysis operation')
 
 
+# ---------------------------------------------------------------- character identity (docs/conductor-api.md#character-identity)
+
+def normalise_label(label):
+    """Whitespace runs to one space, leading and trailing non-alphanumeric characters removed, lowercased."""
+    text = ' '.join(label.split())
+    start, end = 0, len(text)
+    while start < end and not text[start].isalnum():
+        start += 1
+    while end > start and not text[end - 1].isalnum():
+        end -= 1
+    return text[start:end].lower()
+
+
+def line_range(line):
+    start = 1000 * line['chapter'] + line['offset']
+    return start, start + len(line['text'].encode('utf-8'))
+
+
+def line_end(line):
+    return line['chapter'], 0, line['offset'] + len(line['text'].encode('utf-8'))
+
+
+def reached(position, horizon):
+    """I7/I8: a position is reached when it is at or before the horizon; nothing is reached before any heard line."""
+    return horizon is not None and position <= (horizon['chapter'], 0, horizon['offset'])
+
+
+def distinct_lines(lines):
+    out = {}
+    for line in sorted(lines, key=lambda l: (line_range(l), l['chapter'], l['offset'])):
+        out.setdefault(line_range(line), line)
+    return list(out.values())
+
+
+def overlap(first, second):
+    """Overlap of two line sets over the chapters in which both have a line (the region)."""
+    region = {l['chapter'] for l in first} & {l['chapter'] for l in second}
+
+    def count(xs, ys):
+        lines = shared = 0
+        for x in xs:
+            if x['chapter'] in region:
+                lines += 1
+                a = line_range(x)
+                shared += any(y['chapter'] == x['chapter'] and a[0] < line_range(y)[1] and line_range(y)[0] < a[1] for y in ys)
+        return lines, shared
+    (a, a2), (b, b2) = count(first, second), count(second, first)
+    return {'first': a, 'shared_first': a2, 'second': b, 'shared_second': b2}
+
+
+THRESHOLDS = {}
+
+
+def share(o, kind):
+    rule = THRESHOLDS[kind]
+    num, den = rule['min_share']
+    return (min(o['shared_first'], o['shared_second']) >= rule['min_shared_lines']
+            and o['shared_first'] * den >= o['first'] * num and o['shared_second'] * den >= o['second'] * num)
+
+
+def holds(o):
+    return share(o, 'holds')
+
+
+def strong(o):
+    return share(o, 'strong') or (o['first'] > 0 and o['shared_first'] == o['first'] and o['shared_second'] == o['second'])
+
+
+def strength(o):
+    return o['shared_second'], o['shared_first']
+
+
+def decide_identities(characters, candidates, horizon):
+    """Reference model of rules I1-I12 over one situation; returns (identities, proposals) in vector terms."""
+    views = []
+    for c in candidates:
+        description = bool(c['evidence']) and all(l.get('kind') != 'name' for l in c['evidence'])
+        uses = [[ch] for ch in c['used_by']] if description and c['used_by'] else [c['used_by']]
+        for use in uses:
+            chapter = use[0] if len(use) == 1 else None
+            scope = chapter
+            if description and scope is None:
+                scope = min((l['chapter'], l['offset']) for l in c['evidence'])[0]
+            lines = distinct_lines([l for l in c['evidence'] if (l['chapter'] == scope if description else
+                                                                    chapter is None or l['chapter'] <= chapter)])
+            views.append({'c': c, 'key': (c['analysis'], c['candidate_id'], chapter), 'description': description,
+                          'scope': scope, 'lines': lines, 'known': max((line_end(l) for l in lines), default=None),
+                          'first': min(((l['chapter'], 0, l['offset']) for l in lines), default=None),
+                          'labels': sorted({normalise_label(x) for x in c['labels']} - {''})})
+    chars = [{'c': k, 'id': k['logical_character_id'], 'lines': distinct_lines(k['anchors']), 'scope': k.get('scope_chapter'),
+              'distinct': set(k.get('distinct_from', []))} for k in characters]
+    by_id = {k['id']: k for k in chars}
+    decision, proposals = [None] * len(views), []
+    party = lambda i: '~%s/%s' % views[i]['key'][:2]
+    chapters_of = lambda lines: {l['chapter'] for l in lines}
+
+    def propose(a, b, basis, known, label=None):
+        proposals.append({'parties': (a, b), 'basis': basis, 'known': known})
+
+    for i, v in enumerate(views):  # 1. explicit acts
+        k = by_id.get(v['c'].get('explicit'))
+        if k and (k['scope'] is None or (v['scope'] == k['scope'] if v['scope'] is not None else not v['description'])):
+            decision[i] = ('explicit', k['id'])
+    matches = {k['id']: [] for k in chars}  # 2. recognition by lines
+    for i, v in enumerate(views):
+        if decision[i]:
+            continue
+        for k in chars:
+            if k['scope'] is not None and v['key'][2] is None and not v['description']:
+                o = overlap([l for l in v['lines'] if l['chapter'] == k['scope']], k['lines'])
+                if holds(o):
+                    matches[k['id']].append((i, o))
+                    if any(l.get('kind') == 'name' and l['chapter'] != k['scope'] for l in v['lines']):
+                        propose(k['id'], i, 'shared_lines', v['known'])
+            elif k['scope'] is not None and v['scope'] != k['scope']:
+                if not v['description'] and holds(overlap(v['lines'], k['lines'])):
+                    propose(k['id'], i, 'shared_lines', v['known'])
+            else:
+                o = overlap(v['lines'], k['lines'])
+                if holds(o):
+                    matches[k['id']].append((i, o))
+    claims, splits = {}, {}
+    for k in chars:
+        found = sorted(matches[k['id']], key=lambda m: (tuple(-x for x in strength(m[1])), views[m[0]]['first'] or (), views[m[0]]['key'][:2]))
+        held = {}
+        for i, v in enumerate(views):
+            if decision[i] == ('explicit', k['id']):
+                held.setdefault(v['key'][0], set()).update(chapters_of(v['lines']) & chapters_of(k['lines']))
+        for i, o in found:
+            within = chapters_of(views[i]['lines']) & chapters_of(k['lines'])
+            taken = held.setdefault(views[i]['key'][0], set())
+            if taken.isdisjoint(within):
+                taken.update(within)
+                claims.setdefault(i, []).append((k['id'], o))
+            else:
+                splits.setdefault(i, []).append((k['id'], o))
+    ambiguous = set()
+    for i, held in claims.items():
+        held.sort(key=lambda m: (tuple(-x for x in strength(m[1])), m[0]))
+        tied = [m for m in held if strength(m[1]) == strength(held[0][1])]
+        if len(tied) > 1:  # I2: a tie binds neither
+            decision[i] = ('derived',)
+            ambiguous.add(i)
+            for n, (a, _) in enumerate(tied):
+                for b, _ in tied[n + 1:]:
+                    propose(a, b, 'shared_lines', views[i]['known'])
+            continue
+        decision[i] = ('bound', held[0][0])
+        for other, _ in held[1:]:
+            propose(held[0][0], other, 'shared_lines', views[i]['known'])
+    for i, held in splits.items():
+        if not decision[i]:
+            decision[i] = ('split', sorted(held, key=lambda m: (tuple(-x for x in strength(m[1])), m[0]))[0][0])
+    # 3. unaccepted named candidates merge on strong overlap, a later-known one into one earlier identity (I5, I6).
+    order = sorted((i for i, v in enumerate(views) if not decision[i] and not v['description']),
+                   key=lambda i: (views[i]['known'] is None, views[i]['known'] or (), views[i]['key'][:2]))
+    root_of = {}
+    for x in order:
+        targets = set()
+        for y, w in enumerate(views):
+            if y == x or w['key'][0] == views[x]['key'][0] or not strong(overlap(views[x]['lines'], w['lines'])):
+                continue
+            if decision[y] and decision[y][0] in ('bound', 'explicit'):
+                propose(decision[y][1], x, 'shared_lines', max(views[x]['known'], w['known']))
+            elif y in root_of:
+                targets.add(root_of[y])
+        root_of[x] = targets.pop() if len(targets) == 1 else x
+    for x, root in root_of.items():
+        decision[x] = ('derived',) if x == root else ('merged', root)
+    for i, v in enumerate(views):  # 4. what is left
+        if not decision[i]:
+            decision[i] = ('description_scoped',) if v['description'] else ('derived',)
+    # 5. same label without shared lines (I1: a question, never a binding).
+    def first_named(lines, label):
+        named = [l for l in lines if normalise_label(l['text']) == label] or lines
+        return min(named, key=lambda l: (l['chapter'], l['offset'])) if named else None
+    groups = {}
+    for x, root in root_of.items():
+        groups.setdefault(root, []).append(x)
+    for i in ambiguous | {i for i, d in enumerate(decision) if d[0] == 'description_scoped'}:
+        groups[i] = [i]
+    for root, members in groups.items():
+        lines = distinct_lines([l for m in members for l in views[m]['lines']])
+        asked = set()
+        for label in sorted({x for m in members for x in views[m]['labels']}):
+            for k in chars:
+                if label not in {normalise_label(x) for x in k['c']['labels']} or k['id'] in asked:
+                    continue
+                mine, theirs = first_named(lines, label), first_named(k['lines'], label)
+                if mine is None:
+                    continue
+                asked.add(k['id'])
+                propose(k['id'], root, 'same_label', max([line_end(mine)] + ([line_end(theirs)] if theirs else [])))
+    asked = set()
+    for label in sorted({normalise_label(x) for k in chars for x in k['c']['labels']} - {''}):
+        holders = [k for k in chars if label in {normalise_label(x) for x in k['c']['labels']}]
+        for n, a in enumerate(holders):
+            for b in holders[n + 1:]:
+                p, q = first_named(a['lines'], label), first_named(b['lines'], label)
+                pair = tuple(sorted((a['id'], b['id'])))
+                if p and q and pair not in asked:
+                    asked.add(pair)
+                    propose(a['id'], b['id'], 'same_label', max(line_end(p), line_end(q)))
+    # Identities as the listener knows them; proposals one per pair and basis, the earliest known.
+    def identity(p):
+        if isinstance(p, str):
+            return p
+        d = decision[p]
+        if d[0] in ('bound', 'explicit'):
+            scoped = by_id[d[1]]['scope'] is not None and views[p]['key'][2] is None
+            return party(p) if scoped else d[1]
+        return party(d[1]) if d[0] == 'merged' else party(p)
+    description_party = lambda p: (by_id[p]['scope'] is not None) if p in by_id else views[int_of[p]]['description']
+    int_of = {party(i): i for i in range(len(views))}
+    best = {}
+    for p in proposals:
+        a, b = sorted((identity(p['parties'][0]), identity(p['parties'][1])))
+        if a == b or (a in by_id and b in by_id and (b in by_id[a]['distinct'] or a in by_id[b]['distinct'])):
+            continue
+        if p['basis'] == 'same_label' and any(description_party(x) for x in (a, b)):
+            continue
+        k = (a, b, p['basis'])
+        if k not in best or p['known'] < best[k]:
+            best[k] = p['known']
+    identities = []
+    for i, v in enumerate(views):
+        d = decision[i]
+        out = {'analysis': v['key'][0], 'candidate_id': v['key'][1], 'chapter': v['key'][2], 'decision': d[0]}
+        if d[0] in ('bound', 'explicit', 'split'):
+            out['character'] = d[1]
+        if d[0] == 'merged':
+            out['into'] = party(d[1])
+        identities.append(out)
+    proposals = [{'parties': [a, b], 'basis': basis, 'reached': reached(known, horizon)} for (a, b, basis), known in best.items()]
+    order_key = lambda x: json.dumps(x, sort_keys=True)
+    return sorted(identities, key=order_key), sorted(proposals, key=order_key)
+
+
+def surface(proposals, heard, horizon):
+    """identity_proposals: reached ones, one per pair (shared_lines first), ranked, capped."""
+    visible = [p for p in proposals if reached((p['known_at']['chapter'], 0, p['known_at']['offset']), horizon)]
+    visible.sort(key=lambda p: (p['basis'] != 'shared_lines', -sum(x in heard for x in p['parties']),
+                                (p['known_at']['chapter'], p['known_at']['offset']), sorted(p['parties'])))
+    out, pairs = [], set()
+    for p in visible:
+        pair = tuple(sorted(p['parties']))
+        if pair not in pairs:
+            pairs.add(pair)
+            out.append(list(pair))
+    return out[:THRESHOLDS['max_surfaced_proposals']]
+
+
+def accept_cast_outcome(characters, candidate, mapping):
+    """I4: accept_cast maps a candidate onto an existing character only by its lines or a confirmed merge."""
+    lines = candidate['evidence']
+    if lines and all(l.get('kind') != 'name' for l in lines):
+        first = min((l['chapter'], l['offset']) for l in lines)[0]
+        lines = [l for l in lines if l['chapter'] == first]
+    overlapping = [k['logical_character_id'] for k in characters if holds(overlap(lines, k['anchors']))]
+    target = mapping['logical_character_id']
+    if target in {k['logical_character_id'] for k in characters}:
+        if not mapping.get('confirmed_merge') and (any(x != target for x in overlapping) or target not in overlapping):
+            return {'accepted': False, 'error': 'invalid_input', 'reason': 'unconfirmed_merge'}
+    elif overlapping:
+        return {'accepted': False, 'error': 'invalid_input', 'reason': 'lines_of_accepted_character'}
+    return {'accepted': True}
+
+
+def promote(instances, horizon):
+    """I3/I8: what accepting a derived identity publishes (reached counted lines and the labels they name) and retains."""
+    counted, labels = [], []
+    for c in instances:
+        description = bool(c['evidence']) and all(l.get('kind') != 'name' for l in c['evidence'])
+        limit = max(c['used_by'])
+        counted += [l for l in c['evidence'] if (l['chapter'] == limit if description else l['chapter'] <= limit)]
+        labels += [x for x in c['labels'] if x not in labels]
+    counted = distinct_lines(counted)
+    published = [l for l in counted if reached(line_end(l), horizon)]
+    met = {normalise_label(l['text']) for l in published}
+    shown = [x for x in labels if normalise_label(x) in met] or list(dict.fromkeys(l['text'] for l in published))
+    strip = lambda ls: [{k: v for k, v in l.items() if k != 'kind'} for l in ls]
+    return {'labels': shown, 'anchors': strip(published), 'retained': strip([l for l in counted if l not in published])}
+
+
+def check_character_identity():
+    vectors = json.loads((ROOT / 'conformance' / 'character-identity.json').read_text())
+    THRESHOLDS.update(vectors['thresholds'])
+    for case in vectors['overlap_cases']:
+        o = overlap(case['first'], case['second'])
+        check(dict(o, holds=holds(o), strong=strong(o)) == case['expected'], 'overlap ' + case['id'])
+    rng = __import__('random').Random(20261115)
+    for case in vectors['identity_cases']:
+        expected = case['expected']
+        identities, proposals = decide_identities(case['characters'], case['candidates'], case['horizon'])
+        order_key = lambda x: json.dumps(x, sort_keys=True)
+        check(identities == sorted(expected['identities'], key=order_key), case['id'] + ': identities')
+        check(proposals == sorted(expected['proposals'], key=order_key), case['id'] + ': proposals')
+        for _ in range(8):  # I11: no decision depends on the order of any input list
+            characters = [dict(k, anchors=rng.sample(k['anchors'], len(k['anchors']))) for k in case['characters']]
+            candidates = [dict(c, evidence=rng.sample(c['evidence'], len(c['evidence']))) for c in case['candidates']]
+            shuffled = decide_identities(rng.sample(characters, len(characters)), rng.sample(candidates, len(candidates)), case['horizon'])
+            check(shuffled == (identities, proposals), case['id'] + ': independent of input order')
+    for case in vectors['accept_cast_cases']:
+        check(accept_cast_outcome(case['characters'], case['candidate'], case['mapping']) == case['expected'], 'accept_cast ' + case['id'])
+    for case in vectors['promotion_cases']:
+        check(promote(case['instances'], case['horizon']) == case['expected'], 'promotion ' + case['id'])
+    for case in vectors['surfacing_cases']:
+        check(surface(case['proposals'], set(case['heard']), case['horizon']) == case['expected'], 'surfacing ' + case['id'])
+
+
+# ---------------------------------------------------------------- slice-mode cast.reconcile (docs/protocol.md#reconciling-chapter-slices)
+
+def expected_groups(sets, titles):
+    """Name mentions group by lowercased text across sets; one-character or title names, and descriptions, stay in their set."""
+    groups = {}
+    for ref, mentions in sets:
+        for m in mentions['mentions']:
+            text = m['text'].lower()
+            if m['kind'] == 'pronoun' or not m['text'].strip():
+                continue
+            scoped = m['kind'] == 'description' or len(text) == 1 or text in titles
+            key = (m['kind'] == 'description', ref['sha256'], text) if scoped else ('name', text)
+            groups.setdefault(key, []).append((ref['sha256'], m['mention_id'], m['text']))
+    return groups
+
+
+def check_slice_reconcile():
+    vectors = json.loads((ROOT / 'conformance' / 'slice-reconcile.json').read_text())
+    grouping = vectors['grouping']
+    titles = set(grouping['title_words'])
+    sets = {}
+    for name, value in grouping['mention_sets'].items():
+        validate('artifacts/mentions.schema.json', value)
+        sets[name] = (json_ref(value), value)
+        if value['schema_version'] == 2:
+            piece = grouping['slices'][value['chapter_id']]
+            validate('artifacts/chapter_slice.schema.json', piece)
+            check(value['chapter_slice'] == json_ref(piece), name + ': mention set names its slice')
+            check(value['segmentation'] == json_ref(grouping['segmentations'][value['chapter_id']]), name + ': and its segmentation')
+            blocks = {b['block_id']: b['text'].encode('utf-8') for b in piece['blocks']}
+            for m in value['mentions']:
+                check(blocks[m['block_id']][m['range']['start']:m['range']['end']].decode('utf-8') == m['text'], name + ': mention text')
+    ids, outputs = {}, {}
+    for case in grouping['cases']:
+        given = [sets[n] for n in case['mention_sets']]
+        versions = {r['schema_version'] for r, _ in given}
+        if 'expected_error' in case:
+            check(len(versions) > 1 and case['expected_error'] == 'invalid_input', case['id'] + ': mixed versions are invalid_input')
+            continue
+        output = case['output']
+        validate('artifacts/cast_candidates.schema.json', output)
+        check_cast_candidates(output, case['id'])
+        check(sorted(r['sha256'] for r in output['mention_sets']) == sorted(r['sha256'] for r, _ in given), case['id'] + ': mention sets')
+        groups = expected_groups(given, titles)
+        got = {}
+        for c in output['candidates']:
+            evidence = [(e['mentions']['sha256'], e['mention_id']) for e in c['evidence']]
+            check(evidence == sorted(evidence), case['id'] + ': evidence by mention set digest then mention id')
+            got[frozenset(evidence)] = c
+        check(set(got) == {frozenset((s, i) for s, i, _ in g) for g in groups.values()}, case['id'] + ': grouping across chapters')
+        for key, members in groups.items():
+            c = got[frozenset((s, i) for s, i, _ in members)]
+            check(c['labels'] == sorted({t for _, _, t in members}), case['id'] + ': labels are the distinct mention texts')
+            # The id is a function of the group alone: of the name for a name, of the set and text for a scoped one.
+            check(ids.setdefault(key, c['candidate_id']) == c['candidate_id'], case['id'] + ': candidate id depends on the group alone')
+        check(len({c['candidate_id'] for c in output['candidates']}) == len(output['candidates']), case['id'] + ': distinct ids')
+        outputs[case['id']] = (set(case['mention_sets']), output)
+    # Growth: a candidate over P keeps its id and its evidence, unchanged, in any P' that contains P.
+    for small, (p, out) in outputs.items():
+        for large, (q, wider) in outputs.items():
+            if p < q:
+                digests = {sets[n][0]['sha256'] for n in p}
+                by_id = {c['candidate_id']: c for c in wider['candidates']}
+                for c in out['candidates']:
+                    grown = by_id.get(c['candidate_id'])
+                    check(grown is not None and [e for e in grown['evidence'] if e['mentions']['sha256'] in digests] == c['evidence']
+                          and set(c['labels']) <= set(grown['labels']), f'{small} grows into {large}')
+    # Prefix analysis: chapter N's keys do not depend on chapter N+1.
+    prefix = vectors['prefix_analysis']
+    index = {json_ref(a)['sha256']: a for a in prefix['artifacts']}
+    for value in index.values():
+        validate('artifacts/' + value['schema_id'].split('.', 1)[1] + '.schema.json', value)
+    baselines = {}
+    for case in prefix['cases']:
+        book = prefix['reading_books'][case['reading_book']]
+        projection, payload = case['projection'], case['projection']['payload']
+        validate('derivation-identity.schema.json', projection)
+        check(digest(rfc8785.dumps(projection)) == case['derivation_key'], case['id'] + ': key digest')
+        order = [c['chapter_id'] for c in book['chapters']]
+        if projection['operation_id'] == 'cast.attribute':
+            check(chapter_slice(book, case['chapter_id']) == index[payload['chapter_slice']['sha256']], case['id'] + ': slice of this book')
+            candidates = index[payload['cast_candidates']['sha256']]
+            covered = [index[r['sha256']]['chapter_id'] for r in candidates['mention_sets']]
+        else:
+            covered = [index[r['sha256']]['chapter_id'] for r in payload['mention_sets']]
+        for r in (payload['mention_sets'] if projection['operation_id'] == 'cast.reconcile' else candidates['mention_sets']):
+            mentions = index[r['sha256']]
+            check(chapter_slice(book, mentions['chapter_id']) == index[mentions['chapter_slice']['sha256']], case['id'] + ': mention set of this book')
+        is_prefix = sorted(covered, key=order.index) == order[:order.index(case['chapter_id']) + 1]
+        check(is_prefix != case['group'].startswith('book-wide'), case['id'] + ': candidates reconciled from chapters 1..N, or book-wide')
+        if case['expected_relation'] == 'baseline':
+            baselines[case['group']] = case['derivation_key']
+        else:
+            check((case['derivation_key'] == baselines[case['group']]) == (case['expected_relation'] == 'same'),
+                  case['id'] + ': ' + case['expected_relation'] + ' key after an edit in a later chapter')
+
+
+def check_identity_examples():
+    """Snapshot identity_proposals, derived speaker ids, bindings and redirects; merge/separate commands and results."""
+    base = ROOT / 'examples' / 'character-identity'
+    snapshot = json.loads((base / 'conductor-snapshot.json').read_text())
+    characters, cast = snapshot['characters'], snapshot['cast_snapshot']
+    redirected = {r['from_logical_character_id'] for r in cast['redirects']}
+    check(all(r['to_logical_character_id'] in characters and r['from_logical_character_id'] not in characters
+              for r in cast['redirects']), 'redirects lead from a merged id to an accepted character in one step')
+    keys = [(b['cast_candidates']['sha256'], b['candidate_id']) for b in cast['bindings']]
+    check(len(keys) == len(set(keys)), 'one binding per analysis and candidate')
+    derived = set()
+    for u in snapshot['utterances']:
+        lc = u['logical_character_id']
+        if lc not in characters and lc not in ('narrator', 'unknown'):
+            check(lc not in redirected, 'a derived speaker id is never a merged id')
+            derived.add(lc)
+    check(bool(derived), 'example names a derived speaker id')
+    proposals = snapshot['identity_proposals']
+    check(len(proposals) <= 5, 'at most five proposals')
+    pairs = [tuple(p['logical_character_id'] for p in x['parties']) for x in proposals]
+    check(all(a < b for a, b in pairs) and len(set(pairs)) == len(pairs), 'parties ordered by id; one proposal per pair')
+    for x in proposals:
+        check(('label' in x) == (x['basis'] == 'same_label') and ('label' not in x or normalise_label(x['label']) == x['label']),
+              'same_label proposals carry the normalised label')
+        for p in x['parties']:
+            check(p['accepted'] == (p['logical_character_id'] in characters) and (p['accepted'] or not p['heard']),
+                  'party accepted iff in characters; only an accepted party is heard')
+            check(p['accepted'] or p['logical_character_id'] in derived, 'an unaccepted party is a current derived identity')
+    merge = json.loads((base / 'merge' / 'conductor-command.json').read_text())
+    result = json.loads((base / 'merge' / 'conductor-command-result.json').read_text())
+    event = json.loads((base / 'merge' / 'conductor-book-event.json').read_text())
+    check(event['type'] == merge['type'] and event['payload'] == result, 'merge event payload is the result')
+    check({r['from_logical_character_id']: r['to_logical_character_id'] for r in result['cast_snapshot']['redirects']}.get(
+        result['logical_character_id']) == result['into_logical_character_id'], 'merge records a redirect to the survivor')
+    check(all(c['logical_character_id'] != result['logical_character_id'] for c in result['cast_snapshot']['characters']),
+          'the merged id is no longer an accepted character')
+    separate = json.loads((base / 'separate' / 'conductor-command.json').read_text())
+    result = json.loads((base / 'separate' / 'conductor-command-result.json').read_text())
+    event = json.loads((base / 'separate' / 'conductor-book-event.json').read_text())
+    check(event['type'] == separate['type'] and event['payload'] == result
+          and set(result['logical_character_ids']) <= {c['logical_character_id'] for c in result['cast_snapshot']['characters']},
+          'separate_characters accepts both identities and reports them')
+
+
+def check_prefix_work():
+    """Under conductor.character_identity.v1, chapter N is attributed against candidates of chapters 1..N."""
+    base = ROOT / 'examples'
+    index = {}
+    for path in base.rglob('*.json'):
+        value = json.loads(path.read_text())
+        if 'artifacts' in path.relative_to(base).parts:
+            index[json_ref(value)['sha256']] = value
+    conductor = json.loads((base / 'block-language/conductor/capabilities.json').read_text())
+    check('conductor.character_identity.v1' in conductor['operations'][0]['features'], 'example Conductor negotiates identity')
+    book = json.loads((base / 'block-language/artifacts/reading_book.json').read_text())
+    order = [c['chapter_id'] for c in book['chapters']]
+    work = json.loads((base / 'conductor-analysis/conductor-work.json').read_text())
+    uses = [(i['chapter_id'], i['cast_candidates']) for i in work['analysis']['ready']]
+    uses += [(r['chapter_id'], r['request']['payload']['cast_candidates']) for r in work['analysis']['requests']
+             if r['request']['operation_id'] == 'cast.attribute']
+    for chapter, ref in uses:
+        covered = sorted((index[m['sha256']]['chapter_id'] for m in index[ref['sha256']]['mention_sets']), key=order.index)
+        check(covered == order[:order.index(chapter) + 1], f'{chapter}: attributed against the prefix 1..N')
+    for r in work['analysis']['requests']:
+        if r['request']['operation_id'] == 'cast.reconcile':
+            covered = sorted((index[m['sha256']]['chapter_id'] for m in r['request']['payload']['mention_sets']), key=order.index)
+            check(r['chapter_id'] is not None and covered == order[:order.index(r['chapter_id']) + 1], 'reconcile request covers 1..N')
+
+
 def main():
     for schema in SCHEMAS.values():
         Draft202012Validator.check_schema(schema)
@@ -593,6 +1069,10 @@ def main():
     check_language_projection()
     check_capability_profiles()
     check_conductor_editing_capabilities()
+    check_character_identity()
+    check_slice_reconcile()
+    check_identity_examples()
+    check_prefix_work()
     for language in ('en', 'fr'):
         check_fixture(language)
     validate('conformance-cases.schema.json', json.loads((ROOT / 'conformance' / 'protocol-cases.json').read_text()))

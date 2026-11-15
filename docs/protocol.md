@@ -153,10 +153,13 @@ chapter does not.
 
 Cast knowledge from other chapters enters only through `cast_candidates`,
 `accepted_cast` and `prior_attribution`, which keep their own content
-identities. Known limitation: `cast.reconcile` is book-wide, so any change to
-any chapter's slice changes that chapter's mentions, then `cast_candidates`,
-then the attribution key of every chapter. Segmentation and mentions of
-unchanged chapters are reused; attribution reruns for all chapters.
+identities. A host that attributes chapter N against candidates reconciled from
+the mention sets of chapters 1..N, as a Conductor advertising
+`conductor.character_identity.v1` does ([Conductor API](conductor-api.md#cast-analysis)),
+keeps every key of chapter N independent of later chapters. One book-wide
+reconcile instead makes every chapter's attribution key depend on every
+chapter's slice. `conformance/slice-reconcile.json` (`prefix_analysis`) shows
+both.
 
 In slice mode `constraints` carries speaker corrections only (any other kind is
 invalid_input), each governing the one span of the request's segmentation
@@ -168,6 +171,40 @@ accepted correction.
 
 Whole-book mode remains valid and unchanged for clients and processors that do
 not negotiate the feature.
+
+### Reconciling chapter slices
+
+`cast.reconcile` reads mention sets of one version; a request mixing versions
+1 and 2 is invalid_input, decided from the references (the granted objects must
+still be available). Over version-1 sets its grouping is unchanged. Over
+version-2 sets (slice mode) it groups across every given set:
+
+- Mentions of kind `name` whose texts are equal after lowercasing (Unicode
+  default case mapping) are one candidate, whichever sets they come from. A
+  multi-word name that starts with a title ("Lady Catherine") is a name.
+- A `name` of one character, or equal after lowercasing to one title or
+  honorific word of the processor's closed list (`M`, `Mr`, `Mme`, `Lady`, …;
+  the list is part of the profile's behaviour), and every `description`, form
+  a candidate scoped to its own set: the same text in another set is another
+  candidate. Pronouns form no candidate.
+- `evidence` lists every grouped mention of every given set, ordered by
+  mention-set `sha256` then `mention_id`; `labels` are the distinct mention
+  texts in ascending code-point order.
+- `candidate_id` is a function of the group alone: of the lowercased text for a
+  name, and of the set's `chapter_slice` digest, chapter id and lowercased text
+  for a scoped candidate. Output bytes depend only on the set of mention sets.
+- Growth: when the sets of P are among those of P′, each candidate of P is in P′
+  with the same id, its P′ evidence restricted to P's sets equals its P
+  evidence, and its labels are among its P′ labels.
+
+Equal candidate ids in two analyses denote the same name (or the same scoped
+mention text of one slice), never the same person: two Catherines are one
+candidate. A host keys every binding by `cast_candidates` reference and
+candidate id, never by candidate id alone, and recognises people by their lines
+([Conductor API](conductor-api.md#character-identity)). This is slice-mode
+behaviour of `cast.chapter_slice.v1`, without a token of its own
+([compatibility](compatibility.md)). `conformance/slice-reconcile.json`
+(`grouping`) holds real outputs.
 
 ## Language per block and per utterance
 
@@ -312,7 +349,9 @@ stale adoption. Completion in the execution ledger/cache is not book adoption.
 
 Corrections carry host logical_target_id and source snapshot plus position,
 quote and context. They survive re-extraction/replacement. speaker correction
-values are accepted logical character IDs, never derived candidate IDs; explicit
+values are logical character IDs, never candidate IDs: accepted ones, or under
+`conductor.character_identity.v1` a current derived speaker id, which the
+correction accepts ([Conductor API](conductor-api.md#character-identity)); explicit
 cast_snapshot bindings resolve proposals. Unknown/ambiguous bindings remain
 unresolved. Corrections are ordered by made_at then correction_id for ties in a
 provided immutable list; the conductor retains its authoritative event order.

@@ -11,14 +11,34 @@
   "segmentation": {
     "schema_id": "whisperbook.segmentation",
     "schema_version": 2,
-    "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
+    "sha256": "e7c63ea03970639f4f8ca0a2f33b0dcd543649d79404bac2760b86e406a32947",
     "media_type": "application/json",
-    "byte_length": 777
+    "byte_length": 1157
   },
   "chapter_id": "ch1",
   "mentions": [
     {
-      "mention_id": "m1",
+      "mention_id": "mention-13ba8eb342b441638951b302",
+      "block_id": "b2",
+      "range": {
+        "start": 3,
+        "end": 4
+      },
+      "text": "I",
+      "kind": "pronoun"
+    },
+    {
+      "mention_id": "mention-f80cb73ddb16404e80c4b653",
+      "block_id": "b2",
+      "range": {
+        "start": 15,
+        "end": 17
+      },
+      "text": "we",
+      "kind": "pronoun"
+    },
+    {
+      "mention_id": "mention-9ba521797ee29351842d81c1",
       "block_id": "b2",
       "range": {
         "start": 53,
@@ -28,13 +48,43 @@
       "kind": "name"
     },
     {
-      "mention_id": "m2",
+      "mention_id": "mention-2fe00666c5fa9a9097ffebc0",
+      "block_id": "b3",
+      "range": {
+        "start": 0,
+        "end": 2
+      },
+      "text": "Is",
+      "kind": "name"
+    },
+    {
+      "mention_id": "mention-3d3625553936d58687aff823",
+      "block_id": "b3",
+      "range": {
+        "start": 21,
+        "end": 27
+      },
+      "text": "Calais",
+      "kind": "name"
+    },
+    {
+      "mention_id": "mention-296ab28f47b2b80b0cd555ef",
       "block_id": "b4",
       "range": {
         "start": 0,
         "end": 8
       },
       "text": "Mathilde",
+      "kind": "name"
+    },
+    {
+      "mention_id": "mention-1b2f73e049c0178097f17385",
+      "block_id": "b5",
+      "range": {
+        "start": 0,
+        "end": 3
+      },
+      "text": "Sur",
       "kind": "name"
     }
   ]

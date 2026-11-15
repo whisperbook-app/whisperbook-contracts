@@ -941,6 +941,65 @@
         "voice_language_policy"
       ],
       "additionalProperties": false
+    },
+    {
+      "description": "merge_characters (feature conductor.character_identity.v1): both ids after following redirects; utterances whose speaker or voice changed.",
+      "type": "object",
+      "properties": {
+        "logical_character_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "into_logical_character_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affected_utterance_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "finish_current_utterance": {
+          "type": "boolean"
+        },
+        "cast_snapshot": {
+          "$ref": "https://whisperbook.dev/contracts/v1/artifacts/cast_snapshot.schema.json"
+        }
+      },
+      "required": [
+        "logical_character_id",
+        "into_logical_character_id",
+        "affected_utterance_ids",
+        "finish_current_utterance",
+        "cast_snapshot"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "description": "separate_characters (feature conductor.character_identity.v1): both ids after following redirects, in request order.",
+      "type": "object",
+      "properties": {
+        "logical_character_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "cast_snapshot": {
+          "$ref": "https://whisperbook.dev/contracts/v1/artifacts/cast_snapshot.schema.json"
+        }
+      },
+      "required": [
+        "logical_character_ids",
+        "cast_snapshot"
+      ],
+      "additionalProperties": false
     }
   ]
 }

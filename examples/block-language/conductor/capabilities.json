@@ -55,7 +55,8 @@
         "conductor.undo_correction.v1",
         "conductor.snapshot.v2",
         "conductor.cast_analysis.v1",
-        "conductor.voice_languages.v1"
+        "conductor.voice_languages.v1",
+        "conductor.character_identity.v1"
       ],
       "languages": [
         "en",

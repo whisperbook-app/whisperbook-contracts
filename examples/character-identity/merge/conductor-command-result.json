@@ -1,0 +1,101 @@
+{
+  "logical_character_id": "lc-9a40e6b2d18c5f3b7e2a6d41",
+  "into_logical_character_id": "lc-3c7e1d9a0b5f42e68a1d7c20",
+  "affected_utterance_ids": [
+    "lu-c2-1"
+  ],
+  "finish_current_utterance": false,
+  "cast_snapshot": {
+    "schema_id": "whisperbook.cast_snapshot",
+    "schema_version": 1,
+    "revision_id": "book-1:cast:4",
+    "characters": [
+      {
+        "logical_character_id": "lc-3c7e1d9a0b5f42e68a1d7c20",
+        "labels": [
+          "Madame"
+        ],
+        "anchors": [
+          {
+            "source_snapshot": {
+              "schema_id": "whisperbook.source_snapshot",
+              "schema_version": 1,
+              "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+              "media_type": "application/json",
+              "byte_length": 212
+            },
+            "range": {
+              "start": 0,
+              "end": 6
+            },
+            "quote": "Madame",
+            "prefix": "",
+            "suffix": " entra. "
+          },
+          {
+            "source_snapshot": {
+              "schema_id": "whisperbook.source_snapshot",
+              "schema_version": 1,
+              "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+              "media_type": "application/json",
+              "byte_length": 212
+            },
+            "range": {
+              "start": 27,
+              "end": 33
+            },
+            "quote": "Madame",
+            "prefix": "ur, dit ",
+            "suffix": ". Bien, "
+          },
+          {
+            "source_snapshot": {
+              "schema_id": "whisperbook.source_snapshot",
+              "schema_version": 1,
+              "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+              "media_type": "application/json",
+              "byte_length": 212
+            },
+            "range": {
+              "start": 53,
+              "end": 59
+            },
+            "quote": "Madame",
+            "prefix": "",
+            "suffix": " revint."
+          }
+        ]
+      }
+    ],
+    "bindings": [
+      {
+        "candidate_id": "candidate-4f2a9c0d6b1e93a2c5d7e801",
+        "logical_character_id": "lc-3c7e1d9a0b5f42e68a1d7c20",
+        "cast_candidates": {
+          "schema_id": "whisperbook.cast_candidates",
+          "schema_version": 1,
+          "sha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "media_type": "application/json",
+          "byte_length": 812
+        }
+      },
+      {
+        "candidate_id": "candidate-81d03b7e5a2c94f61e0b7d3a",
+        "logical_character_id": "lc-3c7e1d9a0b5f42e68a1d7c20",
+        "cast_candidates": {
+          "schema_id": "whisperbook.cast_candidates",
+          "schema_version": 1,
+          "sha256": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+          "media_type": "application/json",
+          "byte_length": 1204
+        }
+      }
+    ],
+    "redirects": [
+      {
+        "from_logical_character_id": "lc-9a40e6b2d18c5f3b7e2a6d41",
+        "to_logical_character_id": "lc-3c7e1d9a0b5f42e68a1d7c20"
+      }
+    ]
+  }
+}

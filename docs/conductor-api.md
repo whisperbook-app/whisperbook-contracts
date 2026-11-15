@@ -185,10 +185,18 @@ derivation_key,request}`, where `request` is a complete Request with its
 advertises `grants.dereferenced.v1`, otherwise the closure), dispatchable
 unchanged; every artifact it names is in the store when work returns. Requests
 are wanted analysis without an adopted result, in dependency order: per chapter
-segment then mentions; one book-wide reconcile over every chapter's mention set
-once all exist; then per chapter attribute, with the chapter's speaker
-corrections as span-targeted `constraints` in slice mode. `ready` lists
-chapters whose four results are adopted for the current text.
+segment then mentions; then reconcile; then per chapter attribute, with the
+chapter's speaker corrections as span-targeted `constraints` in slice mode.
+Without `conductor.character_identity.v1` there is one book-wide reconcile
+(`chapter_id` null) over every chapter's mention set once all exist, and every
+chapter is attributed against it. With it, for each chapter N in reading order
+there is one reconcile (`chapter_id` N) over the mention sets of chapters 1..N,
+and N is attributed against its output; a chapter whose mentions are missing
+holds back the reconcile and attribution of every later chapter. Chapter N's
+keys then depend on nothing after N, so an edit in a later chapter neither
+changes them nor schedules work for N (`conformance/slice-reconcile.json`,
+`prefix_analysis`). `ready` lists chapters whose four results are adopted for
+the current text.
 
 `adopt_analysis {operation_id,derivation_key,output,input_artifacts}` adopts a
 result for a currently wanted key of that operation. The output must have the
@@ -199,6 +207,162 @@ longer wanted or a slice that no longer matches is `conflict` and never
 re-placed; a malformed output is invalid_input. Like adopt_take it may carry an
 older expected_revision, the key being the guard; a second, different output for
 an adopted key is `conflict`. It returns `{derivation_key,operation_id,output}`.
+
+## Character identity
+
+Under `conductor.character_identity.v1` the accepted characters are a register
+the Conductor keeps, and Cast candidates are derived groupings it recomputes
+whenever a reading, Script or the cast changes. The rules below (I1–I12) are
+normative; `conformance/character-identity.json` states each as table cases,
+including every threshold.
+
+**Terms.** A *line* is a source range with a reading position: a candidate's
+evidence mention resolved to its source Anchor (for version-2 mentions through
+the slice rule of [protocol](protocol.md#chapter-sized-analysis-inputs); a
+mention that does not resolve is no line), or an accepted character's anchor,
+published or retained. A position is (chapter index in reading order, block
+index in the chapter, byte offset); a line starts and ends at the positions of
+its range ends. An *analysis* is one `cast_candidates` artifact; a *candidate*
+is one of its `candidate_id`s as used by the accepted Scripts whose
+`voice_assignment.cast_candidates` is that analysis. A candidate's *counted
+lines* are, if it is used by one chapter N, its lines in chapters 1..N; if used
+by several chapters (a book-wide analysis), all its lines. A candidate is
+*description-only* when it has evidence and none of kind `name`; it is one
+identity per chapter using it, and its counted lines are those in that chapter.
+A grouping is *known at* the end of its last counted line. The *horizon* is the
+end of the furthest utterance, in reading order, with heard evidence
+(`heard_complete` or a nonempty heard range); a position is *reached* when it
+is at or before the horizon, and nothing is reached before any heard line.
+
+**Overlap** of line sets A and B is measured over the chapters in which both
+have a line. In those chapters A has *a* lines, of which *a′* share a nonempty
+byte intersection with a line of B in the same chapter (touching ranges do not
+intersect); B likewise has *b* and *b′*. A *holds* B when a′ ≥ 1, b′ ≥ 1,
+2a′ ≥ a and 2b′ ≥ b. Overlap is *strong* when a′ ≥ 2, b′ ≥ 2, 3a′ ≥ 2a and
+3b′ ≥ 2b, or when a > 0, a′ = a and b′ = b. Between candidates holding one
+character, the stronger has the larger (b′, a′), compared in that order.
+Labels are compared *normalised*: whitespace runs become one space, leading and
+trailing non-alphanumeric characters are removed, and the result is lowercased.
+
+- **I1 Recognition by lines.** A candidate is an accepted character C only by
+  an explicit binding of that candidate of that analysis (`accept_cast`, or a
+  listener act on its identity), or when its counted lines hold C's anchors.
+  Labels, candidate ids and voices never bind. Of the candidates of one
+  analysis holding C, the strongest (then the earliest first line, then the
+  candidate id) is C in the chapters both cover; another of the same analysis
+  holding C in one of those chapters is *split* from C and has an identity of
+  its own: the register entry follows its anchors.
+- **I2 A tie binds neither.** A candidate holding two or more characters with
+  equal greatest strength is none of them, and each tied pair is proposed. One
+  holding C more strongly than D is C, and C–D is proposed.
+- **I3 Existence.** An accepted character exists only by `accept_cast`, or when
+  a derived identity is first heard (`record_playback` on one of its lines) or
+  acted on (`set_voice`, a speaker correction naming it, `merge_characters`,
+  `separate_characters`). It keeps the derived id.
+- **I4 No automatic merge of accepted characters.** Only `merge_characters`
+  makes two accepted characters one; evidence that they are is a proposal.
+  `accept_cast` maps a candidate onto an existing character C only when its
+  counted lines hold C and no other accepted character, when the same
+  candidate of the same analysis is already bound to C, or with
+  `confirmed_merge:true`; otherwise it is `invalid_input` naming
+  `unconfirmed_merge`. Mapping to a new id a candidate whose lines hold an
+  accepted character is `invalid_input`.
+- **I5 Automatic merge only of unaccepted candidates, on strong evidence.**
+  Named candidates nobody has accepted are taken in knowledge order (known-at,
+  then analysis digest, then candidate id). Each joins the one identity known
+  earlier with a member it strongly overlaps; one strongly overlapping members
+  of two earlier identities joins neither. Candidates of one analysis never
+  merge. A strong overlap with a candidate bound to an accepted character is a
+  proposal.
+- **I6 A later grouping never moves an earlier one.** A candidate's identity
+  depends only on candidates known no later than it. The speaker of a line in
+  chapter N therefore depends on nothing known after the end of N, and no
+  identity depends on the horizon or on when it was computed.
+- **I7 The horizon only grows.** It is derived from stored heard evidence;
+  `set_listening_position` never moves it.
+- **I8 Nothing beyond the horizon is published.** A proposal is known at the
+  latest known-at of the groupings it rests on and is shown only once that is
+  reached; its evidence lists only reached lines; a derived party's labels are
+  only those named by its reached lines (an accepted party shows its published
+  labels). When a derived identity is accepted, its
+  published anchors are its reached counted lines and its labels those they
+  name (else their texts); its other counted lines are retained, unpublished,
+  for recognition only.
+- **I9 A description-only identity stays in its chapter.** It is never bound,
+  merged or proposed across chapters, except that a named candidate of another
+  chapter whose lines hold its lines is proposed with it ("the girl" may be
+  Anna). It is never party to a same-label proposal.
+- **I10 Heard lines and heard voices are kept.** An utterance heard as
+  accepted C speaks as C (following redirects) until a speaker correction says
+  otherwise. A character keeps the voice its first heard line had unless the
+  listener set one. A derived identity speaks in the voice suggested for its
+  first line in reading order: one identity, one voice.
+- **I11 No decision depends on input order.** Identities, proposals and every
+  published value are functions of the sets of characters, candidates and
+  lines and of the horizon.
+- **I12 Answered questions stay answered.** A pair the listener separated is
+  never proposed again, also after either is merged into another.
+
+**Proposals.** Basis `shared_lines`: a candidate's lines hold or strongly
+overlap both identities (I2, I4, I5, I9). Basis `same_label`: two identities,
+at least one accepted and neither description-only, carry the same normalised
+label; it is known at the latest, over its parties, end of the party's first
+line naming the label (else its first line); a party without lines contributes
+nothing, and two accepted characters are asked only if both have lines. Per
+pair and basis the proposal known earliest counts.
+
+**Wire surface.** The token is capability only, advertised in the
+`conductor.plan` features. A client checks it before sending the commands or
+`confirmed_merge` below and before relying on derived speaker ids; a Conductor
+without it rejects them as for any unadvertised command.
+
+- *Derived speaker ids.* A snapshot utterance's `logical_character_id`, and a
+  work item's `dependency_scope.logical_character_id`, may name a derived
+  identity: an id that is neither in `characters` nor `narrator`/`unknown`.
+  Effective Scripts keep naming candidates. A host may show and group lines by
+  a derived id and name it in `set_voice`, a speaker correction value,
+  `merge_characters` or `separate_characters`, which accept it under that id
+  (I3), after which it is permanent. A host may not parse it, assume it
+  survives a change of analyses (it may vanish or be replaced; naming one that
+  is no longer current is `invalid_input`), or use it as an `accept_cast`
+  `logical_character_id` (`invalid_input`). It has no published labels or
+  anchors until accepted, apart from proposal party labels.
+- *Bindings.* `cast_snapshot.bindings` holds one entry per analysis and
+  candidate, ordered by `candidate_id` then `cast_candidates.sha256`; equal
+  candidate ids of two analyses are a name, never a person, and may be bound to
+  different characters. A host keys bindings by both. The snapshot's
+  `candidate_bindings` map (by id alone) is a legacy projection and never
+  authoritative under the token.
+- *Redirects.* `merge_characters` appends `{from_logical_character_id,
+  to_logical_character_id}` and rewrites every earlier redirect to the merged
+  id, so a `to` id is always an accepted character, a `from` id never is, and
+  one lookup resolves a stale id. The survivor takes the merged character's
+  labels, anchors, bindings and heard lines; it keeps its own voice, taking the
+  merged one's heard voice only if it has none.
+- `accept_cast` entries may carry `confirmed_merge` (boolean, absent means
+  false): I4.
+- `merge_characters {logical_character_id, into_logical_character_id}`: both
+  are resolved through redirects and accepted if derived (I3); the same
+  character twice, `narrator`/`unknown`, or an unknown id is `invalid_input`.
+  It returns `{logical_character_id, into_logical_character_id,
+  affected_utterance_ids, finish_current_utterance, cast_snapshot}`, the ids as
+  resolved and the utterances whose speaker or voice changed; a sounding take
+  finishes its utterance.
+- `separate_characters {logical_character_ids:[a,b]}`: two distinct ids,
+  resolved and accepted as above; never proposed again (I12); no line changes
+  speaker or voice. It returns `{logical_character_ids, cast_snapshot}`, the ids
+  resolved, in request order.
+- Their book events carry the result as payload.
+- *Snapshot `identity_proposals`* is present, possibly empty, in every version-2
+  snapshot of a Conductor advertising the token. It lists the reached
+  proposals, one per pair (`shared_lines` preferred), ranked by basis
+  (`shared_lines` first), then the number of heard parties (more first), then
+  known-at, then the pair's ids, at most five. Each is `{parties, basis,
+  label?, evidence}`: two parties `{logical_character_id, accepted, heard,
+  labels}` ordered by id (`heard`: accepted and one of its lines heard);
+  `label`, the normalised label, only for `same_label`; `evidence`, the anchors
+  of the reached lines it rests on, by source range. Proposals are
+  recomputed, never stored, and never become work.
 
 ## Voice languages
 

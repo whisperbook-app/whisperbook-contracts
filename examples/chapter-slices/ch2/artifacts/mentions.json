@@ -11,20 +11,30 @@
   "segmentation": {
     "schema_id": "whisperbook.segmentation",
     "schema_version": 2,
-    "sha256": "0bdec24a402ff064bbcdddc3bb66feb3918b5c6e92abc5df3f16c066d1471f2e",
+    "sha256": "d27a0c05cf03679b68f9cb818cf24d829c3fa3969e29d9032f1d5d6f50fc31b9",
     "media_type": "application/json",
-    "byte_length": 375
+    "byte_length": 399
   },
   "chapter_id": "ch2",
   "mentions": [
     {
-      "mention_id": "m1",
+      "mention_id": "mention-8f7d8a245ead8e2907d30ccd",
       "block_id": "b6",
       "range": {
         "start": 0,
         "end": 8
       },
       "text": "Mathilde",
+      "kind": "name"
+    },
+    {
+      "mention_id": "mention-e3ec1a0a6b3b0c109fbc60c0",
+      "block_id": "b6",
+      "range": {
+        "start": 19,
+        "end": 25
+      },
+      "text": "Calais",
       "kind": "name"
     }
   ]

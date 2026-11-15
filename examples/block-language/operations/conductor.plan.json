@@ -15,23 +15,23 @@
       "segmentation": {
         "schema_id": "whisperbook.segmentation",
         "schema_version": 2,
-        "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
+        "sha256": "e7c63ea03970639f4f8ca0a2f33b0dcd543649d79404bac2760b86e406a32947",
         "media_type": "application/json",
-        "byte_length": 777
+        "byte_length": 1157
       },
       "attribution": {
         "schema_id": "whisperbook.attribution",
         "schema_version": 2,
-        "sha256": "f8da55c511b06af8aa8242696dc5efae8a20fa27d6524ac512da0c1ee7ad6f75",
+        "sha256": "a0410fef188b3e7edc7cf462ee21570562735df076e92f46e494688099a7687d",
         "media_type": "application/json",
-        "byte_length": 1619
+        "byte_length": 1744
       },
       "voice_assignment": {
         "schema_id": "whisperbook.voice_assignment",
         "schema_version": 1,
-        "sha256": "73001c00b8079392fd01680bf31106cb85971869c803958c1f23898c8a9f832c",
+        "sha256": "42bc113493445d1ae05ea07e88a94bb181d4d097030675156b482d2b47dde748",
         "media_type": "application/json",
-        "byte_length": 675
+        "byte_length": 727
       }
     },
     "input_artifacts": [
@@ -45,23 +45,23 @@
       {
         "schema_id": "whisperbook.segmentation",
         "schema_version": 2,
-        "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
+        "sha256": "e7c63ea03970639f4f8ca0a2f33b0dcd543649d79404bac2760b86e406a32947",
         "media_type": "application/json",
-        "byte_length": 777
+        "byte_length": 1157
       },
       {
         "schema_id": "whisperbook.attribution",
         "schema_version": 2,
-        "sha256": "f8da55c511b06af8aa8242696dc5efae8a20fa27d6524ac512da0c1ee7ad6f75",
+        "sha256": "a0410fef188b3e7edc7cf462ee21570562735df076e92f46e494688099a7687d",
         "media_type": "application/json",
-        "byte_length": 1619
+        "byte_length": 1744
       },
       {
         "schema_id": "whisperbook.voice_assignment",
         "schema_version": 1,
-        "sha256": "73001c00b8079392fd01680bf31106cb85971869c803958c1f23898c8a9f832c",
+        "sha256": "42bc113493445d1ae05ea07e88a94bb181d4d097030675156b482d2b47dde748",
         "media_type": "application/json",
-        "byte_length": 675
+        "byte_length": 727
       }
     ],
     "required_features": [

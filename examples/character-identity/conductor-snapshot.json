@@ -1,0 +1,915 @@
+{
+  "schema_version": 2,
+  "book_id": "book-1",
+  "revision": 14,
+  "event_cursor": 14,
+  "compacted_through": 0,
+  "source_snapshot": {
+    "schema_id": "whisperbook.source_snapshot",
+    "schema_version": 1,
+    "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "media_type": "application/json",
+    "byte_length": 212
+  },
+  "source_text": null,
+  "profile": {
+    "profile_id": "default",
+    "adapter_id": "example-adapter",
+    "adapter_version": "0.1.0",
+    "model_assets": [],
+    "settings": {}
+  },
+  "accepted_artifacts": [],
+  "reading_book": {
+    "schema_id": "whisperbook.reading_book",
+    "schema_version": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "media_type": "application/json",
+    "byte_length": 0
+  },
+  "reading": {
+    "schema_id": "whisperbook.reading_book",
+    "schema_version": 1,
+    "raw_book": {
+      "schema_id": "whisperbook.raw_book",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    },
+    "language": "en",
+    "chapters": [
+      {
+        "chapter_id": "c1",
+        "title": "One",
+        "block_ids": [
+          "b1"
+        ]
+      },
+      {
+        "chapter_id": "c2",
+        "title": "Two",
+        "block_ids": [
+          "b2"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "block_id": "b1",
+        "text": "Madame entra. Bonjour, dit Madame. Bien, dit Madame.",
+        "role": "narration",
+        "source_ranges": [
+          {
+            "start": 0,
+            "end": 52
+          }
+        ]
+      },
+      {
+        "block_id": "b2",
+        "text": "Madame revint. Salut, dit Madame.",
+        "role": "narration",
+        "source_ranges": [
+          {
+            "start": 53,
+            "end": 86
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "status": "complete"
+    },
+    "source_map": [
+      {
+        "block_id": "b1",
+        "reading_range": {
+          "start": 0,
+          "end": 52
+        },
+        "raw_block_id": "b1",
+        "raw_range": {
+          "start": 0,
+          "end": 52
+        }
+      },
+      {
+        "block_id": "b2",
+        "reading_range": {
+          "start": 0,
+          "end": 33
+        },
+        "raw_block_id": "b2",
+        "raw_range": {
+          "start": 0,
+          "end": 33
+        }
+      }
+    ]
+  },
+  "cast_proposal": {
+    "schema_id": "whisperbook.cast_candidates",
+    "schema_version": 1,
+    "sha256": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+    "media_type": "application/json",
+    "byte_length": 1204
+  },
+  "cast_revision": 2,
+  "candidate_proposals": {
+    "candidate-4f2a9c0d6b1e93a2c5d7e801": {
+      "schema_id": "whisperbook.cast_candidates",
+      "schema_version": 1,
+      "sha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "media_type": "application/json",
+      "byte_length": 812
+    },
+    "candidate-81d03b7e5a2c94f61e0b7d3a": {
+      "schema_id": "whisperbook.cast_candidates",
+      "schema_version": 1,
+      "sha256": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "media_type": "application/json",
+      "byte_length": 1204
+    }
+  },
+  "characters": {
+    "lc-3c7e1d9a0b5f42e68a1d7c20": {
+      "logical_character_id": "lc-3c7e1d9a0b5f42e68a1d7c20",
+      "aliases": [
+        "Madame"
+      ],
+      "voice_id": null,
+      "anchors": [
+        {
+          "source_snapshot": {
+            "schema_id": "whisperbook.source_snapshot",
+            "schema_version": 1,
+            "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+            "media_type": "application/json",
+            "byte_length": 212
+          },
+          "range": {
+            "start": 0,
+            "end": 6
+          },
+          "quote": "Madame",
+          "prefix": "",
+          "suffix": " entra. "
+        },
+        {
+          "source_snapshot": {
+            "schema_id": "whisperbook.source_snapshot",
+            "schema_version": 1,
+            "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+            "media_type": "application/json",
+            "byte_length": 212
+          },
+          "range": {
+            "start": 27,
+            "end": 33
+          },
+          "quote": "Madame",
+          "prefix": "ur, dit ",
+          "suffix": ". Bien, "
+        }
+      ]
+    }
+  },
+  "candidate_bindings": {
+    "candidate-4f2a9c0d6b1e93a2c5d7e801": "lc-3c7e1d9a0b5f42e68a1d7c20"
+  },
+  "corrections": [],
+  "script": {
+    "schema_id": "whisperbook.script",
+    "schema_version": 1,
+    "reading_book": {
+      "schema_id": "whisperbook.reading_book",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    },
+    "segmentation": {
+      "schema_id": "whisperbook.segmentation",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    },
+    "attribution": {
+      "schema_id": "whisperbook.attribution",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    },
+    "voice_assignment": {
+      "schema_id": "whisperbook.voice_assignment",
+      "schema_version": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "media_type": "application/json",
+      "byte_length": 0
+    },
+    "chapter_id": "c2",
+    "utterances": [
+      {
+        "utterance_id": "u-c2-0",
+        "block_id": "b2",
+        "range": {
+          "start": 0,
+          "end": 14
+        },
+        "text": "Madame revint.",
+        "speaker_kind": "narrator",
+        "voice_id": "narratrice",
+        "pause_after_ms": 300
+      },
+      {
+        "utterance_id": "u-c2-1",
+        "block_id": "b2",
+        "range": {
+          "start": 15,
+          "end": 33
+        },
+        "text": "Salut, dit Madame.",
+        "speaker_kind": "candidate",
+        "voice_id": "v3",
+        "pause_after_ms": 300,
+        "candidate_id": "candidate-81d03b7e5a2c94f61e0b7d3a"
+      }
+    ]
+  },
+  "script_ref": {
+    "schema_id": "whisperbook.script",
+    "schema_version": 1,
+    "sha256": "c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2",
+    "media_type": "application/json",
+    "byte_length": 900
+  },
+  "scripts": {
+    "c1": {
+      "schema_id": "whisperbook.script",
+      "schema_version": 1,
+      "reading_book": {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "segmentation": {
+        "schema_id": "whisperbook.segmentation",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "attribution": {
+        "schema_id": "whisperbook.attribution",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "voice_assignment": {
+        "schema_id": "whisperbook.voice_assignment",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "chapter_id": "c1",
+      "utterances": [
+        {
+          "utterance_id": "u-c1-0",
+          "block_id": "b1",
+          "range": {
+            "start": 0,
+            "end": 13
+          },
+          "text": "Madame entra.",
+          "speaker_kind": "narrator",
+          "voice_id": "narratrice",
+          "pause_after_ms": 300
+        },
+        {
+          "utterance_id": "u-c1-1",
+          "block_id": "b1",
+          "range": {
+            "start": 14,
+            "end": 34
+          },
+          "text": "Bonjour, dit Madame.",
+          "speaker_kind": "candidate",
+          "voice_id": "v2",
+          "pause_after_ms": 300,
+          "candidate_id": "candidate-4f2a9c0d6b1e93a2c5d7e801"
+        },
+        {
+          "utterance_id": "u-c1-2",
+          "block_id": "b1",
+          "range": {
+            "start": 35,
+            "end": 52
+          },
+          "text": "Bien, dit Madame.",
+          "speaker_kind": "candidate",
+          "voice_id": "v2",
+          "pause_after_ms": 300,
+          "candidate_id": "candidate-4f2a9c0d6b1e93a2c5d7e801"
+        }
+      ]
+    },
+    "c2": {
+      "schema_id": "whisperbook.script",
+      "schema_version": 1,
+      "reading_book": {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "segmentation": {
+        "schema_id": "whisperbook.segmentation",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "attribution": {
+        "schema_id": "whisperbook.attribution",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "voice_assignment": {
+        "schema_id": "whisperbook.voice_assignment",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "chapter_id": "c2",
+      "utterances": [
+        {
+          "utterance_id": "u-c2-0",
+          "block_id": "b2",
+          "range": {
+            "start": 0,
+            "end": 14
+          },
+          "text": "Madame revint.",
+          "speaker_kind": "narrator",
+          "voice_id": "narratrice",
+          "pause_after_ms": 300
+        },
+        {
+          "utterance_id": "u-c2-1",
+          "block_id": "b2",
+          "range": {
+            "start": 15,
+            "end": 33
+          },
+          "text": "Salut, dit Madame.",
+          "speaker_kind": "candidate",
+          "voice_id": "v3",
+          "pause_after_ms": 300,
+          "candidate_id": "candidate-81d03b7e5a2c94f61e0b7d3a"
+        }
+      ]
+    }
+  },
+  "script_refs": {
+    "c1": {
+      "schema_id": "whisperbook.script",
+      "schema_version": 1,
+      "sha256": "c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1",
+      "media_type": "application/json",
+      "byte_length": 900
+    },
+    "c2": {
+      "schema_id": "whisperbook.script",
+      "schema_version": 1,
+      "sha256": "c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2c2",
+      "media_type": "application/json",
+      "byte_length": 900
+    }
+  },
+  "utterances": [
+    {
+      "logical_utterance_id": "lu-c1-0",
+      "script_utterance_id": "u-c1-0",
+      "chapter_id": "c1",
+      "block_id": "b1",
+      "range": {
+        "start": 0,
+        "end": 13
+      },
+      "original_text": "Madame entra.",
+      "text": "Madame entra.",
+      "logical_character_id": "narrator",
+      "voice_id": "narratrice",
+      "voice_binding": {
+        "engine_id": "diagnostic",
+        "preset_id": "440hz",
+        "language": "en",
+        "model_assets": []
+      },
+      "included": true,
+      "variant_id": "original",
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "semantic_key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "render_request": {
+        "schema_id": "whisperbook.render_request",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "placement_epoch": 0,
+      "adopted_take": {
+        "take": {
+          "schema_id": "whisperbook.take",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "audio": {
+          "schema_id": "whisperbook.audio_bytes",
+          "schema_version": 1,
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "media_type": "audio/pcm",
+          "byte_length": 9600
+        },
+        "timing": {
+          "schema_id": "whisperbook.timing",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sample_frames": 4800,
+        "sample_rate": 24000,
+        "channels": 1,
+        "semantic_text_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "prior_takes": [],
+      "alternatives": [],
+      "heard_ranges": {
+        "0000000000000000000000000000000000000000000000000000000000000000": [
+          [
+            0,
+            4800
+          ]
+        ]
+      },
+      "heard_complete": true
+    },
+    {
+      "logical_utterance_id": "lu-c1-1",
+      "script_utterance_id": "u-c1-1",
+      "chapter_id": "c1",
+      "block_id": "b1",
+      "range": {
+        "start": 14,
+        "end": 34
+      },
+      "original_text": "Bonjour, dit Madame.",
+      "text": "Bonjour, dit Madame.",
+      "logical_character_id": "lc-3c7e1d9a0b5f42e68a1d7c20",
+      "voice_id": "v2",
+      "voice_binding": {
+        "engine_id": "diagnostic",
+        "preset_id": "440hz",
+        "language": "en",
+        "model_assets": []
+      },
+      "included": true,
+      "variant_id": "original",
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "semantic_key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "render_request": {
+        "schema_id": "whisperbook.render_request",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "placement_epoch": 0,
+      "adopted_take": {
+        "take": {
+          "schema_id": "whisperbook.take",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "audio": {
+          "schema_id": "whisperbook.audio_bytes",
+          "schema_version": 1,
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "media_type": "audio/pcm",
+          "byte_length": 9600
+        },
+        "timing": {
+          "schema_id": "whisperbook.timing",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sample_frames": 4800,
+        "sample_rate": 24000,
+        "channels": 1,
+        "semantic_text_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "prior_takes": [],
+      "alternatives": [],
+      "heard_ranges": {
+        "0101010101010101010101010101010101010101010101010101010101010101": [
+          [
+            0,
+            4800
+          ]
+        ]
+      },
+      "heard_complete": true
+    },
+    {
+      "logical_utterance_id": "lu-c1-2",
+      "script_utterance_id": "u-c1-2",
+      "chapter_id": "c1",
+      "block_id": "b1",
+      "range": {
+        "start": 35,
+        "end": 52
+      },
+      "original_text": "Bien, dit Madame.",
+      "text": "Bien, dit Madame.",
+      "logical_character_id": "lc-3c7e1d9a0b5f42e68a1d7c20",
+      "voice_id": "v2",
+      "voice_binding": {
+        "engine_id": "diagnostic",
+        "preset_id": "440hz",
+        "language": "en",
+        "model_assets": []
+      },
+      "included": true,
+      "variant_id": "original",
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "semantic_key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "render_request": {
+        "schema_id": "whisperbook.render_request",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "placement_epoch": 0,
+      "adopted_take": {
+        "take": {
+          "schema_id": "whisperbook.take",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "audio": {
+          "schema_id": "whisperbook.audio_bytes",
+          "schema_version": 1,
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "media_type": "audio/pcm",
+          "byte_length": 9600
+        },
+        "timing": {
+          "schema_id": "whisperbook.timing",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sample_frames": 4800,
+        "sample_rate": 24000,
+        "channels": 1,
+        "semantic_text_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "prior_takes": [],
+      "alternatives": [],
+      "heard_ranges": {},
+      "heard_complete": false
+    },
+    {
+      "logical_utterance_id": "lu-c2-0",
+      "script_utterance_id": "u-c2-0",
+      "chapter_id": "c2",
+      "block_id": "b2",
+      "range": {
+        "start": 0,
+        "end": 14
+      },
+      "original_text": "Madame revint.",
+      "text": "Madame revint.",
+      "logical_character_id": "narrator",
+      "voice_id": "narratrice",
+      "voice_binding": {
+        "engine_id": "diagnostic",
+        "preset_id": "440hz",
+        "language": "en",
+        "model_assets": []
+      },
+      "included": true,
+      "variant_id": "original",
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "semantic_key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "render_request": {
+        "schema_id": "whisperbook.render_request",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "placement_epoch": 0,
+      "adopted_take": {
+        "take": {
+          "schema_id": "whisperbook.take",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "audio": {
+          "schema_id": "whisperbook.audio_bytes",
+          "schema_version": 1,
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "media_type": "audio/pcm",
+          "byte_length": 9600
+        },
+        "timing": {
+          "schema_id": "whisperbook.timing",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sample_frames": 4800,
+        "sample_rate": 24000,
+        "channels": 1,
+        "semantic_text_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "prior_takes": [],
+      "alternatives": [],
+      "heard_ranges": {
+        "1010101010101010101010101010101010101010101010101010101010101010": [
+          [
+            0,
+            4800
+          ]
+        ]
+      },
+      "heard_complete": true
+    },
+    {
+      "logical_utterance_id": "lu-c2-1",
+      "script_utterance_id": "u-c2-1",
+      "chapter_id": "c2",
+      "block_id": "b2",
+      "range": {
+        "start": 15,
+        "end": 33
+      },
+      "original_text": "Salut, dit Madame.",
+      "text": "Salut, dit Madame.",
+      "logical_character_id": "lc-9a40e6b2d18c5f3b7e2a6d41",
+      "voice_id": "v3",
+      "voice_binding": {
+        "engine_id": "diagnostic",
+        "preset_id": "440hz",
+        "language": "en",
+        "model_assets": []
+      },
+      "included": true,
+      "variant_id": "original",
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "semantic_key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "render_request": {
+        "schema_id": "whisperbook.render_request",
+        "schema_version": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "media_type": "application/json",
+        "byte_length": 0
+      },
+      "placement_epoch": 0,
+      "adopted_take": {
+        "take": {
+          "schema_id": "whisperbook.take",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "audio": {
+          "schema_id": "whisperbook.audio_bytes",
+          "schema_version": 1,
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "media_type": "audio/pcm",
+          "byte_length": 9600
+        },
+        "timing": {
+          "schema_id": "whisperbook.timing",
+          "schema_version": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "media_type": "application/json",
+          "byte_length": 0
+        },
+        "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sample_frames": 4800,
+        "sample_rate": 24000,
+        "channels": 1,
+        "semantic_text_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "prior_takes": [],
+      "alternatives": [],
+      "heard_ranges": {},
+      "heard_complete": false
+    }
+  ],
+  "playback": {
+    "intent": "paused",
+    "logical_utterance_id": "lu-c2-1",
+    "sample_frame": 0,
+    "active_take": null,
+    "can_play": true,
+    "finish_current_utterance": false
+  },
+  "conditions": {
+    "network_allowed": false,
+    "background_allowed": true,
+    "thermal_state": "normal",
+    "power_connected": false
+  },
+  "requested_scope": {
+    "chapter_ids": [],
+    "utterance_ids": []
+  },
+  "cast_snapshot": {
+    "schema_id": "whisperbook.cast_snapshot",
+    "schema_version": 1,
+    "revision_id": "book-1:cast:2",
+    "characters": [
+      {
+        "logical_character_id": "lc-3c7e1d9a0b5f42e68a1d7c20",
+        "labels": [
+          "Madame"
+        ],
+        "anchors": [
+          {
+            "source_snapshot": {
+              "schema_id": "whisperbook.source_snapshot",
+              "schema_version": 1,
+              "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+              "media_type": "application/json",
+              "byte_length": 212
+            },
+            "range": {
+              "start": 0,
+              "end": 6
+            },
+            "quote": "Madame",
+            "prefix": "",
+            "suffix": " entra. "
+          },
+          {
+            "source_snapshot": {
+              "schema_id": "whisperbook.source_snapshot",
+              "schema_version": 1,
+              "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+              "media_type": "application/json",
+              "byte_length": 212
+            },
+            "range": {
+              "start": 27,
+              "end": 33
+            },
+            "quote": "Madame",
+            "prefix": "ur, dit ",
+            "suffix": ". Bien, "
+          }
+        ]
+      }
+    ],
+    "bindings": [
+      {
+        "candidate_id": "candidate-4f2a9c0d6b1e93a2c5d7e801",
+        "logical_character_id": "lc-3c7e1d9a0b5f42e68a1d7c20",
+        "cast_candidates": {
+          "schema_id": "whisperbook.cast_candidates",
+          "schema_version": 1,
+          "sha256": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "media_type": "application/json",
+          "byte_length": 812
+        }
+      }
+    ],
+    "redirects": []
+  },
+  "cast_snapshot_ref": {
+    "schema_id": "whisperbook.cast_snapshot",
+    "schema_version": 1,
+    "sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4",
+    "media_type": "application/json",
+    "byte_length": 920
+  },
+  "readiness": [
+    {
+      "logical_utterance_id": "lu-c1-0",
+      "status": "ready",
+      "timing_ready": true,
+      "heard_complete": true,
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "placement_epoch": 0
+    },
+    {
+      "logical_utterance_id": "lu-c1-1",
+      "status": "ready",
+      "timing_ready": true,
+      "heard_complete": true,
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "placement_epoch": 0
+    },
+    {
+      "logical_utterance_id": "lu-c1-2",
+      "status": "ready",
+      "timing_ready": true,
+      "heard_complete": false,
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "placement_epoch": 0
+    },
+    {
+      "logical_utterance_id": "lu-c2-0",
+      "status": "ready",
+      "timing_ready": true,
+      "heard_complete": true,
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "placement_epoch": 0
+    },
+    {
+      "logical_utterance_id": "lu-c2-1",
+      "status": "ready",
+      "timing_ready": true,
+      "heard_complete": false,
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "placement_epoch": 0
+    }
+  ],
+  "contiguous_ready_utterances": 2,
+  "chapter_selection": null,
+  "identity_proposals": [
+    {
+      "parties": [
+        {
+          "logical_character_id": "lc-3c7e1d9a0b5f42e68a1d7c20",
+          "accepted": true,
+          "heard": true,
+          "labels": [
+            "Madame"
+          ]
+        },
+        {
+          "logical_character_id": "lc-9a40e6b2d18c5f3b7e2a6d41",
+          "accepted": false,
+          "heard": false,
+          "labels": [
+            "Madame"
+          ]
+        }
+      ],
+      "basis": "same_label",
+      "label": "madame",
+      "evidence": [
+        {
+          "source_snapshot": {
+            "schema_id": "whisperbook.source_snapshot",
+            "schema_version": 1,
+            "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+            "media_type": "application/json",
+            "byte_length": 212
+          },
+          "range": {
+            "start": 53,
+            "end": 59
+          },
+          "quote": "Madame",
+          "prefix": "",
+          "suffix": " revint."
+        }
+      ]
+    }
+  ]
+}

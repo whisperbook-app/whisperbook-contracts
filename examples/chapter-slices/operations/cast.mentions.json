@@ -15,9 +15,9 @@
       "segmentation": {
         "schema_id": "whisperbook.segmentation",
         "schema_version": 2,
-        "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
+        "sha256": "e7c63ea03970639f4f8ca0a2f33b0dcd543649d79404bac2760b86e406a32947",
         "media_type": "application/json",
-        "byte_length": 777
+        "byte_length": 1157
       }
     },
     "input_artifacts": [
@@ -31,9 +31,9 @@
       {
         "schema_id": "whisperbook.segmentation",
         "schema_version": 2,
-        "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
+        "sha256": "e7c63ea03970639f4f8ca0a2f33b0dcd543649d79404bac2760b86e406a32947",
         "media_type": "application/json",
-        "byte_length": 777
+        "byte_length": 1157
       }
     ],
     "required_features": [

@@ -1149,6 +1149,14 @@
         },
         "voice_language_policy": {
           "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json#/$defs/voice_language_policy"
+        },
+        "identity_proposals": {
+          "description": "Feature conductor.character_identity.v1: merge proposals the listener has reached, one per pair, ranked, at most five (docs/conductor-api.md#character-identity). Present, possibly empty, whenever the Conductor advertises the feature.",
+          "type": "array",
+          "items": {
+            "$ref": "https://whisperbook.dev/contracts/v1/conductor-snapshot.schema.json#/$defs/identity_proposal"
+          },
+          "maxItems": 5
         }
       },
       "required": [
@@ -1185,5 +1193,92 @@
       ],
       "additionalProperties": true
     }
-  ]
+  ],
+  "$defs": {
+    "identity_party": {
+      "type": "object",
+      "description": "One identity of a proposal: an accepted character (in characters) or a derived speaker id. heard: accepted and one of its lines heard. labels: an accepted party's published labels; a derived party's labels named by its reached lines only.",
+      "properties": {
+        "logical_character_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "heard": {
+          "type": "boolean"
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "logical_character_id",
+        "accepted",
+        "heard",
+        "labels"
+      ],
+      "additionalProperties": false
+    },
+    "identity_proposal": {
+      "type": "object",
+      "description": "A question for the listener: are these two identities one person? Never applied automatically.",
+      "properties": {
+        "parties": {
+          "type": "array",
+          "items": {
+            "$ref": "https://whisperbook.dev/contracts/v1/conductor-snapshot.schema.json#/$defs/identity_party"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "basis": {
+          "enum": [
+            "shared_lines",
+            "same_label"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The normalised label both parties carry; same_label only."
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/anchor"
+          }
+        }
+      },
+      "required": [
+        "parties",
+        "basis",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "basis": {
+            "const": "same_label"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "label"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "label"
+          ]
+        }
+      }
+    }
+  }
 }

@@ -11,39 +11,29 @@
   "segmentation": {
     "schema_id": "whisperbook.segmentation",
     "schema_version": 2,
-    "sha256": "52d9f895d8670b11b065b82adb826b0f76a46921a985d6b38cad0ffe2ddd86f7",
+    "sha256": "e7c63ea03970639f4f8ca0a2f33b0dcd543649d79404bac2760b86e406a32947",
     "media_type": "application/json",
-    "byte_length": 777
+    "byte_length": 1157
   },
   "cast_candidates": {
     "schema_id": "whisperbook.cast_candidates",
     "schema_version": 1,
-    "sha256": "21fc38476ce5e385a90d735a284aa688b9d4245c7ac3d1966a9cfa1d8f93e0a6",
+    "sha256": "40b303503751e4c03bfb3610704f1b4cab4f823a3e3d0604dc1c75f629588d03",
     "media_type": "application/json",
-    "byte_length": 1236
+    "byte_length": 1942
   },
   "decisions": [
     {
-      "span_id": "s1",
+      "span_id": "span-fb4a85fe55510774a9f18304",
       "speaker_kind": "narrator",
-      "confidence": null,
+      "evidence": [],
       "alternatives": [],
-      "evidence": [
-        {
-          "block_id": "b1",
-          "range": {
-            "start": 0,
-            "end": 36
-          }
-        }
-      ]
+      "confidence": null
     },
     {
-      "span_id": "s2",
+      "span_id": "span-37dd562a4588106e1099e688",
+      "candidate_id": "candidate-727628e36f6483dbb0c808a4",
       "speaker_kind": "candidate",
-      "candidate_id": "c-hugo",
-      "confidence": null,
-      "alternatives": [],
       "evidence": [
         {
           "block_id": "b2",
@@ -51,74 +41,52 @@
             "start": 49,
             "end": 57
           }
-        }
-      ]
-    },
-    {
-      "span_id": "s3",
-      "speaker_kind": "narrator",
-      "confidence": null,
-      "alternatives": [],
-      "evidence": [
-        {
-          "block_id": "b2",
-          "range": {
-            "start": 47,
-            "end": 58
-          }
-        }
-      ]
-    },
-    {
-      "span_id": "s4",
-      "speaker_kind": "candidate",
-      "candidate_id": "c-hugo",
-      "confidence": null,
-      "alternatives": [
-        {
-          "candidate_id": "c-mathilde",
-          "confidence": null
         }
       ],
-      "evidence": [
-        {
-          "block_id": "b2",
-          "range": {
-            "start": 49,
-            "end": 57
-          }
-        }
-      ]
+      "alternatives": [],
+      "confidence": null
     },
     {
-      "span_id": "s5",
+      "span_id": "span-397bf5f286999458b27ef925",
       "speaker_kind": "narrator",
-      "confidence": null,
+      "evidence": [],
       "alternatives": [],
-      "evidence": [
-        {
-          "block_id": "b4",
-          "range": {
-            "start": 0,
-            "end": 26
-          }
-        }
-      ]
+      "confidence": null
     },
     {
-      "span_id": "s6",
+      "span_id": "span-1d18384424a986a64a021cc9",
       "speaker_kind": "narrator",
-      "confidence": null,
+      "evidence": [],
       "alternatives": [],
-      "evidence": [
-        {
-          "block_id": "b5",
-          "range": {
-            "start": 0,
-            "end": 107
-          }
-        }
-      ]
+      "confidence": null
+    },
+    {
+      "span_id": "span-ad6a436a88f43a94caaa6f7c",
+      "speaker_kind": "narrator",
+      "evidence": [],
+      "alternatives": [],
+      "confidence": null
+    },
+    {
+      "span_id": "span-b9c78734dd39222f8073bb2d",
+      "speaker_kind": "narrator",
+      "evidence": [],
+      "alternatives": [],
+      "confidence": null
+    },
+    {
+      "span_id": "span-a18d9dc7e9beacca8f48557d",
+      "speaker_kind": "unknown",
+      "evidence": [],
+      "alternatives": [],
+      "confidence": null
+    },
+    {
+      "span_id": "span-d404167cf09c60f3780039b6",
+      "speaker_kind": "narrator",
+      "evidence": [],
+      "alternatives": [],
+      "confidence": null
     }
   ]
 }

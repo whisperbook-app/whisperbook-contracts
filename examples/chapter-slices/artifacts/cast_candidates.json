@@ -5,65 +5,102 @@
     {
       "schema_id": "whisperbook.mentions",
       "schema_version": 2,
-      "sha256": "26dd33aab222ceae5e2fdea9ba102e31fdd1267b00aea9e6ec394ac7c52f8947",
+      "sha256": "d330ff0df80a76429d0be858c59a9e7bb18efbc42e6aad0a3f0f82e2a4746dad",
       "media_type": "application/json",
-      "byte_length": 681
-    },
-    {
-      "schema_id": "whisperbook.mentions",
-      "schema_version": 2,
-      "sha256": "e81474641edece3b8472732a63f811447ae57a21415ddf1585768a9cf600d900",
-      "media_type": "application/json",
-      "byte_length": 587
+      "byte_length": 1356
     }
   ],
+  "base_cast": null,
   "candidates": [
     {
-      "candidate_id": "c-hugo",
+      "candidate_id": "candidate-6883f211e930943261212ed4",
+      "labels": [
+        "Calais"
+      ],
+      "evidence": [
+        {
+          "mention_id": "mention-3d3625553936d58687aff823",
+          "mentions": {
+            "schema_id": "whisperbook.mentions",
+            "schema_version": 2,
+            "sha256": "d330ff0df80a76429d0be858c59a9e7bb18efbc42e6aad0a3f0f82e2a4746dad",
+            "media_type": "application/json",
+            "byte_length": 1356
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "candidate-727628e36f6483dbb0c808a4",
       "labels": [
         "Hugo"
       ],
       "evidence": [
         {
+          "mention_id": "mention-9ba521797ee29351842d81c1",
           "mentions": {
             "schema_id": "whisperbook.mentions",
             "schema_version": 2,
-            "sha256": "26dd33aab222ceae5e2fdea9ba102e31fdd1267b00aea9e6ec394ac7c52f8947",
+            "sha256": "d330ff0df80a76429d0be858c59a9e7bb18efbc42e6aad0a3f0f82e2a4746dad",
             "media_type": "application/json",
-            "byte_length": 681
-          },
-          "mention_id": "m1"
+            "byte_length": 1356
+          }
         }
       ]
     },
     {
-      "candidate_id": "c-mathilde",
+      "candidate_id": "candidate-28ec46daa2cd4579e0494455",
+      "labels": [
+        "Is"
+      ],
+      "evidence": [
+        {
+          "mention_id": "mention-2fe00666c5fa9a9097ffebc0",
+          "mentions": {
+            "schema_id": "whisperbook.mentions",
+            "schema_version": 2,
+            "sha256": "d330ff0df80a76429d0be858c59a9e7bb18efbc42e6aad0a3f0f82e2a4746dad",
+            "media_type": "application/json",
+            "byte_length": 1356
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "candidate-7acb2c56eb840cd565531b5b",
       "labels": [
         "Mathilde"
       ],
       "evidence": [
         {
+          "mention_id": "mention-296ab28f47b2b80b0cd555ef",
           "mentions": {
             "schema_id": "whisperbook.mentions",
             "schema_version": 2,
-            "sha256": "26dd33aab222ceae5e2fdea9ba102e31fdd1267b00aea9e6ec394ac7c52f8947",
+            "sha256": "d330ff0df80a76429d0be858c59a9e7bb18efbc42e6aad0a3f0f82e2a4746dad",
             "media_type": "application/json",
-            "byte_length": 681
-          },
-          "mention_id": "m2"
-        },
+            "byte_length": 1356
+          }
+        }
+      ]
+    },
+    {
+      "candidate_id": "candidate-b5ce3d41981ad1c2c1813628",
+      "labels": [
+        "Sur"
+      ],
+      "evidence": [
         {
+          "mention_id": "mention-1b2f73e049c0178097f17385",
           "mentions": {
             "schema_id": "whisperbook.mentions",
             "schema_version": 2,
-            "sha256": "e81474641edece3b8472732a63f811447ae57a21415ddf1585768a9cf600d900",
+            "sha256": "d330ff0df80a76429d0be858c59a9e7bb18efbc42e6aad0a3f0f82e2a4746dad",
             "media_type": "application/json",
-            "byte_length": 587
-          },
-          "mention_id": "m1"
+            "byte_length": 1356
+          }
         }
       ]
     }
-  ],
-  "base_cast": null
+  ]
 }

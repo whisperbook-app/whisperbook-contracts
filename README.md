@@ -20,7 +20,9 @@ implementations never import this repository's validation tooling.
 4. Apply [compatibility](docs/compatibility.md) and the machine-readable
    [rejection cases](conformance/schema-rejections.json) plus
    [protocol scenarios](conformance/protocol-cases.json) in each repository's
-   own tests.
+   own tests. Character identity and slice-mode reconcile have table vectors in
+   [character-identity](conformance/character-identity.json) and
+   [slice-reconcile](conformance/slice-reconcile.json).
 
 Repository-local specification verification:
 
