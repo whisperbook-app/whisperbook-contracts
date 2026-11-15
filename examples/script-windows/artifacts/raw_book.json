@@ -1,0 +1,40 @@
+{
+  "schema_id": "whisperbook.raw_book",
+  "schema_version": 1,
+  "source_snapshot": {
+    "schema_id": "whisperbook.source_snapshot",
+    "schema_version": 1,
+    "sha256": "5e0657cf92179d71e4238ced6570380d42a7e1f9b0c53fd38a12312de0fba608",
+    "media_type": "application/json",
+    "byte_length": 329
+  },
+  "source_text": {
+    "schema_id": "whisperbook.source_bytes",
+    "schema_version": 1,
+    "sha256": "1917190631535b46b508337b9524259fc63db4b014025893d8752fd0362275e6",
+    "media_type": "text/plain",
+    "byte_length": 92
+  },
+  "blocks": [
+    {
+      "block_id": "r0",
+      "text": "Élodie sourit. La lumière revient. Bonjour, Mina.",
+      "source_range": {
+        "start": 0,
+        "end": 51
+      }
+    },
+    {
+      "block_id": "r1",
+      "text": "Une étoile. Un sourire 😀. Au revoir.",
+      "source_range": {
+        "start": 52,
+        "end": 92
+      }
+    }
+  ],
+  "language": "fr",
+  "coverage": {
+    "status": "complete"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "result": {
+    "schema_version": 1,
+    "view_type": "conductor.receipt_ref",
+    "command_id": "authored-adopt-window",
+    "book_id": "authored-window-book",
+    "accepted": true,
+    "revision": 8,
+    "event_cursor": 9,
+    "receipt_ref": {
+      "schema_id": "whisperbook.command_receipt",
+      "schema_version": 1,
+      "sha256": "4dbb087b55a5d646d7c590e1aed452b836c41dadc81abc0518e877f97aae1d56",
+      "media_type": "application/json",
+      "byte_length": 625
+    }
+  }
+}

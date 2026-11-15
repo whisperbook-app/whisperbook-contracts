@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "action": "page",
+  "book_id": "authored-window-book",
+  "revision": 8,
+  "collection": "reading_blocks",
+  "chapter_id": "original-chapter",
+  "max_items": 1,
+  "max_bytes": 4096
+}

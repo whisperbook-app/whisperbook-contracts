@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/conductor-fragment-result.schema.json",
+  "type": "object",
+  "properties": {
+    "fragment": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.script_fragment"
+            },
+            "media_type": {
+              "const": "application/json"
+            }
+          }
+        }
+      ]
+    },
+    "chapter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "accepted_through": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "total_utterances": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "added_utterance_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64
+    },
+    "coverage_complete": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "fragment",
+    "chapter_id",
+    "plan_key",
+    "accepted_through",
+    "total_utterances",
+    "coverage_complete",
+    "added_utterance_count"
+  ],
+  "additionalProperties": false
+}

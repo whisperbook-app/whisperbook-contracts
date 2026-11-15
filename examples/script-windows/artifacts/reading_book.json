@@ -1,0 +1,75 @@
+{
+  "schema_id": "whisperbook.reading_book",
+  "schema_version": 1,
+  "raw_book": {
+    "schema_id": "whisperbook.raw_book",
+    "schema_version": 1,
+    "sha256": "136d2d1bd6705cde8968f39d05af55d0a25b011c8055e3a62eec8a0f91dcd568",
+    "media_type": "application/json",
+    "byte_length": 735
+  },
+  "language": "fr",
+  "chapters": [
+    {
+      "chapter_id": "original-chapter",
+      "title": "Une ouverture",
+      "block_ids": [
+        "b0",
+        "b1"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "b0",
+      "text": "Élodie sourit. La lumière revient. Bonjour, Mina.",
+      "role": "narration",
+      "source_ranges": [
+        {
+          "start": 0,
+          "end": 51
+        }
+      ]
+    },
+    {
+      "block_id": "b1",
+      "text": "Une étoile. Un sourire 😀. Au revoir.",
+      "role": "narration",
+      "source_ranges": [
+        {
+          "start": 52,
+          "end": 92
+        }
+      ]
+    }
+  ],
+  "source_map": [
+    {
+      "block_id": "b0",
+      "reading_range": {
+        "start": 0,
+        "end": 51
+      },
+      "raw_block_id": "r0",
+      "raw_range": {
+        "start": 0,
+        "end": 51
+      }
+    },
+    {
+      "block_id": "b1",
+      "reading_range": {
+        "start": 0,
+        "end": 40
+      },
+      "raw_block_id": "r1",
+      "raw_range": {
+        "start": 0,
+        "end": 40
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete"
+  }
+}

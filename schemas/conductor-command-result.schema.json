@@ -1001,6 +1001,9 @@
         "cast_snapshot"
       ],
       "additionalProperties": false
+    },
+    {
+      "$ref": "https://whisperbook.dev/contracts/v1/conductor-fragment-result.schema.json"
     }
   ]
 }

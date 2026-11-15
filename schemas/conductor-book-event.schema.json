@@ -1551,6 +1551,34 @@
         "payload"
       ],
       "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "type": {
+          "const": "adopt_script_fragment"
+        },
+        "payload": {
+          "$ref": "https://whisperbook.dev/contracts/v1/conductor-fragment-result.schema.json"
+        }
+      },
+      "required": [
+        "cursor",
+        "revision",
+        "type",
+        "payload"
+      ],
+      "additionalProperties": false
     }
   ]
 }

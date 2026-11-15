@@ -10,6 +10,13 @@ composition adapters consume these schemas, never a database row layout.
 | observe(book_id,cursor) | conductor-observation | One consistent public snapshot plus ordered retained book events |
 | work(book_id) | conductor-work | Prioritized desired work under current conditions; not a granted executable Invocation |
 
+The opt-in `conductor.script_windows.v1` proposal adds separate `head`, `page`
+and `command_bounded` calls, snapshot-head version 3 and typed
+`adopt_script_fragment`. See [Script windows](script-windows.md) for exact
+bounded shapes, nonoverlapping out-of-order coverage and gap rules. These calls
+do not truncate or reinterpret legacy responses. A book using fragments rejects
+legacy observe/work as unsupported.
+
 Every response envelope has `schema_version:1`. Observation contains snapshot,
 events, cursor and reset_required. Snapshot has its own schema_version and typed
 book revision, accepted artifact references, source/reading/script projections,

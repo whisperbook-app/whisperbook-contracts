@@ -1,0 +1,20 @@
+{
+  "schema_id": "whisperbook.voice_assignment",
+  "schema_version": 1,
+  "cast_candidates": {
+    "schema_id": "whisperbook.cast_candidates",
+    "schema_version": 1,
+    "sha256": "2994d1e0376df4c11765cf7d71e30703805eb65fca054e0e636db6a220b4b848",
+    "media_type": "application/json",
+    "byte_length": 177
+  },
+  "voice_library": {
+    "schema_id": "whisperbook.voice_library",
+    "schema_version": 1,
+    "sha256": "78033e502208514f6b45ef30ff4078473bb95453769dbb8241379b218c40798a",
+    "media_type": "application/json",
+    "byte_length": 198
+  },
+  "assignments": [],
+  "narrator_voice_id": "fr-authored"
+}

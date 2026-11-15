@@ -126,6 +126,15 @@
         "book_id"
       ],
       "additionalProperties": false
+    },
+    {
+      "$ref": "https://whisperbook.dev/contracts/v1/conductor-window-reader.schema.json#/$defs/head_call"
+    },
+    {
+      "$ref": "https://whisperbook.dev/contracts/v1/conductor-window-reader.schema.json#/$defs/page_call"
+    },
+    {
+      "$ref": "https://whisperbook.dev/contracts/v1/conductor-window-reader.schema.json#/$defs/command_bounded_call"
     }
   ]
 }

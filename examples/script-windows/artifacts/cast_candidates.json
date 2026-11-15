@@ -1,0 +1,15 @@
+{
+  "schema_id": "whisperbook.cast_candidates",
+  "schema_version": 1,
+  "mention_sets": [],
+  "candidates": [
+    {
+      "candidate_id": "global-unused",
+      "labels": [
+        "Mina"
+      ],
+      "evidence": []
+    }
+  ],
+  "base_cast": null
+}

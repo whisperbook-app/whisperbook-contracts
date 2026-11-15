@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/artifacts/command_receipt.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.command_receipt"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "receipt": {
+      "$ref": "https://whisperbook.dev/contracts/v1/conductor-receipt.schema.json"
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "receipt"
+  ],
+  "additionalProperties": false
+}

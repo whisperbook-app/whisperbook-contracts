@@ -1,0 +1,69 @@
+{
+  "schema_id": "whisperbook.attribution",
+  "schema_version": 1,
+  "reading_book": {
+    "schema_id": "whisperbook.reading_book",
+    "schema_version": 1,
+    "sha256": "3fee9026265c139ae052ddccf855fcad162b9e4111b95f2ba56ab00193ba973d",
+    "media_type": "application/json",
+    "byte_length": 902
+  },
+  "segmentation": {
+    "schema_id": "whisperbook.segmentation",
+    "schema_version": 1,
+    "sha256": "120a200a85ff607337f06db0ba231edda9f2135298ab59c325c769f357e52902",
+    "media_type": "application/json",
+    "byte_length": 804
+  },
+  "cast_candidates": {
+    "schema_id": "whisperbook.cast_candidates",
+    "schema_version": 1,
+    "sha256": "2994d1e0376df4c11765cf7d71e30703805eb65fca054e0e636db6a220b4b848",
+    "media_type": "application/json",
+    "byte_length": 177
+  },
+  "decisions": [
+    {
+      "span_id": "s0-0",
+      "speaker_kind": "narrator",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": []
+    },
+    {
+      "span_id": "s0-1",
+      "speaker_kind": "narrator",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": []
+    },
+    {
+      "span_id": "s0-2",
+      "speaker_kind": "narrator",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": []
+    },
+    {
+      "span_id": "s1-0",
+      "speaker_kind": "narrator",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": []
+    },
+    {
+      "span_id": "s1-1",
+      "speaker_kind": "narrator",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": []
+    },
+    {
+      "span_id": "s1-2",
+      "speaker_kind": "narrator",
+      "confidence": null,
+      "alternatives": [],
+      "evidence": []
+    }
+  ]
+}

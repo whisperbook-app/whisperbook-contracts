@@ -43,6 +43,9 @@
               "items": {
                 "$ref": "https://whisperbook.dev/contracts/v1/event.schema.json"
               }
+            },
+            {
+              "$ref": "https://whisperbook.dev/contracts/v1/conductor-window-reader.schema.json"
             }
           ]
         }

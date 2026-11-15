@@ -16,6 +16,7 @@
         "cast.describe",
         "voice.suggest",
         "conductor.plan",
+        "conductor.plan_window",
         "voice.prepare",
         "voice.synthesize",
         "voice.timing",
@@ -489,6 +490,30 @@
           "required_features": {
             "contains": {
               "const": "reading.block_language.v1"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation_id": {
+            "const": "conductor.plan_window"
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "https://whisperbook.dev/contracts/v1/operations/conductor.plan_window.schema.json"
+          },
+          "required_features": {
+            "contains": {
+              "const": "conductor.script_windows.v1"
             }
           }
         }

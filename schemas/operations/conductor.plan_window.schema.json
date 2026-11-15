@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/operations/conductor.plan_window.schema.json",
+  "type": "object",
+  "properties": {
+    "reading_book": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.reading_book"
+            },
+            "media_type": {
+              "const": "application/json"
+            }
+          }
+        }
+      ]
+    },
+    "segmentation": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.segmentation"
+            },
+            "media_type": {
+              "const": "application/json"
+            }
+          }
+        }
+      ]
+    },
+    "attribution": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.attribution"
+            },
+            "media_type": {
+              "const": "application/json"
+            }
+          }
+        }
+      ]
+    },
+    "voice_assignment": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.voice_assignment"
+            },
+            "media_type": {
+              "const": "application/json"
+            }
+          }
+        }
+      ]
+    },
+    "start_ordinal": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "cursor": {
+      "$ref": "https://whisperbook.dev/contracts/v1/artifacts/script_fragment.schema.json#/$defs/cursor"
+    },
+    "max_utterances": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 64
+    },
+    "max_script_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 131072,
+      "default": 131072
+    }
+  },
+  "required": [
+    "reading_book",
+    "segmentation",
+    "attribution",
+    "voice_assignment"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "required": [
+        "start_ordinal"
+      ],
+      "not": {
+        "required": [
+          "cursor"
+        ]
+      }
+    },
+    {
+      "required": [
+        "cursor"
+      ],
+      "not": {
+        "required": [
+          "start_ordinal"
+        ]
+      }
+    }
+  ],
+  "description": "Stateless fixed window of the ordinary canonical chapter utterance sequence. Version 1 advertises version-1 inputs and emits an ordinary Script v1. No cumulative prefix; see docs/script-windows.md."
+}

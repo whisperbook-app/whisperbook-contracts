@@ -1,0 +1,81 @@
+{
+  "execution_id": "authored-window",
+  "attempt_id": "1",
+  "request": {
+    "operation_id": "conductor.plan_window",
+    "operation_version": 1,
+    "payload": {
+      "reading_book": {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 1,
+        "sha256": "3fee9026265c139ae052ddccf855fcad162b9e4111b95f2ba56ab00193ba973d",
+        "media_type": "application/json",
+        "byte_length": 902
+      },
+      "segmentation": {
+        "schema_id": "whisperbook.segmentation",
+        "schema_version": 1,
+        "sha256": "120a200a85ff607337f06db0ba231edda9f2135298ab59c325c769f357e52902",
+        "media_type": "application/json",
+        "byte_length": 804
+      },
+      "attribution": {
+        "schema_id": "whisperbook.attribution",
+        "schema_version": 1,
+        "sha256": "bfea722e45df43fb1107dccd0cac5bf880d21b7ab5a875a30bfa4730577adf11",
+        "media_type": "application/json",
+        "byte_length": 1251
+      },
+      "voice_assignment": {
+        "schema_id": "whisperbook.voice_assignment",
+        "schema_version": 1,
+        "sha256": "fbdbdca306be2594f91517f1ed15528877578c53776f8d315e07cc0ecd18409c",
+        "media_type": "application/json",
+        "byte_length": 524
+      },
+      "start_ordinal": 0,
+      "max_utterances": 2,
+      "max_script_bytes": 131072
+    },
+    "input_artifacts": [
+      {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 1,
+        "sha256": "3fee9026265c139ae052ddccf855fcad162b9e4111b95f2ba56ab00193ba973d",
+        "media_type": "application/json",
+        "byte_length": 902
+      },
+      {
+        "schema_id": "whisperbook.segmentation",
+        "schema_version": 1,
+        "sha256": "120a200a85ff607337f06db0ba231edda9f2135298ab59c325c769f357e52902",
+        "media_type": "application/json",
+        "byte_length": 804
+      },
+      {
+        "schema_id": "whisperbook.attribution",
+        "schema_version": 1,
+        "sha256": "bfea722e45df43fb1107dccd0cac5bf880d21b7ab5a875a30bfa4730577adf11",
+        "media_type": "application/json",
+        "byte_length": 1251
+      },
+      {
+        "schema_id": "whisperbook.voice_assignment",
+        "schema_version": 1,
+        "sha256": "fbdbdca306be2594f91517f1ed15528877578c53776f8d315e07cc0ecd18409c",
+        "media_type": "application/json",
+        "byte_length": 524
+      }
+    ],
+    "required_features": [
+      "conductor.script_windows.v1"
+    ],
+    "execution_profile": {
+      "profile_id": "default",
+      "adapter_id": "whisperbook-conductor",
+      "adapter_version": "1.0.0",
+      "model_assets": [],
+      "settings": {}
+    }
+  }
+}

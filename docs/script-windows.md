@@ -1,0 +1,288 @@
+# Bounded Script windows and book reads (1.2.0 proposal)
+
+This opt-in vertical slice adds `conductor.plan_window` operation version 1 and
+`conductor.script_windows.v1`. It does not change `conductor.plan`, any existing
+Script, synthesis identity, source chapter, Cast analysis, character identity,
+publication horizon, language policy, legacy snapshot or database layout.
+This is an unreleased contract, not a claim of implementation or phone acceptance.
+
+## Negotiation and inputs
+
+A processor advertises the new operation, its exact profiles, input versions,
+`script_fragment` v1 and `script` v1 outputs, and the required feature token on
+that operation and its supporting profile entries. A Conductor exposing the
+book commands/reader below also advertises the token in `conductor.plan`
+features (the existing book capability discovery surface). Clients check it
+before using those calls. A valid plan_window request must require the token;
+omission is invalid_input, an unsupported required token/profile/version is
+unsupported. Never forward this planning token to Voice or synthesis identity.
+
+The closed payload has the four complete original references `reading_book`,
+`segmentation`, `attribution`, `voice_assignment`, exactly one of
+`start_ordinal` or `cursor:{plan_key,ordinal}`, and optional `max_utterances`
+(default and maximum 64, minimum 1) and `max_script_bytes` (default and maximum
+131072, minimum 1). Defaults are operational defaults: generic request identity
+still hashes the actual closed payload, so omitted and explicit defaults need
+not have equal request keys. Version 1 of this operation advertises version-1
+inputs only and emits an ordinary Script v1. A version-2 reading/analysis is
+unsupported; no language information is discarded or downcast. A future
+operation version may add version-2 planning. Optional semantic inputs of
+conductor.plan are deliberately absent; supplying constraints, context,
+pronunciations or accepted_cast to this operation is invalid_input, never ignored.
+
+The dereferenced set is the four payload references, plus profile model assets.
+Dependency equality, header, full-ref grants, canonical JSON, byte length and
+hash checks are unchanged. Without `grants.dereferenced.v1` the host supplies
+the transitive closure as before; with it the direct set suffices. This is not
+permission to omit validation of any byte the processor reads.
+
+## Exact sequence, cursor and byte limit
+
+The canonical sequence is exactly the sequence ordinary version-1
+conductor.plan produces from these four inputs: chapter block order, then
+ascending byte ranges. Validate the entire input semantics as for full planning
+(including unknown/duplicate decisions, overlaps, references and voice bindings)
+even when the bad row lies outside the requested window. Output selection must
+not turn an invalid full plan into a successful partial one. Implementations may
+stream validation; they need not construct a full Script before selecting rows.
+
+`plan_key` is the lowercase SHA-256 of RFC 8785 bytes of exactly:
+
+```json
+{"semantics":"whisperbook.conductor.plan_window.v1","inputs":{"reading_book":"<full ArtifactRef>","segmentation":"<full ArtifactRef>","attribution":"<full ArtifactRef>","voice_assignment":"<full ArtifactRef>"}}
+```
+
+The strings above stand for objects, not string encodings of references. Limits,
+cursor, grants, execution/attempt IDs and producer profile are excluded. The
+versioned semantics fix this sequence; outputs from different implementations
+must satisfy that same sequence. The ordinary request key still pins the
+operation profile and required features. Cursor `plan_key` must equal the
+recomputed value (else conflict); its ordinal is the next canonical utterance
+index. `start_ordinal` addresses that same sequence without a prior cursor,
+allowing explicit distant requests. An ordinal greater than total is invalid_input.
+
+Select the longest contiguous prefix beginning there that fits both limits.
+`max_script_bytes` measures the entire RFC 8785 UTF-8 Script artifact, including
+its fixed metadata, not characters or just text. Every selected utterance is
+byte-identical to its full-plan row: same chapter/span/block/range-derived id,
+text, speaker, global Cast/assignment references, voice and pause. Never split,
+retag, renumber, skip a large utterance or invent a chapter to make it fit.
+If even one next utterance and the metadata cannot fit, return resource_exhausted
+and no successful empty partial window. A too-small limit for the fixed empty
+Script also returns resource_exhausted. An empty canonical sequence at ordinal 0,
+or an explicit ordinal equal to total, may emit an empty final Script if it fits.
+
+The emitted Script is a frozen rendering carrier for this explicit set of
+utterances. Completeness is asserted only by `script_fragment` v1, never by an
+ignored extension on Script v1. The manifest binds the four inputs, plan_key,
+original chapter_id, half-open `[start_ordinal,end_ordinal)`, total_utterances,
+Script reference and status. Its Script's four refs equal `inputs` exactly.
+Status is `final` iff end equals total, with next_cursor null; otherwise status
+is `partial` and next_cursor is exactly `{plan_key,ordinal:end_ordinal}`.
+Nonempty remaining work must make progress. A final tail is not complete chapter
+coverage. Clients MUST route plan_window outputs through manifest adoption below, never
+submit their inner Script through legacy accept_artifacts. Once a chapter is in
+window mode, whole-Script replacement is unsupported; a known emitted/supplied
+fragment-inner Script ref is also refused by the legacy path. There is an
+explicit compatibility limit: before any manifest/known-inner association, an
+ordinary bare Script v1 has no marker identifying its producer. Its acceptance
+continues to follow legacy rules. This feature does not promise universal
+pre-manifest identification or silently revalidate every legacy Script as a
+whole-plan result. A host ignoring the routing rule cannot obtain partial-coverage
+semantics by sending an unmarked Script.
+
+Both artifacts are emitted and durably available before completed. The completed
+output_refs are `[script_fragment_ref,script_ref]` in that order. Result coverage
+is complete only for start 0 and end total; all other windows are partial.
+Completion means this bounded request completed, not that the book is complete.
+
+## Fragment adoption and gaps
+
+`adopt_script_fragment {fragment,input_artifacts}` uses the existing immutable
+BookCommand/receipt/revision transaction rules, including expected_revision.
+The manifest and inner Script must be granted, available and fully verified,
+with their required validation inputs; extra grants do not change semantics.
+The Conductor validates exact input links and canonical sequence/interval,
+ordinary Script v1 structure, accepted reading placements, Cast acceptance and
+scoped voice bindings just as for ordinary Script acceptance. Unsupported
+versions/features reject. A malformed manifest/content is invalid_input;
+bytes/ref/canonical mismatches are integrity_failure; a manifest whose input
+basis is stale against current accepted reading/analysis/voice assignment is
+conflict. Scope validation is against that chapter's currently selected plan
+inputs; no ambient worker completion selects them. An unscripted chapter may
+establish this basis from valid accepted inputs; another plan_key cannot replace
+that still-current basis merely by arriving. A reading/analysis/assignment
+change explicitly invalidates the old coverage basis before replacement.
+Adopting a window into a chapter already represented by a complete legacy Script
+is conflict in this vertical slice; existing legacy chapters/takes are retained.
+
+Disjoint windows may arrive out of order. Exact already-adopted manifest refs
+are idempotent: a new command adds zero utterances; retrying the original command
+ID returns its exact original receipt with no extra revision/event. Any other
+overlap with current accepted intervals is conflict, including a differently
+partitioned window over equal text. Rejection changes no accepted placements,
+takes, histories, receipts of other commands or coverage. Immutable output
+artifacts may already exist, as under existing command behavior.
+
+Merge by the existing logical source-placement identity, not fragment index.
+Preserve realized request/key, adopted and prior takes, heard ranges and
+corrections when effective scoped inputs match. Every placement retains the
+exact effective Script reference to use for prepare; a single latest Script per
+chapter is insufficient. Reading updates invalidate stale coverage without
+erasing retained source/old Script/take/correction evidence. No automatic import
+of a new fragment may relabel already-heard identities or bypass the proposed
+character identity/horizon rules.
+
+The result/event is `{fragment,chapter_id,plan_key,accepted_through,
+total_utterances,coverage_complete,added_utterance_count}`. `accepted_through`
+is the end of the contiguous covered prefix from zero. `coverage_complete` is
+true only when the union covers `[0,total)`; it says nothing about available or
+heard audio. `final` alone never makes it true. New-command duplicates follow
+ordinary accepted-command revision/event rules with added_utterance_count 0.
+
+An explicit seek may target an accepted far window without crediting any gap.
+Automatic playback, contiguous-ready counting and completion stop at the next
+uncovered interval, even if later windows/chapter audio are ready. At such a
+boundary playback waits for planning; it must not mark the chapter completed or
+advance to the next selected chapter. A chapter page's `ready` requires complete
+coverage plus matching takes for every effectively included placement. Selection,
+inclusion, finish-current-utterance, thermal/background policy and scoped stale
+take rejection keep their existing semantics. Export must prove complete intended
+coverage and exact takes, or explicitly export a declared partial selection;
+this feature does not add a Voice export API or permit a partial Script to be
+reported as complete chapter/book export.
+
+## Bounded local reader
+
+The local C/JSON envelope remains schema_version 1. New actions are `head`,
+`page`, and `command_bounded`; exact shapes are in
+`conductor-window-reader.schema.json`. They all require negotiated
+conductor.script_windows.v1. Existing observe/work and snapshot v1/v2 are
+unchanged for whole-Script books. Once any chapter uses fragments, legacy
+observe/work return typed unsupported, including after restart. They must never
+flatten fragments, truncate arrays, drop selection/undo semantics or masquerade
+as snapshot v2. Unknown requested snapshot versions return unsupported.
+
+`head {book_id,snapshot_versions:[3],max_bytes?}` explicitly offers snapshot
+versions the client understands (a nonempty unique version list); version 3
+must be offered or the call returns unsupported. It returns snapshot version 3,
+view_type conductor.book_head: revision/cursor, immutable source/reading/Cast
+refs, cast_revision, profile, playback, playback_locator, conditions, selection
+mode, counts, contiguous readiness,
+book language and optional negotiated voice_language_policy. It carries no
+ReadingBook/Script DOM or unbounded collection. A null selection remains `all`;
+`explicit` means each chapter page row's selected flag is authoritative, including
+an empty selected set. Counts and all pages describe that same accepted state.
+Unopened reading has language `und` (a descriptive unknown, never a render tag).
+The head's cast_snapshot_ref is available in the store and names the exact
+accepted public Cast projection, retaining the existing publication rules.
+
+`page {book_id,revision,collection,chapter_id?,cursor?,max_items?,max_bytes?}`
+returns view_type conductor.book_page, schema_version 1. An absent or null
+chapter_id means no chapter filter. Its collections are:
+
+| Collection | Exact row and order |
+|---|---|
+| chapters | chapter_id, title, block_count, selected, coverage, ready; accepted reading chapter order |
+| reading_blocks | chapter_id, exact reading block, that block's complete source_map; reading chapter/block order |
+| utterances | `{utterance:<complete snapshot-v2 utterance>,script:<effective frozen Script ref>,ordinal}`; chapter/canonical ordinal order |
+| readiness | existing complete readiness row; same utterance order |
+| characters | `{logical_character_id,character:<complete existing accepted character>}`; logical id order |
+| candidate_bindings | exact cast_snapshot.bindings row with candidate_id, logical_character_id and full cast_candidates ref; candidate_id then analysis digest order |
+| corrections | complete existing correction record, including active and placement history; durable application order |
+| events | complete existing typed book events; increasing event cursor |
+| work | complete existing voice work intention; increasing priority then logical id; also required page.runnable |
+| fragments | full adopted manifest refs; chapter, start, end, digest order |
+| accepted_artifacts | full accepted references in existing acceptance order |
+| identity_proposals | existing reached proposals in their normative order, never unpublished evidence |
+| analysis_requests | existing analysis.requests rows in dependency order |
+| analysis_ready | existing analysis.ready rows in reading order |
+
+In a chapter's coverage row plan_key is null for legacy/unscripted chapters;
+total_utterances is null until a valid plan establishes its total. complete means
+coverage only. A full legacy Script establishes complete coverage; an unscripted
+chapter does not. `ordinal` is within the chapter's complete canonical sequence,
+not the fragment's local index. Uncovered stale historical placements remain
+retained privately and are not published as current covered utterances.
+Chapter filters are valid only for chapters, reading_blocks, utterances,
+readiness, work, fragments, analysis_requests and analysis_ready.
+
+head.playback_locator is null when no current covered playback placement exists;
+otherwise it is exactly `{chapter_id,ordinal,utterance_offset}`. ordinal is the
+chapter canonical ordinal, while utterance_offset is the index of that row in
+the **global unfiltered current covered utterances collection** at head.revision.
+With only [4,6) adopted, ordinal 4 has offset 0; after also adopting [0,2), it
+has offset 2; filling the gap makes its offset 4. A restarting client can request
+the unfiltered utterances page with cursor.offset=utterance_offset, collection
+utterances, chapter_id null and that head revision. Never use the chapter ordinal
+as a covered page offset or credit the missing intervals as heard/ready. The
+revision-bound cursor resets normally if another adoption changes those offsets.
+Candidate bindings retain both candidate id and full analysis ref, preserving
+the proposed identity contract; the legacy id-only map is not authoritative.
+ Other uses are
+invalid_input. The no-filter order remains deterministic. Reading blocks retain
+source ranges/maps and language fields; reading text never becomes a fake Script.
+
+The structured cursor is `{book_id,revision,collection,chapter_id:null|string,
+offset}`. For events offset is the last delivered event cursor (rows are strictly
+after it); without a cursor start at compacted_through. For other collections it
+is the zero-based next row index, initially 0. All cursor scope fields must match
+the request and cursor.revision must equal request.revision, else invalid_input.
+No cursor is a source identity or permission to access a different book.
+
+If current revision differs, return its revision with reset_required true,
+reset_reason revision_changed, empty items, has_more false and next_cursor null.
+An expired event cursor or cursor beyond the collection returns events_compacted
+or cursor_ahead in the same reset shape; never silently start over or clamp.
+The client discards its partial collection and obtains a new head. Every
+successful nonreset page uses one consistent accepted revision. Retained event
+cursor expiry remains explicit. A page with has_more true supplies the next
+scope/revision-bound cursor; exhaustion has next_cursor null. Pagination does
+not imply completion of missing chapter coverage.
+
+max_items defaults/caps at 64 (minimum 1). max_bytes defaults/caps at 131072
+(minimum 4096). For head, page and command_bounded, max_bytes counts the full
+actual UTF-8 success response including `{ok:true,result:...}`, JSON metadata,
+commas and cursors. Bounded successes use RFC 8785 encoding, so the budget is
+unambiguous across implementations. Pack the longest ordered row prefix fitting
+both budgets; account for the real has_more/next_cursor envelope when measuring.
+Never return an empty nonreset page with has_more true. If the head, a single
+indivisible row, or acknowledgement cannot fit, return resource_exhausted;
+never truncate text, anchors, histories or return false exhaustion. The same
+budgets cover work and events. No full snapshot may be built/serialized merely
+to slice its response; this bounds wire/Java delivery, not native process RSS.
+
+## Bounded command acknowledgement
+
+`command_bounded {command,store_path,max_bytes?}` executes the exact original
+BookCommand, with unchanged command hash, expected-revision guard, durable
+receipt and replay behavior. It publishes `command_receipt` v1 containing
+`{schema_id,schema_version,receipt:<complete original receipt>}` to CAS, and
+returns only view_type conductor.receipt_ref with command/book ids, accepted,
+revision, event_cursor, receipt_ref and an error summary for rejections.
+The summary keeps the original error code/retryable flag; message may be a
+bounded diagnostic (at most 512 Unicode scalars), with the complete original
+message/result preserved by receipt_ref. The wrapper is not the ordinary receipt
+schema and never sets a fake accepted result to null. Clients needing result
+collections use head/pages; they do not materialize the full receipt in Java.
+
+Artifact publication must succeed before reporting a successful acknowledgement;
+its bytes are derived from the durable original receipt. Failure must not turn
+an uncommitted command into accepted state. If delivery fails after commit,
+retrying the identical command returns the same durable receipt/reference and
+never reapplies its effects, as for other response delivery failures. Oversized
+preexisting receipts remain readable as artifacts without returning their bodies
+through this bounded call. The C ABI ownership functions remain unchanged.
+
+## Acceptance boundary
+
+`conformance/script-windows.json` and tooling/validate_script_windows.py contain
+authored Unicode specification vectors, not an SDK or processor implementation.
+They cover full-plan ID equality, fixed windows, byte limits, distant adoption,
+gaps/overlaps/stale bases, duplicates, retained evidence, cursor resets, unknown
+features and unchanged legacy artifacts. Each independent repository owns its
+runtime conformance tests. Actual first speech and peak Java/native memory must
+be measured with real interfaces before claiming phone acceptance. Voice v1.1
+still may load the full ReadingBook/assignment; this contract changes no Voice
+operation and does not promise constant native working memory. No shared store,
+SQL layout, scheduler, implementation dependency or cache is prescribed.

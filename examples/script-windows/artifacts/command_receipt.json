@@ -1,0 +1,27 @@
+{
+  "schema_id": "whisperbook.command_receipt",
+  "schema_version": 1,
+  "receipt": {
+    "schema_version": 1,
+    "command_id": "authored-adopt-window",
+    "book_id": "authored-window-book",
+    "accepted": true,
+    "revision": 8,
+    "event_cursor": 9,
+    "result": {
+      "fragment": {
+        "schema_id": "whisperbook.script_fragment",
+        "schema_version": 1,
+        "sha256": "8009285d40cdad00c5237061c3f31e7186c7340ac6e5f4ba6d23a572bf9bf3a8",
+        "media_type": "application/json",
+        "byte_length": 1364
+      },
+      "chapter_id": "original-chapter",
+      "plan_key": "30b9e35d29ee489ee77ee33ddbf41f2c1d763fa4d86b2e52df541a031f2bc581",
+      "accepted_through": 2,
+      "total_utterances": 6,
+      "coverage_complete": false,
+      "added_utterance_count": 2
+    }
+  }
+}

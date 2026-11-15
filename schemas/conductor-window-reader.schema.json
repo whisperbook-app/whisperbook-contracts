@@ -1,0 +1,1389 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/conductor-window-reader.schema.json",
+  "description": "Opt-in bounded reader and command transport under conductor.script_windows.v1. This is not a truncated snapshot v2. Budget and cursor cross-field rules are normative in docs/script-windows.md.",
+  "oneOf": [
+    {
+      "$ref": "https://whisperbook.dev/contracts/v1/conductor-window-reader.schema.json#/$defs/head"
+    },
+    {
+      "$ref": "https://whisperbook.dev/contracts/v1/conductor-window-reader.schema.json#/$defs/page"
+    },
+    {
+      "$ref": "https://whisperbook.dev/contracts/v1/conductor-window-reader.schema.json#/$defs/receipt_ref"
+    }
+  ],
+  "$defs": {
+    "head_call": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "book_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "store_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "const": "head"
+        },
+        "snapshot_versions": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 4096,
+          "maximum": 131072,
+          "default": 131072
+        }
+      },
+      "required": [
+        "schema_version",
+        "action",
+        "book_id",
+        "snapshot_versions"
+      ],
+      "additionalProperties": false
+    },
+    "page_call": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "book_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "store_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "const": "page"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "collection": {
+          "enum": [
+            "chapters",
+            "utterances",
+            "readiness",
+            "characters",
+            "corrections",
+            "events",
+            "work",
+            "fragments",
+            "accepted_artifacts",
+            "identity_proposals",
+            "reading_blocks",
+            "analysis_requests",
+            "analysis_ready",
+            "candidate_bindings"
+          ]
+        },
+        "chapter_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cursor": {
+          "type": "object",
+          "properties": {
+            "book_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "collection": {
+              "enum": [
+                "chapters",
+                "utterances",
+                "readiness",
+                "characters",
+                "corrections",
+                "events",
+                "work",
+                "fragments",
+                "accepted_artifacts",
+                "identity_proposals",
+                "reading_blocks",
+                "analysis_requests",
+                "analysis_ready",
+                "candidate_bindings"
+              ]
+            },
+            "chapter_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "book_id",
+            "revision",
+            "collection",
+            "chapter_id",
+            "offset"
+          ],
+          "additionalProperties": false
+        },
+        "max_items": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "default": 64
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 4096,
+          "maximum": 131072,
+          "default": 131072
+        }
+      },
+      "required": [
+        "schema_version",
+        "action",
+        "book_id",
+        "revision",
+        "collection"
+      ],
+      "additionalProperties": false
+    },
+    "command_bounded_call": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "action": {
+          "const": "command_bounded"
+        },
+        "store_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command": {
+          "$ref": "https://whisperbook.dev/contracts/v1/conductor-command.schema.json"
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 4096,
+          "maximum": 131072,
+          "default": 131072
+        }
+      },
+      "required": [
+        "schema_version",
+        "action",
+        "command",
+        "store_path"
+      ],
+      "additionalProperties": false
+    },
+    "head": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 3
+        },
+        "view_type": {
+          "const": "conductor.book_head"
+        },
+        "book_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "event_cursor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "compacted_through": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "script_mode": {
+          "enum": [
+            "whole",
+            "windowed"
+          ]
+        },
+        "source_snapshot": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                },
+                {
+                  "properties": {
+                    "schema_id": {
+                      "const": "whisperbook.source_snapshot"
+                    },
+                    "media_type": {
+                      "const": "application/json"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reading_book": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                },
+                {
+                  "properties": {
+                    "schema_id": {
+                      "const": "whisperbook.reading_book"
+                    },
+                    "media_type": {
+                      "const": "application/json"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cast_snapshot_ref": {
+          "allOf": [
+            {
+              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            },
+            {
+              "properties": {
+                "schema_id": {
+                  "const": "whisperbook.cast_snapshot"
+                },
+                "media_type": {
+                  "const": "application/json"
+                }
+              }
+            }
+          ]
+        },
+        "profile": {
+          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/execution_profile"
+        },
+        "playback": {
+          "$ref": "https://whisperbook.dev/contracts/v1/conductor-snapshot.schema.json#/oneOf/1/properties/playback"
+        },
+        "conditions": {
+          "$ref": "https://whisperbook.dev/contracts/v1/conductor-snapshot.schema.json#/oneOf/1/properties/conditions"
+        },
+        "chapter_selection_mode": {
+          "enum": [
+            "all",
+            "explicit"
+          ]
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "chapters": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "utterances": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "readiness": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "characters": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "corrections": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "events": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "work": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "fragments": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "accepted_artifacts": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "identity_proposals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "reading_blocks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "analysis_requests": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "analysis_ready": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "candidate_bindings": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "chapters",
+            "utterances",
+            "readiness",
+            "characters",
+            "corrections",
+            "events",
+            "work",
+            "fragments",
+            "accepted_artifacts",
+            "identity_proposals",
+            "reading_blocks",
+            "analysis_requests",
+            "analysis_ready",
+            "candidate_bindings"
+          ],
+          "additionalProperties": false
+        },
+        "contiguous_ready_utterances": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1
+        },
+        "voice_language_policy": {
+          "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json#/$defs/voice_language_policy"
+        },
+        "cast_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "playback_locator": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "chapter_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ordinal": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "utterance_offset": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "chapter_id",
+                "ordinal",
+                "utterance_offset"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "view_type",
+        "book_id",
+        "revision",
+        "event_cursor",
+        "compacted_through",
+        "script_mode",
+        "source_snapshot",
+        "reading_book",
+        "cast_snapshot_ref",
+        "profile",
+        "playback",
+        "conditions",
+        "chapter_selection_mode",
+        "counts",
+        "contiguous_ready_utterances",
+        "language",
+        "cast_revision",
+        "playback_locator"
+      ],
+      "additionalProperties": false
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "view_type": {
+          "const": "conductor.book_page"
+        },
+        "book_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "collection": {
+          "enum": [
+            "chapters",
+            "utterances",
+            "readiness",
+            "characters",
+            "corrections",
+            "events",
+            "work",
+            "fragments",
+            "accepted_artifacts",
+            "identity_proposals",
+            "reading_blocks",
+            "analysis_requests",
+            "analysis_ready",
+            "candidate_bindings"
+          ]
+        },
+        "chapter_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 64
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "book_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "collection": {
+                  "enum": [
+                    "chapters",
+                    "utterances",
+                    "readiness",
+                    "characters",
+                    "corrections",
+                    "events",
+                    "work",
+                    "fragments",
+                    "accepted_artifacts",
+                    "identity_proposals",
+                    "reading_blocks",
+                    "analysis_requests",
+                    "analysis_ready",
+                    "candidate_bindings"
+                  ]
+                },
+                "chapter_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "book_id",
+                "revision",
+                "collection",
+                "chapter_id",
+                "offset"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "reset_required": {
+          "type": "boolean"
+        },
+        "reset_reason": {
+          "enum": [
+            null,
+            "revision_changed",
+            "events_compacted",
+            "cursor_ahead"
+          ]
+        },
+        "runnable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version",
+        "view_type",
+        "book_id",
+        "revision",
+        "collection",
+        "chapter_id",
+        "items",
+        "next_cursor",
+        "has_more",
+        "reset_required",
+        "reset_reason"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "candidate_bindings"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "$ref": "https://whisperbook.dev/contracts/v1/artifacts/cast_snapshot.schema.json#/properties/bindings/items"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "analysis_ready"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json#/$defs/analysis/properties/ready/items"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "analysis_requests"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json#/$defs/analysis/properties/requests/items"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "reading_blocks"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "chapter_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "block": {
+                      "$ref": "https://whisperbook.dev/contracts/v1/artifacts/reading_book.schema.json#/properties/blocks/items"
+                    },
+                    "source_map": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "https://whisperbook.dev/contracts/v1/artifacts/reading_book.schema.json#/properties/source_map/items"
+                      }
+                    }
+                  },
+                  "required": [
+                    "chapter_id",
+                    "block",
+                    "source_map"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "chapters"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "chapter_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "block_count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "selected": {
+                      "type": "boolean"
+                    },
+                    "coverage": {
+                      "type": "object",
+                      "properties": {
+                        "plan_key": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{64}$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "accepted_through": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "total_utterances": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "complete": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "plan_key",
+                        "accepted_through",
+                        "total_utterances",
+                        "complete"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "ready": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "chapter_id",
+                    "title",
+                    "block_count",
+                    "selected",
+                    "coverage",
+                    "ready"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "utterances"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "utterance": {
+                      "$ref": "https://whisperbook.dev/contracts/v1/conductor-snapshot.schema.json#/oneOf/1/properties/utterances/items"
+                    },
+                    "script": {
+                      "allOf": [
+                        {
+                          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                        },
+                        {
+                          "properties": {
+                            "schema_id": {
+                              "const": "whisperbook.script"
+                            },
+                            "media_type": {
+                              "const": "application/json"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "ordinal": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "utterance",
+                    "script",
+                    "ordinal"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "readiness"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "$ref": "https://whisperbook.dev/contracts/v1/conductor-snapshot.schema.json#/oneOf/1/properties/readiness/items"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "characters"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "logical_character_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "character": {
+                      "$ref": "https://whisperbook.dev/contracts/v1/conductor-snapshot.schema.json#/oneOf/1/properties/characters/additionalProperties"
+                    }
+                  },
+                  "required": [
+                    "logical_character_id",
+                    "character"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "corrections"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "$ref": "https://whisperbook.dev/contracts/v1/conductor-snapshot.schema.json#/oneOf/1/properties/corrections/items"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "events"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "$ref": "https://whisperbook.dev/contracts/v1/conductor-book-event.schema.json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "work"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json#/properties/work/items"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "fragments"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                    },
+                    {
+                      "properties": {
+                        "schema_id": {
+                          "const": "whisperbook.script_fragment"
+                        },
+                        "media_type": {
+                          "const": "application/json"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "accepted_artifacts"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "identity_proposals"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "items": {
+                  "$ref": "https://whisperbook.dev/contracts/v1/conductor-snapshot.schema.json#/$defs/identity_proposal"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reset_required": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "maxItems": 0
+              },
+              "next_cursor": {
+                "type": "null"
+              },
+              "has_more": {
+                "const": false
+              },
+              "reset_reason": {
+                "enum": [
+                  "revision_changed",
+                  "events_compacted",
+                  "cursor_ahead"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reset_reason": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "has_more": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "next_cursor": {
+                "type": "object",
+                "properties": {
+                  "book_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "collection": {
+                    "enum": [
+                      "chapters",
+                      "utterances",
+                      "readiness",
+                      "characters",
+                      "corrections",
+                      "events",
+                      "work",
+                      "fragments",
+                      "accepted_artifacts",
+                      "identity_proposals",
+                      "reading_blocks",
+                      "analysis_requests",
+                      "analysis_ready",
+                      "candidate_bindings"
+                    ]
+                  },
+                  "chapter_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "book_id",
+                  "revision",
+                  "collection",
+                  "chapter_id",
+                  "offset"
+                ],
+                "additionalProperties": false
+              },
+              "items": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "next_cursor"
+            ]
+          },
+          "else": {
+            "properties": {
+              "next_cursor": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "collection": {
+                "const": "work"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "runnable"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "runnable"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "receipt_ref": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "view_type": {
+          "const": "conductor.receipt_ref"
+        },
+        "command_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "book_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "event_cursor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "receipt_ref": {
+          "allOf": [
+            {
+              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            },
+            {
+              "properties": {
+                "schema_id": {
+                  "const": "whisperbook.command_receipt"
+                },
+                "media_type": {
+                  "const": "application/json"
+                }
+              }
+            }
+          ]
+        },
+        "error": {
+          "allOf": [
+            {
+              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/error"
+            },
+            {
+              "properties": {
+                "message": {
+                  "maxLength": 512
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "view_type",
+        "command_id",
+        "book_id",
+        "accepted",
+        "revision",
+        "event_cursor",
+        "receipt_ref"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "accepted": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "error"
+            ]
+          }
+        }
+      ]
+    },
+    "cursor": {
+      "type": "object",
+      "properties": {
+        "book_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "collection": {
+          "enum": [
+            "chapters",
+            "utterances",
+            "readiness",
+            "characters",
+            "corrections",
+            "events",
+            "work",
+            "fragments",
+            "accepted_artifacts",
+            "identity_proposals",
+            "reading_blocks",
+            "analysis_requests",
+            "analysis_ready",
+            "candidate_bindings"
+          ]
+        },
+        "chapter_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "book_id",
+        "revision",
+        "collection",
+        "chapter_id",
+        "offset"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "plan_key": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "accepted_through": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "total_utterances": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "complete": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "plan_key",
+        "accepted_through",
+        "total_utterances",
+        "complete"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

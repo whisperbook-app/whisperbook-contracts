@@ -33,6 +33,7 @@
               "cast.describe",
               "voice.suggest",
               "conductor.plan",
+              "conductor.plan_window",
               "voice.prepare",
               "voice.synthesize",
               "voice.timing",

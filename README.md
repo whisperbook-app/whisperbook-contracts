@@ -7,7 +7,7 @@ SDK, storage implementation, dispatcher, scheduler, transport, or inference
 runtime. Schema-generated DTOs and third-party libraries are permitted;
 implementations never import this repository's validation tooling.
 
-1. Read [payloads](docs/payloads.md) for the exact 15 operation contracts and
+1. Read [payloads](docs/payloads.md) for the exact 16 operation contracts and
    [protocol](docs/protocol.md) for identity, access, events and terminal races.
    The [Conductor API](docs/conductor-api.md) specifies application observations,
    receipts, work intentions and the local native boundary.
@@ -23,6 +23,9 @@ implementations never import this repository's validation tooling.
    own tests. Character identity and slice-mode reconcile have table vectors in
    [character-identity](conformance/character-identity.json) and
    [slice-reconcile](conformance/slice-reconcile.json).
+   [Script windows](docs/script-windows.md) specifies fixed-size planning,
+   explicit coverage and the negotiated bounded book reader; its authored
+   [vectors](conformance/script-windows.json) retain ordinary Script v1 rendering.
 
 Repository-local specification verification:
 

@@ -65,6 +65,15 @@ not use it.
 | `conductor.voice_languages.v1` | conductor.plan | Capability only: command `set_voice_capabilities`; `voice_language_policy`; `read_as` in effective Scripts |
 | `conductor.character_identity.v1` | conductor.plan | Capability only: identity rules I1–I12; `accept_cast` `confirmed_merge`; commands `merge_characters`, `separate_characters`; snapshot `identity_proposals`; derived speaker ids; one reconcile per chapter prefix |
 
+The `conductor.script_windows.v1` proposal adds the required token on the new
+`conductor.plan_window` v1 operation, producing `script_fragment` v1 and Script
+v1. The same token on `conductor.plan` is capability-only for fragment adoption
+and separate head/page/command_bounded calls, with explicit snapshot-head v3
+negotiation. [Script windows](script-windows.md) defines the complete opt-in
+surface. It changes no legacy Script/plan/snapshot/work/synthesis or identity
+semantics. A window book rejects old observe/work. Version-2 reading/analysis is
+unsupported in plan_window v1; language information is never downcast.
+
 A request naming `chapter_slice`, and a conductor.plan request naming
 version-2 segmentation or attribution, must require `cast.chapter_slice.v1`; a
 conductor.plan request naming a version-2 reading_book and a voice.prepare

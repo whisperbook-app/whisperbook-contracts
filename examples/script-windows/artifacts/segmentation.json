@@ -1,0 +1,68 @@
+{
+  "schema_id": "whisperbook.segmentation",
+  "schema_version": 1,
+  "reading_book": {
+    "schema_id": "whisperbook.reading_book",
+    "schema_version": 1,
+    "sha256": "3fee9026265c139ae052ddccf855fcad162b9e4111b95f2ba56ab00193ba973d",
+    "media_type": "application/json",
+    "byte_length": 902
+  },
+  "chapter_id": "original-chapter",
+  "spans": [
+    {
+      "span_id": "s1-2",
+      "block_id": "b1",
+      "range": {
+        "start": 30,
+        "end": 40
+      },
+      "kind": "narration"
+    },
+    {
+      "span_id": "s1-1",
+      "block_id": "b1",
+      "range": {
+        "start": 13,
+        "end": 30
+      },
+      "kind": "narration"
+    },
+    {
+      "span_id": "s1-0",
+      "block_id": "b1",
+      "range": {
+        "start": 0,
+        "end": 13
+      },
+      "kind": "narration"
+    },
+    {
+      "span_id": "s0-2",
+      "block_id": "b0",
+      "range": {
+        "start": 37,
+        "end": 51
+      },
+      "kind": "narration"
+    },
+    {
+      "span_id": "s0-1",
+      "block_id": "b0",
+      "range": {
+        "start": 16,
+        "end": 37
+      },
+      "kind": "narration"
+    },
+    {
+      "span_id": "s0-0",
+      "block_id": "b0",
+      "range": {
+        "start": 0,
+        "end": 16
+      },
+      "kind": "narration"
+    }
+  ]
+}

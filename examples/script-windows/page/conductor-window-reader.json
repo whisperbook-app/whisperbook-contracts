@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "view_type": "conductor.book_page",
+  "book_id": "authored-window-book",
+  "revision": 8,
+  "collection": "reading_blocks",
+  "chapter_id": "original-chapter",
+  "items": [
+    {
+      "chapter_id": "original-chapter",
+      "block": {
+        "block_id": "b0",
+        "text": "Élodie sourit. La lumière revient. Bonjour, Mina.",
+        "role": "narration",
+        "source_ranges": [
+          {
+            "start": 0,
+            "end": 51
+          }
+        ]
+      },
+      "source_map": [
+        {
+          "block_id": "b0",
+          "reading_range": {
+            "start": 0,
+            "end": 51
+          },
+          "raw_block_id": "r0",
+          "raw_range": {
+            "start": 0,
+            "end": 51
+          }
+        }
+      ]
+    }
+  ],
+  "next_cursor": {
+    "book_id": "authored-window-book",
+    "revision": 8,
+    "collection": "reading_blocks",
+    "chapter_id": "original-chapter",
+    "offset": 1
+  },
+  "has_more": true,
+  "reset_required": false,
+  "reset_reason": null
+}

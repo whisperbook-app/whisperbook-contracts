@@ -6,6 +6,13 @@ Additive and negotiated: no existing operation version, version-1 artifact,
 request, derivation key or stored byte changes meaning. `VERSION` reads 1.2.0
 for this proposal; implementations report `wire_version` "1.2.0".
 
+- Bounded Script windows (`conductor.script_windows.v1`): distinct stateless
+  `conductor.plan_window` v1, `script_fragment` v1 around an ordinary frozen
+  Script v1, typed adoption, disjoint out-of-order intervals and explicit gaps.
+  Negotiated snapshot-head v3, bounded revision-bound pages and command receipt
+  references preserve legacy full responses. `docs/script-windows.md` and
+  authored `conformance/script-windows.json` define the proposal; runtime and
+  phone acceptance remain the independent implementations' responsibility.
 - Chapter-sized analysis inputs (`cast.chapter_slice.v1`): artifact
   `chapter_slice` (closed), the normative per-chapter projection of a
   reading_book; segmentation, mentions and attribution version 2. Context

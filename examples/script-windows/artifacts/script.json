@@ -1,0 +1,59 @@
+{
+  "schema_id": "whisperbook.script",
+  "schema_version": 1,
+  "reading_book": {
+    "schema_id": "whisperbook.reading_book",
+    "schema_version": 1,
+    "sha256": "3fee9026265c139ae052ddccf855fcad162b9e4111b95f2ba56ab00193ba973d",
+    "media_type": "application/json",
+    "byte_length": 902
+  },
+  "segmentation": {
+    "schema_id": "whisperbook.segmentation",
+    "schema_version": 1,
+    "sha256": "120a200a85ff607337f06db0ba231edda9f2135298ab59c325c769f357e52902",
+    "media_type": "application/json",
+    "byte_length": 804
+  },
+  "attribution": {
+    "schema_id": "whisperbook.attribution",
+    "schema_version": 1,
+    "sha256": "bfea722e45df43fb1107dccd0cac5bf880d21b7ab5a875a30bfa4730577adf11",
+    "media_type": "application/json",
+    "byte_length": 1251
+  },
+  "voice_assignment": {
+    "schema_id": "whisperbook.voice_assignment",
+    "schema_version": 1,
+    "sha256": "fbdbdca306be2594f91517f1ed15528877578c53776f8d315e07cc0ecd18409c",
+    "media_type": "application/json",
+    "byte_length": 524
+  },
+  "chapter_id": "original-chapter",
+  "utterances": [
+    {
+      "utterance_id": "u-3ebfef8cbcc7e562528a0f33",
+      "block_id": "b0",
+      "range": {
+        "start": 0,
+        "end": 16
+      },
+      "text": "Élodie sourit. ",
+      "speaker_kind": "narrator",
+      "voice_id": "fr-authored",
+      "pause_after_ms": 250
+    },
+    {
+      "utterance_id": "u-b1fa76cf0d4403145def74d4",
+      "block_id": "b0",
+      "range": {
+        "start": 16,
+        "end": 37
+      },
+      "text": "La lumière revient. ",
+      "speaker_kind": "narrator",
+      "voice_id": "fr-authored",
+      "pause_after_ms": 250
+    }
+  ]
+}

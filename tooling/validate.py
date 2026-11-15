@@ -13,6 +13,7 @@ import sys
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 import rfc8785
+from validate_script_windows import check_script_windows
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = {p.relative_to(ROOT / 'schemas').as_posix(): json.loads(p.read_text())
@@ -1130,6 +1131,7 @@ def main():
     check_slice_reconcile()
     check_identity_examples()
     check_prefix_work()
+    check_script_windows(ROOT, validate, check, json_ref)
     for language in ('en', 'fr'):
         check_fixture(language)
     validate('conformance-cases.schema.json', json.loads((ROOT / 'conformance' / 'protocol-cases.json').read_text()))
