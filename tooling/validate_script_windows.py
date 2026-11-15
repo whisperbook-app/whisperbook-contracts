@@ -310,6 +310,41 @@ def check_script_windows(root, validate, check, json_ref):
             response = {'ok': True, 'result': page_for(texts, count, count < len(texts))}
             check(len(rfc8785.dumps(response)) <= case['max_bytes'], 'bounded response includes envelope and cursor')
     head = json.loads((root / 'examples/script-windows/head/conductor-window-reader.json').read_text())
+    for case in fixture['planning_locator_cases']:
+        state = case['state']
+        before = deepcopy(state)
+        selected = state['selected_chapters']
+        valid_chapter = lambda chapter: chapter in state['chapters'] and (selected is None or chapter in selected)
+        waiting = state['waiting']
+        locator = None
+        if waiting and valid_chapter(waiting['chapter_id']):
+            plan = state['plans'].get(waiting['chapter_id'])
+            ordinal = waiting['ordinal']
+            if (plan and plan['active'] and plan['current'] and 0 <= ordinal < plan['total']
+                    and not any(start <= ordinal < end for start, end in plan['intervals'])):
+                locator = dict(waiting)
+        if locator is None and state['pending_chapter_id'] and valid_chapter(state['pending_chapter_id']):
+            locator = {'chapter_id': state['pending_chapter_id'], 'ordinal': 0}
+        check(locator == case['expected'], 'authoritative planning target ' + case['id'])
+        check(state == before, 'planning locator grants no coverage/heard/ready credit ' + case['id'])
+        candidate = {**head, 'planning_locator': locator, 'playback_locator': state['playback_locator']}
+        validate('conductor-window-reader.schema.json', candidate)
+        check(len(rfc8785.dumps({'ok': True, 'result': candidate})) <= 131072,
+              'planning locator remains within full-envelope byte cap')
+    for case in fixture['planning_locator_schema_rejections']:
+        try:
+            validate('conductor-window-reader.schema.json', {**head, 'planning_locator': case['value']})
+        except Exception:
+            check(True, 'planning locator shape rejects ' + case['id'])
+        else:
+            raise AssertionError('invalid planning locator accepted ' + case['id'])
+    missing_locator = {k: v for k, v in head.items() if k != 'planning_locator'}
+    try:
+        validate('conductor-window-reader.schema.json', missing_locator)
+    except Exception:
+        check(True, 'missing required planning locator is not treated as null')
+    else:
+        raise AssertionError('missing planning locator accepted')
     head_call = json.loads((root / 'examples/script-windows/head/conductor-local-call.json').read_text())
     for case in fixture['head_version_cases']:
         validate('conductor-local-call.schema.json', {**head_call, 'snapshot_versions': case['versions']})

@@ -470,6 +470,33 @@
               "type": "null"
             }
           ]
+        },
+        "planning_locator": {
+          "description": "Exact authoritative pending planning target, distinct from a covered playback locator. See docs/script-windows.md; no page offset or coverage/heard/ready credit.",
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "chapter_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ordinal": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "chapter_id",
+                "ordinal"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -491,7 +518,8 @@
         "contiguous_ready_utterances",
         "language",
         "cast_revision",
-        "playback_locator"
+        "playback_locator",
+        "planning_locator"
       ],
       "additionalProperties": false
     },

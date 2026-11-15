@@ -70,6 +70,10 @@
     "contiguous_ready_utterances": 0,
     "language": "fr",
     "cast_revision": 0,
-    "playback_locator": null
+    "playback_locator": null,
+    "planning_locator": {
+      "chapter_id": "original-chapter",
+      "ordinal": 2
+    }
   }
 }

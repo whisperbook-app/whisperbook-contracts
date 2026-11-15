@@ -3639,5 +3639,819 @@
         "byte_length": 902
       }
     }
+  ],
+  "planning_locator_cases": [
+    {
+      "id": "exact-gap-survives-restart",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": null,
+        "plans": {
+          "c": {
+            "active": true,
+            "current": true,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                64
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": {
+          "chapter_id": "c",
+          "ordinal": 64
+        },
+        "pending_chapter_id": "c",
+        "playback_locator": null,
+        "heard_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": {
+        "chapter_id": "c",
+        "ordinal": 64
+      }
+    },
+    {
+      "id": "waiting-gap-precedes-another-pending-chapter",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": null,
+        "plans": {
+          "c": {
+            "active": true,
+            "current": true,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                64
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": {
+          "chapter_id": "c",
+          "ordinal": 64
+        },
+        "pending_chapter_id": "next",
+        "playback_locator": null,
+        "heard_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": {
+        "chapter_id": "c",
+        "ordinal": 64
+      }
+    },
+    {
+      "id": "covered-distant-seek-clears-planning-cue",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": null,
+        "plans": {
+          "c": {
+            "active": true,
+            "current": true,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                64
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": null,
+        "pending_chapter_id": null,
+        "playback_locator": {
+          "chapter_id": "c",
+          "ordinal": 256,
+          "utterance_offset": 64
+        },
+        "heard_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "following-distant-window-keeps-local-gap-priority",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": null,
+        "plans": {
+          "c": {
+            "active": true,
+            "current": true,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                64
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": {
+          "chapter_id": "c",
+          "ordinal": 320
+        },
+        "pending_chapter_id": "c",
+        "playback_locator": null,
+        "heard_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": {
+        "chapter_id": "c",
+        "ordinal": 320
+      }
+    },
+    {
+      "id": "gap-fill-resumes-covered-playback",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": null,
+        "plans": {
+          "c": {
+            "active": true,
+            "current": true,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                128
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": null,
+        "pending_chapter_id": null,
+        "playback_locator": {
+          "chapter_id": "c",
+          "ordinal": 64,
+          "utterance_offset": 64
+        },
+        "heard_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "explicit-next-unplanned-chapter-starts-at-zero",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": null,
+        "plans": {
+          "c": {
+            "active": true,
+            "current": true,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                64
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": null,
+        "pending_chapter_id": "next",
+        "playback_locator": null,
+        "heard_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": {
+        "chapter_id": "next",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "removed-pending-chapter-has-no-target",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": null,
+        "plans": {
+          "c": {
+            "active": true,
+            "current": true,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                64
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": null,
+        "pending_chapter_id": "removed",
+        "playback_locator": null,
+        "heard_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "excluded-pending-chapter-has-no-target",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": [
+          "c"
+        ],
+        "plans": {
+          "c": {
+            "active": true,
+            "current": true,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                64
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": null,
+        "pending_chapter_id": "next",
+        "playback_locator": null,
+        "heard_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "inactive-old-basis-falls-back-to-pending-zero",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": null,
+        "plans": {
+          "c": {
+            "active": false,
+            "current": true,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                64
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": {
+          "chapter_id": "c",
+          "ordinal": 320
+        },
+        "pending_chapter_id": "c",
+        "playback_locator": null,
+        "heard_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": {
+        "chapter_id": "c",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "noncurrent-old-basis-falls-back-to-pending-zero",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": null,
+        "plans": {
+          "c": {
+            "active": true,
+            "current": false,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                64
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": {
+          "chapter_id": "c",
+          "ordinal": 320
+        },
+        "pending_chapter_id": "c",
+        "playback_locator": null,
+        "heard_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": {
+        "chapter_id": "c",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "already-covered-waiting-row-is-not-a-gap",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": null,
+        "plans": {
+          "c": {
+            "active": true,
+            "current": true,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                64
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": {
+          "chapter_id": "c",
+          "ordinal": 32
+        },
+        "pending_chapter_id": null,
+        "playback_locator": null,
+        "heard_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "waiting-at-total-is-not-a-real-gap",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": null,
+        "plans": {
+          "c": {
+            "active": true,
+            "current": true,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                64
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": {
+          "chapter_id": "c",
+          "ordinal": 512
+        },
+        "pending_chapter_id": null,
+        "playback_locator": null,
+        "heard_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "removed-waiting-chapter-uses-valid-pending-zero",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": null,
+        "plans": {
+          "c": {
+            "active": true,
+            "current": true,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                64
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": {
+          "chapter_id": "removed",
+          "ordinal": 64
+        },
+        "pending_chapter_id": "next",
+        "playback_locator": null,
+        "heard_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": {
+        "chapter_id": "next",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "excluded-waiting-chapter-uses-valid-pending-zero",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": [
+          "next"
+        ],
+        "plans": {
+          "c": {
+            "active": true,
+            "current": true,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                64
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": {
+          "chapter_id": "c",
+          "ordinal": 64
+        },
+        "pending_chapter_id": "next",
+        "playback_locator": null,
+        "heard_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": {
+        "chapter_id": "next",
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "explicit-empty-selection-has-no-target",
+      "state": {
+        "chapters": [
+          "c",
+          "next"
+        ],
+        "selected_chapters": [],
+        "plans": {
+          "c": {
+            "active": true,
+            "current": true,
+            "total": 512,
+            "intervals": [
+              [
+                0,
+                64
+              ],
+              [
+                256,
+                320
+              ]
+            ]
+          }
+        },
+        "waiting": {
+          "chapter_id": "c",
+          "ordinal": 64
+        },
+        "pending_chapter_id": "c",
+        "playback_locator": null,
+        "heard_intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            64
+          ],
+          [
+            256,
+            320
+          ]
+        ]
+      },
+      "expected": null
+    }
+  ],
+  "planning_locator_schema_rejections": [
+    {
+      "id": "negative-ordinal",
+      "value": {
+        "chapter_id": "c",
+        "ordinal": -1
+      }
+    },
+    {
+      "id": "covered-offset-is-not-a-planning-coordinate",
+      "value": {
+        "chapter_id": "c",
+        "ordinal": 64,
+        "utterance_offset": 0
+      }
+    },
+    {
+      "id": "missing-ordinal",
+      "value": {
+        "chapter_id": "c"
+      }
+    },
+    {
+      "id": "empty-chapter-id",
+      "value": {
+        "chapter_id": "",
+        "ordinal": 64
+      }
+    },
+    {
+      "id": "unsafe-integer-ordinal",
+      "value": {
+        "chapter_id": "c",
+        "ordinal": 9007199254740992
+      }
+    }
   ]
 }

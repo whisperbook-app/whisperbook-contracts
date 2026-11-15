@@ -171,8 +171,8 @@ as snapshot v2. Unknown requested snapshot versions return unsupported.
 versions the client understands (a nonempty unique version list); version 3
 must be offered or the call returns unsupported. It returns snapshot version 3,
 view_type conductor.book_head: revision/cursor, immutable source/reading/Cast
-refs, cast_revision, profile, playback, playback_locator, conditions, selection
-mode, counts, contiguous readiness,
+refs, cast_revision, profile, playback, playback_locator, planning_locator,
+conditions, selection mode, counts, contiguous readiness,
 book language and optional negotiated voice_language_policy. It carries no
 ReadingBook/Script DOM or unbounded collection. A null selection remains `all`;
 `explicit` means each chapter page row's selected flag is authoritative, including
@@ -221,6 +221,39 @@ the unfiltered utterances page with cursor.offset=utterance_offset, collection
 utterances, chapter_id null and that head revision. Never use the chapter ordinal
 as a covered page offset or credit the missing intervals as heard/ready. The
 revision-bound cursor resets normally if another adoption changes those offsets.
+
+head.planning_locator is required and nullable, with exactly
+`{chapter_id,ordinal}` when present. It exposes the authority's persisted pending
+planning target, including when playback.logical_utterance_id and
+playback_locator are null at an uncovered gap. Choose the target in this order:
+
+1. The exact persisted waiting gap, only if its chapter exists in the current
+   accepted ReadingBook and is selected, its plan basis is active/current, and
+   `0 <= ordinal < total_utterances` is genuinely uncovered by that basis.
+2. Otherwise, the explicitly persisted pending chapter at ordinal 0, only if
+   that chapter exists in the current accepted ReadingBook and is selected.
+   This includes an unplanned chapter or a chapter whose old plan was invalidated;
+   an old waiting ordinal must not survive as a current-plan coordinate.
+3. Otherwise null. Do not substitute the first chapter, a Java-visible/cached
+   chapter, an event-derived position, or the coverage frontier.
+
+The ordinal belongs to the chapter's canonical plan sequence. It is a planning
+priority, never a covered-row offset, source anchor, authorization, or credit for
+coverage, ready audio or heard text. For example, with [0,64) and [256,320)
+covered, a saved waiting gap at 64 remains 64 after restart. An explicit covered
+seek at 256 clears that pending cue; when playback later waits at 320, the
+planning locator is 320 even though the contiguous coverage frontier remains
+64. Filling a gap and resuming a covered placement clears the planning cue;
+playback_locator then identifies the covered row. A pending next chapter without
+an established plan starts at 0. Removed or excluded pending chapters yield null.
+
+Like all head fields, this is derived from the same accepted revision without
+mutating playback, coverage or heard evidence. Null means no authoritative
+pending target, not that the chapter/book is complete. Subsequent planning and
+adoption retain their existing exact-input/revision checks. A missing required
+field is not equivalent to null: clients consuming this unreleased head-v3
+contract must detect an incompatible producer instead of guessing a resume point.
+
 Candidate-binding rows retain both candidate id and full analysis ref as
 proposal provenance. Under separately negotiated `conductor.character_identity.v1`,
 the pair identifies the binding and the legacy id-only map is not authoritative.
