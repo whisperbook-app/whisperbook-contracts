@@ -4,9 +4,9 @@
   "chapter_slice": {
     "schema_id": "whisperbook.chapter_slice",
     "schema_version": 1,
-    "sha256": "6729f74a8cda6eee0ba55ebb4e950c487067df77d327b3724ef1dc94d9d74378",
+    "sha256": "c0016f37165f3652f86f549ae4dc9328409b3e90e680551946076a514524fea1",
     "media_type": "application/json",
-    "byte_length": 782
+    "byte_length": 787
   },
   "chapter_id": "ch1",
   "spans": [
@@ -47,11 +47,11 @@
       "kind": "narration"
     },
     {
-      "span_id": "span-ad6a436a88f43a94caaa6f7c",
+      "span_id": "span-2cc66187536e96f714bf956d",
       "block_id": "b4",
       "range": {
         "start": 0,
-        "end": 26
+        "end": 31
       },
       "kind": "narration"
     },

@@ -7,9 +7,9 @@
       "cast_candidates": {
         "schema_id": "whisperbook.cast_candidates",
         "schema_version": 1,
-        "sha256": "40b303503751e4c03bfb3610704f1b4cab4f823a3e3d0604dc1c75f629588d03",
+        "sha256": "dc949c60d3def8317dafcc152ad4031c54aa8baaf686118e91a4dda9c791cf50",
         "media_type": "application/json",
-        "byte_length": 1942
+        "byte_length": 1287
       },
       "candidate_id": "candidate-7acb2c56eb840cd565531b5b",
       "logical_character_id": "lc-mathilde"

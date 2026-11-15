@@ -136,6 +136,14 @@ accepted. Public errors use the seven normative protocol codes; a precise local
 reason may remain in message text. Receipts are idempotent by immutable command
 identity. Revisions and scoped take-adoption rules are in [protocol](protocol.md).
 
+Known limitation: the `accept_artifacts` result `{accepted_artifacts,
+utterance_count}`, and its book event, echo every artifact the book has
+accepted so far, not those the command added. The list grows with the book:
+about 240 KB per command at chapter 12 of a novel, returned to a host that
+accepts each render request with this command. The schema is unchanged in this
+release. The proposed direction is a result holding only what the command
+added, negotiated by a feature token, so existing clients keep the full list.
+
 Book events have cursor, revision, type and a payload typed to that exact command
 type. Event cursors belong to the book observation stream, not processor
 attempt.sequence. reset_required is explicit when retention expired or a cursor
@@ -284,10 +292,8 @@ trailing non-alphanumeric characters are removed, and the result is lowercased.
   latest known-at of the groupings it rests on and is shown only once that is
   reached; its evidence lists only reached lines; a derived party's labels are
   only those named by its reached lines (an accepted party shows its published
-  labels). When a derived identity is accepted, its
-  published anchors are its reached counted lines and its labels those they
-  name (else their texts); its other counted lines are retained, unpublished,
-  for recognition only.
+  labels). What an accepted character publishes follows the horizon; see
+  *Publication* below.
 - **I9 A description-only identity stays in its chapter.** It is never bound,
   merged or proposed across chapters, except that a named candidate of another
   chapter whose lines hold its lines is proposed with it ("the girl" may be
@@ -299,7 +305,8 @@ trailing non-alphanumeric characters are removed, and the result is lowercased.
   first line in reading order: one identity, one voice.
 - **I11 No decision depends on input order.** Identities, proposals and every
   published value are functions of the sets of characters, candidates and
-  lines and of the horizon.
+  lines and of the horizon (for publication, within the known limits stated
+  under *Publication*).
 - **I12 Answered questions stay answered.** A pair the listener separated is
   never proposed again, also after either is merged into another.
 
@@ -310,6 +317,47 @@ label; it is known at the latest, over its parties, end of the party's first
 line naming the label (else its first line); a party without lines contributes
 nothing, and two accepted characters are asked only if both have lines. Per
 pair and basis the proposal known earliest counts.
+
+**Publication (I8).** An accepted character's published anchors and labels
+(snapshot `characters[].anchors` and `aliases`, cast_snapshot `anchors` and
+`labels`) are one function of its lines, its labels and the horizon, used
+whenever any of them changes, whatever the order in which analyses, acceptance
+and heard lines came. Its *lines* are those it was accepted with (the counted
+lines of the candidates of a derived identity when it was accepted, or of the
+candidate an `accept_cast` entry maps to it) and the counted lines of the
+candidates bound to it since. Its *labels* are the `accept_cast` labels the
+host gave and the labels of those candidates. A line *names* a label when
+its text and the label are equal normalised. Published are the lines
+`accept_cast` published (known limits, below) and:
+
+1. its lines that end at or before the horizon in a chapter before the
+   horizon's chapter;
+2. for each label, the earliest (in source order) line naming it that ends at
+   or before the horizon;
+3. while none of these lines names a label and the host gave no label, its
+   earliest reached line, as a placeholder. A placeholder gives way, line and
+   label, when a name is published, unless (1) publishes the line.
+
+Its published labels are the host's, as given, then the other labels a
+published anchor names, in the source order of the first anchor naming each;
+while there are none, the texts of all its published anchors, in source order,
+stand in. So a character
+heard before the tag that names her is accepted with nothing to publish and
+gains her name and that line when the tag's end is reached. The lines it was
+accepted with recognise it (I1) whether published or not; lines published from
+a candidate bound to it later are only shown and never used for recognition,
+so no identity depends on when the horizon passed a line (I6).
+`conformance/character-identity.json` (`publication_cases`) states this,
+including an analysis arriving before and after the first heard line.
+
+Known limits. `accept_cast` publishes what the host accepted: every line of
+the mapped candidate (a description-only one's, in its first chapter) and the
+labels they name, including lines beyond the horizon; a host that accepts a
+candidate has read the analysis itself. Publication only grows, apart from a
+placeholder giving way: when a later analysis finds, in the horizon's chapter,
+an earlier line naming a label, or while none is named an earlier reached
+line, the line published before stays published with it until the horizon
+leaves that chapter, when (1) publishes both.
 
 **Wire surface.** The token is capability only, advertised in the
 `conductor.plan` features. A client checks it before sending the commands or

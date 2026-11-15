@@ -27,9 +27,9 @@
   "script": {
     "schema_id": "whisperbook.script",
     "schema_version": 2,
-    "sha256": "1b1d30165d4267b35e745cc4101b3648a251a9088e359c88868ca0c12c7905f9",
+    "sha256": "e97a88810499efee2f2d21f2ed32775ba835a694807754c3cb44447bec2963ff",
     "media_type": "application/json",
-    "byte_length": 2754
+    "byte_length": 2759
   },
   "variant_id": "original",
   "voice_id": "hugo"

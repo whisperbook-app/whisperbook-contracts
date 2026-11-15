@@ -8,9 +8,9 @@
       "chapter_slice": {
         "schema_id": "whisperbook.chapter_slice",
         "schema_version": 1,
-        "sha256": "6729f74a8cda6eee0ba55ebb4e950c487067df77d327b3724ef1dc94d9d74378",
+        "sha256": "c0016f37165f3652f86f549ae4dc9328409b3e90e680551946076a514524fea1",
         "media_type": "application/json",
-        "byte_length": 782
+        "byte_length": 787
       },
       "chapter_id": "ch1"
     },
@@ -18,9 +18,9 @@
       {
         "schema_id": "whisperbook.chapter_slice",
         "schema_version": 1,
-        "sha256": "6729f74a8cda6eee0ba55ebb4e950c487067df77d327b3724ef1dc94d9d74378",
+        "sha256": "c0016f37165f3652f86f549ae4dc9328409b3e90e680551946076a514524fea1",
         "media_type": "application/json",
-        "byte_length": 782
+        "byte_length": 787
       }
     ],
     "required_features": [

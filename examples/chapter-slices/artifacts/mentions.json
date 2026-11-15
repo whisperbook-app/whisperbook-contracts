@@ -4,21 +4,21 @@
   "chapter_slice": {
     "schema_id": "whisperbook.chapter_slice",
     "schema_version": 1,
-    "sha256": "6729f74a8cda6eee0ba55ebb4e950c487067df77d327b3724ef1dc94d9d74378",
+    "sha256": "c0016f37165f3652f86f549ae4dc9328409b3e90e680551946076a514524fea1",
     "media_type": "application/json",
-    "byte_length": 782
+    "byte_length": 787
   },
   "segmentation": {
     "schema_id": "whisperbook.segmentation",
     "schema_version": 2,
-    "sha256": "e7c63ea03970639f4f8ca0a2f33b0dcd543649d79404bac2760b86e406a32947",
+    "sha256": "01a47833133873c54ad56d5ea8be7811a30d5b234f211629d27576c9408c0aa7",
     "media_type": "application/json",
     "byte_length": 1157
   },
   "chapter_id": "ch1",
   "mentions": [
     {
-      "mention_id": "mention-13ba8eb342b441638951b302",
+      "mention_id": "mention-2b4e3bf41bab354d9037ac1b",
       "block_id": "b2",
       "range": {
         "start": 3,
@@ -28,7 +28,7 @@
       "kind": "pronoun"
     },
     {
-      "mention_id": "mention-f80cb73ddb16404e80c4b653",
+      "mention_id": "mention-c1ed39465b7151082b48e97e",
       "block_id": "b2",
       "range": {
         "start": 15,
@@ -38,7 +38,7 @@
       "kind": "pronoun"
     },
     {
-      "mention_id": "mention-9ba521797ee29351842d81c1",
+      "mention_id": "mention-a20461a736bb5c491b6c8fc0",
       "block_id": "b2",
       "range": {
         "start": 53,
@@ -48,17 +48,7 @@
       "kind": "name"
     },
     {
-      "mention_id": "mention-2fe00666c5fa9a9097ffebc0",
-      "block_id": "b3",
-      "range": {
-        "start": 0,
-        "end": 2
-      },
-      "text": "Is",
-      "kind": "name"
-    },
-    {
-      "mention_id": "mention-3d3625553936d58687aff823",
+      "mention_id": "mention-e5b171fbe2f005d8144b33f1",
       "block_id": "b3",
       "range": {
         "start": 21,
@@ -68,23 +58,13 @@
       "kind": "name"
     },
     {
-      "mention_id": "mention-296ab28f47b2b80b0cd555ef",
+      "mention_id": "mention-8db0e0707f0c7a13985f34b8",
       "block_id": "b4",
       "range": {
-        "start": 0,
-        "end": 8
+        "start": 5,
+        "end": 13
       },
       "text": "Mathilde",
-      "kind": "name"
-    },
-    {
-      "mention_id": "mention-1b2f73e049c0178097f17385",
-      "block_id": "b5",
-      "range": {
-        "start": 0,
-        "end": 3
-      },
-      "text": "Sur",
       "kind": "name"
     }
   ]

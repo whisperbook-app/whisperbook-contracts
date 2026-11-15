@@ -5,16 +5,16 @@
     {
       "schema_id": "whisperbook.mentions",
       "schema_version": 2,
-      "sha256": "d330ff0df80a76429d0be858c59a9e7bb18efbc42e6aad0a3f0f82e2a4746dad",
+      "sha256": "3d1a660a8638c3c9227e80078f0cf1f5f444264cab197b28b789055e415d3602",
       "media_type": "application/json",
-      "byte_length": 1356
+      "byte_length": 744
     },
     {
       "schema_id": "whisperbook.mentions",
       "schema_version": 2,
-      "sha256": "e1ce8e0718985bb657ca8370b1f9850ebb0670a391c759d79591958594634e49",
+      "sha256": "5acd247ad6c01b1af1530e14fed166f0c97eb179d495a829229c15e5eda0d588",
       "media_type": "application/json",
-      "byte_length": 743
+      "byte_length": 1116
     }
   ],
   "base_cast": null,
@@ -26,23 +26,23 @@
       ],
       "evidence": [
         {
-          "mention_id": "mention-3d3625553936d58687aff823",
+          "mention_id": "mention-99b51a66fb2b8a220ee59b0c",
           "mentions": {
             "schema_id": "whisperbook.mentions",
             "schema_version": 2,
-            "sha256": "d330ff0df80a76429d0be858c59a9e7bb18efbc42e6aad0a3f0f82e2a4746dad",
+            "sha256": "3d1a660a8638c3c9227e80078f0cf1f5f444264cab197b28b789055e415d3602",
             "media_type": "application/json",
-            "byte_length": 1356
+            "byte_length": 744
           }
         },
         {
-          "mention_id": "mention-e3ec1a0a6b3b0c109fbc60c0",
+          "mention_id": "mention-e5b171fbe2f005d8144b33f1",
           "mentions": {
             "schema_id": "whisperbook.mentions",
             "schema_version": 2,
-            "sha256": "e1ce8e0718985bb657ca8370b1f9850ebb0670a391c759d79591958594634e49",
+            "sha256": "5acd247ad6c01b1af1530e14fed166f0c97eb179d495a829229c15e5eda0d588",
             "media_type": "application/json",
-            "byte_length": 743
+            "byte_length": 1116
           }
         }
       ]
@@ -54,31 +54,13 @@
       ],
       "evidence": [
         {
-          "mention_id": "mention-9ba521797ee29351842d81c1",
+          "mention_id": "mention-a20461a736bb5c491b6c8fc0",
           "mentions": {
             "schema_id": "whisperbook.mentions",
             "schema_version": 2,
-            "sha256": "d330ff0df80a76429d0be858c59a9e7bb18efbc42e6aad0a3f0f82e2a4746dad",
+            "sha256": "5acd247ad6c01b1af1530e14fed166f0c97eb179d495a829229c15e5eda0d588",
             "media_type": "application/json",
-            "byte_length": 1356
-          }
-        }
-      ]
-    },
-    {
-      "candidate_id": "candidate-28ec46daa2cd4579e0494455",
-      "labels": [
-        "Is"
-      ],
-      "evidence": [
-        {
-          "mention_id": "mention-2fe00666c5fa9a9097ffebc0",
-          "mentions": {
-            "schema_id": "whisperbook.mentions",
-            "schema_version": 2,
-            "sha256": "d330ff0df80a76429d0be858c59a9e7bb18efbc42e6aad0a3f0f82e2a4746dad",
-            "media_type": "application/json",
-            "byte_length": 1356
+            "byte_length": 1116
           }
         }
       ]
@@ -90,41 +72,23 @@
       ],
       "evidence": [
         {
-          "mention_id": "mention-296ab28f47b2b80b0cd555ef",
+          "mention_id": "mention-5b4cf765d481d822d61e3fd5",
           "mentions": {
             "schema_id": "whisperbook.mentions",
             "schema_version": 2,
-            "sha256": "d330ff0df80a76429d0be858c59a9e7bb18efbc42e6aad0a3f0f82e2a4746dad",
+            "sha256": "3d1a660a8638c3c9227e80078f0cf1f5f444264cab197b28b789055e415d3602",
             "media_type": "application/json",
-            "byte_length": 1356
+            "byte_length": 744
           }
         },
         {
-          "mention_id": "mention-8f7d8a245ead8e2907d30ccd",
+          "mention_id": "mention-8db0e0707f0c7a13985f34b8",
           "mentions": {
             "schema_id": "whisperbook.mentions",
             "schema_version": 2,
-            "sha256": "e1ce8e0718985bb657ca8370b1f9850ebb0670a391c759d79591958594634e49",
+            "sha256": "5acd247ad6c01b1af1530e14fed166f0c97eb179d495a829229c15e5eda0d588",
             "media_type": "application/json",
-            "byte_length": 743
-          }
-        }
-      ]
-    },
-    {
-      "candidate_id": "candidate-b5ce3d41981ad1c2c1813628",
-      "labels": [
-        "Sur"
-      ],
-      "evidence": [
-        {
-          "mention_id": "mention-1b2f73e049c0178097f17385",
-          "mentions": {
-            "schema_id": "whisperbook.mentions",
-            "schema_version": 2,
-            "sha256": "d330ff0df80a76429d0be858c59a9e7bb18efbc42e6aad0a3f0f82e2a4746dad",
-            "media_type": "application/json",
-            "byte_length": 1356
+            "byte_length": 1116
           }
         }
       ]

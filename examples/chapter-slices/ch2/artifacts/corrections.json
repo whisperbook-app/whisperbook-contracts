@@ -6,11 +6,11 @@
       "kind": "speaker",
       "anchor": {
         "range": {
-          "start": 265,
-          "end": 305
+          "start": 270,
+          "end": 319
         },
         "prefix": "",
-        "quote": "Mathilde dormit à Calais sous la pluie.",
+        "quote": "Le soir, Mathilde dormit à Calais sous la pluie.",
         "source_snapshot": {
           "schema_id": "whisperbook.source_snapshot",
           "schema_version": 1,
@@ -21,7 +21,7 @@
         "suffix": ""
       },
       "correction_id": "corr-7",
-      "logical_target_id": "span-44101870074bda923dc77a6d",
+      "logical_target_id": "span-7128d7f1ce91f5e420a254a1",
       "made_at": "2026-11-14T10:00:00Z",
       "value": "lc-mathilde"
     }

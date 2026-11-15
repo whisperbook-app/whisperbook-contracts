@@ -75,12 +75,12 @@
     },
     {
       "block_id": "b4",
-      "text": "Mathilde ne répondit pas.",
+      "text": "Mais Mathilde ne répondit pas.",
       "role": "narration",
       "source_ranges": [
         {
           "start": 128,
-          "end": 154
+          "end": 159
         }
       ]
     },
@@ -99,19 +99,19 @@
       ],
       "source_ranges": [
         {
-          "start": 156,
-          "end": 263
+          "start": 161,
+          "end": 268
         }
       ]
     },
     {
       "block_id": "b6",
-      "text": "Mathilde dormit à Calais sous la pluie.",
+      "text": "Le soir, Mathilde dormit à Calais sous la pluie.",
       "role": "narration",
       "source_ranges": [
         {
-          "start": 265,
-          "end": 305
+          "start": 270,
+          "end": 319
         }
       ]
     }
@@ -160,12 +160,12 @@
       "block_id": "b4",
       "reading_range": {
         "start": 0,
-        "end": 26
+        "end": 31
       },
       "raw_block_id": "b4",
       "raw_range": {
         "start": 0,
-        "end": 26
+        "end": 31
       }
     },
     {
@@ -184,12 +184,12 @@
       "block_id": "b6",
       "reading_range": {
         "start": 0,
-        "end": 40
+        "end": 49
       },
       "raw_block_id": "b6",
       "raw_range": {
         "start": 0,
-        "end": 40
+        "end": 49
       }
     }
   ]

@@ -4,23 +4,23 @@
   "chapter_slice": {
     "schema_id": "whisperbook.chapter_slice",
     "schema_version": 1,
-    "sha256": "6729f74a8cda6eee0ba55ebb4e950c487067df77d327b3724ef1dc94d9d74378",
+    "sha256": "c0016f37165f3652f86f549ae4dc9328409b3e90e680551946076a514524fea1",
     "media_type": "application/json",
-    "byte_length": 782
+    "byte_length": 787
   },
   "segmentation": {
     "schema_id": "whisperbook.segmentation",
     "schema_version": 2,
-    "sha256": "e7c63ea03970639f4f8ca0a2f33b0dcd543649d79404bac2760b86e406a32947",
+    "sha256": "01a47833133873c54ad56d5ea8be7811a30d5b234f211629d27576c9408c0aa7",
     "media_type": "application/json",
     "byte_length": 1157
   },
   "cast_candidates": {
     "schema_id": "whisperbook.cast_candidates",
     "schema_version": 1,
-    "sha256": "40b303503751e4c03bfb3610704f1b4cab4f823a3e3d0604dc1c75f629588d03",
+    "sha256": "dc949c60d3def8317dafcc152ad4031c54aa8baaf686118e91a4dda9c791cf50",
     "media_type": "application/json",
-    "byte_length": 1942
+    "byte_length": 1287
   },
   "decisions": [
     {
@@ -61,7 +61,7 @@
       "confidence": null
     },
     {
-      "span_id": "span-ad6a436a88f43a94caaa6f7c",
+      "span_id": "span-2cc66187536e96f714bf956d",
       "speaker_kind": "narrator",
       "evidence": [],
       "alternatives": [],

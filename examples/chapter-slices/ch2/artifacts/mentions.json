@@ -4,35 +4,35 @@
   "chapter_slice": {
     "schema_id": "whisperbook.chapter_slice",
     "schema_version": 1,
-    "sha256": "e437e584bf2f12960269c968be3f29b8d758c0154bc25842b17b67410c6d274f",
+    "sha256": "cecfd6acaaa6de1f871733479e6162200be0e1763983a33eeaa3210db7eccfa0",
     "media_type": "application/json",
-    "byte_length": 231
+    "byte_length": 240
   },
   "segmentation": {
     "schema_id": "whisperbook.segmentation",
     "schema_version": 2,
-    "sha256": "d27a0c05cf03679b68f9cb818cf24d829c3fa3969e29d9032f1d5d6f50fc31b9",
+    "sha256": "7aad4e0bd2593263818d1ec355753ac8f38ad9b78a7a3b6355db471f0f648160",
     "media_type": "application/json",
     "byte_length": 399
   },
   "chapter_id": "ch2",
   "mentions": [
     {
-      "mention_id": "mention-8f7d8a245ead8e2907d30ccd",
+      "mention_id": "mention-5b4cf765d481d822d61e3fd5",
       "block_id": "b6",
       "range": {
-        "start": 0,
-        "end": 8
+        "start": 9,
+        "end": 17
       },
       "text": "Mathilde",
       "kind": "name"
     },
     {
-      "mention_id": "mention-e3ec1a0a6b3b0c109fbc60c0",
+      "mention_id": "mention-99b51a66fb2b8a220ee59b0c",
       "block_id": "b6",
       "range": {
-        "start": 19,
-        "end": 25
+        "start": 28,
+        "end": 34
       },
       "text": "Calais",
       "kind": "name"

@@ -9,30 +9,30 @@
       "script": {
         "schema_id": "whisperbook.script",
         "schema_version": 2,
-        "sha256": "1db0bcdb2c8a1c6c93d837f7c8152b6cc688b98d08cb540bfd848940fa9e1bd1",
+        "sha256": "da51bab0ad272d118115681c756ca7a03d33ffc965d70b458e195aaa5c2bdc7a",
         "media_type": "application/json",
-        "byte_length": 2709
+        "byte_length": 2714
       }
     },
     "input_artifacts": [
       {
         "schema_id": "whisperbook.script",
         "schema_version": 2,
-        "sha256": "1db0bcdb2c8a1c6c93d837f7c8152b6cc688b98d08cb540bfd848940fa9e1bd1",
+        "sha256": "da51bab0ad272d118115681c756ca7a03d33ffc965d70b458e195aaa5c2bdc7a",
         "media_type": "application/json",
-        "byte_length": 2709
+        "byte_length": 2714
       },
       {
         "schema_id": "whisperbook.reading_book",
         "schema_version": 2,
-        "sha256": "027100c88070a11035f8f533e21471e447758cb025b4a0227406ba29b36569e0",
+        "sha256": "0b9fb813eb14b8ca36fc63fd9199a2d6852a637a31bade363a926a04fdbe410a",
         "media_type": "application/json",
-        "byte_length": 2097
+        "byte_length": 2111
       },
       {
         "schema_id": "whisperbook.voice_assignment",
         "schema_version": 1,
-        "sha256": "42bc113493445d1ae05ea07e88a94bb181d4d097030675156b482d2b47dde748",
+        "sha256": "9df9bdf2946bb2b20b98d86c1875e8159f8eaba995942ed7e91268f22b3daa2d",
         "media_type": "application/json",
         "byte_length": 727
       },

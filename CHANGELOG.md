@@ -38,13 +38,48 @@ for this proposal; implementations report `wire_version` "1.2.0".
   `identity_proposals`; derived speaker ids; chapter N attributed against
   `cast.reconcile` over chapters 1..N, so a later edit leaves its keys.
   Vectors `character-identity.json`.
-- Slice-mode `cast.reconcile` groups a name across chapter slices, keeps titles,
-  initials and descriptions in their chapter, refuses mixed mention-set
-  versions and grows without moving earlier evidence. Vectors
+- Slice-mode `cast.reconcile` groups name mentions by the processor's name key
+  across chapter slices, keeps descriptions in their chapter, refuses mixed
+  mention-set versions and grows without moving earlier evidence. Vectors
   `slice-reconcile.json` hold real outputs, including prefix keys.
 - The chapter-slices, block-language and conductor-analysis examples are
   regenerated from real Cast and Conductor outputs.
 - `tooling/validate.py` checks all of the above on examples and vectors.
+
+Revised in contract round 4 (still the 1.2.0 proposal; `VERSION` unchanged):
+
+- Publication follows the horizon (I8, *Publication* in conductor-api.md): an
+  accepted character's anchors and labels are one function of its lines, its
+  labels and the horizon (lines of earlier chapters; the first reached line
+  naming each label; a placeholder while none is named), no longer fixed at
+  acceptance. Lines of candidates bound later are shown, never used for
+  recognition. Known limits: `accept_cast` publishes everything the host
+  accepted, beyond the horizon too; an earlier naming (or placeholder) line
+  found later in the horizon's chapter stays published beside the first until
+  the horizon leaves the chapter. `character-identity.json`
+  `promotion_cases` become `publication_cases` (timelines of steps).
+- Twelve identity cases put the horizon strictly inside a line, between two
+  parties' naming lines and exactly at a line's end, so "reached" by a line's
+  start and a `same_label` question resting on one party both fail.
+- Slice-mode `cast.reconcile`: which name texts share a key (titles, initials,
+  sentence openers) is the processor's behaviour, not normative; a name
+  mention may get no key and then forms no candidate. The rule that a title or
+  an initial alone is a chapter-scoped candidate is withdrawn: Cast 61acfdc
+  emits no such candidate. `slice-reconcile.json` is regenerated with Cast
+  61acfdc and records its name keys as informative data.
+- Examples regenerated with Cast 61acfdc and Conductor 230ed23. Cast no longer
+  takes a word that only opens sentences for a name, so the example book names
+  Mathilde mid-sentence (blocks b4 and b6); the reading_book digest and every
+  artifact downstream of it change.
+- Document adapter 1.1.0 (whisperbook-document, informative: the contract does
+  not define what roles or block boundaries a processor produces): a paragraph
+  opening with `--` or an en dash is dialogue, and a line break inside a
+  hard-wrapped plain-text paragraph is not a block boundary. Requests pinned
+  to adapter 1.0.0 keep their output byte for byte.
+- Known limitation recorded, no schema change: the `accept_artifacts` result
+  echoes every accepted artifact, about 240 KB per command at chapter 12 of a
+  novel; proposed direction, a result of only what the command added behind a
+  feature token.
 
 ## 1.1.0
 

@@ -179,32 +179,35 @@ not negotiate the feature.
 still be available). Over version-1 sets its grouping is unchanged. Over
 version-2 sets (slice mode) it groups across every given set:
 
-- Mentions of kind `name` whose texts are equal after lowercasing (Unicode
-  default case mapping) are one candidate, whichever sets they come from. A
-  multi-word name that starts with a title ("Lady Catherine") is a name.
-- A `name` of one character, or equal after lowercasing to one title or
-  honorific word of the processor's closed list (`M`, `Mr`, `Mme`, `Lady`, …;
-  the list is part of the profile's behaviour), and every `description`, form
-  a candidate scoped to its own set: the same text in another set is another
-  candidate. Pronouns form no candidate.
+- The processor gives each mention of kind `name` a *name key*, a function of
+  the mention text alone, or no key. Mentions with equal keys are one
+  candidate, whichever sets they come from; a mention without a key forms no
+  candidate. Which texts share a key, and which get none (titles, initials,
+  forms of address, sentence openers), is the processor's own behaviour and
+  part of its profile, not of this contract.
+- Every `description` forms a candidate scoped to its own set, with the
+  descriptions of equal lowercased text (Unicode default case mapping) in that
+  set: the same text in another set is another candidate. Names and
+  descriptions are never one candidate. Pronouns form no candidate.
 - `evidence` lists every grouped mention of every given set, ordered by
   mention-set `sha256` then `mention_id`; `labels` are the distinct mention
   texts in ascending code-point order.
-- `candidate_id` is a function of the group alone: of the lowercased text for a
-  name, and of the set's `chapter_slice` digest, chapter id and lowercased text
-  for a scoped candidate. Output bytes depend only on the set of mention sets.
+- `candidate_id` is a function of the group alone: of the name key for a name,
+  and of the set's `chapter_slice` digest, chapter id and lowercased text for a
+  description. Output bytes depend only on the set of mention sets.
 - Growth: when the sets of P are among those of P′, each candidate of P is in P′
   with the same id, its P′ evidence restricted to P's sets equals its P
   evidence, and its labels are among its P′ labels.
 
-Equal candidate ids in two analyses denote the same name (or the same scoped
-mention text of one slice), never the same person: two Catherines are one
+Equal candidate ids in two analyses denote the same name key (or the same
+description of one slice), never the same person: two Catherines are one
 candidate. A host keys every binding by `cast_candidates` reference and
 candidate id, never by candidate id alone, and recognises people by their lines
 ([Conductor API](conductor-api.md#character-identity)). This is slice-mode
 behaviour of `cast.chapter_slice.v1`, without a token of its own
 ([compatibility](compatibility.md)). `conformance/slice-reconcile.json`
-(`grouping`) holds real outputs.
+(`grouping`) holds real outputs, with the name keys that processor gave
+recorded as informative data.
 
 ## Language per block and per utterance
 

@@ -780,20 +780,61 @@ def accept_cast_outcome(characters, candidate, mapping):
     return {'accepted': True}
 
 
-def promote(instances, horizon):
-    """I3/I8: what accepting a derived identity publishes (reached counted lines and the labels they name) and retains."""
+def counted_lines(instances):
+    """A grouping's counted lines (Terms): up to its using chapter; a description-only candidate's, in that chapter."""
     counted, labels = [], []
     for c in instances:
         description = bool(c['evidence']) and all(l.get('kind') != 'name' for l in c['evidence'])
         limit = max(c['used_by'])
         counted += [l for l in c['evidence'] if (l['chapter'] == limit if description else l['chapter'] <= limit)]
         labels += [x for x in c['labels'] if x not in labels]
-    counted = distinct_lines(counted)
-    published = [l for l in counted if reached(line_end(l), horizon)]
-    met = {normalise_label(l['text']) for l in published}
-    shown = [x for x in labels if normalise_label(x) in met] or list(dict.fromkeys(l['text'] for l in published))
+    return distinct_lines(counted), labels
+
+
+def publication(step):
+    """I8: what an accepted character publishes, one function of its lines, its labels and the horizon.
+
+    committed: the instances it was accepted with (their counted lines recognise it); bound: candidates bound to it
+    later (their lines are only shown); host: accept_cast's labels, as given, and the candidate it accepted, whose lines
+    (a description-only one's: those of its first chapter) are published at once and recognise the character."""
     strip = lambda ls: [{k: v for k, v in l.items() if k != 'kind'} for l in ls]
-    return {'labels': shown, 'anchors': strip(published), 'retained': strip([l for l in counted if l not in published])}
+    committed, labels = counted_lines(step['committed'])
+    host_labels, host_anchors = step.get('host', {}).get('labels', []), []
+    accepted = step.get('host', {}).get('candidate')
+    if accepted:
+        lines = accepted['evidence']
+        if lines and all(l.get('kind') != 'name' for l in lines):
+            lines = [l for l in lines if l['chapter'] == min(l['chapter'] for l in lines)]
+        host_anchors = strip(distinct_lines(lines))
+        labels += [x for x in accepted['labels'] if x not in labels]
+    bound, more = counted_lines(step.get('bound', []))
+    labels += [x for x in more if x not in labels]
+    lines = strip(distinct_lines(committed + bound))
+    horizon = step['horizon']
+    reach = [l for l in lines if reached(line_end(l), horizon)]
+    shown = {line_range(l): l for l in reach if l['chapter'] < horizon['chapter']}  # (a) earlier chapters
+    known = list(dict.fromkeys(x for x in map(normalise_label, host_labels + labels) if x))
+    pool = host_anchors + reach
+    for label in known:  # (b) the earliest reached line naming each label
+        naming = [l for l in pool if normalise_label(l['text']) == label]
+        if naming:
+            first = min(naming, key=line_range)
+            shown.setdefault(line_range(first), first)
+    named = any(normalise_label(l['text']) in known for l in pool)
+    if pool and not named and not host_labels:  # (c) a placeholder while no label is named
+        first = min(pool, key=line_range)
+        shown.setdefault(line_range(first), first)
+    anchors = sorted({line_range(l): l for l in host_anchors + list(shown.values())}.values(), key=line_range)
+    first_named = {}
+    for a in anchors:
+        first_named.setdefault(normalise_label(a['text']), line_range(a)[0])
+    named_labels = sorted((first_named[normalise_label(x)], x) for x in labels
+                          if x not in host_labels and normalise_label(x) in first_named)
+    shown_labels = host_labels + [x for _, x in named_labels]
+    if not shown_labels:
+        shown_labels = list(dict.fromkeys(a['text'] for a in anchors))
+    recognition = sorted({line_range(l): l for l in host_anchors + strip(committed)}.values(), key=line_range)
+    return {'labels': shown_labels, 'anchors': anchors, 'recognition': recognition}
 
 
 def check_character_identity():
@@ -816,24 +857,40 @@ def check_character_identity():
             check(shuffled == (identities, proposals), case['id'] + ': independent of input order')
     for case in vectors['accept_cast_cases']:
         check(accept_cast_outcome(case['characters'], case['candidate'], case['mapping']) == case['expected'], 'accept_cast ' + case['id'])
-    for case in vectors['promotion_cases']:
-        check(promote(case['instances'], case['horizon']) == case['expected'], 'promotion ' + case['id'])
+    for case in vectors['publication_cases']:
+        published = {}
+        for name, steps in case['timelines'].items():
+            for n, step in enumerate(steps):
+                got = publication(step)
+                check(got == step['expected'], f'publication {case["id"]} {name} step {n + 1}')
+                # Only what is reached, a host's accept_cast aside, is ever published.
+                host = {line_range(a) for a in step.get('host', {}).get('candidate', {}).get('evidence', [])}
+                check(all(line_range(a) in host or reached(line_end(a), step['horizon']) for a in got['anchors']),
+                      f'publication {case["id"]} {name} step {n + 1}: nothing beyond the horizon')
+                published.setdefault(n, []).append((step['horizon'], got['labels'], got['anchors']))
+        # The same lines, labels and horizon publish the same value, whichever order analysis and hearing came in.
+        for n, values in published.items():
+            check(all(v == values[0] for v in values), f'publication {case["id"]} step {n + 1}: same value on every timeline')
     for case in vectors['surfacing_cases']:
         check(surface(case['proposals'], set(case['heard']), case['horizon']) == case['expected'], 'surfacing ' + case['id'])
 
 
 # ---------------------------------------------------------------- slice-mode cast.reconcile (docs/protocol.md#reconciling-chapter-slices)
 
-def expected_groups(sets, titles):
-    """Name mentions group by lowercased text across sets; one-character or title names, and descriptions, stay in their set."""
+def expected_groups(sets, name_keys):
+    """Name mentions group by their name key across every set (the key is the processor's, recorded in the vectors;
+    no key, no candidate); a description groups by its lowercased text within its own set; pronouns form none."""
     groups = {}
     for ref, mentions in sets:
         for m in mentions['mentions']:
-            text = m['text'].lower()
             if m['kind'] == 'pronoun' or not m['text'].strip():
                 continue
-            scoped = m['kind'] == 'description' or len(text) == 1 or text in titles
-            key = (m['kind'] == 'description', ref['sha256'], text) if scoped else ('name', text)
+            if m['kind'] == 'description':
+                key = ('description', ref['sha256'], m['text'].lower())
+            elif name_keys[m['text']] is None:
+                continue
+            else:
+                key = ('name', name_keys[m['text']])
             groups.setdefault(key, []).append((ref['sha256'], m['mention_id'], m['text']))
     return groups
 
@@ -841,7 +898,7 @@ def expected_groups(sets, titles):
 def check_slice_reconcile():
     vectors = json.loads((ROOT / 'conformance' / 'slice-reconcile.json').read_text())
     grouping = vectors['grouping']
-    titles = set(grouping['title_words'])
+    name_keys = grouping['name_keys']['keys']
     sets = {}
     for name, value in grouping['mention_sets'].items():
         validate('artifacts/mentions.schema.json', value)
@@ -865,7 +922,7 @@ def check_slice_reconcile():
         validate('artifacts/cast_candidates.schema.json', output)
         check_cast_candidates(output, case['id'])
         check(sorted(r['sha256'] for r in output['mention_sets']) == sorted(r['sha256'] for r, _ in given), case['id'] + ': mention sets')
-        groups = expected_groups(given, titles)
+        groups = expected_groups(given, name_keys)
         got = {}
         for c in output['candidates']:
             evidence = [(e['mentions']['sha256'], e['mention_id']) for e in c['evidence']]
@@ -875,7 +932,7 @@ def check_slice_reconcile():
         for key, members in groups.items():
             c = got[frozenset((s, i) for s, i, _ in members)]
             check(c['labels'] == sorted({t for _, _, t in members}), case['id'] + ': labels are the distinct mention texts')
-            # The id is a function of the group alone: of the name for a name, of the set and text for a scoped one.
+            # The id is a function of the group alone: of the name key for a name, of the set and text for a description.
             check(ids.setdefault(key, c['candidate_id']) == c['candidate_id'], case['id'] + ': candidate id depends on the group alone')
         check(len({c['candidate_id'] for c in output['candidates']}) == len(output['candidates']), case['id'] + ': distinct ids')
         outputs[case['id']] = (set(case['mention_sets']), output)
