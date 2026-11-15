@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "view_type": "conductor.book_page",
+  "book_id": "authored-window-book",
+  "revision": 8,
+  "collection": "utterances",
+  "chapter_id": "original-chapter",
+  "items": [
+    {
+      "utterance": {
+        "logical_utterance_id": "lu-ed424ba9a54d318ddedf2bea",
+        "script_utterance_id": "u-3ebfef8cbcc7e562528a0f33",
+        "chapter_id": "original-chapter",
+        "block_id": "b0",
+        "range": {
+          "start": 0,
+          "end": 16
+        },
+        "original_text": "Élodie sourit. ",
+        "text": "Élodie sourit. ",
+        "logical_character_id": "narrator",
+        "voice_id": "fr-authored",
+        "voice_binding": {
+          "engine_id": "diagnostic-tone",
+          "preset_id": "440hz",
+          "language": "fr",
+          "model_assets": []
+        },
+        "included": false,
+        "variant_id": "initial",
+        "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "semantic_key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "render_request": null,
+        "placement_epoch": 1,
+        "adopted_take": null,
+        "prior_takes": [],
+        "alternatives": [],
+        "heard_ranges": {},
+        "heard_complete": false
+      },
+      "script": {
+        "schema_id": "whisperbook.script",
+        "schema_version": 1,
+        "sha256": "766e126ec5ac8cdc2cf59a63da5195a00cdab57b84deea15adffdade95162320",
+        "media_type": "application/json",
+        "byte_length": 1295
+      },
+      "ordinal": 0
+    }
+  ],
+  "next_cursor": {
+    "book_id": "authored-window-book",
+    "revision": 8,
+    "collection": "utterances",
+    "chapter_id": "original-chapter",
+    "offset": 1
+  },
+  "has_more": true,
+  "reset_required": false,
+  "reset_reason": null,
+  "resolved_cursor": {
+    "book_id": "authored-window-book",
+    "revision": 8,
+    "collection": "utterances",
+    "chapter_id": "original-chapter",
+    "offset": 0
+  }
+}

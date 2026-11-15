@@ -64,6 +64,7 @@ not use it.
 | `conductor.cast_analysis.v1` | conductor.plan | Capability only: commands `set_cast_processor`, `adopt_analysis`; work `analysis` |
 | `conductor.voice_languages.v1` | conductor.plan | Capability only: command `set_voice_capabilities`; `voice_language_policy`; `read_as` in effective Scripts |
 | `conductor.character_identity.v1` | conductor.plan | Capability only: command `enable_character_identity` switches a book to identity rules I1–I12. On a switched book only: `accept_cast` `confirmed_merge`; commands `merge_characters`, `separate_characters`; snapshot and head `character_identity`; snapshot `identity_proposals`; derived speaker ids; one reconcile per chapter prefix |
+| `conductor.utterance_anchor.v1` | conductor.plan | Capability only, never required: optional exact current covered utterance anchor on bounded page requests; resolved filtered cursor and explicit anchor_missing reset |
 
 The `conductor.script_windows.v1` proposal adds the required token on the new
 `conductor.plan_window` v1 operation, producing `script_fragment` v1 and Script

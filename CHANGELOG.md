@@ -13,6 +13,11 @@ for this proposal; implementations report `wire_version` "1.2.0".
   references preserve legacy full responses. `docs/script-windows.md` and
   authored `conformance/script-windows.json` define the proposal; runtime and
   phone acceptance remain the independent implementations' responsibility.
+- Exact bounded utterance lookup (`conductor.utterance_anchor.v1`, book
+  capability only): optional utterance-page anchor, actual filtered
+  resolved_cursor, explicit anchor_missing reset, unchanged response budgets
+  and unanchored response shape. `conformance/utterance-anchor.json` holds
+  authored scope, gap, negotiation and byte-limit vectors.
 - Chapter-sized analysis inputs (`cast.chapter_slice.v1`): artifact
   `chapter_slice` (closed), the normative per-chapter projection of a
   reading_book; segmentation, mentions and attribution version 2. Context

@@ -14,6 +14,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 import rfc8785
 from validate_script_windows import check_script_windows
+from validate_utterance_anchor import check_utterance_anchor
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = {p.relative_to(ROOT / 'schemas').as_posix(): json.loads(p.read_text())
@@ -1328,6 +1329,7 @@ def main():
     check_books_not_switched()
     check_prefix_work()
     check_script_windows(ROOT, validate, check, json_ref)
+    check_utterance_anchor(ROOT, validate, check)
     for language in ('en', 'fr'):
         check_fixture(language)
     validate('conformance-cases.schema.json', json.loads((ROOT / 'conformance' / 'protocol-cases.json').read_text()))
