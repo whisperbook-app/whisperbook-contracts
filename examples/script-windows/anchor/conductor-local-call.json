@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "action": "page",
+  "book_id": "authored-window-book",
+  "revision": 8,
+  "collection": "utterances",
+  "chapter_id": "original-chapter",
+  "anchor_logical_utterance_id": "lu-ed424ba9a54d318ddedf2bea",
+  "max_items": 1,
+  "max_bytes": 4096
+}

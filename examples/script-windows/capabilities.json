@@ -44,7 +44,8 @@
       ],
       "features": [
         "conductor.script_windows.v1",
-        "grants.dereferenced.v1"
+        "grants.dereferenced.v1",
+        "conductor.utterance_anchor.v1"
       ],
       "languages": [
         "en",

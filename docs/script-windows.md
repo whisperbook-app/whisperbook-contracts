@@ -280,6 +280,57 @@ cursor expiry remains explicit. A page with has_more true supplies the next
 scope/revision-bound cursor; exhaustion has next_cursor null. Pagination does
 not imply completion of missing chapter coverage.
 
+## Exact utterance anchors
+
+The separately negotiated, capability-only `conductor.utterance_anchor.v1` is
+advertised on `conductor.plan.features`, the existing book-API discovery surface.
+A client must check it before sending `page.anchor_logical_utterance_id`.
+The token is never a processor request.required_features entry, never forwarded to
+Voice, and does not change Script/synthesis identity. Stage execution requiring
+this book-only token returns unsupported. Without the selector, page responses
+keep their existing exact shape and omit resolved_cursor.
+
+The optional selector is a nonempty logical utterance id, valid only for
+collection utterances and mutually exclusive with cursor. The normal book_id,
+revision, optional chapter filter, item limit and byte limit still apply.
+Within the same consistent accepted revision, resolve the id only among the
+requested book's currently covered utterance rows matching that filter, using
+the same row eligibility and order as the ordinary utterances page. An included,
+ready or heard-only search is not substituted: an excluded/skipped row may still
+be a current covered row. Never search another book or resurrect stale historical
+placements that are no longer in the current covered collection.
+
+A successful anchored page starts with that exact row, retaining its complete
+ordinary row shape. It adds resolved_cursor, the existing full PageCursor with
+book_id, revision, collection utterances, normalized chapter_id and the actual
+**filtered covered-row offset** at which this page starts. This is not the
+chapter's canonical ordinal. Normal next_cursor, if any, follows the returned
+rows; subsequent requests use that cursor without the anchor selector.
+An anchored success must include resolved_cursor, even on its last page.
+Ordinary unanchored responses and every reset response omit it, rather than
+returning null or inventing an offset.
+
+A missing id, an id only in another book/chapter filter, or a no-longer-current
+covered placement returns reset_required true, reset_reason anchor_missing,
+empty items, has_more false and next_cursor null. A stale requested revision
+returns revision_changed before resolving the anchor, even if the id is also
+missing. These resets retain the ordinary response scope/current revision and
+have no resolved_cursor. The client obtains a fresh head instead of guessing a
+row from the canonical ordinal, scanning earlier chapter pages or using a
+one-row lookbehind. A malformed selector/cursor combination or selector on
+another collection is invalid_input; an unadvertised anchor capability is
+unsupported. Lookup does not mutate listening position, inclusion, coverage,
+ready audio or heard evidence.
+
+The unchanged item and full UTF-8 response byte budgets include resolved_cursor
+and all other envelope fields. The first anchor row must fit intact; otherwise
+resource_exhausted is returned. Never drop it to fit a later row, exceed a byte
+cap, or return a successful empty anchored page. Authored scope, gap, reset,
+negotiation and envelope-budget vectors are in
+`conformance/utterance-anchor.json`.
+
+## Response budgets
+
 max_items defaults/caps at 64 (minimum 1). max_bytes defaults/caps at 131072
 (minimum 4096). For head, page and command_bounded, max_bytes counts the full
 actual UTF-8 success response including `{ok:true,result:...}`, JSON metadata,

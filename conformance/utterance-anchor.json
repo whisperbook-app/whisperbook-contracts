@@ -1,0 +1,311 @@
+{
+  "description": "Authored lookup metadata and typed response-budget vectors only; not an imported BookState, observed audio or runtime acceptance proof. Excluded runs compactly model arbitrary distance between old/current MediaIDs.",
+  "capability": "conductor.utterance_anchor.v1",
+  "base_request": {
+    "schema_version": 1,
+    "action": "page",
+    "book_id": "anchor-book",
+    "revision": 8,
+    "collection": "utterances",
+    "chapter_id": null,
+    "anchor_logical_utterance_id": "old-media",
+    "max_items": 1,
+    "max_bytes": 131072
+  },
+  "current_revisions": {
+    "anchor-book": 8,
+    "another-book": 9
+  },
+  "chapter_order": {
+    "anchor-book": [
+      "prologue",
+      "c"
+    ],
+    "another-book": [
+      "c"
+    ]
+  },
+  "row_template": {
+    "utterance": {
+      "logical_utterance_id": "lu-ed424ba9a54d318ddedf2bea",
+      "script_utterance_id": "u-3ebfef8cbcc7e562528a0f33",
+      "chapter_id": "original-chapter",
+      "block_id": "b0",
+      "range": {
+        "start": 0,
+        "end": 16
+      },
+      "original_text": "Élodie sourit. ",
+      "text": "Élodie sourit. ",
+      "logical_character_id": "narrator",
+      "voice_id": "fr-authored",
+      "voice_binding": {
+        "engine_id": "diagnostic-tone",
+        "preset_id": "440hz",
+        "language": "fr",
+        "model_assets": []
+      },
+      "included": false,
+      "variant_id": "initial",
+      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "semantic_key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "render_request": null,
+      "placement_epoch": 1,
+      "adopted_take": null,
+      "prior_takes": [],
+      "alternatives": [],
+      "heard_ranges": {},
+      "heard_complete": false
+    },
+    "script": {
+      "schema_id": "whisperbook.script",
+      "schema_version": 1,
+      "sha256": "766e126ec5ac8cdc2cf59a63da5195a00cdab57b84deea15adffdade95162320",
+      "media_type": "application/json",
+      "byte_length": 1295
+    },
+    "ordinal": 0
+  },
+  "rows": [
+    {
+      "book_id": "anchor-book",
+      "chapter_id": "prologue",
+      "logical_utterance_id": "prologue",
+      "ordinal": 0,
+      "covered": true,
+      "included": false
+    },
+    {
+      "book_id": "anchor-book",
+      "chapter_id": "c",
+      "logical_utterance_id": "old-media",
+      "ordinal": 75000,
+      "covered": true,
+      "included": false
+    },
+    {
+      "book_id": "anchor-book",
+      "chapter_id": "c",
+      "logical_utterance_id": "current-media",
+      "ordinal": 75116,
+      "covered": true,
+      "included": true
+    },
+    {
+      "book_id": "anchor-book",
+      "chapter_id": "c",
+      "logical_utterance_id": "stale-media",
+      "ordinal": 74999,
+      "covered": false,
+      "included": true
+    },
+    {
+      "book_id": "another-book",
+      "chapter_id": "c",
+      "logical_utterance_id": "other-book-media",
+      "ordinal": 75000,
+      "covered": true,
+      "included": true
+    }
+  ],
+  "runs": [
+    {
+      "book_id": "anchor-book",
+      "chapter_id": "c",
+      "logical_prefix": "excluded-prefix-",
+      "start_ordinal": 0,
+      "count": 513,
+      "covered": true,
+      "included": false
+    },
+    {
+      "book_id": "anchor-book",
+      "chapter_id": "c",
+      "logical_prefix": "excluded-between-",
+      "start_ordinal": 75001,
+      "count": 100,
+      "covered": true,
+      "included": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "old-media-beyond-one-row-lookbehind",
+      "patch": {},
+      "expected_offset": 514,
+      "expected_first": "old-media",
+      "expected_has_more": true
+    },
+    {
+      "id": "chapter-filter-offset-differs-from-global",
+      "patch": {
+        "chapter_id": "c"
+      },
+      "expected_offset": 513,
+      "expected_first": "old-media",
+      "expected_has_more": true
+    },
+    {
+      "id": "current-last-row",
+      "patch": {
+        "anchor_logical_utterance_id": "current-media"
+      },
+      "expected_offset": 615,
+      "expected_first": "current-media",
+      "expected_has_more": false
+    },
+    {
+      "id": "excluded-current-covered-anchor-is-eligible",
+      "patch": {
+        "anchor_logical_utterance_id": "excluded-prefix-300",
+        "chapter_id": "c"
+      },
+      "expected_offset": 300,
+      "expected_first": "excluded-prefix-300",
+      "expected_has_more": true
+    },
+    {
+      "id": "missing-anchor",
+      "patch": {
+        "anchor_logical_utterance_id": "missing"
+      },
+      "expected_reset": "anchor_missing"
+    },
+    {
+      "id": "stale-historical-row-not-current-covered",
+      "patch": {
+        "anchor_logical_utterance_id": "stale-media"
+      },
+      "expected_reset": "anchor_missing"
+    },
+    {
+      "id": "id-only-in-another-book",
+      "patch": {
+        "anchor_logical_utterance_id": "other-book-media"
+      },
+      "expected_reset": "anchor_missing"
+    },
+    {
+      "id": "other-requested-book-stays-scoped",
+      "patch": {
+        "book_id": "another-book",
+        "revision": 9,
+        "anchor_logical_utterance_id": "other-book-media"
+      },
+      "expected_offset": 0,
+      "expected_first": "other-book-media",
+      "expected_has_more": false
+    },
+    {
+      "id": "wrong-chapter-filter",
+      "patch": {
+        "chapter_id": "prologue"
+      },
+      "expected_reset": "anchor_missing"
+    },
+    {
+      "id": "stale-revision-precedes-missing-anchor",
+      "patch": {
+        "revision": 7,
+        "anchor_logical_utterance_id": "missing"
+      },
+      "expected_reset": "revision_changed"
+    },
+    {
+      "id": "stale-revision-precedes-existing-anchor",
+      "patch": {
+        "revision": 7
+      },
+      "expected_reset": "revision_changed"
+    }
+  ],
+  "schema_rejections": [
+    {
+      "id": "empty-anchor",
+      "patch": {
+        "anchor_logical_utterance_id": ""
+      }
+    },
+    {
+      "id": "null-anchor",
+      "patch": {
+        "anchor_logical_utterance_id": null
+      }
+    },
+    {
+      "id": "anchor-and-cursor-exclusive",
+      "patch": {
+        "cursor": {
+          "book_id": "anchor-book",
+          "revision": 8,
+          "collection": "utterances",
+          "chapter_id": null,
+          "offset": 0
+        }
+      }
+    },
+    {
+      "id": "wrong-collection",
+      "patch": {
+        "collection": "readiness"
+      }
+    }
+  ],
+  "negotiation_cases": [
+    {
+      "id": "negotiated",
+      "surface": "book_page",
+      "advertised": [
+        "conductor.script_windows.v1",
+        "conductor.utterance_anchor.v1"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "unadvertised-anchor",
+      "surface": "book_page",
+      "advertised": [
+        "conductor.script_windows.v1"
+      ],
+      "expected": "unsupported"
+    },
+    {
+      "id": "book-token-is-not-a-stage-requirement",
+      "surface": "stage_request",
+      "advertised": [
+        "conductor.script_windows.v1",
+        "conductor.utterance_anchor.v1"
+      ],
+      "expected": "unsupported"
+    }
+  ],
+  "budget_cases": [
+    {
+      "id": "unicode-full-envelope-cap",
+      "text": "ÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉ",
+      "max_items": 64,
+      "max_bytes": 4096,
+      "expected_items": 1
+    },
+    {
+      "id": "item-cap",
+      "text": "Élodie sourit. ",
+      "max_items": 2,
+      "max_bytes": 131072,
+      "expected_items": 2
+    },
+    {
+      "id": "resolved-cursor-must-count-toward-byte-cap",
+      "text": "ÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉ",
+      "max_items": 1,
+      "max_bytes": 4548,
+      "expected_error": "resource_exhausted",
+      "without_resolved_cursor_would_fit": true
+    }
+  ],
+  "nonanchor_example_sha256": {
+    "examples/script-windows/page/conductor-local-call.json": "2785435852e287c3231d70df460d684956f2532dbe2ed3a003fa892debf1dc85",
+    "examples/script-windows/page/conductor-window-reader.json": "1e7828c7a9f00b7a60047d1fdffe207fb51a6ee3f8c7e9c80cf3b39a4fa2d32e",
+    "examples/script-windows/page/conductor-local-response.json": "b6bb5bfeb894d5f5b15fb454e0a0c9781c6109facaf237a12244378a459555f2"
+  }
+}
