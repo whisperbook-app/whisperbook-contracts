@@ -164,6 +164,17 @@ phase has no final audio key yet; after realization the exact synthesis key
 controls adoption. Thermal/background conditions can make work non-runnable
 without losing accepted intentions.
 
+`set_conditions` reports the device state the Conductor plans under. Work is
+non-runnable while `thermal_state` is `critical` or `background_allowed` is
+false. `power_connected` is recorded; no rule reads it yet.
+
+`network_allowed` is deprecated and carries no meaning. The Conductor stores
+and echoes it because the closed version-2 structures require it, and never
+reads it: no plan, work view or result depends on its value. Consent to send
+work off the device belongs to the host, which checks it before dispatch. Hosts
+send `false`. The field is removed with the next snapshot version
+([compatibility](compatibility.md)).
+
 ## Cast analysis
 
 Under `conductor.cast_analysis.v1` the Conductor plans Cast analysis; a host

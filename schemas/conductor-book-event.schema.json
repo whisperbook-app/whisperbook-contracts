@@ -836,7 +836,8 @@
               "type": "object",
               "properties": {
                 "network_allowed": {
-                  "type": "boolean"
+                  "type": "boolean",
+                  "description": "Deprecated: carries no meaning. The Conductor stores and echoes it and never reads it; consent to send work off the device belongs to the host. Hosts send false. Kept because this closed structure requires it; removed with the next snapshot version."
                 },
                 "background_allowed": {
                   "type": "boolean"

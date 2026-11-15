@@ -42,6 +42,13 @@ snapshot support through capabilities or an explicitly pinned binding before
 opening the application boundary. No automatic version-1 projection may omit
 selection or undo state from a book that uses these semantics.
 
+Pending removal: `network_allowed` in the Conductor conditions (the
+`set_conditions` payload and event, its result, and the snapshot) is deprecated
+in 1.2.0. It never had defined semantics and no Conductor rule reads it. It
+stays required in the closed version-1 and version-2 structures, so no stored
+byte or existing request changes. A future snapshot version drops it, with the
+`set_conditions` payload negotiated in the same step.
+
 Proposed wire 1.2.0 adds the following. None changes an existing operation
 version, an existing version-1 artifact, or the meaning of a request that does
 not use it.

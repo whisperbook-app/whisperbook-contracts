@@ -81,6 +81,13 @@ Revised in contract round 4 (still the 1.2.0 proposal; `VERSION` unchanged):
   novel; proposed direction, a result of only what the command added behind a
   feature token.
 
+Deprecated in the 1.2.0 proposal (no shape, stored byte or request changes):
+
+- `network_allowed` in the Conductor conditions carries no meaning: the
+  Conductor stores and echoes it and never reads it, and consent to send work
+  off the device belongs to the host. Schema descriptions, conductor-api.md
+  and compatibility.md say so; removal waits for the next snapshot version.
+
 ## 1.1.0
 
 - Conductor commands `set_chapter_selection` and `undo_correction`, negotiated
