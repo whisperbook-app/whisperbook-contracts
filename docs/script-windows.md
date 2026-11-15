@@ -5,6 +5,10 @@ This opt-in vertical slice adds `conductor.plan_window` operation version 1 and
 Script, synthesis identity, source chapter, Cast analysis, character identity,
 publication horizon, language policy, legacy snapshot or database layout.
 This is an unreleased contract, not a claim of implementation or phone acceptance.
+The window feature does not enable `conductor.character_identity.v1` or its
+identity/publication-horizon rules. Those rules apply only when that independent
+feature is separately negotiated; otherwise existing binding acceptance and
+publication behavior remain unchanged.
 
 ## Negotiation and inputs
 
@@ -129,9 +133,9 @@ Preserve realized request/key, adopted and prior takes, heard ranges and
 corrections when effective scoped inputs match. Every placement retains the
 exact effective Script reference to use for prepare; a single latest Script per
 chapter is insufficient. Reading updates invalidate stale coverage without
-erasing retained source/old Script/take/correction evidence. No automatic import
-of a new fragment may relabel already-heard identities or bypass the proposed
-character identity/horizon rules.
+erasing retained source/old Script/take/correction evidence. Fragment adoption
+retains the existing heard-identity preservation rules and, where separately
+negotiated, the proposed character identity/horizon rules.
 
 The result/event is `{fragment,chapter_id,plan_key,accepted_through,
 total_utterances,coverage_complete,added_utterance_count}`. `accepted_through`
@@ -217,8 +221,11 @@ the unfiltered utterances page with cursor.offset=utterance_offset, collection
 utterances, chapter_id null and that head revision. Never use the chapter ordinal
 as a covered page offset or credit the missing intervals as heard/ready. The
 revision-bound cursor resets normally if another adoption changes those offsets.
-Candidate bindings retain both candidate id and full analysis ref, preserving
-the proposed identity contract; the legacy id-only map is not authoritative.
+Candidate-binding rows retain both candidate id and full analysis ref as
+proposal provenance. Under separately negotiated `conductor.character_identity.v1`,
+the pair identifies the binding and the legacy id-only map is not authoritative.
+Without that feature, binding acceptance keeps the existing by-ID rules;
+`conductor.script_windows.v1` alone does not strengthen identity semantics.
  Other uses are
 invalid_input. The no-filter order remains deterministic. Reading blocks retain
 source ranges/maps and language fields; reading text never becomes a fake Script.
