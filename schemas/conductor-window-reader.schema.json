@@ -530,6 +530,29 @@
         "character_identity": {
           "description": "Feature conductor.character_identity.v1: present with the value true only on a book switched to the identity rules (docs/conductor-api.md#character-identity); absent otherwise.",
           "const": true
+        },
+        "playback_ended": {
+          "description": "Present with the value true only while the story stands at its end (docs/script-windows.md, head.playback_ended): playback holds no line because the last line of a chapter was heard through and no selected chapter after it has anything left to play or to wait for. Absent otherwise, and absent from a Conductor that does not publish it.",
+          "const": true
+        }
+      },
+      "if": {
+        "required": [
+          "playback_ended"
+        ]
+      },
+      "then": {
+        "properties": {
+          "playback": {
+            "properties": {
+              "logical_utterance_id": {
+                "type": "null"
+              }
+            }
+          },
+          "playback_locator": {
+            "type": "null"
+          }
         }
       },
       "required": [

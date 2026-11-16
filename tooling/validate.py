@@ -482,6 +482,26 @@ def check_book_title():
             check(bool(list(schema.iter_errors({**book, 'title': case['title']}))), 'title rejected: ' + case['id'] + ' in ' + name)
 
 
+def check_playback_end():
+    """head.playback_ended: optional, exactly true, and only on a head whose playback holds no line."""
+    vectors = json.loads((ROOT / 'conformance' / 'playback-end.json').read_text())
+    schema = Draft202012Validator(SCHEMAS['conductor-window-reader.schema.json'], registry=REGISTRY)
+
+    def merged(head, members):
+        result = {**head, **{k: v for k, v in members.items() if k != 'playback'}}
+        if 'playback' in members:
+            result['playback'] = {**head['playback'], **members['playback']}
+        return result
+
+    for name in vectors['bases']:
+        head = json.loads((ROOT / name).read_text())
+        check('playback_ended' not in head and not list(schema.iter_errors(head)), name + ' is a valid head without playback_ended')
+        ended = merged(head, vectors['at_the_end'])
+        check(not list(schema.iter_errors(ended)), 'head at its end accepted: ' + name)
+        for case in vectors['rejected']:
+            check(bool(list(schema.iter_errors(merged(ended, case['replace'])))), 'head rejected: ' + case['id'] + ' in ' + name)
+
+
 def check_analysis_keys():
     vectors = json.loads((ROOT / 'conformance' / 'analysis-derivation-keys.json').read_text())
     books = vectors['reading_books']
@@ -1346,6 +1366,7 @@ def main():
             check(case['derivation_key'] != baseline, case['id'] + ' changes for semantic work')
     check_analysis_keys()
     check_book_title()
+    check_playback_end()
     check_feature_examples()
     check_dereferenced_grants()
     check_language_projection()

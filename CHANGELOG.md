@@ -228,6 +228,17 @@ its example disagreed with that implementation:
   only from an adapter version that says so, since it changes artifact bytes.
   `conformance/book-title.json` holds accepted and rejected values. Not yet
   covered by a vector: that a projection keeps the title.
+- The end of a story in the bounded head: optional `head.playback_ended`,
+  exactly `true` while playback holds no line because the last line of a
+  chapter was heard through and nothing is left to play or to wait for after
+  it; absent otherwise. Until now a head could not tell a finished book from
+  one with no Script yet: both have a null place and null locators. Defined in
+  `docs/script-windows.md`; the schema requires a null place and a null
+  playback locator beside it. No feature token (a head without the member says
+  what it said before) and nothing in the full snapshot, which keeps its
+  released shape. `conformance/playback-end.json` holds the schema cases. Not
+  yet covered by a vector: the state cases (never played, waiting for a plan,
+  a chapter left out, hearing again); the Conductor's own tests hold them.
 
 Deprecated in the 1.2.0 proposal (no shape, stored byte or request changes):
 

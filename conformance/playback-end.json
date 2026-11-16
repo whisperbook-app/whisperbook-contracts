@@ -1,0 +1,63 @@
+{
+ "description": "Optional head.playback_ended (1.2.0 proposal, docs/script-windows.md). Each base is an example head. 'at_the_end' gives the members an accepted head at its end has; every rejected case replaces members of such a head and must be refused by the schema. A head without the member stays valid.",
+ "bases": [
+  "examples/script-windows/head/conductor-window-reader.json",
+  "examples/script-windows-language/head/conductor-window-reader.json",
+  "examples/character-identity/head/conductor-window-reader.json"
+ ],
+ "at_the_end": {
+  "playback_ended": true,
+  "playback_locator": null,
+  "playback": {
+   "logical_utterance_id": null,
+   "active_take": null,
+   "sample_frame": 0,
+   "can_play": false,
+   "finish_current_utterance": false
+  }
+ },
+ "rejected": [
+  {
+   "id": "false-instead-of-absent",
+   "replace": {
+    "playback_ended": false
+   }
+  },
+  {
+   "id": "string",
+   "replace": {
+    "playback_ended": "true"
+   }
+  },
+  {
+   "id": "number",
+   "replace": {
+    "playback_ended": 1
+   }
+  },
+  {
+   "id": "null",
+   "replace": {
+    "playback_ended": null
+   }
+  },
+  {
+   "id": "ended-while-a-locator-names-a-row",
+   "replace": {
+    "playback_locator": {
+     "chapter_id": "c",
+     "ordinal": 0,
+     "utterance_offset": 0
+    }
+   }
+  },
+  {
+   "id": "ended-while-playback-holds-a-line",
+   "replace": {
+    "playback": {
+     "logical_utterance_id": "lu-held"
+    }
+   }
+  }
+ ]
+}

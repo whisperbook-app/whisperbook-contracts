@@ -426,6 +426,35 @@ adoption retain their existing exact-input/revision checks. A missing required
 field is not equivalent to null: clients consuming this unreleased head-v3
 contract must detect an incompatible producer instead of guessing a resume point.
 
+head.playback_ended is optional and, when present, is exactly `true`. It says
+that the story stands at its end, which neither locator can say: both are null
+in a book with no Script yet, at an uncovered gap and at the end alike. It is present
+when all three hold at head.revision, and absent otherwise:
+
+1. playback.logical_utterance_id is null;
+2. the authority has recorded a chapter as heard through, which it does when
+   the last frame of the last line of a chapter is credited by
+   `record_playback` on the line playback holds;
+3. going on from its persisted marks (the pending chapter if any, else the
+   chapter after the last one heard through), no selected chapter has a line to
+   play, a gap to wait at or a Script to wait for.
+
+So a book never played is not at its end, however much of it is ready. A book
+waiting for the next chapter's plan is not at its end. A chapter left out by
+the chapter selection does not hold the end back. Lines skipped on the way do
+not prevent it: the mark is about where playback stands, not about how much
+was heard. `set_listening_position` gives playback a line again and removes the
+member; reaching the end again restores it. The member survives a restart, as
+it is derived from persisted state alone. With it present,
+playback.logical_utterance_id and playback_locator are null (the schema
+requires this); planning_locator is not constrained by it.
+
+The member belongs to the head of this proposal and is published for whole and
+windowed books alike. It has no feature token: a head without it says exactly
+what a head said before, so a client must read its absence as "not known to be
+at its end", never as "not at its end", unless it knows the Conductor publishes
+it. The full snapshot keeps its released shape and does not carry it.
+
 Candidate-binding rows retain both candidate id and full analysis ref as
 proposal provenance. On a book switched to character identity
 ([Conductor API](conductor-api.md#character-identity)), whose head carries the
