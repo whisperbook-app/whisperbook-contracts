@@ -1,0 +1,81 @@
+{
+  "description": "Optional reading_book.title (1.2.0 proposal). Each title is placed at the top level of every base reading book; the schema must accept the accepted ones and reject the rejected ones. A reading book without a title stays valid.",
+  "bases": [
+    "examples/artifacts/reading_book.json",
+    "examples/block-language/artifacts/reading_book.json"
+  ],
+  "accepted": [
+    {
+      "id": "plain",
+      "title": "The Lamp Keeper"
+    },
+    {
+      "id": "french-with-accents-and-dash",
+      "title": "Le Gardien du phare – récit d’hiver"
+    },
+    {
+      "id": "one-character",
+      "title": "Q"
+    },
+    {
+      "id": "inner-spaces-and-punctuation",
+      "title": "Who Goes There? A Story, in Three Parts."
+    },
+    {
+      "id": "300-code-points",
+      "title": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "empty",
+      "title": ""
+    },
+    {
+      "id": "only-spaces",
+      "title": "   "
+    },
+    {
+      "id": "line-feed-inside",
+      "title": "The Lamp\nKeeper"
+    },
+    {
+      "id": "carriage-return-inside",
+      "title": "The Lamp\rKeeper"
+    },
+    {
+      "id": "trailing-line-feed",
+      "title": "The Lamp Keeper\n"
+    },
+    {
+      "id": "leading-space",
+      "title": " The Lamp Keeper"
+    },
+    {
+      "id": "trailing-space",
+      "title": "The Lamp Keeper "
+    },
+    {
+      "id": "leading-tab",
+      "title": "\tThe Lamp Keeper"
+    },
+    {
+      "id": "number",
+      "title": 7
+    },
+    {
+      "id": "null",
+      "title": null
+    },
+    {
+      "id": "list",
+      "title": [
+        "The Lamp Keeper"
+      ]
+    },
+    {
+      "id": "301-code-points",
+      "title": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+    }
+  ]
+}

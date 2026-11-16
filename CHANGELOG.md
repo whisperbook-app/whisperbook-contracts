@@ -220,6 +220,15 @@ its example disagreed with that implementation:
   planning inputs were accepted, and that the published cast binds every
   candidate a covered line names.
 
+- Book title (no feature token): optional top-level `reading_book.title`, the
+  title as the source gives it (one line, no surrounding white space, at most
+  300 code points), in both artifact versions. Nothing carried a book title
+  before, so a host could only show the file name. Readers ignore it,
+  projections keep it, `chapter_slice` does not carry it. A producer adds it
+  only from an adapter version that says so, since it changes artifact bytes.
+  `conformance/book-title.json` holds accepted and rejected values. Not yet
+  covered by a vector: that a projection keeps the title.
+
 Deprecated in the 1.2.0 proposal (no shape, stored byte or request changes):
 
 - `network_allowed` in the Conductor conditions carries no meaning: the

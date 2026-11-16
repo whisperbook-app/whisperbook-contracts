@@ -30,6 +30,13 @@
       "type": "string",
       "minLength": 1
     },
+    "title": {
+      "description": "The book's title as the source gives it; absent when the source gives none. One line, no surrounding white space. It names the book for a host and takes no part in any analysis.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "pattern": "^(?![\\s\\S]*[\\r\\n])\\S(?:[\\s\\S]*\\S)?$"
+    },
     "chapters": {
       "type": "array",
       "items": {

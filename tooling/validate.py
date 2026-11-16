@@ -469,6 +469,19 @@ def check_feature_examples():
           'text_languages are the languages of the accepted reading')
 
 
+def check_book_title():
+    """reading_book.title: optional, one line, no surrounding white space, at most 300 code points."""
+    vectors = json.loads((ROOT / 'conformance' / 'book-title.json').read_text())
+    schema = Draft202012Validator(SCHEMAS['artifacts/reading_book.schema.json'], registry=REGISTRY)
+    for name in vectors['bases']:
+        book = json.loads((ROOT / name).read_text())
+        check('title' not in book and not list(schema.iter_errors(book)), name + ' is valid without a title')
+        for case in vectors['accepted']:
+            check(not list(schema.iter_errors({**book, 'title': case['title']})), 'title accepted: ' + case['id'] + ' in ' + name)
+        for case in vectors['rejected']:
+            check(bool(list(schema.iter_errors({**book, 'title': case['title']}))), 'title rejected: ' + case['id'] + ' in ' + name)
+
+
 def check_analysis_keys():
     vectors = json.loads((ROOT / 'conformance' / 'analysis-derivation-keys.json').read_text())
     books = vectors['reading_books']
@@ -1332,6 +1345,7 @@ def main():
         elif case['expected_relation'] == 'different':
             check(case['derivation_key'] != baseline, case['id'] + ' changes for semantic work')
     check_analysis_keys()
+    check_book_title()
     check_feature_examples()
     check_dereferenced_grants()
     check_language_projection()
