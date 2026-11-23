@@ -67,6 +67,7 @@ not use it.
 | `conductor.voice_languages.v1` | conductor.plan | Capability only: command `set_voice_capabilities`; `voice_language_policy`; `read_as` in effective Scripts |
 | `conductor.character_identity.v1` | conductor.plan | Capability only: command `enable_character_identity` switches a book to identity rules I1–I12. On a switched book only: `accept_cast` `confirmed_merge`; commands `merge_characters`, `separate_characters`; snapshot and head `character_identity`; snapshot `identity_proposals`; derived speaker ids; one reconcile per chapter prefix |
 | `conductor.utterance_anchor.v1` | conductor.plan | Capability only, never required: optional exact current covered utterance anchor on bounded page requests; resolved filtered cursor and explicit anchor_missing reset |
+| `cast.candidate_gender.v1` | cast.reconcile | Required: outputs cast_candidates version 2, with a gender per candidate and the storyteller's gender |
 
 The `conductor.script_windows.v1` proposal adds the required token on the new
 `conductor.plan_window` v1 operation, producing `script_fragment` v1 and Script
@@ -140,6 +141,21 @@ never confused with a whole-book one. A token would add identity only between
 builds of the proposal itself. Correctness does not depend on the grouping
 either: the Conductor recognises people by their lines (I1), so a processor
 that groups less yields more proposals, never a wrong identity.
+
+`cast.candidate_gender.v1` ([protocol](protocol.md#voices-by-gender)) changes
+no version-1 artifact and no request that does not require it. Without the
+token `cast.reconcile` keeps its version-1 bytes and keys; with it the output
+is cast_candidates version 2, with the same candidate ids, so bindings and
+evidence matching carry over. voice_library version 2 is a host artifact and
+needs no token. Consumers advertise the versions they read, as for the other
+version-2 artifacts: `voice.suggest` (both), `cast.attribute` and
+`cast.describe` (cast_candidates), the voice operations whose dereferenced set
+holds a library (voice_library), and a Conductor that accepts either through
+`accept_artifacts`, `accept_cast` or a voice assignment's closure. A host
+requires the token only when every one of these that will meet the version-2
+artifacts accepts them. `voice.suggest` applies one rule to every version
+pair, and with version-1 inputs that rule is the 1.1.0 one, so its existing
+outputs keep their bytes.
 
 Capability profile entries may add `languages` and `features`; entries without
 them keep their 1.1.0 meaning (all operation languages, no per-entry feature

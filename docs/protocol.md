@@ -209,6 +209,57 @@ behaviour of `cast.chapter_slice.v1`, without a token of its own
 (`grouping`) holds real outputs, with the name keys that processor gave
 recorded as informative data.
 
+## Voices by gender
+
+`cast.reconcile` emits cast_candidates version 2 only when the request
+requires `cast.candidate_gender.v1`; without it the output is version 1 and
+keeps its bytes. Version 2 has the same candidates, ids, labels and evidence
+as version 1 from the same request, and adds:
+
+- `gender` on every candidate: `female`, `male` or `unknown`. It is what the
+  book's own text says of the person the candidate's evidence names: pronouns
+  that refer to them, titles and forms of address ("Mrs", "Mme", "Sir"),
+  gendered nouns ("his sister Flora", "the queen"). `unknown` is the answer
+  whenever that text does not decide it, including when it is mixed. A
+  processor never decides from a name alone, from a list of first names, or
+  from anything outside the book. Which cues a processor reads and how it
+  weighs them is its behaviour, not normative.
+- `storyteller_gender` at the top level: the gender of a first-person
+  narrator, under the same rule, from how the text refers to the narrator.
+  It is `unknown` for a book told in the third person and for a first-person
+  narrator the text does not gender.
+
+voice_library version 2 adds `gender` to every voice, under the same enum.
+The host that builds the library states it (from the voice pack's own
+description); `unknown` is always allowed. Reading a version-1 artifact, every
+gender in it is `unknown`.
+
+`voice.suggest` accepts either version of each input and applies one rule.
+Let *compatible* be the library voices, in library order, with the first
+voice's `engine_id`, primary language subtag and `model_assets`:
+
+1. **Narrator.** The first compatible voice of the storyteller's gender when it
+   is `female` or `male` and there is one; otherwise the library's first voice.
+2. **Pool.** The compatible voices other than the narrator's, or all compatible
+   voices when that leaves none.
+3. **Women, then men.** For `female`, then `male`: the candidates of that
+   gender, in ascending candidate id, take in turn the pool voices of that
+   gender, in library order. When the pool has none, they take the compatible
+   voices of that gender (the narrator's included); when there are none either,
+   they are handled as `unknown`.
+4. **Everyone else.** Order the pool by how many candidates step 3 gave each
+   voice, then by library order. The remaining candidates, in ascending
+   candidate id, take voices from that order in turn.
+
+`assignments` lists every candidate in ascending candidate id. When every
+gender is `unknown`, as with two version-1 inputs, the rule is the 1.1.0 one:
+the first voice narrates and the candidates take the other compatible voices
+in turn, so a version-1 request keeps its bytes. The output stays
+voice_assignment version 1. A suggestion is a proposal: a listener's choice
+of a voice, for the narrator or a character, replaces it as before.
+`conformance/candidate-gender.json` holds the schema cases and the rule's
+vectors.
+
 ## Language per block and per utterance
 
 A reading_book version 1 has one `language`. Version 2, produced by

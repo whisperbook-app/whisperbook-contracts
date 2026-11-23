@@ -6,6 +6,16 @@ Additive and negotiated: no existing operation version, version-1 artifact,
 request, derivation key or stored byte changes meaning. `VERSION` reads 1.2.0
 for this proposal; implementations report `wire_version` "1.2.0".
 
+- Voices by gender (`cast.candidate_gender.v1`, required on `cast.reconcile`):
+  cast_candidates version 2 adds `gender` (female/male/unknown) to every
+  candidate and `storyteller_gender`, the gender of a first-person narrator;
+  both come only from the book's text, and `unknown` is the answer whenever
+  it does not decide. voice_library version 2 adds `gender` to every voice.
+  `voice.suggest` reads either version of each and gives the narrator and the
+  characters voices of their gender, women and men in turn among their own
+  voices, everyone else on the least-used voices; with every gender unknown
+  the rule is the 1.1.0 round-robin, so version-1 outputs keep their bytes.
+  `conformance/candidate-gender.json`: 14 schema cases and 10 rule vectors.
 - Bounded Script windows (`conductor.script_windows.v1`): distinct stateless
   `conductor.plan_window` v1, `script_fragment` v1 around an ordinary frozen
   Script v1, typed adoption, disjoint out-of-order intervals and explicit gaps.

@@ -317,6 +317,13 @@
         "language"
       ],
       "additionalProperties": false
+    },
+    "gender": {
+      "enum": [
+        "female",
+        "male",
+        "unknown"
+      ]
     }
   }
 }

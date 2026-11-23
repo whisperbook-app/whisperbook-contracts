@@ -7,7 +7,10 @@
       "const": "whisperbook.voice_library"
     },
     "schema_version": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "voices": {
       "type": "array",
@@ -40,6 +43,9 @@
               "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
             },
             "minItems": 0
+          },
+          "gender": {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/gender"
           }
         },
         "required": [
@@ -60,5 +66,55 @@
     "schema_version",
     "voices"
   ],
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "voices": {
+            "items": {
+              "not": {
+                "required": [
+                  "gender"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 2
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "voices": {
+            "items": {
+              "required": [
+                "gender"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
 }

@@ -7,7 +7,10 @@
       "const": "whisperbook.cast_candidates"
     },
     "schema_version": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "mention_sets": {
       "type": "array",
@@ -75,6 +78,9 @@
               "additionalProperties": false
             },
             "minItems": 0
+          },
+          "gender": {
+            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/gender"
           }
         },
         "required": [
@@ -106,6 +112,9 @@
           "type": "null"
         }
       ]
+    },
+    "storyteller_gender": {
+      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/gender"
     }
   },
   "required": [
@@ -115,5 +124,63 @@
     "candidates",
     "base_cast"
   ],
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 1
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "candidates": {
+            "items": {
+              "not": {
+                "required": [
+                  "gender"
+                ]
+              }
+            }
+          }
+        },
+        "not": {
+          "required": [
+            "storyteller_gender"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 2
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "candidates": {
+            "items": {
+              "required": [
+                "gender"
+              ]
+            }
+          }
+        },
+        "required": [
+          "storyteller_gender"
+        ]
+      }
+    }
+  ]
 }
