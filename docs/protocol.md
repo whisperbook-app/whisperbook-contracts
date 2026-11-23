@@ -219,11 +219,14 @@ as version 1 from the same request, and adds:
 - `gender` on every candidate: `female`, `male` or `unknown`. It is what the
   book's own text says of the person the candidate's evidence names: pronouns
   that refer to them, titles and forms of address ("Mrs", "Mme", "Sir"),
-  gendered nouns ("his sister Flora", "the queen"). `unknown` is the answer
-  whenever that text does not decide it, including when it is mixed. A
-  processor never decides from a name alone, from a list of first names, or
-  from anything outside the book. Which cues a processor reads and how it
-  weighs them is its behaviour, not normative.
+  gendered nouns ("his sister Flora", "the queen"). A processor may read
+  every mention of the same written name in the request's mention sets, so
+  that one name has one gender across the chapters of a whole-book proposal,
+  as slice mode already groups it. `unknown` is the answer whenever that text
+  does not decide it, including when it is mixed. A processor never decides
+  from a name alone, from a list of first names, or from anything outside
+  the book. Which cues a processor reads and how it weighs them is its
+  behaviour, not normative.
 - `storyteller_gender` at the top level: the gender of a first-person
   narrator, under the same rule, from how the text refers to the narrator.
   It is `unknown` for a book told in the third person and for a first-person
@@ -247,9 +250,9 @@ voice's `engine_id`, primary language subtag and `model_assets`:
    gender, in library order. When the pool has none, they take the compatible
    voices of that gender (the narrator's included); when there are none either,
    they are handled as `unknown`.
-4. **Everyone else.** Order the pool by how many candidates step 3 gave each
-   voice, then by library order. The remaining candidates, in ascending
-   candidate id, take voices from that order in turn.
+4. **Everyone else.** The remaining candidates, in ascending candidate id,
+   take the pool voices in library order, in turn: with no gender from the
+   text, no voice is preferred over another.
 
 `assignments` lists every candidate in ascending candidate id. When every
 gender is `unknown`, as with two version-1 inputs, the rule is the 1.1.0 one:

@@ -43,7 +43,7 @@
       "storyteller_gender": "male",
       "candidates": {"c01": "male", "c02": "male", "c03": "female", "c04": "unknown", "c05": "male", "c06": "male", "c07": "male", "c08": "female", "c09": "unknown"},
       "narrator_voice_id": "5",
-      "assignments": {"c01": "6", "c02": "7", "c03": "0", "c04": "2", "c05": "8", "c06": "9", "c07": "6", "c08": "1", "c09": "3"}
+      "assignments": {"c01": "6", "c02": "7", "c03": "0", "c04": "0", "c05": "8", "c06": "9", "c07": "6", "c08": "1", "c09": "1"}
     },
     {
       "id": "unknown-storyteller-keeps-the-first-voice",
@@ -51,7 +51,7 @@
       "storyteller_gender": "unknown",
       "candidates": {"c01": "male", "c02": "female", "c03": "unknown"},
       "narrator_voice_id": "0",
-      "assignments": {"c01": "5", "c02": "1", "c03": "2"}
+      "assignments": {"c01": "5", "c02": "1", "c03": "1"}
     },
     {
       "id": "female-storyteller-takes-the-first-female-voice",
@@ -82,7 +82,7 @@
       "assignments": {"c01": "b", "c02": "c", "c03": "b"}
     },
     {
-      "id": "no-voice-of-the-gender-goes-to-the-least-used",
+      "id": "no-voice-of-the-gender-takes-the-pool-in-turn",
       "voices": [
         {"voice_id": "f1", "gender": "female"},
         {"voice_id": "f2", "gender": "female"},
@@ -91,7 +91,7 @@
       "storyteller_gender": "male",
       "candidates": {"c01": "female", "c02": "male", "c03": "male"},
       "narrator_voice_id": "f1",
-      "assignments": {"c01": "f2", "c02": "f3", "c03": "f2"}
+      "assignments": {"c01": "f2", "c02": "f2", "c03": "f3"}
     },
     {
       "id": "the-storyteller-voice-is-the-only-one-of-the-gender",
@@ -103,7 +103,7 @@
       "storyteller_gender": "male",
       "candidates": {"c01": "male", "c02": "female", "c03": "unknown"},
       "narrator_voice_id": "m1",
-      "assignments": {"c01": "m1", "c02": "f1", "c03": "f2"}
+      "assignments": {"c01": "m1", "c02": "f1", "c03": "f1"}
     },
     {
       "id": "one-voice-reads-everyone",

@@ -13,8 +13,10 @@ for this proposal; implementations report `wire_version` "1.2.0".
   it does not decide. voice_library version 2 adds `gender` to every voice.
   `voice.suggest` reads either version of each and gives the narrator and the
   characters voices of their gender, women and men in turn among their own
-  voices, everyone else on the least-used voices; with every gender unknown
+  voices, everyone else the other voices in turn; with every gender unknown
   the rule is the 1.1.0 round-robin, so version-1 outputs keep their bytes.
+  A processor may read every mention of the same written name in the
+  request, so one name has one gender across a whole-book proposal.
   `conformance/candidate-gender.json`: 14 schema cases and 10 rule vectors.
 - Bounded Script windows (`conductor.script_windows.v1`): distinct stateless
   `conductor.plan_window` v1, `script_fragment` v1 around an ordinary frozen

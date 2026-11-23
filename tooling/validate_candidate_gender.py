@@ -31,7 +31,6 @@ def suggest(voices, candidates, storyteller_gender):
     compatible = [v for v in voices if compatible_with_first(v)]
     narrator = next((v for v in compatible if storyteller_gender in KNOWN and gender(v) == storyteller_gender), first)
     pool = [v for v in compatible if v is not narrator] or compatible
-    uses = {v['voice_id']: 0 for v in compatible}
     assigned = {}
     for wanted in KNOWN:
         members = sorted(c for c, g in candidates.items() if g == wanted)
@@ -41,10 +40,8 @@ def suggest(voices, candidates, storyteller_gender):
         for i, candidate in enumerate(members):
             voice = matching[i % len(matching)]
             assigned[candidate] = voice['voice_id']
-            uses[voice['voice_id']] += 1
-    order = sorted(pool, key=lambda v: (uses[v['voice_id']], pool.index(v)))
     for i, candidate in enumerate(sorted(c for c in candidates if c not in assigned)):
-        assigned[candidate] = order[i % len(order)]['voice_id']
+        assigned[candidate] = pool[i % len(pool)]['voice_id']
     return narrator['voice_id'], assigned
 
 
