@@ -206,6 +206,22 @@
           "uniqueItems": true,
           "minItems": 0,
           "description": "Operation features this entry honours: a subset of the operation features. Absent makes no per-entry claim."
+        },
+        "pack": {
+          "$ref": "https://whisperbook.dev/contracts/v1/pack-options.schema.json",
+          "description": "The pack this entry belongs to, for settings screens. Capability-only."
+        },
+        "option_values": {
+          "$ref": "https://whisperbook.dev/contracts/v1/pack-options.schema.json#/$defs/option_values",
+          "description": "This entry's value on each axis of its pack; present exactly with pack."
+        },
+        "licences": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://whisperbook.dev/contracts/v1/pack-options.schema.json#/$defs/licence"
+          },
+          "description": "Licences of what this entry runs, as this host serves it. Capability-only; present only with pack."
         }
       },
       "required": [
@@ -216,7 +232,7 @@
         "settings"
       ],
       "additionalProperties": false,
-      "description": "An advertised profile entry. Its identity is the complete execution_profile tuple (profile_id, adapter_id, adapter_version, model_assets, settings); languages and features are capability-only and never part of a request execution_profile."
+      "description": "An advertised profile entry. Its identity is the complete execution_profile tuple (profile_id, adapter_id, adapter_version, model_assets, settings); languages, features, pack, option_values and licences are capability-only and never part of a request execution_profile."
     }
   }
 }

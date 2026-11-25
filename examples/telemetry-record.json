@@ -1,0 +1,16 @@
+{
+  "telemetry_version": 1,
+  "kind": "metric",
+  "name": "stage.duration",
+  "time_unix_ms": 1795600000000,
+  "value": 279,
+  "unit": "ms",
+  "attributes": {
+    "component": "cast",
+    "host": "phone",
+    "operation_id": "cast.attribute",
+    "profile_id": "en-speaker-ranker-v1-htp",
+    "accelerator": "npu",
+    "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+  }
+}

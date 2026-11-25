@@ -27,6 +27,9 @@ implementations never import this repository's validation tooling.
    explicit coverage and the negotiated bounded book reader; its authored
    [vectors](conformance/script-windows.json) retain ordinary Script rendering,
    version 2 for a language-tagged reading.
+5. [Pack options](docs/pack-options.md) let a client draw a part's settings
+   screen from any host's `describe()`; [telemetry](docs/telemetry.md) fixes
+   the content-free shape of logs and metrics.
 
 Repository-local specification verification:
 

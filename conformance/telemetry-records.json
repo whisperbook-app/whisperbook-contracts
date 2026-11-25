@@ -1,0 +1,607 @@
+{
+  "telemetry_version": 1,
+  "rule": "A telemetry record is closed at every level. It holds no free text: names, units and enumerated attributes come from fixed lists, identifiers are salted SHA-256 hashes, and versions, profile ids and error codes follow restricted patterns. Each metric name fixes its unit and required attributes.",
+  "accepted": [
+    {
+      "telemetry_version": 1,
+      "kind": "metric",
+      "name": "preparation.audio_rate",
+      "time_unix_ms": 1795600000000,
+      "value": 1.93,
+      "unit": "1",
+      "attributes": {
+        "host": "phone",
+        "process": "preparation",
+        "device_hash": "0b1e2d3c4f5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "app_version": "1.5.43",
+        "screen_on": true,
+        "charging": false,
+        "thermal_status": 1
+      }
+    },
+    {
+      "telemetry_version": 1,
+      "kind": "metric",
+      "name": "stage.duration",
+      "time_unix_ms": 1795600000000,
+      "value": 279,
+      "unit": "ms",
+      "attributes": {
+        "component": "cast",
+        "host": "phone",
+        "operation_id": "cast.attribute",
+        "profile_id": "en-speaker-ranker-v1-htp",
+        "accelerator": "npu",
+        "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+      }
+    },
+    {
+      "telemetry_version": 1,
+      "kind": "metric",
+      "name": "job.duration",
+      "time_unix_ms": 1795600000000,
+      "value": 3200,
+      "unit": "ms",
+      "attributes": {
+        "component": "cast",
+        "host": "server",
+        "operation_id": "cast.reconcile",
+        "adapter_version": "1.6.0"
+      }
+    },
+    {
+      "telemetry_version": 1,
+      "kind": "metric",
+      "name": "cast.line_time",
+      "time_unix_ms": 1795600000000,
+      "value": 11.7,
+      "unit": "ms",
+      "attributes": {
+        "host": "phone",
+        "profile_id": "en-speaker-ranker-v1-htp",
+        "accelerator": "npu"
+      }
+    },
+    {
+      "telemetry_version": 1,
+      "kind": "metric",
+      "name": "process.peak_memory",
+      "time_unix_ms": 1795600000000,
+      "value": 1670000000,
+      "unit": "By",
+      "attributes": {
+        "host": "phone",
+        "process": "preparation"
+      }
+    },
+    {
+      "telemetry_version": 1,
+      "kind": "metric",
+      "name": "device.thermal_status",
+      "time_unix_ms": 1795600000000,
+      "value": 1,
+      "unit": "1",
+      "attributes": {
+        "host": "phone",
+        "screen_on": false
+      }
+    },
+    {
+      "telemetry_version": 1,
+      "kind": "metric",
+      "name": "queue.depth",
+      "time_unix_ms": 1795600000000,
+      "value": 4,
+      "unit": "{job}",
+      "attributes": {
+        "component": "voice",
+        "host": "server"
+      }
+    },
+    {
+      "telemetry_version": 1,
+      "kind": "metric",
+      "name": "job.attempts",
+      "time_unix_ms": 1795600000000,
+      "value": 2,
+      "unit": "{attempt}",
+      "attributes": {
+        "component": "voice",
+        "host": "server",
+        "operation_id": "voice.synthesize",
+        "job_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+      }
+    },
+    {
+      "telemetry_version": 1,
+      "kind": "metric",
+      "name": "job.failures",
+      "time_unix_ms": 1795600000000,
+      "value": 1,
+      "unit": "{job}",
+      "attributes": {
+        "component": "voice",
+        "host": "server",
+        "error_code": "unavailable"
+      }
+    },
+    {
+      "telemetry_version": 1,
+      "kind": "metric",
+      "name": "chapter.first_recording_delay",
+      "time_unix_ms": 1795600000000,
+      "value": 39.0,
+      "unit": "s",
+      "attributes": {
+        "host": "phone",
+        "app_version": "1.5.20"
+      }
+    },
+    {
+      "telemetry_version": 1,
+      "kind": "log",
+      "name": "job.failed",
+      "time_unix_ms": 1795600000000,
+      "severity": "error",
+      "attributes": {
+        "component": "cast",
+        "host": "server",
+        "operation_id": "cast.attribute",
+        "error_code": "unsupported",
+        "job_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+      }
+    },
+    {
+      "telemetry_version": 1,
+      "kind": "log",
+      "name": "server.unreachable",
+      "time_unix_ms": 1795600000000,
+      "severity": "warn",
+      "attributes": {
+        "host": "phone",
+        "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+      }
+    },
+    {
+      "telemetry_version": 1,
+      "kind": "log",
+      "name": "preparation.paused",
+      "time_unix_ms": 1795600000000,
+      "severity": "info",
+      "attributes": {
+        "host": "phone",
+        "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+      }
+    },
+    {
+      "telemetry_version": 1,
+      "kind": "log",
+      "name": "book.restarted",
+      "time_unix_ms": 1795600000000,
+      "severity": "info",
+      "attributes": {
+        "host": "phone",
+        "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+      }
+    },
+    {
+      "telemetry_version": 1,
+      "kind": "log",
+      "name": "pack.installed",
+      "time_unix_ms": 1795600000000,
+      "severity": "info",
+      "attributes": {
+        "host": "phone",
+        "component": "voice",
+        "profile_id": "supertonic3-v1"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "id": "free-text-message",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "log",
+        "name": "job.failed",
+        "time_unix_ms": 1795600000000,
+        "severity": "error",
+        "attributes": {
+          "component": "cast",
+          "host": "server",
+          "operation_id": "cast.attribute",
+          "error_code": "unsupported",
+          "job_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+        },
+        "message": "Could not attribute \"said Elizabeth\""
+      }
+    },
+    {
+      "id": "book-title-attribute",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "value": 279,
+        "unit": "ms",
+        "attributes": {
+          "component": "cast",
+          "host": "phone",
+          "operation_id": "cast.attribute",
+          "profile_id": "en-speaker-ranker-v1-htp",
+          "accelerator": "npu",
+          "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7",
+          "book_title": "Pride and Prejudice"
+        }
+      }
+    },
+    {
+      "id": "path-attribute",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "value": 279,
+        "unit": "ms",
+        "attributes": {
+          "component": "cast",
+          "host": "phone",
+          "operation_id": "cast.attribute",
+          "profile_id": "en-speaker-ranker-v1-htp",
+          "accelerator": "npu",
+          "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7",
+          "path": "/data/user/0/books/pp.epub"
+        }
+      }
+    },
+    {
+      "id": "unhashed-book-id",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "value": 279,
+        "unit": "ms",
+        "attributes": {
+          "component": "cast",
+          "host": "phone",
+          "operation_id": "cast.attribute",
+          "profile_id": "en-speaker-ranker-v1-htp",
+          "accelerator": "npu",
+          "book_hash": "book-78b21893"
+        }
+      }
+    },
+    {
+      "id": "upper-case-hash",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "value": 279,
+        "unit": "ms",
+        "attributes": {
+          "component": "cast",
+          "host": "phone",
+          "operation_id": "cast.attribute",
+          "profile_id": "en-speaker-ranker-v1-htp",
+          "accelerator": "npu",
+          "book_hash": "7F3C2A9E41D05B6C8E2F19A4D7B3C6E0F5A8D2B1C4E7F0A3D6B9C2E5F8A1D4B7"
+        }
+      }
+    },
+    {
+      "id": "profile-id-with-spaces",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "value": 279,
+        "unit": "ms",
+        "attributes": {
+          "component": "cast",
+          "host": "phone",
+          "operation_id": "cast.attribute",
+          "profile_id": "Pride and Prejudice",
+          "accelerator": "npu",
+          "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+        }
+      }
+    },
+    {
+      "id": "error-code-sentence",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "log",
+        "name": "job.failed",
+        "time_unix_ms": 1795600000000,
+        "severity": "error",
+        "attributes": {
+          "component": "cast",
+          "host": "server",
+          "operation_id": "cast.attribute",
+          "error_code": "Elizabeth was not found",
+          "job_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+        }
+      }
+    },
+    {
+      "id": "character-name-attribute",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "value": 279,
+        "unit": "ms",
+        "attributes": {
+          "component": "cast",
+          "host": "phone",
+          "operation_id": "cast.attribute",
+          "profile_id": "en-speaker-ranker-v1-htp",
+          "accelerator": "npu",
+          "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7",
+          "character": "Mrs. Bennet"
+        }
+      }
+    },
+    {
+      "id": "ip-address-attribute",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "value": 279,
+        "unit": "ms",
+        "attributes": {
+          "component": "cast",
+          "host": "phone",
+          "operation_id": "cast.attribute",
+          "profile_id": "en-speaker-ranker-v1-htp",
+          "accelerator": "npu",
+          "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7",
+          "client_ip": "192.168.1.20"
+        }
+      }
+    },
+    {
+      "id": "token-attribute",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "value": 279,
+        "unit": "ms",
+        "attributes": {
+          "component": "cast",
+          "host": "phone",
+          "operation_id": "cast.attribute",
+          "profile_id": "en-speaker-ranker-v1-htp",
+          "accelerator": "npu",
+          "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7",
+          "pairing_token": "abcdefabcdefabcdef"
+        }
+      }
+    },
+    {
+      "id": "wrong-unit",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "value": 279,
+        "unit": "s",
+        "attributes": {
+          "component": "cast",
+          "host": "phone",
+          "operation_id": "cast.attribute",
+          "profile_id": "en-speaker-ranker-v1-htp",
+          "accelerator": "npu",
+          "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+        }
+      }
+    },
+    {
+      "id": "metric-without-value",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "unit": "ms",
+        "attributes": {
+          "component": "cast",
+          "host": "phone",
+          "operation_id": "cast.attribute",
+          "profile_id": "en-speaker-ranker-v1-htp",
+          "accelerator": "npu",
+          "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+        }
+      }
+    },
+    {
+      "id": "negative-value",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "value": -1,
+        "unit": "ms",
+        "attributes": {
+          "component": "cast",
+          "host": "phone",
+          "operation_id": "cast.attribute",
+          "profile_id": "en-speaker-ranker-v1-htp",
+          "accelerator": "npu",
+          "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+        }
+      }
+    },
+    {
+      "id": "stage-duration-without-operation",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "value": 279,
+        "unit": "ms",
+        "attributes": {
+          "component": "cast",
+          "host": "phone",
+          "profile_id": "en-speaker-ranker-v1-htp",
+          "accelerator": "npu",
+          "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+        }
+      }
+    },
+    {
+      "id": "log-with-value",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "log",
+        "name": "job.failed",
+        "time_unix_ms": 1795600000000,
+        "severity": "error",
+        "attributes": {
+          "component": "cast",
+          "host": "server",
+          "operation_id": "cast.attribute",
+          "error_code": "unsupported",
+          "job_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+        },
+        "value": 1
+      }
+    },
+    {
+      "id": "job-failed-without-error-code",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "log",
+        "name": "job.failed",
+        "time_unix_ms": 1795600000000,
+        "severity": "error",
+        "attributes": {
+          "component": "cast",
+          "host": "server",
+          "operation_id": "cast.attribute",
+          "job_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+        }
+      }
+    },
+    {
+      "id": "unknown-name",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "book.text",
+        "time_unix_ms": 1795600000000,
+        "value": 279,
+        "unit": "ms",
+        "attributes": {
+          "component": "cast",
+          "host": "phone",
+          "operation_id": "cast.attribute",
+          "profile_id": "en-speaker-ranker-v1-htp",
+          "accelerator": "npu",
+          "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+        }
+      }
+    },
+    {
+      "id": "metric-name-as-log",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "log",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "severity": "error",
+        "attributes": {
+          "component": "cast",
+          "host": "server",
+          "operation_id": "cast.attribute",
+          "error_code": "unsupported",
+          "job_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+        }
+      }
+    },
+    {
+      "id": "thermal-status-out-of-range",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "device.thermal_status",
+        "time_unix_ms": 1795600000000,
+        "value": 7,
+        "unit": "1",
+        "attributes": {
+          "host": "phone",
+          "screen_on": false
+        }
+      }
+    },
+    {
+      "id": "thermal-status-fraction",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "device.thermal_status",
+        "time_unix_ms": 1795600000000,
+        "value": 1.5,
+        "unit": "1",
+        "attributes": {
+          "host": "phone",
+          "screen_on": false
+        }
+      }
+    },
+    {
+      "id": "unknown-host",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "value": 279,
+        "unit": "ms",
+        "attributes": {
+          "component": "cast",
+          "host": "laptop",
+          "operation_id": "cast.attribute",
+          "profile_id": "en-speaker-ranker-v1-htp",
+          "accelerator": "npu",
+          "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+        }
+      }
+    },
+    {
+      "id": "version-not-semver",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "stage.duration",
+        "time_unix_ms": 1795600000000,
+        "value": 279,
+        "unit": "ms",
+        "attributes": {
+          "component": "cast",
+          "host": "phone",
+          "operation_id": "cast.attribute",
+          "profile_id": "en-speaker-ranker-v1-htp",
+          "accelerator": "npu",
+          "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7",
+          "adapter_version": "latest build"
+        }
+      }
+    }
+  ]
+}

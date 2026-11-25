@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/pack-options.schema.json",
+  "description": "A model pack as a capability profile entry advertises it (1.2.0 proposal): what a settings screen shows and the choice axes that select one advertised entry. Data only, never code. Capability-only: never part of an execution_profile, request or identity.",
+  "type": "object",
+  "properties": {
+    "pack_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+      "description": "Stable id of the pack across hosts and adapter versions."
+    },
+    "labels": {
+      "$ref": "https://whisperbook.dev/contracts/v1/pack-options.schema.json#/$defs/labels"
+    },
+    "axes": {
+      "type": "array",
+      "items": {
+        "$ref": "https://whisperbook.dev/contracts/v1/pack-options.schema.json#/$defs/axis"
+      },
+      "minItems": 0,
+      "description": "Choices the listener makes; a full set of values selects one entry of this pack."
+    }
+  },
+  "required": [
+    "pack_id",
+    "labels",
+    "axes"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "labels": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "description": "Display text by language tag. Tags are distinct ASCII case-insensitively. A client may use its own wording keyed by pack_id instead."
+    },
+    "axis": {
+      "type": "object",
+      "properties": {
+        "axis_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,31}$"
+        },
+        "labels": {
+          "$ref": "https://whisperbook.dev/contracts/v1/pack-options.schema.json#/$defs/labels"
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$"
+              },
+              "labels": {
+                "$ref": "https://whisperbook.dev/contracts/v1/pack-options.schema.json#/$defs/labels"
+              }
+            },
+            "required": [
+              "value",
+              "labels"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "axis_id",
+        "labels",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    "option_values": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,31}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$"
+      },
+      "description": "This entry's value on each axis of its pack: exactly the declared axes."
+    },
+    "licence": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "spdx": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9.+-]+( (AND|OR|WITH) [A-Za-z0-9.+-]+)*$"
+        },
+        "applies_to": {
+          "enum": [
+            "model",
+            "runtime",
+            "voice",
+            "data"
+          ]
+        },
+        "commercial_use": {
+          "enum": [
+            "allowed",
+            "blocked",
+            "unknown"
+          ],
+          "description": "Whether the licence blocks commercial use (ADR 0002); unknown when not settled."
+        },
+        "acceptance_required": {
+          "type": "boolean",
+          "description": "The listener must accept this licence before this host runs the entry for them. A host may require it where another does not, for example a server serving other people."
+        },
+        "text": {
+          "allOf": [
+            {
+              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            },
+            {
+              "properties": {
+                "schema_id": {
+                  "const": "whisperbook.licence_text"
+                }
+              }
+            }
+          ],
+          "description": "The licence text as exact UTF-8 bytes, granted like any artifact."
+        }
+      },
+      "required": [
+        "name",
+        "applies_to",
+        "commercial_use",
+        "acceptance_required"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

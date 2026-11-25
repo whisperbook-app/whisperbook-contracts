@@ -15,6 +15,7 @@ from referencing import Registry, Resource
 import rfc8785
 from validate_script_windows import check_script_windows
 from validate_utterance_anchor import check_utterance_anchor
+from validate_plug_and_play import check_pack_options, check_telemetry
 from validate_candidate_gender import check_candidate_gender
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1380,6 +1381,8 @@ def main():
     check_prefix_work()
     check_script_windows(ROOT, validate, check, json_ref, chapter_slice, effective_languages, tag_supported, read_as_by_chapter)
     check_utterance_anchor(ROOT, validate, check)
+    check_pack_options(ROOT, validate, check, SCHEMAS, REGISTRY)
+    check_telemetry(ROOT, validate, check, SCHEMAS, REGISTRY)
     check_candidate_gender(ROOT, validate, check)
     for language in ('en', 'fr'):
         check_fixture(language)

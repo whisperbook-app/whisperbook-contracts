@@ -6,6 +6,20 @@ Additive and negotiated: no existing operation version, version-1 artifact,
 request, derivation key or stored byte changes meaning. `VERSION` reads 1.2.0
 for this proposal; implementations report `wire_version` "1.2.0".
 
+- Pack options (capability only, `docs/pack-options.md`): a capability
+  `profile_entry` may carry `pack` (id, labels, choice axes), `option_values`
+  and `licences` (commercial-use flag, whether this host needs the listener's
+  acceptance, optional licence text as an ArtifactRef). A full choice selects
+  at most one advertised entry, whose tuple a request uses verbatim; an
+  execution_profile carrying any of the three is invalid. Schema
+  `pack-options.schema.json`, vectors `pack-options.json`, six schema
+  rejections.
+- Telemetry records (`docs/telemetry.md`): schema
+  `telemetry-record.schema.json` for logs and metrics carried as
+  OpenTelemetry, closed at every level, with no free-text field, fixed names
+  that fix unit and required attributes, and salted SHA-256 hashes for book,
+  job and device ids. Vectors `telemetry-records.json` (15 accepted, 22
+  rejected).
 - Voices by gender (`cast.candidate_gender.v1`, required on `cast.reconcile`):
   cast_candidates version 2 adds `gender` (female/male/unknown) to every
   candidate and `storyteller_gender`, the gender of a first-person narrator;

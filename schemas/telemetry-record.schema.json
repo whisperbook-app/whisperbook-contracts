@@ -1,0 +1,761 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v1/telemetry-record.schema.json",
+  "description": "One log or metric record (1.2.0 proposal). Closed at every level and free of book content. Carried as OpenTelemetry: name is the instrument or event name, unit the UCUM unit, attributes the attribute set. Each name fixes its kind, unit and required attributes.",
+  "type": "object",
+  "properties": {
+    "telemetry_version": {
+      "const": 1
+    },
+    "kind": {
+      "enum": [
+        "metric",
+        "log"
+      ]
+    },
+    "name": {
+      "enum": [
+        "preparation.audio_rate",
+        "stage.duration",
+        "job.duration",
+        "cast.line_time",
+        "process.peak_memory",
+        "device.thermal_status",
+        "queue.depth",
+        "job.attempts",
+        "job.failures",
+        "chapter.first_recording_delay",
+        "job.submitted",
+        "job.completed",
+        "job.failed",
+        "job.retried",
+        "server.unreachable",
+        "preparation.paused",
+        "book.restarted",
+        "pack.installed"
+      ]
+    },
+    "time_unix_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "value": {
+      "type": "number",
+      "minimum": 0
+    },
+    "unit": {
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "info",
+        "warn",
+        "error"
+      ]
+    },
+    "attributes": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "enum": [
+            "app",
+            "document",
+            "cast",
+            "voice",
+            "conductor",
+            "companion"
+          ]
+        },
+        "host": {
+          "enum": [
+            "phone",
+            "server"
+          ]
+        },
+        "process": {
+          "enum": [
+            "main",
+            "import",
+            "preparation",
+            "modelsetup",
+            "worker",
+            "server"
+          ]
+        },
+        "operation_id": {
+          "type": "string",
+          "pattern": "^(document|cast|voice|conductor)\\.[a-z_]{1,32}$"
+        },
+        "profile_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+        },
+        "accelerator": {
+          "enum": [
+            "cpu",
+            "gpu",
+            "npu"
+          ]
+        },
+        "adapter_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]{1,32})?$"
+        },
+        "app_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]{1,32})?$"
+        },
+        "error_code": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "book_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "job_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "device_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "thermal_status": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "screen_on": {
+          "type": "boolean"
+        },
+        "charging": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "The fixed list of allowed attributes. No free text: identifiers are salted SHA-256 hashes, other values are enumerated or restricted patterns."
+    }
+  },
+  "required": [
+    "telemetry_version",
+    "kind",
+    "name",
+    "time_unix_ms",
+    "attributes"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "preparation.audio_rate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "metric"
+          },
+          "unit": {
+            "const": "1"
+          },
+          "attributes": {
+            "required": [
+              "host"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "stage.duration"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "metric"
+          },
+          "unit": {
+            "const": "ms"
+          },
+          "attributes": {
+            "required": [
+              "component",
+              "host",
+              "operation_id"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "job.duration"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "metric"
+          },
+          "unit": {
+            "const": "ms"
+          },
+          "attributes": {
+            "required": [
+              "component",
+              "host",
+              "operation_id"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "cast.line_time"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "metric"
+          },
+          "unit": {
+            "const": "ms"
+          },
+          "attributes": {
+            "required": [
+              "host",
+              "profile_id"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "process.peak_memory"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "metric"
+          },
+          "unit": {
+            "const": "By"
+          },
+          "attributes": {
+            "required": [
+              "host",
+              "process"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "device.thermal_status"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "metric"
+          },
+          "unit": {
+            "const": "1"
+          },
+          "attributes": {
+            "required": [
+              "host"
+            ]
+          },
+          "value": {
+            "type": "integer",
+            "maximum": 6
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "queue.depth"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "metric"
+          },
+          "unit": {
+            "const": "{job}"
+          },
+          "attributes": {
+            "required": [
+              "component",
+              "host"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "job.attempts"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "metric"
+          },
+          "unit": {
+            "const": "{attempt}"
+          },
+          "attributes": {
+            "required": [
+              "component",
+              "host",
+              "operation_id"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "job.failures"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "metric"
+          },
+          "unit": {
+            "const": "{job}"
+          },
+          "attributes": {
+            "required": [
+              "component",
+              "host",
+              "error_code"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "chapter.first_recording_delay"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "metric"
+          },
+          "unit": {
+            "const": "s"
+          },
+          "attributes": {
+            "required": [
+              "host"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "job.submitted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "log"
+          },
+          "attributes": {
+            "required": [
+              "component",
+              "host",
+              "operation_id"
+            ]
+          }
+        },
+        "required": [
+          "severity"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "value"
+              ]
+            },
+            {
+              "required": [
+                "unit"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "job.completed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "log"
+          },
+          "attributes": {
+            "required": [
+              "component",
+              "host",
+              "operation_id"
+            ]
+          }
+        },
+        "required": [
+          "severity"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "value"
+              ]
+            },
+            {
+              "required": [
+                "unit"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "job.failed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "log"
+          },
+          "attributes": {
+            "required": [
+              "component",
+              "host",
+              "error_code"
+            ]
+          }
+        },
+        "required": [
+          "severity"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "value"
+              ]
+            },
+            {
+              "required": [
+                "unit"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "job.retried"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "log"
+          },
+          "attributes": {
+            "required": [
+              "component",
+              "host",
+              "operation_id"
+            ]
+          }
+        },
+        "required": [
+          "severity"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "value"
+              ]
+            },
+            {
+              "required": [
+                "unit"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "server.unreachable"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "log"
+          },
+          "attributes": {
+            "required": [
+              "host"
+            ]
+          }
+        },
+        "required": [
+          "severity"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "value"
+              ]
+            },
+            {
+              "required": [
+                "unit"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "preparation.paused"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "log"
+          },
+          "attributes": {
+            "required": [
+              "host"
+            ]
+          }
+        },
+        "required": [
+          "severity"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "value"
+              ]
+            },
+            {
+              "required": [
+                "unit"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "book.restarted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "log"
+          },
+          "attributes": {
+            "required": [
+              "host"
+            ]
+          }
+        },
+        "required": [
+          "severity"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "value"
+              ]
+            },
+            {
+              "required": [
+                "unit"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "name": {
+            "const": "pack.installed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "const": "log"
+          },
+          "attributes": {
+            "required": [
+              "host",
+              "component",
+              "profile_id"
+            ]
+          }
+        },
+        "required": [
+          "severity"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "value"
+              ]
+            },
+            {
+              "required": [
+                "unit"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

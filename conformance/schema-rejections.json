@@ -15040,6 +15040,623 @@
           "byte_length": 1553
         }
       }
+    },
+    {
+      "id": "pack-carries-code",
+      "schema": "capabilities.schema.json",
+      "instance": {
+        "wire_version": "1.2.0",
+        "adapter_id": "whisperbook-cast",
+        "adapter_version": "1.6.0",
+        "diagnostic": false,
+        "operations": [
+          {
+            "operation_id": "cast.attribute",
+            "operation_versions": [
+              1
+            ],
+            "input_schema_versions": [],
+            "output_schema_versions": [],
+            "features": [],
+            "languages": [
+              "en",
+              "fr"
+            ],
+            "media_types": [],
+            "profiles": [
+              {
+                "profile_id": "en-speaker-ranker-v1-htp",
+                "adapter_id": "whisperbook-cast",
+                "adapter_version": "1.6.0",
+                "model_assets": [
+                  {
+                    "schema_id": "whisperbook.model_asset",
+                    "schema_version": 1,
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "media_type": "application/octet-stream",
+                    "byte_length": 1001
+                  }
+                ],
+                "settings": {},
+                "languages": [
+                  "en"
+                ],
+                "pack": {
+                  "pack_id": "en-speaker-ranker-v1",
+                  "labels": {
+                    "en": "English speakers",
+                    "fr": "Locuteurs anglais"
+                  },
+                  "axes": [
+                    {
+                      "axis_id": "accelerator",
+                      "labels": {
+                        "en": "Runs on",
+                        "fr": "Tourne sur"
+                      },
+                      "values": [
+                        {
+                          "value": "npu",
+                          "labels": {
+                            "en": "Neural processor",
+                            "fr": "Processeur neuronal"
+                          }
+                        },
+                        {
+                          "value": "gpu",
+                          "labels": {
+                            "en": "Graphics processor",
+                            "fr": "Processeur graphique"
+                          }
+                        },
+                        {
+                          "value": "cpu",
+                          "labels": {
+                            "en": "Main processor",
+                            "fr": "Processeur principal"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "screen": "com.example.RankerSettingsScreen"
+                },
+                "option_values": {
+                  "accelerator": "npu"
+                },
+                "licences": [
+                  {
+                    "name": "MIT",
+                    "spdx": "MIT",
+                    "applies_to": "model",
+                    "commercial_use": "allowed",
+                    "acceptance_required": false
+                  },
+                  {
+                    "name": "Qualcomm AI Stack License",
+                    "applies_to": "runtime",
+                    "commercial_use": "unknown",
+                    "acceptance_required": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "licence-commercial-use-not-an-enum",
+      "schema": "capabilities.schema.json",
+      "instance": {
+        "wire_version": "1.2.0",
+        "adapter_id": "whisperbook-cast",
+        "adapter_version": "1.6.0",
+        "diagnostic": false,
+        "operations": [
+          {
+            "operation_id": "cast.attribute",
+            "operation_versions": [
+              1
+            ],
+            "input_schema_versions": [],
+            "output_schema_versions": [],
+            "features": [],
+            "languages": [
+              "en",
+              "fr"
+            ],
+            "media_types": [],
+            "profiles": [
+              {
+                "profile_id": "en-speaker-ranker-v1-htp",
+                "adapter_id": "whisperbook-cast",
+                "adapter_version": "1.6.0",
+                "model_assets": [
+                  {
+                    "schema_id": "whisperbook.model_asset",
+                    "schema_version": 1,
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "media_type": "application/octet-stream",
+                    "byte_length": 1001
+                  }
+                ],
+                "settings": {},
+                "languages": [
+                  "en"
+                ],
+                "pack": {
+                  "pack_id": "en-speaker-ranker-v1",
+                  "labels": {
+                    "en": "English speakers",
+                    "fr": "Locuteurs anglais"
+                  },
+                  "axes": [
+                    {
+                      "axis_id": "accelerator",
+                      "labels": {
+                        "en": "Runs on",
+                        "fr": "Tourne sur"
+                      },
+                      "values": [
+                        {
+                          "value": "npu",
+                          "labels": {
+                            "en": "Neural processor",
+                            "fr": "Processeur neuronal"
+                          }
+                        },
+                        {
+                          "value": "gpu",
+                          "labels": {
+                            "en": "Graphics processor",
+                            "fr": "Processeur graphique"
+                          }
+                        },
+                        {
+                          "value": "cpu",
+                          "labels": {
+                            "en": "Main processor",
+                            "fr": "Processeur principal"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "option_values": {
+                  "accelerator": "npu"
+                },
+                "licences": [
+                  {
+                    "name": "MIT",
+                    "spdx": "MIT",
+                    "applies_to": "model",
+                    "commercial_use": "maybe",
+                    "acceptance_required": false
+                  },
+                  {
+                    "name": "Qualcomm AI Stack License",
+                    "applies_to": "runtime",
+                    "commercial_use": "unknown",
+                    "acceptance_required": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "option-value-not-a-string",
+      "schema": "capabilities.schema.json",
+      "instance": {
+        "wire_version": "1.2.0",
+        "adapter_id": "whisperbook-cast",
+        "adapter_version": "1.6.0",
+        "diagnostic": false,
+        "operations": [
+          {
+            "operation_id": "cast.attribute",
+            "operation_versions": [
+              1
+            ],
+            "input_schema_versions": [],
+            "output_schema_versions": [],
+            "features": [],
+            "languages": [
+              "en",
+              "fr"
+            ],
+            "media_types": [],
+            "profiles": [
+              {
+                "profile_id": "en-speaker-ranker-v1-htp",
+                "adapter_id": "whisperbook-cast",
+                "adapter_version": "1.6.0",
+                "model_assets": [
+                  {
+                    "schema_id": "whisperbook.model_asset",
+                    "schema_version": 1,
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "media_type": "application/octet-stream",
+                    "byte_length": 1001
+                  }
+                ],
+                "settings": {},
+                "languages": [
+                  "en"
+                ],
+                "pack": {
+                  "pack_id": "en-speaker-ranker-v1",
+                  "labels": {
+                    "en": "English speakers",
+                    "fr": "Locuteurs anglais"
+                  },
+                  "axes": [
+                    {
+                      "axis_id": "accelerator",
+                      "labels": {
+                        "en": "Runs on",
+                        "fr": "Tourne sur"
+                      },
+                      "values": [
+                        {
+                          "value": "npu",
+                          "labels": {
+                            "en": "Neural processor",
+                            "fr": "Processeur neuronal"
+                          }
+                        },
+                        {
+                          "value": "gpu",
+                          "labels": {
+                            "en": "Graphics processor",
+                            "fr": "Processeur graphique"
+                          }
+                        },
+                        {
+                          "value": "cpu",
+                          "labels": {
+                            "en": "Main processor",
+                            "fr": "Processeur principal"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "option_values": {
+                  "accelerator": 1
+                },
+                "licences": [
+                  {
+                    "name": "MIT",
+                    "spdx": "MIT",
+                    "applies_to": "model",
+                    "commercial_use": "allowed",
+                    "acceptance_required": false
+                  },
+                  {
+                    "name": "Qualcomm AI Stack License",
+                    "applies_to": "runtime",
+                    "commercial_use": "unknown",
+                    "acceptance_required": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pack-label-too-long",
+      "schema": "capabilities.schema.json",
+      "instance": {
+        "wire_version": "1.2.0",
+        "adapter_id": "whisperbook-cast",
+        "adapter_version": "1.6.0",
+        "diagnostic": false,
+        "operations": [
+          {
+            "operation_id": "cast.attribute",
+            "operation_versions": [
+              1
+            ],
+            "input_schema_versions": [],
+            "output_schema_versions": [],
+            "features": [],
+            "languages": [
+              "en",
+              "fr"
+            ],
+            "media_types": [],
+            "profiles": [
+              {
+                "profile_id": "en-speaker-ranker-v1-htp",
+                "adapter_id": "whisperbook-cast",
+                "adapter_version": "1.6.0",
+                "model_assets": [
+                  {
+                    "schema_id": "whisperbook.model_asset",
+                    "schema_version": 1,
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "media_type": "application/octet-stream",
+                    "byte_length": 1001
+                  }
+                ],
+                "settings": {},
+                "languages": [
+                  "en"
+                ],
+                "pack": {
+                  "pack_id": "en-speaker-ranker-v1",
+                  "labels": {
+                    "en": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                    "fr": "Locuteurs anglais"
+                  },
+                  "axes": [
+                    {
+                      "axis_id": "accelerator",
+                      "labels": {
+                        "en": "Runs on",
+                        "fr": "Tourne sur"
+                      },
+                      "values": [
+                        {
+                          "value": "npu",
+                          "labels": {
+                            "en": "Neural processor",
+                            "fr": "Processeur neuronal"
+                          }
+                        },
+                        {
+                          "value": "gpu",
+                          "labels": {
+                            "en": "Graphics processor",
+                            "fr": "Processeur graphique"
+                          }
+                        },
+                        {
+                          "value": "cpu",
+                          "labels": {
+                            "en": "Main processor",
+                            "fr": "Processeur principal"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "option_values": {
+                  "accelerator": "npu"
+                },
+                "licences": [
+                  {
+                    "name": "MIT",
+                    "spdx": "MIT",
+                    "applies_to": "model",
+                    "commercial_use": "allowed",
+                    "acceptance_required": false
+                  },
+                  {
+                    "name": "Qualcomm AI Stack License",
+                    "applies_to": "runtime",
+                    "commercial_use": "unknown",
+                    "acceptance_required": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pack-without-labels",
+      "schema": "capabilities.schema.json",
+      "instance": {
+        "wire_version": "1.2.0",
+        "adapter_id": "whisperbook-cast",
+        "adapter_version": "1.6.0",
+        "diagnostic": false,
+        "operations": [
+          {
+            "operation_id": "cast.attribute",
+            "operation_versions": [
+              1
+            ],
+            "input_schema_versions": [],
+            "output_schema_versions": [],
+            "features": [],
+            "languages": [
+              "en",
+              "fr"
+            ],
+            "media_types": [],
+            "profiles": [
+              {
+                "profile_id": "en-speaker-ranker-v1-htp",
+                "adapter_id": "whisperbook-cast",
+                "adapter_version": "1.6.0",
+                "model_assets": [
+                  {
+                    "schema_id": "whisperbook.model_asset",
+                    "schema_version": 1,
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "media_type": "application/octet-stream",
+                    "byte_length": 1001
+                  }
+                ],
+                "settings": {},
+                "languages": [
+                  "en"
+                ],
+                "pack": {
+                  "pack_id": "en-speaker-ranker-v1",
+                  "labels": {},
+                  "axes": [
+                    {
+                      "axis_id": "accelerator",
+                      "labels": {
+                        "en": "Runs on",
+                        "fr": "Tourne sur"
+                      },
+                      "values": [
+                        {
+                          "value": "npu",
+                          "labels": {
+                            "en": "Neural processor",
+                            "fr": "Processeur neuronal"
+                          }
+                        },
+                        {
+                          "value": "gpu",
+                          "labels": {
+                            "en": "Graphics processor",
+                            "fr": "Processeur graphique"
+                          }
+                        },
+                        {
+                          "value": "cpu",
+                          "labels": {
+                            "en": "Main processor",
+                            "fr": "Processeur principal"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "option_values": {
+                  "accelerator": "npu"
+                },
+                "licences": [
+                  {
+                    "name": "MIT",
+                    "spdx": "MIT",
+                    "applies_to": "model",
+                    "commercial_use": "allowed",
+                    "acceptance_required": false
+                  },
+                  {
+                    "name": "Qualcomm AI Stack License",
+                    "applies_to": "runtime",
+                    "commercial_use": "unknown",
+                    "acceptance_required": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "licence-text-inline",
+      "schema": "capabilities.schema.json",
+      "instance": {
+        "wire_version": "1.2.0",
+        "adapter_id": "whisperbook-cast",
+        "adapter_version": "1.6.0",
+        "diagnostic": false,
+        "operations": [
+          {
+            "operation_id": "cast.attribute",
+            "operation_versions": [
+              1
+            ],
+            "input_schema_versions": [],
+            "output_schema_versions": [],
+            "features": [],
+            "languages": [
+              "en",
+              "fr"
+            ],
+            "media_types": [],
+            "profiles": [
+              {
+                "profile_id": "en-speaker-ranker-v1-htp",
+                "adapter_id": "whisperbook-cast",
+                "adapter_version": "1.6.0",
+                "model_assets": [
+                  {
+                    "schema_id": "whisperbook.model_asset",
+                    "schema_version": 1,
+                    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "media_type": "application/octet-stream",
+                    "byte_length": 1001
+                  }
+                ],
+                "settings": {},
+                "languages": [
+                  "en"
+                ],
+                "pack": {
+                  "pack_id": "en-speaker-ranker-v1",
+                  "labels": {
+                    "en": "English speakers",
+                    "fr": "Locuteurs anglais"
+                  },
+                  "axes": [
+                    {
+                      "axis_id": "accelerator",
+                      "labels": {
+                        "en": "Runs on",
+                        "fr": "Tourne sur"
+                      },
+                      "values": [
+                        {
+                          "value": "npu",
+                          "labels": {
+                            "en": "Neural processor",
+                            "fr": "Processeur neuronal"
+                          }
+                        },
+                        {
+                          "value": "gpu",
+                          "labels": {
+                            "en": "Graphics processor",
+                            "fr": "Processeur graphique"
+                          }
+                        },
+                        {
+                          "value": "cpu",
+                          "labels": {
+                            "en": "Main processor",
+                            "fr": "Processeur principal"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "option_values": {
+                  "accelerator": "npu"
+                },
+                "licences": [
+                  {
+                    "name": "MIT",
+                    "spdx": "MIT",
+                    "applies_to": "model",
+                    "commercial_use": "allowed",
+                    "acceptance_required": false,
+                    "text": "Permission is hereby granted, free of charge"
+                  },
+                  {
+                    "name": "Qualcomm AI Stack License",
+                    "applies_to": "runtime",
+                    "commercial_use": "unknown",
+                    "acceptance_required": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }
