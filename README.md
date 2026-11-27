@@ -1,37 +1,52 @@
 # Whisperbook contracts
 
-Language-neutral wire contracts for independently released Whisperbook
-repositories: wire 1.2.0, an unreleased proposal on top of 1.1.0. This repository contains JSON Schema 2020-12 schemas, normative
-documentation, examples and conformance vectors. It contains no production
-SDK, storage implementation, dispatcher, scheduler, transport, or inference
-runtime. Schema-generated DTOs and third-party libraries are permitted;
-implementations never import this repository's validation tooling.
+Language-neutral wire contracts (JSON Schema 2020-12 schemas, normative docs, examples and conformance vectors) for independently released Whisperbook repositories.
 
-1. Read [payloads](docs/payloads.md) for the exact 16 operation contracts and
-   [protocol](docs/protocol.md) for identity, access, events and terminal races.
-   The [Conductor API](docs/conductor-api.md) specifies application observations,
-   receipts, work intentions and the local native boundary.
-   [Model profiles](docs/model-profiles.md) explains pinned neural assets,
-   private manifests, exact prepared settings and grounded Cast proposals.
-2. Validate messages against [schemas](schemas/) and apply the documented
-   semantic checks in the owning implementation repository.
-3. Use [EN](conformance/en/manifest.json) and [FR](conformance/fr/manifest.json)
-   stores as authored Unicode fixtures. They contain no speech or quality proof.
-4. Apply [compatibility](docs/compatibility.md) and the machine-readable
-   [rejection cases](conformance/schema-rejections.json) plus
-   [protocol scenarios](conformance/protocol-cases.json) in each repository's
-   own tests. Character identity and slice-mode reconcile have table vectors in
-   [character-identity](conformance/character-identity.json) and
-   [slice-reconcile](conformance/slice-reconcile.json).
-   [Script windows](docs/script-windows.md) specifies fixed-size planning,
-   explicit coverage and the negotiated bounded book reader; its authored
-   [vectors](conformance/script-windows.json) retain ordinary Script rendering,
-   version 2 for a language-tagged reading.
-5. [Pack options](docs/pack-options.md) let a client draw a part's settings
-   screen from any host's `describe()`; [telemetry](docs/telemetry.md) fixes
-   the content-free shape of logs and metrics.
+It contains no production SDK, storage, dispatcher, scheduler, transport or inference runtime. Implementations never import its validation tooling.
 
-Repository-local specification verification:
+```mermaid
+flowchart LR
+  subgraph repo["This repository"]
+    docs["docs/ (normative)"]
+    schemas["schemas/"]
+    conf["conformance/ (EN/FR stores, vectors)"]
+  end
+  repo --> doc["Document"]
+  repo --> cast["Cast"]
+  repo --> voice["Voice"]
+  repo --> cond["Conductor"]
+  repo --> comp["Companion"]
+  repo --> android["Android"]
+```
+
+```mermaid
+flowchart LR
+  host["Host (Companion)"] -- "Invocation JSON on stdin" --> proc["Processor: execute --store PATH"]
+  proc -- "one Event per line on stdout" --> host
+  proc -. "diagnostics" .-> err["stderr"]
+  host --> snap["Execution snapshot: queued, running, completed, failed, cancelled"]
+  host -. "content-free telemetry records" .-> otlp["OTLP collector"]
+```
+
+| Wire version | Status | Adds |
+|---|---|---|
+| 1.1.0 | base for 1.2.0 | Persistent chapter selection, correction undo (snapshot schema v2) |
+| 1.2.0 | unreleased proposal (`VERSION`) | Chapter slices, per-block/utterance language, per-profile languages, dereferenced grants, Cast-analysis and voice-language surface, voices by gender (cast_candidates and voice_library v2), pack options, telemetry records; all additive and negotiated |
+
+| Read | For |
+|---|---|
+| [payloads](docs/payloads.md) | Operation contracts |
+| [protocol](docs/protocol.md) | Identity, access, events, terminal races |
+| [Conductor API](docs/conductor-api.md) | Observations, receipts, work intentions, native boundary |
+| [model profiles](docs/model-profiles.md) | Pinned neural assets, prepared settings, Cast proposals |
+| [script windows](docs/script-windows.md) | Fixed-size planning and bounded book reader |
+| [pack options](docs/pack-options.md) | Settings screens drawn from a host's `describe()` |
+| [telemetry](docs/telemetry.md) | Content-free shape of logs and metrics |
+| [compatibility](docs/compatibility.md) | Version rules; see also [CHANGELOG](CHANGELOG.md) |
+
+Conformance inputs: [EN](conformance/en/manifest.json) and [FR](conformance/fr/manifest.json) fixture stores (authored Unicode, no speech or quality proof), [schema rejections](conformance/schema-rejections.json), [protocol cases](conformance/protocol-cases.json) and the other vectors in [conformance/](conformance/).
+
+## Validate
 
 ```sh
 python3 -m venv .venv
@@ -39,23 +54,8 @@ python3 -m venv .venv
 .venv/bin/python tooling/validate.py
 ```
 
-The command checks schema self-consistency and reference resolution, every
-example, negative schema fixtures, JCS/SHA-256 vectors, UTF-8 byte ranges, minor
-compatibility fixtures, and complete EN/FR fixture dependency grants. It does
-not run processor implementations or establish their runtime conformance.
+This checks schemas, references, examples, negative fixtures, JCS/SHA-256 vectors, UTF-8 ranges, compatibility fixtures and EN/FR dependency grants. It does not run processors or prove their runtime conformance.
 
-Wire 1.1.0 adds persistent chapter selection and correction undo. These require
-advertised Conductor features and snapshot schema version 2; legacy snapshot
-version 1 remains available for validation. See [Conductor API](docs/conductor-api.md)
-for migration and exact semantics.
+License: [MIT](LICENSE). Unpublished; schema `$id` URLs are stable identifiers resolved from local files, not a deployed registry.
 
-Wire 1.2.0 (unreleased proposal) adds chapter-sized analysis inputs
-(`cast.chapter_slice.v1`), per-block and per-utterance language
-(`reading.block_language.v1`), per-profile languages, dereferenced grants and
-the Conductor's Cast-analysis and voice-language surface, all additive and
-negotiated. See [compatibility](docs/compatibility.md) and the
-[changelog](CHANGELOG.md).
-
-Own specification and validation code: [MIT](LICENSE). This release is
-unpublished; the schema `$id` URLs are stable identifiers resolved from local
-files, not an assertion that an online registry is deployed.
+History and detailed notes: [docs/journal.md](docs/journal.md)
