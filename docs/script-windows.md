@@ -167,6 +167,37 @@ output_refs are `[script_fragment_ref,script_ref]` in that order. Result coverag
 is complete only for start 0 and end total; all other windows are partial.
 Completion means this bounded request completed, not that the book is complete.
 
+## Passages
+
+Under the required feature `conductor.passages.v1`, on `conductor.plan` and on
+`conductor.plan_window`, the canonical sequence has one utterance per passage:
+one speaker's consecutive sentences in one block, said in one take. A neural
+voice says each take with falling energy, so a sentence said alone sounds cut
+off. Start from the sequence the same four references give without the token,
+in its order. A row joins the passage of the row before when all of these hold:
+
+- both rows are in the same block;
+- they have the same `speaker_kind`, `candidate_id` (or none), `voice_id`, and
+  in version 2 the same `language`;
+- the row starts at the byte where the row before ends;
+- the passage, from its first row's start to this row's end, stays within 400
+  bytes.
+
+A span longer than 400 bytes stays alone, as without the token. A passage
+spans the union of its rows' ranges, so its `text` is that slice of the block.
+A passage of one row is that row, unchanged. A passage of several rows has the
+id `u-` and the first 24 hex digits of the SHA-256 of the RFC 8785 bytes of
+`{"chapter":chapter_id,"spans":[span ids in order, each once],"block":block_id,"range":range}`.
+Its `pause_after_ms` is the last row's: 250 at a span's end, 0 at a language
+cut inside a span.
+
+Under the token the plan key's `semantics` is
+`whisperbook.conductor.plan_window.v2`, with the same four inputs, so a cursor
+or manifest of one sequence never binds the other. The token selects the
+semantics; the other required features stay outside the key. Fragment adoption
+reads which sequence a manifest binds from its `plan_key`. Without the token
+nothing above changes. Vectors: `conformance/script-windows.json`, `passages`.
+
 ## Fragment adoption and gaps
 
 `adopt_script_fragment {fragment,input_artifacts}` uses the existing immutable

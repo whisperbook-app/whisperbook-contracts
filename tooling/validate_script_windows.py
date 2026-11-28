@@ -14,6 +14,8 @@ class Refusal(Exception):
 
 
 SLICES, LANGUAGE = 'cast.chapter_slice.v1', 'reading.block_language.v1'
+# One utterance per passage under this token (docs/script-windows.md#passages); a passage stays within PASSAGE_BYTES.
+PASSAGES, PASSAGE_BYTES = 'conductor.passages.v1', 400
 PROFILE_KEYS = ('profile_id', 'adapter_id', 'adapter_version', 'model_assets', 'settings')
 
 
@@ -28,7 +30,8 @@ def check_script_windows(root, validate, check, json_ref, chapter_slice, effecti
     fields = ('reading_book', 'segmentation', 'attribution', 'voice_assignment')
     index = {json_ref(value)['sha256']: value for value in fixture['artifacts']}
     sha = lambda value: hashlib.sha256(rfc8785.dumps(value)).hexdigest()
-    plan_key = lambda inputs: sha({'semantics': 'whisperbook.conductor.plan_window.v1', 'inputs': inputs})
+    plan_key = lambda inputs, passages=False: sha({'semantics': 'whisperbook.conductor.plan_window.v' + ('2' if passages else '1'),
+                                                   'inputs': inputs})
 
     def full_script(inputs, graph=index, features=()):
         """The conductor.plan sequence of the four inputs under the request's required input features."""
@@ -64,7 +67,7 @@ def check_script_windows(root, validate, check, json_ref, chapter_slice, effecti
                 or set(decisions) != set(span_ids)):
             raise Refusal('invalid_input')
         voices = {a['candidate_id']: a['voice_id'] for a in assignment['assignments'] if a['speaker_kind'] == 'candidate'}
-        utterances, runs = [], {}
+        utterances, spans_of, runs = [], [], {}
         for span in sorted(segmentation['spans'], key=lambda s: (block_order[s['block_id']], s['range']['start'])):
             decision = decisions[span['span_id']]
             text = blocks[span['block_id']][span['range']['start']:span['range']['end']].decode('utf-8')
@@ -96,8 +99,37 @@ def check_script_windows(root, validate, check, json_ref, chapter_slice, effecti
                 if language is not None:
                     row['language'] = language
                 utterances.append(row)
+                spans_of.append(span['span_id'])
+        if PASSAGES in features:
+            utterances = passages(chapter['chapter_id'], utterances, spans_of, blocks)
         return {'schema_id': 'whisperbook.script', 'schema_version': 2 if LANGUAGE in features else 1, **inputs,
                 'chapter_id': chapter['chapter_id'], 'utterances': utterances}
+
+    def passages(chapter_id, rows, spans_of, blocks):
+        """One utterance per passage: a row joins the one before when both are in one block, have the same speaker kind,
+        candidate, voice and language, touch, and the passage stays within PASSAGE_BYTES. One span keeps its row's id."""
+        groups = []
+        for row, span_id in zip(rows, spans_of):
+            last = groups[-1][-1][0] if groups else None
+            if (last and all(last.get(k) == row.get(k) for k in ('block_id', 'speaker_kind', 'candidate_id', 'voice_id', 'language'))
+                    and last['range']['end'] == row['range']['start']
+                    and row['range']['end'] - groups[-1][0][0]['range']['start'] <= PASSAGE_BYTES):
+                groups[-1].append((row, span_id))
+            else:
+                groups.append([(row, span_id)])
+        merged = []
+        for group in groups:
+            first, last = group[0][0], group[-1][0]
+            span_ids = [span_id for number, (_, span_id) in enumerate(group) if number == 0 or group[number - 1][1] != span_id]
+            if len(span_ids) == 1 and len(group) == 1:
+                merged.append(first)
+                continue
+            part = {'start': first['range']['start'], 'end': last['range']['end']}
+            identity = {'chapter': chapter_id, 'spans': span_ids, 'block': first['block_id'], 'range': part}
+            merged.append({**first, 'utterance_id': 'u-' + sha(identity)[:24], 'range': part,
+                           'text': blocks[first['block_id']][part['start']:part['end']].decode('utf-8'),
+                           'pause_after_ms': last['pause_after_ms']})
+        return merged
 
     def window_features(payload, required):
         """The window request rule (request and derivation-identity schemas): the four references determine the
@@ -106,12 +138,12 @@ def check_script_windows(root, validate, check, json_ref, chapter_slice, effecti
         slices = any(payload[k]['schema_version'] == 2 for k in ('segmentation', 'attribution'))
         if feature not in required or language != (LANGUAGE in required) or (slices and SLICES not in required):
             raise Refusal('invalid_input')
-        return tuple(token for token in (SLICES, LANGUAGE) if token in required)
+        return tuple(token for token in (SLICES, LANGUAGE, PASSAGES) if token in required)
 
     def select(payload, graph=index, required=(feature,)):
         inputs = {k: payload[k] for k in fields}
         whole = full_script(inputs, graph, window_features(payload, required))
-        key = plan_key(inputs)
+        key = plan_key(inputs, PASSAGES in required)
         if 'cursor' in payload:
             if payload['cursor']['plan_key'] != key:
                 raise Refusal('conflict')
@@ -962,3 +994,28 @@ def check_script_windows(root, validate, check, json_ref, chapter_slice, effecti
     check(load('head', 'conductor-local-response.json') == {'ok': True, 'result': head}
           and size({'ok': True, 'result': head}) <= load('head', 'conductor-local-call.json')['max_bytes'],
           'bounded head with the policy fits its response budget')
+
+    # ---------------------------------------------------------------- passages (docs/script-windows.md#passages)
+    # The same four references under conductor.passages.v1: one utterance per passage, under plan key semantics v2.
+    for case in fixture['passages']['cases']:
+        name, inputs, required = case['id'], case['inputs'], case['required_features']
+        check(PASSAGES in required and feature in required, name + ': a passage request requires the window and passage tokens')
+        features = tuple(token for token in (SLICES, LANGUAGE, PASSAGES) if token in required)
+        whole = full_script(inputs, graph, features)
+        check(whole == case['whole_script'], name + ': the passage sequence groups the sentence sequence of the same inputs')
+        validate('artifacts/script.schema.json', whole)
+        check(json_ref(whole) == case['whole_script_ref'], name + ': frozen passage Script ref')
+        sentences = full_script(inputs, graph, tuple(t for t in features if t != PASSAGES))
+        check(len(sentences['utterances']) == case['sentence_utterances'] > len(whole['utterances']),
+              name + ': without the token the same references keep one utterance per span')
+        check(plan_key(inputs, True) == case['plan_key'] != plan_key(inputs), name + ': plan key semantics v2, distinct from v1')
+        check(all(len(u['text'].encode()) <= PASSAGE_BYTES for u in whole['utterances']), name + ': passages keep within the byte cap')
+        for size in range(1, len(whole['utterances']) + 1):
+            payload, joined = {**inputs, 'start_ordinal': 0, 'max_utterances': size}, []
+            while True:
+                script, end = select(payload, graph, required)
+                joined.extend(script['utterances'])
+                if end == len(whole['utterances']):
+                    break
+                payload = {**inputs, 'cursor': {'plan_key': case['plan_key'], 'ordinal': end}, 'max_utterances': size}
+            check(joined == whole['utterances'], name + ': passage windows of size ' + str(size) + ' join to the passage sequence')

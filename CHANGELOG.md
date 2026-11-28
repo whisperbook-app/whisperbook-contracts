@@ -32,6 +32,11 @@ for this proposal; implementations report `wire_version` "1.2.0".
   A processor may read every mention of the same written name in the
   request, so one name has one gender across a whole-book proposal.
   `conformance/candidate-gender.json`: 14 schema cases and 10 rule vectors.
+- Passages (`conductor.passages.v1`, required on `conductor.plan` and
+  `conductor.plan_window`): one utterance per passage, one speaker's
+  consecutive spans in a block up to 400 bytes, under plan key semantics v2
+  (`docs/script-windows.md#passages`). Without the token nothing changes; every
+  earlier vector holds. Vectors `script-windows.json` `passages`.
 - Bounded Script windows (`conductor.script_windows.v1`): distinct stateless
   `conductor.plan_window` v1, `script_fragment` v1 around an ordinary frozen
   Script v1, typed adoption, disjoint out-of-order intervals and explicit gaps.
