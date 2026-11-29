@@ -1,0 +1,514 @@
+{
+  "wire_version": "1.2.0",
+  "source": "Written by hand to the contract text of docs/protocol.md#reconciling-chapter-slices (1.2.0); no implementation produced these outputs, because no Cast version that emits description mentions in whole-book mode exists yet. The candidate ids are illustrative: a SHA-256 of the RFC 8785 bytes of the id parts, first 24 hex digits; the contract fixes only what an id is a function of, so a conformance check compares ids for equality and distinctness, never their bytes. The books and sentences are invented.",
+  "rule": "docs/protocol.md#reconciling-chapter-slices: over version-1 mention sets every description forms a candidate scoped to its own set, grouped with the descriptions of equal lowercased text in that set; a name groups by its lowercased text in its own set; names and descriptions are never one candidate; pronouns form none.",
+  "reading_book": {
+    "schema_id": "whisperbook.reading_book",
+    "schema_version": 1,
+    "raw_book": {
+      "schema_id": "whisperbook.raw_book",
+      "schema_version": 1,
+      "sha256": "dde235c6c30611678521424e7f589ef1770cfd71d79bb45c1439ec2573f9a8df",
+      "media_type": "application/json",
+      "byte_length": 74
+    },
+    "language": "en",
+    "chapters": [
+      {
+        "chapter_id": "ch1",
+        "title": "Chapter 1",
+        "block_ids": [
+          "b1"
+        ]
+      },
+      {
+        "chapter_id": "ch2",
+        "title": "Chapter 2",
+        "block_ids": [
+          "b2"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "block_id": "b1",
+        "text": "Doctor Reed spoke. A nurse came in. The old woman waited. The nurse left.",
+        "role": "narration",
+        "source_ranges": [
+          {
+            "start": 0,
+            "end": 73
+          }
+        ]
+      },
+      {
+        "block_id": "b2",
+        "text": "Nurse Hale spoke. The nurse listened.",
+        "role": "narration",
+        "source_ranges": [
+          {
+            "start": 74,
+            "end": 111
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "status": "complete"
+    },
+    "source_map": [
+      {
+        "block_id": "b1",
+        "reading_range": {
+          "start": 0,
+          "end": 73
+        },
+        "raw_block_id": "b1",
+        "raw_range": {
+          "start": 0,
+          "end": 73
+        }
+      },
+      {
+        "block_id": "b2",
+        "reading_range": {
+          "start": 0,
+          "end": 37
+        },
+        "raw_block_id": "b2",
+        "raw_range": {
+          "start": 0,
+          "end": 37
+        }
+      }
+    ]
+  },
+  "segmentations": {
+    "ch1": {
+      "schema_id": "whisperbook.segmentation",
+      "schema_version": 1,
+      "reading_book": {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 1,
+        "sha256": "cee80f1dab1a5a6af441dac89f5308e9b70b8f6027bba31f45ad050b8f908c5d",
+        "media_type": "application/json",
+        "byte_length": 959
+      },
+      "chapter_id": "ch1",
+      "spans": [
+        {
+          "span_id": "s-ch1",
+          "block_id": "b1",
+          "range": {
+            "start": 0,
+            "end": 73
+          },
+          "kind": "narration"
+        }
+      ]
+    },
+    "ch2": {
+      "schema_id": "whisperbook.segmentation",
+      "schema_version": 1,
+      "reading_book": {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 1,
+        "sha256": "cee80f1dab1a5a6af441dac89f5308e9b70b8f6027bba31f45ad050b8f908c5d",
+        "media_type": "application/json",
+        "byte_length": 959
+      },
+      "chapter_id": "ch2",
+      "spans": [
+        {
+          "span_id": "s-ch2",
+          "block_id": "b2",
+          "range": {
+            "start": 0,
+            "end": 37
+          },
+          "kind": "narration"
+        }
+      ]
+    }
+  },
+  "mention_sets": {
+    "ch1": {
+      "schema_id": "whisperbook.mentions",
+      "schema_version": 1,
+      "reading_book": {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 1,
+        "sha256": "cee80f1dab1a5a6af441dac89f5308e9b70b8f6027bba31f45ad050b8f908c5d",
+        "media_type": "application/json",
+        "byte_length": 959
+      },
+      "segmentation": {
+        "schema_id": "whisperbook.segmentation",
+        "schema_version": 1,
+        "sha256": "eccb617a16cad7866342fd3887766831c1598cc9be4c7bfeccba263d70ad5ce5",
+        "media_type": "application/json",
+        "byte_length": 373
+      },
+      "chapter_id": "ch1",
+      "mentions": [
+        {
+          "mention_id": "ch1-doctor-0",
+          "block_id": "b1",
+          "range": {
+            "start": 0,
+            "end": 6
+          },
+          "text": "Doctor",
+          "kind": "name"
+        },
+        {
+          "mention_id": "ch1-nurse-1",
+          "block_id": "b1",
+          "range": {
+            "start": 21,
+            "end": 26
+          },
+          "text": "nurse",
+          "kind": "description"
+        },
+        {
+          "mention_id": "ch1-old-woman-2",
+          "block_id": "b1",
+          "range": {
+            "start": 40,
+            "end": 49
+          },
+          "text": "old woman",
+          "kind": "description"
+        },
+        {
+          "mention_id": "ch1-nurse-3",
+          "block_id": "b1",
+          "range": {
+            "start": 62,
+            "end": 67
+          },
+          "text": "nurse",
+          "kind": "description"
+        }
+      ]
+    },
+    "ch2": {
+      "schema_id": "whisperbook.mentions",
+      "schema_version": 1,
+      "reading_book": {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 1,
+        "sha256": "cee80f1dab1a5a6af441dac89f5308e9b70b8f6027bba31f45ad050b8f908c5d",
+        "media_type": "application/json",
+        "byte_length": 959
+      },
+      "segmentation": {
+        "schema_id": "whisperbook.segmentation",
+        "schema_version": 1,
+        "sha256": "19cdb0c77a39315da68179322b67d6aaf8e0bb99e8725dfd4f1ae9af7e479962",
+        "media_type": "application/json",
+        "byte_length": 373
+      },
+      "chapter_id": "ch2",
+      "mentions": [
+        {
+          "mention_id": "ch2-nurse-0",
+          "block_id": "b2",
+          "range": {
+            "start": 0,
+            "end": 5
+          },
+          "text": "Nurse",
+          "kind": "name"
+        },
+        {
+          "mention_id": "ch2-nurse-1",
+          "block_id": "b2",
+          "range": {
+            "start": 22,
+            "end": 27
+          },
+          "text": "nurse",
+          "kind": "description"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "book-ch1",
+      "mention_sets": [
+        "ch1"
+      ],
+      "output": {
+        "schema_id": "whisperbook.cast_candidates",
+        "schema_version": 1,
+        "mention_sets": [
+          {
+            "schema_id": "whisperbook.mentions",
+            "schema_version": 1,
+            "sha256": "58c45c151ec8c32eea9ad1c4c11fbb23b6e316a6a433944639c140e9e33e7c22",
+            "media_type": "application/json",
+            "byte_length": 934
+          }
+        ],
+        "base_cast": null,
+        "candidates": [
+          {
+            "candidate_id": "candidate-5cbd57f9b61683fbc91037a2",
+            "labels": [
+              "Doctor"
+            ],
+            "evidence": [
+              {
+                "mentions": {
+                  "schema_id": "whisperbook.mentions",
+                  "schema_version": 1,
+                  "sha256": "58c45c151ec8c32eea9ad1c4c11fbb23b6e316a6a433944639c140e9e33e7c22",
+                  "media_type": "application/json",
+                  "byte_length": 934
+                },
+                "mention_id": "ch1-doctor-0"
+              }
+            ]
+          },
+          {
+            "candidate_id": "candidate-a85fb3c1d9fef9465130fdcc",
+            "labels": [
+              "nurse"
+            ],
+            "evidence": [
+              {
+                "mentions": {
+                  "schema_id": "whisperbook.mentions",
+                  "schema_version": 1,
+                  "sha256": "58c45c151ec8c32eea9ad1c4c11fbb23b6e316a6a433944639c140e9e33e7c22",
+                  "media_type": "application/json",
+                  "byte_length": 934
+                },
+                "mention_id": "ch1-nurse-1"
+              },
+              {
+                "mentions": {
+                  "schema_id": "whisperbook.mentions",
+                  "schema_version": 1,
+                  "sha256": "58c45c151ec8c32eea9ad1c4c11fbb23b6e316a6a433944639c140e9e33e7c22",
+                  "media_type": "application/json",
+                  "byte_length": 934
+                },
+                "mention_id": "ch1-nurse-3"
+              }
+            ]
+          },
+          {
+            "candidate_id": "candidate-d9d4f4a0918fe7b952b83358",
+            "labels": [
+              "old woman"
+            ],
+            "evidence": [
+              {
+                "mentions": {
+                  "schema_id": "whisperbook.mentions",
+                  "schema_version": 1,
+                  "sha256": "58c45c151ec8c32eea9ad1c4c11fbb23b6e316a6a433944639c140e9e33e7c22",
+                  "media_type": "application/json",
+                  "byte_length": 934
+                },
+                "mention_id": "ch1-old-woman-2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "book-ch2-name-and-description",
+      "mention_sets": [
+        "ch2"
+      ],
+      "output": {
+        "schema_id": "whisperbook.cast_candidates",
+        "schema_version": 1,
+        "mention_sets": [
+          {
+            "schema_id": "whisperbook.mentions",
+            "schema_version": 1,
+            "sha256": "66c566da47a30f5f1f2355514cba99572833e1101c557bd1f3bfa332d832965f",
+            "media_type": "application/json",
+            "byte_length": 702
+          }
+        ],
+        "base_cast": null,
+        "candidates": [
+          {
+            "candidate_id": "candidate-0ed4f4e860718046153c2d84",
+            "labels": [
+              "Nurse"
+            ],
+            "evidence": [
+              {
+                "mentions": {
+                  "schema_id": "whisperbook.mentions",
+                  "schema_version": 1,
+                  "sha256": "66c566da47a30f5f1f2355514cba99572833e1101c557bd1f3bfa332d832965f",
+                  "media_type": "application/json",
+                  "byte_length": 702
+                },
+                "mention_id": "ch2-nurse-0"
+              }
+            ]
+          },
+          {
+            "candidate_id": "candidate-0d35dcf6cd96ec1c3de5600c",
+            "labels": [
+              "nurse"
+            ],
+            "evidence": [
+              {
+                "mentions": {
+                  "schema_id": "whisperbook.mentions",
+                  "schema_version": 1,
+                  "sha256": "66c566da47a30f5f1f2355514cba99572833e1101c557bd1f3bfa332d832965f",
+                  "media_type": "application/json",
+                  "byte_length": 702
+                },
+                "mention_id": "ch2-nurse-1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "book-both",
+      "mention_sets": [
+        "ch1",
+        "ch2"
+      ],
+      "output": {
+        "schema_id": "whisperbook.cast_candidates",
+        "schema_version": 1,
+        "mention_sets": [
+          {
+            "schema_id": "whisperbook.mentions",
+            "schema_version": 1,
+            "sha256": "58c45c151ec8c32eea9ad1c4c11fbb23b6e316a6a433944639c140e9e33e7c22",
+            "media_type": "application/json",
+            "byte_length": 934
+          },
+          {
+            "schema_id": "whisperbook.mentions",
+            "schema_version": 1,
+            "sha256": "66c566da47a30f5f1f2355514cba99572833e1101c557bd1f3bfa332d832965f",
+            "media_type": "application/json",
+            "byte_length": 702
+          }
+        ],
+        "base_cast": null,
+        "candidates": [
+          {
+            "candidate_id": "candidate-5cbd57f9b61683fbc91037a2",
+            "labels": [
+              "Doctor"
+            ],
+            "evidence": [
+              {
+                "mentions": {
+                  "schema_id": "whisperbook.mentions",
+                  "schema_version": 1,
+                  "sha256": "58c45c151ec8c32eea9ad1c4c11fbb23b6e316a6a433944639c140e9e33e7c22",
+                  "media_type": "application/json",
+                  "byte_length": 934
+                },
+                "mention_id": "ch1-doctor-0"
+              }
+            ]
+          },
+          {
+            "candidate_id": "candidate-a85fb3c1d9fef9465130fdcc",
+            "labels": [
+              "nurse"
+            ],
+            "evidence": [
+              {
+                "mentions": {
+                  "schema_id": "whisperbook.mentions",
+                  "schema_version": 1,
+                  "sha256": "58c45c151ec8c32eea9ad1c4c11fbb23b6e316a6a433944639c140e9e33e7c22",
+                  "media_type": "application/json",
+                  "byte_length": 934
+                },
+                "mention_id": "ch1-nurse-1"
+              },
+              {
+                "mentions": {
+                  "schema_id": "whisperbook.mentions",
+                  "schema_version": 1,
+                  "sha256": "58c45c151ec8c32eea9ad1c4c11fbb23b6e316a6a433944639c140e9e33e7c22",
+                  "media_type": "application/json",
+                  "byte_length": 934
+                },
+                "mention_id": "ch1-nurse-3"
+              }
+            ]
+          },
+          {
+            "candidate_id": "candidate-d9d4f4a0918fe7b952b83358",
+            "labels": [
+              "old woman"
+            ],
+            "evidence": [
+              {
+                "mentions": {
+                  "schema_id": "whisperbook.mentions",
+                  "schema_version": 1,
+                  "sha256": "58c45c151ec8c32eea9ad1c4c11fbb23b6e316a6a433944639c140e9e33e7c22",
+                  "media_type": "application/json",
+                  "byte_length": 934
+                },
+                "mention_id": "ch1-old-woman-2"
+              }
+            ]
+          },
+          {
+            "candidate_id": "candidate-0ed4f4e860718046153c2d84",
+            "labels": [
+              "Nurse"
+            ],
+            "evidence": [
+              {
+                "mentions": {
+                  "schema_id": "whisperbook.mentions",
+                  "schema_version": 1,
+                  "sha256": "66c566da47a30f5f1f2355514cba99572833e1101c557bd1f3bfa332d832965f",
+                  "media_type": "application/json",
+                  "byte_length": 702
+                },
+                "mention_id": "ch2-nurse-0"
+              }
+            ]
+          },
+          {
+            "candidate_id": "candidate-0d35dcf6cd96ec1c3de5600c",
+            "labels": [
+              "nurse"
+            ],
+            "evidence": [
+              {
+                "mentions": {
+                  "schema_id": "whisperbook.mentions",
+                  "schema_version": 1,
+                  "sha256": "66c566da47a30f5f1f2355514cba99572833e1101c557bd1f3bfa332d832965f",
+                  "media_type": "application/json",
+                  "byte_length": 702
+                },
+                "mention_id": "ch2-nurse-1"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
