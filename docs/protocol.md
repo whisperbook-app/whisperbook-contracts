@@ -201,15 +201,16 @@ mode) it groups across every given set:
   evidence, and its labels are among its P′ labels.
 
 Over version-1 sets a `description` mention forms a candidate scoped to its
-own set, with the descriptions of equal lowercased text (Unicode default case
-mapping) in that set. A name and a description are never one candidate, even
-when their lowercased texts are equal. Pronouns form none. `evidence` and
-`labels` follow the rules above. The candidate_id is a function of four parts:
-the digest of the set's `reading_book`, the chapter id, the literal
-`"description"` and the lowercased text. A name's id is a function of the first,
-second and last of these alone, so a description's id never equals a name's.
-The contract does not define the id function itself: a host compares ids for
-equality only. The same text in another set is another candidate. This rule
+(reading_book, chapter), with the descriptions of equal lowercased text
+(Unicode default case mapping) of the same reading_book and chapter. A name
+and a description are never one candidate, even when their lowercased texts
+are equal. Pronouns form none. `evidence` and `labels` follow the rules above.
+The candidate_id is a function of four parts: the digest of the set's
+`reading_book`, the chapter id, the literal `"description"` and the lowercased
+text. A description candidate's id never equals a name candidate's id: this is
+a requirement on the processor, whatever its id function. The contract does
+not define the id function itself: a host compares ids for equality only. The
+same text in another chapter is another candidate. This rule
 is part of wire 1.2.0 (unreleased proposal); in 1.1.0 a version-1 description
 formed no candidate, and a processor that emits none in whole-book mode is
 unchanged. `conformance/book-reconcile.json` holds the

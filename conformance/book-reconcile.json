@@ -1,7 +1,7 @@
 {
   "wire_version": "1.2.0",
-  "source": "Written by hand to the contract text of docs/protocol.md#reconciling-chapter-slices (1.2.0); no implementation produced these outputs, because no Cast version that emits description mentions in whole-book mode exists yet. The candidate ids are illustrative: a SHA-256 of the RFC 8785 bytes of the id parts, first 24 hex digits; the contract fixes only what an id is a function of, so a conformance check compares ids for equality and distinctness, never their bytes. The books and sentences are invented.",
-  "rule": "docs/protocol.md#reconciling-chapter-slices: over version-1 mention sets every description forms a candidate scoped to its own set, grouped with the descriptions of equal lowercased text in that set; a name groups by its lowercased text in its own set; names and descriptions are never one candidate; pronouns form none.",
+  "source": "Written by hand to the contract text of docs/protocol.md#reconciling-chapter-slices (1.2.0), not produced by an implementation. The candidate ids in these vectors are illustrative distinct strings: the contract fixes only what an id is a function of, so a conformance check compares ids for equality and distinctness, never their bytes. The books and sentences are invented.",
+  "rule": "docs/protocol.md#reconciling-chapter-slices: over version-1 mention sets every description forms a candidate scoped to its (reading_book, chapter), grouped with the descriptions of equal lowercased text of that reading_book and chapter; a name groups by its lowercased text in its own set; names and descriptions are never one candidate; pronouns form none.",
   "reading_book": {
     "schema_id": "whisperbook.reading_book",
     "schema_version": 1,
