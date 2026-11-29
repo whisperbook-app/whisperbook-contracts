@@ -15,13 +15,6 @@ for this proposal; implementations report `wire_version` "1.2.0".
   Until now a version-1 description formed no candidate. Vectors
   `conformance/book-reconcile.json`, written by hand to the contract text
   because no implementation emits these mentions yet.
-
-## 1.2.0 — unreleased proposal
-
-Additive and negotiated: no existing operation version, version-1 artifact,
-request, derivation key or stored byte changes meaning. `VERSION` reads 1.2.0
-for this proposal; implementations report `wire_version` "1.2.0".
-
 - Pack options (capability only, `docs/pack-options.md`): a capability
   `profile_entry` may carry `pack` (id, labels, choice axes), `option_values`
   and `licences` (commercial-use flag, whether this host needs the listener's
