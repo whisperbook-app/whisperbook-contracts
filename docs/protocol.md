@@ -176,8 +176,9 @@ not negotiate the feature.
 
 `cast.reconcile` reads mention sets of one version; a request mixing versions
 1 and 2 is invalid_input, decided from the references (the granted objects must
-still be available). Over version-1 sets its grouping is unchanged. Over
-version-2 sets (slice mode) it groups across every given set:
+still be available). Over version-1 sets (whole-book mode) a name groups as
+before; descriptions are covered below the list. Over version-2 sets (slice
+mode) it groups across every given set:
 
 - The processor gives each mention of kind `name` a *name key*, a function of
   the mention text alone, or no key. Mentions with equal keys are one
@@ -198,6 +199,22 @@ version-2 sets (slice mode) it groups across every given set:
 - Growth: when the sets of P are among those of P′, each candidate of P is in P′
   with the same id, its P′ evidence restricted to P's sets equals its P
   evidence, and its labels are among its P′ labels.
+
+Over version-1 sets a `description` mention forms a candidate scoped to its
+(reading_book, chapter), with the descriptions of equal lowercased text
+(Unicode default case mapping) of the same reading_book and chapter. A name
+and a description are never one candidate, even when their lowercased texts
+are equal. Pronouns form none. `evidence` and `labels` follow the rules above.
+The candidate_id is a function of four parts: the digest of the set's
+`reading_book`, the chapter id, the literal `"description"` and the lowercased
+text. A description candidate's id never equals a name candidate's id: this is
+a requirement on the processor, whatever its id function. The contract does
+not define the id function itself: a host compares ids for equality only. The
+same text in another chapter is another candidate. This rule
+is part of wire 1.2.0 (unreleased proposal); in 1.1.0 a version-1 description
+formed no candidate, and a processor that emits none in whole-book mode is
+unchanged. `conformance/book-reconcile.json` holds the
+cases, written by hand to this text.
 
 Equal candidate ids in two analyses denote the same name key (or the same
 description of one slice), never the same person: two Catherines are one

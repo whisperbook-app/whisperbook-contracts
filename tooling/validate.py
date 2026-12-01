@@ -1053,6 +1053,58 @@ def expected_groups(sets, name_keys):
     return groups
 
 
+def check_book_reconcile():
+    """Whole-book (version-1) cast.reconcile: a description is a candidate of its own set, never merged with a name."""
+    vectors = json.loads((ROOT / 'conformance' / 'book-reconcile.json').read_text())
+    check(vectors['wire_version'] == (ROOT / 'VERSION').read_text().strip(), 'book-reconcile: wire version is VERSION')
+    check('Over version-1 sets a `description` mention' in (ROOT / 'docs' / 'protocol.md').read_text(),
+          'book-reconcile: protocol states the version-1 description rule')
+    book = vectors['reading_book']
+    validate('artifacts/reading_book.schema.json', book)
+    blocks = {b['block_id']: b['text'].encode('utf-8') for b in book['blocks']}
+    sets = {}
+    for name, value in vectors['mention_sets'].items():
+        validate('artifacts/mentions.schema.json', value)
+        check(value['schema_version'] == 1 and value['reading_book'] == json_ref(book), name + ': version-1 set of this reading book')
+        piece = vectors['segmentations'][value['chapter_id']]
+        validate('artifacts/segmentation.schema.json', piece)
+        check(value['segmentation'] == json_ref(piece), name + ': and its segmentation')
+        for m in value['mentions']:
+            check(blocks[m['block_id']][m['range']['start']:m['range']['end']].decode('utf-8') == m['text'], name + ': mention text')
+        sets[name] = (json_ref(value), value)
+    for case in vectors['cases']:
+        output = case['output']
+        validate('artifacts/cast_candidates.schema.json', output)
+        check_cast_candidates(output, case['id'])
+        given = [sets[n] for n in case['mention_sets']]
+        check(sorted(r['sha256'] for r in output['mention_sets']) == sorted(r['sha256'] for r, _ in given), case['id'] + ': mention sets')
+        # Version-1 groups: a name by its lowercased text, a description by the literal "description" and its lowercased text,
+        # each within its own set; pronouns form none. A name and a description are therefore never one group.
+        groups = {}
+        for ref, mentions in given:
+            for m in mentions['mentions']:
+                if m['kind'] != 'pronoun' and m['text'].strip():
+                    groups.setdefault((ref['sha256'], m['kind'] == 'description', m['text'].lower()), []).append((ref['sha256'], m['mention_id'], m['text']))
+        got = {}
+        for c in output['candidates']:
+            evidence = [(e['mentions']['sha256'], e['mention_id']) for e in c['evidence']]
+            check(evidence == sorted(evidence), case['id'] + ': evidence by mention set digest then mention id')
+            got[frozenset(evidence)] = c
+        check(set(got) == {frozenset((s, i) for s, i, _ in g) for g in groups.values()}, case['id'] + ': grouping within each set')
+        for g in groups.values():
+            c = got[frozenset((s, i) for s, i, _ in g)]
+            check(c['labels'] == sorted({t for _, _, t in g}), case['id'] + ': labels are the distinct mention texts')
+        check(len({c['candidate_id'] for c in output['candidates']}) == len(output['candidates']), case['id'] + ': distinct ids')
+    # An id is a function of the group alone: the same group has the same id in every case, and no two groups share one.
+    seen = {}
+    for case in vectors['cases']:
+        for c in case['output']['candidates']:
+            key = frozenset((e['mentions']['sha256'], e['mention_id']) for e in c['evidence'])
+            check(seen.setdefault(c['candidate_id'], key) == key, case['id'] + ': one id, one group')
+            seen.setdefault(key, c['candidate_id'])
+            check(seen[key] == c['candidate_id'], case['id'] + ': one group, one id')
+
+
 def check_slice_reconcile():
     vectors = json.loads((ROOT / 'conformance' / 'slice-reconcile.json').read_text())
     grouping = vectors['grouping']
@@ -1376,6 +1428,7 @@ def main():
     check_conductor_editing_capabilities()
     check_character_identity()
     check_slice_reconcile()
+    check_book_reconcile()
     check_identity_examples()
     check_books_not_switched()
     check_prefix_work()

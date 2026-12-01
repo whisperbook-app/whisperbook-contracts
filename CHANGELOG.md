@@ -6,6 +6,16 @@ Additive and negotiated: no existing operation version, version-1 artifact,
 request, derivation key or stored byte changes meaning. `VERSION` reads 1.2.0
 for this proposal; implementations report `wire_version` "1.2.0".
 
+- Description candidates over version-1 mention sets (whole-book mode,
+  `docs/protocol.md#reconciling-chapter-slices`): every `description` mention
+  forms a candidate scoped to its (reading_book, chapter), grouped with the
+  descriptions of equal lowercased text of that reading_book and chapter, and
+  never merged with a name. Its `candidate_id` is a function of the
+  reading_book digest, the chapter id, the literal `"description"` and the
+  lowercased text, and must never equal a name candidate's id. Until now a
+  version-1 description formed no candidate. Vectors
+  `conformance/book-reconcile.json`, written by hand to the contract text; their
+  ids are illustrative distinct strings, compared for equality only.
 - Pack options (capability only, `docs/pack-options.md`): a capability
   `profile_entry` may carry `pack` (id, labels, choice axes), `option_values`
   and `licences` (commercial-use flag, whether this host needs the listener's
