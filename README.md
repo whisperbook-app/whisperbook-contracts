@@ -2,6 +2,8 @@
 
 Language-neutral wire contracts (JSON Schema 2020-12 schemas, normative docs, examples and conformance vectors) for independently released Whisperbook repositories.
 
+**About.** Whisperbook is a personal, experimental project, built with substantial help from AI coding agents (Claude Code and Codex); commits they helped write carry `Co-Authored-By` trailers. There is no app-store release and no APK is distributed. The integration workspace, with architecture records and status, is [rune-whisperbook](https://github.com/whisperbook-app/rune-whisperbook); its working notes are written to "the owner", meaning the maintainer.
+
 It contains no production SDK, storage, dispatcher, scheduler, transport or inference runtime. Implementations never import its validation tooling.
 
 ```mermaid
@@ -56,6 +58,6 @@ python3 -m venv .venv
 
 This checks schemas, references, examples, negative fixtures, JCS/SHA-256 vectors, UTF-8 ranges, compatibility fixtures and EN/FR dependency grants. It does not run processors or prove their runtime conformance.
 
-License: [MIT](LICENSE). Unpublished; schema `$id` URLs are stable identifiers resolved from local files, not a deployed registry.
+License: [MIT](LICENSE). No tagged release; schema `$id` URLs are stable identifiers resolved from local files, not a deployed registry.
 
 History and detailed notes: [docs/journal.md](docs/journal.md)
