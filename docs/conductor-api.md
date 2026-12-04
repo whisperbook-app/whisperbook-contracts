@@ -563,9 +563,53 @@ recorded; over a version-2 reading it always does.
 
 conductor-local-call and conductor-local-response describe the versioned local
 binding. Calls have schema_version, action and action-specific typed fields;
-store_path is optional host-local configuration (required for execute), never a
-portable request field or derivation identity. Database paths remain local C
-arguments. Success wraps a typed response in `{ok:true,result:...}`; failure is
-`{ok:false,error:...}`. Consumers own and free returned C buffers using the
-adapter's published ownership functions; they exchange JSON, never Rust object
-layouts.
+store_path is optional host-local configuration (required for execute and
+command_bounded), never a portable request field or derivation identity.
+Database paths remain local C arguments. Success wraps a typed response in
+`{ok:true,result:...}`; failure is `{ok:false,error:...}`. Consumers own and free
+returned C buffers using the adapter's published ownership functions; they
+exchange JSON, never Rust object layouts.
+
+### Host housekeeping (`conductor.forget_book.v1`)
+
+A Conductor advertising the capability-only token `conductor.forget_book.v1` on
+`conductor.plan` (never on `conductor.plan_window`, and never accepted in a
+request's `required_features`) exposes two closed local-adapter actions for
+host lifecycle management and artifact-store garbage collection:
+
+- `forget_book` (`{schema_version:1,action:"forget_book",book_id,store_path?}`):
+  deletes all persisted rows belonging to the nonempty `book_id` (`books`,
+  `book_readings`, `book_events`, and `receipts` for that book) in a single
+  transaction, leaving every other book untouched. Because the artifact store is
+  host-owned and shared across books and model packs, the Conductor deletes no
+  store objects. Forgetting a book not held by the database changes nothing and
+  succeeds with `forgotten:false`, making retries safe. Returns
+  `{book_id,forgotten,rows:{books,book_readings,book_events,receipts}}`, where
+  `forgotten` is `true` iff `rows.books > 0`.
+- `referenced_digests` (`{schema_version:1,action:"referenced_digests",store_path?}`):
+  scans the remaining database rows (states, readings, events, receipts) and
+  returns `{sha256:[string]}` containing every 64-lowercase-hex digest named
+  there, sorted ascending and deduplicated. It names every artifact digest still
+  referenced by remaining books and may also include non-artifact 64-hex digests
+  (such as derivation keys). A host reclaiming unreferenced objects in its
+  artifact store retains every object whose digest appears in this list.
+
+### Unheld model assets (`conductor.unheld_model_assets.v1`)
+
+Under the capability-only token `conductor.unheld_model_assets.v1` (advertised
+on `conductor.plan`, never on `conductor.plan_window`, and never accepted in
+`required_features`), a Conductor verifying artifact closures (across
+`accept_artifacts`, `adopt_script_fragment`, and `adopt_take`) accepts an
+absent model asset on its pinned reference when all of the following hold:
+
+- `schema_id` is `"whisperbook.model_asset"` and `media_type` is not
+  `"application/json"`;
+- the reference is explicitly granted in `input_artifacts` (otherwise
+  `artifact_not_granted`);
+- the full `ArtifactRef` matches an entry in the book's pinned profile
+  `model_assets`;
+- the object file is absent from the local artifact store (for example, when
+  synthesis or attribution ran on a remote host).
+
+When the model asset object is present in the local store, it is verified as
+usual.

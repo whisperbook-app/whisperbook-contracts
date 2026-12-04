@@ -1,0 +1,562 @@
+{
+  "wire_version": "1.2.0",
+  "capabilities": {
+    "wire_version": "1.2.0",
+    "adapter_id": "whisperbook-conductor",
+    "adapter_version": "1.0.0",
+    "diagnostic": false,
+    "operations": [
+      {
+        "operation_id": "conductor.plan",
+        "operation_versions": [
+          1
+        ],
+        "input_schema_versions": [
+          {
+            "schema_id": "whisperbook.reading_book",
+            "versions": [
+              1,
+              2
+            ]
+          },
+          {
+            "schema_id": "whisperbook.segmentation",
+            "versions": [
+              1,
+              2
+            ]
+          },
+          {
+            "schema_id": "whisperbook.attribution",
+            "versions": [
+              1,
+              2
+            ]
+          },
+          {
+            "schema_id": "whisperbook.voice_assignment",
+            "versions": [
+              1
+            ]
+          }
+        ],
+        "output_schema_versions": [
+          {
+            "schema_id": "whisperbook.script",
+            "versions": [
+              1,
+              2
+            ]
+          }
+        ],
+        "features": [
+          "conductor.chapter_selection.v1",
+          "conductor.undo_correction.v1",
+          "conductor.snapshot.v2",
+          "cast.chapter_slice.v1",
+          "reading.block_language.v1",
+          "conductor.cast_analysis.v1",
+          "conductor.voice_languages.v1",
+          "conductor.character_identity.v1",
+          "conductor.script_windows.v1",
+          "conductor.utterance_anchor.v1",
+          "conductor.forget_book.v1",
+          "conductor.unheld_model_assets.v1"
+        ],
+        "languages": [
+          "en",
+          "fr"
+        ],
+        "media_types": [
+          "application/json"
+        ],
+        "profiles": [
+          {
+            "profile_id": "default",
+            "adapter_id": "whisperbook-conductor",
+            "adapter_version": "1.0.0",
+            "model_assets": [],
+            "settings": {}
+          }
+        ]
+      },
+      {
+        "operation_id": "conductor.plan_window",
+        "operation_versions": [
+          1
+        ],
+        "input_schema_versions": [
+          {
+            "schema_id": "whisperbook.reading_book",
+            "versions": [
+              1,
+              2
+            ]
+          },
+          {
+            "schema_id": "whisperbook.segmentation",
+            "versions": [
+              1,
+              2
+            ]
+          },
+          {
+            "schema_id": "whisperbook.attribution",
+            "versions": [
+              1,
+              2
+            ]
+          },
+          {
+            "schema_id": "whisperbook.voice_assignment",
+            "versions": [
+              1
+            ]
+          }
+        ],
+        "output_schema_versions": [
+          {
+            "schema_id": "whisperbook.script_fragment",
+            "versions": [
+              1,
+              2
+            ]
+          },
+          {
+            "schema_id": "whisperbook.script",
+            "versions": [
+              1,
+              2
+            ]
+          }
+        ],
+        "features": [
+          "conductor.script_windows.v1",
+          "cast.chapter_slice.v1",
+          "reading.block_language.v1",
+          "grants.dereferenced.v1"
+        ],
+        "languages": [
+          "en",
+          "fr"
+        ],
+        "media_types": [
+          "application/json"
+        ],
+        "profiles": [
+          {
+            "profile_id": "default",
+            "adapter_id": "whisperbook-conductor",
+            "adapter_version": "1.0.0",
+            "model_assets": [],
+            "settings": {},
+            "features": [
+              "conductor.script_windows.v1",
+              "cast.chapter_slice.v1",
+              "reading.block_language.v1",
+              "grants.dereferenced.v1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "capability_tokens": [
+    "conductor.forget_book.v1",
+    "conductor.unheld_model_assets.v1"
+  ],
+  "negotiation_cases": [
+    {
+      "id": "forget-book-advertised-local-call",
+      "token": "conductor.forget_book.v1",
+      "surface": "local_call",
+      "advertised": [
+        "conductor.forget_book.v1"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "forget-book-unadvertised-local-call",
+      "token": "conductor.forget_book.v1",
+      "surface": "local_call",
+      "advertised": [
+        "conductor.snapshot.v2"
+      ],
+      "expected": "unsupported"
+    },
+    {
+      "id": "forget-book-rejected-as-required-feature",
+      "token": "conductor.forget_book.v1",
+      "surface": "required_features",
+      "advertised": [
+        "conductor.forget_book.v1"
+      ],
+      "expected": "unsupported"
+    },
+    {
+      "id": "unheld-model-assets-advertised-capability",
+      "token": "conductor.unheld_model_assets.v1",
+      "surface": "capability",
+      "advertised": [
+        "conductor.unheld_model_assets.v1"
+      ],
+      "expected": "accept"
+    },
+    {
+      "id": "unheld-model-assets-unadvertised-capability",
+      "token": "conductor.unheld_model_assets.v1",
+      "surface": "capability",
+      "advertised": [
+        "conductor.snapshot.v2"
+      ],
+      "expected": "unsupported"
+    },
+    {
+      "id": "unheld-model-assets-rejected-as-required-feature",
+      "token": "conductor.unheld_model_assets.v1",
+      "surface": "required_features",
+      "advertised": [
+        "conductor.unheld_model_assets.v1"
+      ],
+      "expected": "unsupported"
+    }
+  ],
+  "accepted_calls": [
+    {
+      "id": "forget_book-minimal",
+      "instance": {
+        "schema_version": 1,
+        "action": "forget_book",
+        "book_id": "copy-1"
+      }
+    },
+    {
+      "id": "forget_book-with-store-path",
+      "instance": {
+        "schema_version": 1,
+        "action": "forget_book",
+        "book_id": "copy-1",
+        "store_path": "/var/lib/whisperbook/store"
+      }
+    },
+    {
+      "id": "referenced_digests-minimal",
+      "instance": {
+        "schema_version": 1,
+        "action": "referenced_digests"
+      }
+    },
+    {
+      "id": "referenced_digests-with-store-path",
+      "instance": {
+        "schema_version": 1,
+        "action": "referenced_digests",
+        "store_path": "/var/lib/whisperbook/store"
+      }
+    }
+  ],
+  "rejected_calls": [
+    {
+      "id": "forget_book-missing-book_id",
+      "instance": {
+        "schema_version": 1,
+        "action": "forget_book"
+      }
+    },
+    {
+      "id": "forget_book-empty-book_id",
+      "instance": {
+        "schema_version": 1,
+        "action": "forget_book",
+        "book_id": ""
+      }
+    },
+    {
+      "id": "forget_book-unknown-field",
+      "instance": {
+        "schema_version": 1,
+        "action": "forget_book",
+        "book_id": "copy-1",
+        "cursor": 0
+      }
+    },
+    {
+      "id": "forget_book-empty-store_path",
+      "instance": {
+        "schema_version": 1,
+        "action": "forget_book",
+        "book_id": "copy-1",
+        "store_path": ""
+      }
+    },
+    {
+      "id": "forget_book-bad-schema_version",
+      "instance": {
+        "schema_version": 2,
+        "action": "forget_book",
+        "book_id": "copy-1"
+      }
+    },
+    {
+      "id": "referenced_digests-unknown-book_id",
+      "instance": {
+        "schema_version": 1,
+        "action": "referenced_digests",
+        "book_id": "copy-1"
+      }
+    },
+    {
+      "id": "referenced_digests-empty-store_path",
+      "instance": {
+        "schema_version": 1,
+        "action": "referenced_digests",
+        "store_path": ""
+      }
+    }
+  ],
+  "accepted_responses": [
+    {
+      "id": "forget_book-removed",
+      "kind": "forget_book",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "copy-1",
+          "forgotten": true,
+          "rows": {
+            "books": 1,
+            "book_readings": 1,
+            "book_events": 2,
+            "receipts": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "forget_book-absent-with-stale-receipts",
+      "kind": "forget_book",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "gone",
+          "forgotten": false,
+          "rows": {
+            "books": 0,
+            "book_readings": 0,
+            "book_events": 0,
+            "receipts": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "forget_book-noop",
+      "kind": "forget_book",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "gone",
+          "forgotten": false,
+          "rows": {
+            "books": 0,
+            "book_readings": 0,
+            "book_events": 0,
+            "receipts": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "referenced_digests-nonempty",
+      "kind": "referenced_digests",
+      "instance": {
+        "ok": true,
+        "result": {
+          "sha256": [
+            "0000000000000000000000000000000000000000000000000000000000000001",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ]
+        }
+      }
+    },
+    {
+      "id": "referenced_digests-empty",
+      "kind": "referenced_digests",
+      "instance": {
+        "ok": true,
+        "result": {
+          "sha256": []
+        }
+      }
+    }
+  ],
+  "rejected_responses": [
+    {
+      "id": "forget_book-missing-rows",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "copy-1",
+          "forgotten": true
+        }
+      }
+    },
+    {
+      "id": "forget_book-empty-book_id",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "",
+          "forgotten": false,
+          "rows": {
+            "books": 0,
+            "book_readings": 0,
+            "book_events": 0,
+            "receipts": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "forget_book-missing-receipts-count",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "copy-1",
+          "forgotten": true,
+          "rows": {
+            "books": 1,
+            "book_readings": 1,
+            "book_events": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "forget_book-negative-row-count",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "copy-1",
+          "forgotten": true,
+          "rows": {
+            "books": 1,
+            "book_readings": -1,
+            "book_events": 2,
+            "receipts": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "forget_book-unknown-row-table",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "copy-1",
+          "forgotten": true,
+          "rows": {
+            "books": 1,
+            "book_readings": 1,
+            "book_events": 2,
+            "receipts": 2,
+            "objects": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "forget_book-unknown-result-field",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "copy-1",
+          "forgotten": true,
+          "rows": {
+            "books": 1,
+            "book_readings": 1,
+            "book_events": 2,
+            "receipts": 2
+          },
+          "deleted_objects": 0
+        }
+      }
+    },
+    {
+      "id": "forget_book-forgotten-true-with-zero-books",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "copy-1",
+          "forgotten": true,
+          "rows": {
+            "books": 0,
+            "book_readings": 0,
+            "book_events": 0,
+            "receipts": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "forget_book-forgotten-false-with-deleted-books",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "copy-1",
+          "forgotten": false,
+          "rows": {
+            "books": 1,
+            "book_readings": 1,
+            "book_events": 2,
+            "receipts": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "referenced_digests-uppercase-hex",
+      "instance": {
+        "ok": true,
+        "result": {
+          "sha256": [
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          ]
+        }
+      }
+    },
+    {
+      "id": "referenced_digests-short-hex",
+      "instance": {
+        "ok": true,
+        "result": {
+          "sha256": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ]
+        }
+      }
+    },
+    {
+      "id": "referenced_digests-duplicate-digest",
+      "instance": {
+        "ok": true,
+        "result": {
+          "sha256": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ]
+        }
+      }
+    },
+    {
+      "id": "referenced_digests-unknown-result-field",
+      "instance": {
+        "ok": true,
+        "result": {
+          "sha256": [],
+          "books": 0
+        }
+      }
+    }
+  ]
+}

@@ -12,6 +12,7 @@
     "cast.describe",
     "voice.suggest",
     "conductor.plan",
+    "conductor.plan_window",
     "voice.prepare",
     "voice.synthesize",
     "voice.timing",
@@ -40,6 +41,8 @@
     "whisperbook.export_snapshot",
     "whisperbook.cast_snapshot",
     "whisperbook.pronunciation_intents",
-    "whisperbook.chapter_slice"
+    "whisperbook.chapter_slice",
+    "whisperbook.script_fragment",
+    "whisperbook.command_receipt"
   ]
 }

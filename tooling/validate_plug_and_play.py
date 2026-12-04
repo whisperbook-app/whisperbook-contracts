@@ -9,8 +9,8 @@ from jsonschema import Draft202012Validator
 import rfc8785
 
 
-def _lower(text):
-    return text.encode('ascii', 'strict').lower().decode() if text.isascii() else text
+def ascii_lower(text):
+    return ''.join(chr(ord(c) + 32) if 'A' <= c <= 'Z' else c for c in text)
 
 
 def pack_error(capabilities):
@@ -28,19 +28,19 @@ def pack_error(capabilities):
             canonical = rfc8785.dumps(pack)
             if packs.setdefault(pack['pack_id'], canonical) != canonical:
                 return 'pack_mismatch'
-            if len({_lower(tag) for tag in pack['labels']}) != len(pack['labels']):
+            if len({ascii_lower(tag) for tag in pack['labels']}) != len(pack['labels']):
                 return 'duplicate_label_tag'
             axes = [axis['axis_id'] for axis in pack['axes']]
             if len(set(axes)) != len(axes):
                 return 'duplicate_axis'
             for axis in pack['axes']:
-                if len({_lower(tag) for tag in axis['labels']}) != len(axis['labels']):
+                if len({ascii_lower(tag) for tag in axis['labels']}) != len(axis['labels']):
                     return 'duplicate_label_tag'
-                declared = [_lower(v['value']) for v in axis['values']]
+                declared = [ascii_lower(v['value']) for v in axis['values']]
                 if len(set(declared)) != len(declared):
                     return 'duplicate_value'
                 for value in axis['values']:
-                    if len({_lower(tag) for tag in value['labels']}) != len(value['labels']):
+                    if len({ascii_lower(tag) for tag in value['labels']}) != len(value['labels']):
                         return 'duplicate_label_tag'
             if values is None or set(values) != set(axes):
                 return 'option_values_mismatch'
@@ -68,6 +68,8 @@ def select(operation, pack_id, option_values):
 
 
 def check_pack_options(root, validate, check, schemas, registry):
+    check(ascii_lower('EN-US') == 'en-us' and ascii_lower('ÉA-FR') == 'Éa-fr',
+          'pack options: ascii_lower folds ASCII A-Z per character even in non-ASCII strings')
     vectors = json.loads((root / 'conformance' / 'pack-options.json').read_text())
     operations = {}
     for capabilities in vectors['capabilities']:

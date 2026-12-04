@@ -135,6 +135,53 @@
     },
     {
       "$ref": "https://whisperbook.dev/contracts/v1/conductor-window-reader.schema.json#/$defs/command_bounded_call"
+    },
+    {
+      "type": "object",
+      "description": "Host housekeeping under capability-only conductor.forget_book.v1: remove all persisted database rows for book_id in one transaction. Does not delete objects from the host-owned artifact store.",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "action": {
+          "const": "forget_book"
+        },
+        "book_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "store_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "action",
+        "book_id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "description": "Host housekeeping under capability-only conductor.forget_book.v1: list every 64-hex sha256 digest still named in remaining database rows so the host can reclaim unreferenced artifact-store objects.",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "action": {
+          "const": "referenced_digests"
+        },
+        "store_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "action"
+      ],
+      "additionalProperties": false
     }
   ]
 }

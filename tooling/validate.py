@@ -23,6 +23,12 @@ SCHEMAS = {p.relative_to(ROOT / 'schemas').as_posix(): json.loads(p.read_text())
            for p in (ROOT / 'schemas').rglob('*.schema.json')}
 REGISTRY = Registry().with_resources((s['$id'], Resource.from_contents(s)) for s in SCHEMAS.values())
 COUNT = 0
+CHECKED_CONFORMANCE = set()
+
+
+def read_conformance(name):
+    CHECKED_CONFORMANCE.add(name)
+    return json.loads((ROOT / 'conformance' / name).read_text())
 
 
 def check(condition, message):
@@ -189,7 +195,7 @@ def project_block_language(book_language, block, edits):
 
 
 def check_language_projection():
-    vectors = json.loads((ROOT / 'conformance' / 'language-projection.json').read_text())
+    vectors = read_conformance('language-projection.json')
     for case in vectors['cases']:
         projected = project_block_language(vectors['book_language'], case['block'], case['edits'])
         check(projected == case['expected'], case['id'] + ': replacement language follows the projection rule')
@@ -245,7 +251,7 @@ def advertised_entry(operation, profile):
 
 
 def check_capability_profiles():
-    vectors = json.loads((ROOT / 'conformance' / 'capability-profiles.json').read_text())
+    vectors = read_conformance('capability-profiles.json')
     for case in vectors['tag_cases']:
         check(tag_supported(case['requested'], case['advertised']) == (case['expected'] == 'match'), 'tag match ' + case['id'])
     check_capabilities(vectors['capabilities'], 'capability-profiles')
@@ -348,7 +354,7 @@ def check_slice_request(request, index, name):
 
 
 def check_dereferenced_grants():
-    vectors = json.loads((ROOT / 'conformance' / 'dereferenced-grants.json').read_text())
+    vectors = read_conformance('dereferenced-grants.json')
     index = {}
     for artifact in vectors['artifacts']:
         validate('artifacts/' + artifact['schema_id'].split('.', 1)[1] + '.schema.json', artifact)
@@ -473,7 +479,7 @@ def check_feature_examples():
 
 def check_book_title():
     """reading_book.title: optional, one line, no surrounding white space, at most 300 code points."""
-    vectors = json.loads((ROOT / 'conformance' / 'book-title.json').read_text())
+    vectors = read_conformance('book-title.json')
     schema = Draft202012Validator(SCHEMAS['artifacts/reading_book.schema.json'], registry=REGISTRY)
     for name in vectors['bases']:
         book = json.loads((ROOT / name).read_text())
@@ -486,7 +492,7 @@ def check_book_title():
 
 def check_playback_end():
     """head.playback_ended: optional, exactly true, and only on a head whose playback holds no line."""
-    vectors = json.loads((ROOT / 'conformance' / 'playback-end.json').read_text())
+    vectors = read_conformance('playback-end.json')
     schema = Draft202012Validator(SCHEMAS['conductor-window-reader.schema.json'], registry=REGISTRY)
 
     def merged(head, members):
@@ -505,7 +511,7 @@ def check_playback_end():
 
 
 def check_analysis_keys():
-    vectors = json.loads((ROOT / 'conformance' / 'analysis-derivation-keys.json').read_text())
+    vectors = read_conformance('analysis-derivation-keys.json')
     books = vectors['reading_books']
     for name, book in books.items():
         validate('artifacts/reading_book.schema.json', book)
@@ -549,7 +555,7 @@ def check_analysis_keys():
 
 def check_conductor_editing_capabilities():
     """Capabilities recorded by set_cast_processor/set_voice_capabilities follow the profile rules."""
-    for case in json.loads((ROOT / 'conformance' / 'conductor-editing.json').read_text())['cases']:
+    for case in read_conformance('conductor-editing.json')['cases']:
         instance = case['instance']
         if case['schema'] != 'conductor-command.schema.json' or 'capabilities' not in instance.get('payload', {}):
             continue
@@ -995,7 +1001,7 @@ def publication(step):
 
 
 def check_character_identity():
-    vectors = json.loads((ROOT / 'conformance' / 'character-identity.json').read_text())
+    vectors = read_conformance('character-identity.json')
     THRESHOLDS.update(vectors['thresholds'])
     for case in vectors['overlap_cases']:
         o = overlap(case['first'], case['second'])
@@ -1055,7 +1061,7 @@ def expected_groups(sets, name_keys):
 
 def check_book_reconcile():
     """Whole-book (version-1) cast.reconcile: a description is a candidate of its own set, never merged with a name."""
-    vectors = json.loads((ROOT / 'conformance' / 'book-reconcile.json').read_text())
+    vectors = read_conformance('book-reconcile.json')
     check(vectors['wire_version'] == (ROOT / 'VERSION').read_text().strip(), 'book-reconcile: wire version is VERSION')
     check('Over version-1 sets a `description` mention' in (ROOT / 'docs' / 'protocol.md').read_text(),
           'book-reconcile: protocol states the version-1 description rule')
@@ -1106,7 +1112,7 @@ def check_book_reconcile():
 
 
 def check_slice_reconcile():
-    vectors = json.loads((ROOT / 'conformance' / 'slice-reconcile.json').read_text())
+    vectors = read_conformance('slice-reconcile.json')
     grouping = vectors['grouping']
     name_keys = grouping['name_keys']['keys']
     sets = {}
@@ -1200,7 +1206,7 @@ def check_books_not_switched():
     """A book that is not switched keeps the 1.1.0 surface: no flag, no identity_proposals, no derived speaker id."""
     found = [(str(p.relative_to(ROOT)), s) for p in sorted((ROOT / 'examples').rglob('*.json'))
              if 'artifacts' not in p.relative_to(ROOT).parts for s in snapshots_in(json.loads(p.read_text()))]
-    found += [(case['id'], s) for case in json.loads((ROOT / 'conformance' / 'conductor-editing.json').read_text())['cases']
+    found += [(case['id'], s) for case in read_conformance('conductor-editing.json')['cases']
               for s in snapshots_in(case['instance'])]
     check(sum(s.get('character_identity') is True for _, s in found) == 1 and len(found) > 5,
           'the examples hold one switched book and several that are not switched')
@@ -1343,6 +1349,65 @@ def check_prefix_work():
             check(r['chapter_id'] is not None and covered == order[:order.index(r['chapter_id']) + 1], 'reconcile request covers 1..N')
 
 
+def check_operation_catalogue():
+    """conformance/operation-catalogue.json matches VERSION, schemas/operations/, and schemas/artifacts/."""
+    catalogue = read_conformance('operation-catalogue.json')
+    expected_version = (ROOT / 'VERSION').read_text().strip()
+    check(catalogue.get('wire_version') == expected_version,
+          f'operation-catalogue wire_version matches VERSION ({expected_version})')
+    op_ids = catalogue['operation_ids']
+    expected_ops = sorted(name.removeprefix('operations/').removesuffix('.schema.json')
+                          for name in SCHEMAS if name.startswith('operations/'))
+    check(len(op_ids) == len(set(op_ids)), 'operation-catalogue operation_ids are unique')
+    check(sorted(op_ids) == expected_ops,
+          f'operation-catalogue operation_ids match schemas/operations/: diff={set(op_ids) ^ set(expected_ops)}')
+    artifact_ids = catalogue['artifact_schema_ids']
+    expected_artifacts = sorted('whisperbook.' + name.removeprefix('artifacts/').removesuffix('.schema.json')
+                                for name in SCHEMAS if name.startswith('artifacts/'))
+    check(len(artifact_ids) == len(set(artifact_ids)), 'operation-catalogue artifact_schema_ids are unique')
+    check(sorted(artifact_ids) == expected_artifacts,
+          f'operation-catalogue artifact_schema_ids match schemas/artifacts/: diff={set(artifact_ids) ^ set(expected_artifacts)}')
+
+
+def check_conductor_housekeeping():
+    """forget_book, referenced_digests, and capability-only conductor.forget_book.v1 / conductor.unheld_model_assets.v1."""
+    vectors = read_conformance('conductor-housekeeping.json')
+    capabilities = vectors['capabilities']
+    check_capabilities(capabilities, 'conductor-housekeeping')
+    operations = {o['operation_id']: o for o in capabilities['operations']}
+    for token in vectors['capability_tokens']:
+        check(token in operations['conductor.plan']['features'],
+              f'housekeeping: {token} advertised on conductor.plan')
+        check(token not in operations['conductor.plan_window']['features'],
+              f'housekeeping: {token} not advertised on conductor.plan_window')
+        check(all(token not in p.get('features', []) for o in capabilities['operations'] for p in o['profiles']),
+              f'housekeeping: {token} never becomes a profile feature')
+    for case in vectors['negotiation_cases']:
+        outcome = ('accept' if case['surface'] != 'required_features' and case['token'] in case['advertised']
+                   else 'unsupported')
+        check(outcome == case['expected'], 'housekeeping negotiation ' + case['id'])
+    call_validator = Draft202012Validator(SCHEMAS['conductor-local-call.schema.json'], registry=REGISTRY)
+    response_validator = Draft202012Validator(SCHEMAS['conductor-local-response.schema.json'], registry=REGISTRY)
+    for case in vectors['accepted_calls']:
+        validate('conductor-local-call.schema.json', case['instance'])
+        check(True, 'housekeeping call accepted: ' + case['id'])
+    for case in vectors['rejected_calls']:
+        check(bool(list(call_validator.iter_errors(case['instance']))),
+              'housekeeping call rejected: ' + case['id'])
+    for case in vectors['accepted_responses']:
+        validate('conductor-local-response.schema.json', case['instance'])
+        result = case['instance']['result']
+        if case['kind'] == 'forget_book':
+            check(result['forgotten'] == (result['rows']['books'] > 0),
+                  'housekeeping forget_book forgotten matches rows.books > 0: ' + case['id'])
+        else:
+            check(result['sha256'] == sorted(set(result['sha256'])),
+                  'housekeeping referenced_digests sorted and unique: ' + case['id'])
+    for case in vectors['rejected_responses']:
+        check(bool(list(response_validator.iter_errors(case['instance']))),
+              'housekeeping response rejected: ' + case['id'])
+
+
 def main():
     for schema in SCHEMAS.values():
         Draft202012Validator.check_schema(schema)
@@ -1358,13 +1423,13 @@ def main():
         check(True, schema['$id'])
     for path in sorted((ROOT / 'examples').rglob('*.json')):
         check_example(path)
-    for case in json.loads((ROOT / 'conformance' / 'conductor-editing.json').read_text())['cases']:
+    for case in read_conformance('conductor-editing.json')['cases']:
         validate(case['schema'], case['instance'])
         check(True, 'Conductor editing acceptance: ' + case['id'])
-    for case in json.loads((ROOT / 'conformance' / 'schema-rejections.json').read_text())['cases']:
+    for case in read_conformance('schema-rejections.json')['cases']:
         errors = list(Draft202012Validator(SCHEMAS[case['schema']], registry=REGISTRY).iter_errors(case['instance']))
         check(bool(errors), 'Expected schema rejection: ' + case['id'])
-    vectors = json.loads((ROOT / 'conformance' / 'canonicalization.json').read_text())
+    vectors = read_conformance('canonicalization.json')
     for vector in vectors['vectors']:
         data = rfc8785.dumps(vector['value'])
         check(data.decode() == vector['canonical_utf8'], vector['id'] + ' canonical string')
@@ -1377,7 +1442,7 @@ def main():
             check(True, vector['id'])
         else:
             raise AssertionError('Expected canonicalization rejection: ' + vector['id'])
-    for vector in json.loads((ROOT / 'conformance' / 'utf8-ranges.json').read_text())['vectors']:
+    for vector in read_conformance('utf8-ranges.json')['vectors']:
         data = vector['text'].encode('utf-8'); span = vector['range']
         check(data.hex() == vector['utf8_hex'], vector['language'] + ' source bytes')
         check(data[span['start']:span['end']].decode('utf-8') == vector['selected'], vector['language'] + ' selected text')
@@ -1385,15 +1450,16 @@ def main():
         try: data[bad['start']:bad['end']].decode('utf-8')
         except UnicodeDecodeError: check(True, vector['language'] + ' invalid boundary')
         else: raise AssertionError('Expected invalid UTF-8 boundary')
-    for case in json.loads((ROOT / 'conformance' / 'compatibility.json').read_text())['cases']:
+    compat = read_conformance('compatibility.json')
+    for case in compat['cases']:
         validate('artifacts/source_snapshot.schema.json', case['value'])
         stored = case['stored_utf8'].encode('utf-8')
         check(digest(stored) == case['sha256'], 'Compatibility opaque-byte preservation')
         check(rfc8785.dumps(case['value']) == stored, 'Compatibility canonical bytes')
-    for case in json.loads((ROOT / 'conformance' / 'compatibility.json').read_text())['feature_cases']:
+    for case in compat['feature_cases']:
         expected = 'accept' if set(case['required_features']) <= set(case['advertised_features']) else 'unsupported'
         check(expected == case['expected'], 'Compatibility required-feature negotiation')
-    key_cases = json.loads((ROOT / 'conformance' / 'derivation-keys.json').read_text())['cases']
+    key_cases = read_conformance('derivation-keys.json')['cases']
     baseline = key_cases[0]['derivation_key']
     for case in key_cases:
         validate('synthesis-identity.schema.json', case['projection'])
@@ -1432,14 +1498,25 @@ def main():
     check_identity_examples()
     check_books_not_switched()
     check_prefix_work()
+    check_operation_catalogue()
+    check_conductor_housekeeping()
     check_script_windows(ROOT, validate, check, json_ref, chapter_slice, effective_languages, tag_supported, read_as_by_chapter)
+    CHECKED_CONFORMANCE.add('script-windows.json')
     check_utterance_anchor(ROOT, validate, check)
+    CHECKED_CONFORMANCE.add('utterance-anchor.json')
     check_pack_options(ROOT, validate, check, SCHEMAS, REGISTRY)
+    CHECKED_CONFORMANCE.add('pack-options.json')
     check_telemetry(ROOT, validate, check, SCHEMAS, REGISTRY)
+    CHECKED_CONFORMANCE.add('telemetry-records.json')
     check_candidate_gender(ROOT, validate, check)
+    CHECKED_CONFORMANCE.add('candidate-gender.json')
     for language in ('en', 'fr'):
         check_fixture(language)
-    validate('conformance-cases.schema.json', json.loads((ROOT / 'conformance' / 'protocol-cases.json').read_text()))
+    validate('conformance-cases.schema.json', read_conformance('protocol-cases.json'))
+    on_disk = {p.name for p in (ROOT / 'conformance').glob('*.json')}
+    unreferenced = sorted(on_disk - CHECKED_CONFORMANCE)
+    check(not unreferenced, f'unreferenced conformance files: {unreferenced}')
+    check(CHECKED_CONFORMANCE == on_disk, f'conformance coverage matches disk: {sorted(CHECKED_CONFORMANCE ^ on_disk)}')
     print(f'PASS: {len(SCHEMAS)} schemas; {COUNT} specification checks; all examples, rejections, JCS/SHA-256 vectors and EN/FR fixture stores valid.')
     print('Runtime protocol and speech-quality conformance must be verified in each implementation repository.')
 

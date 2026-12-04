@@ -67,6 +67,8 @@ not use it.
 | `conductor.voice_languages.v1` | conductor.plan | Capability only: command `set_voice_capabilities`; `voice_language_policy`; `read_as` in effective Scripts |
 | `conductor.character_identity.v1` | conductor.plan | Capability only: command `enable_character_identity` switches a book to identity rules I1–I12. On a switched book only: `accept_cast` `confirmed_merge`; commands `merge_characters`, `separate_characters`; snapshot and head `character_identity`; snapshot `identity_proposals`; derived speaker ids; one reconcile per chapter prefix |
 | `conductor.utterance_anchor.v1` | conductor.plan | Capability only, never required: optional exact current covered utterance anchor on bounded page requests; resolved filtered cursor and explicit anchor_missing reset |
+| `conductor.forget_book.v1` | conductor.plan | Capability only, never required: local C/JSON adapter actions `forget_book` and `referenced_digests` for transactional per-book row removal and host artifact-store reclamation |
+| `conductor.unheld_model_assets.v1` | conductor.plan | Capability only, never required: during closure verification (`accept_artifacts`, `adopt_script_fragment`, `adopt_take`), accepts an absent, explicitly granted non-JSON `whisperbook.model_asset` matching a full pinned profile `model_assets` `ArtifactRef` (still verified when present) |
 | `cast.candidate_gender.v1` | cast.reconcile | Required: outputs cast_candidates version 2, with a gender per candidate and the storyteller's gender |
 
 The `conductor.script_windows.v1` proposal adds the required token on the new
@@ -97,6 +99,11 @@ required features, so the four references must determine the Script version
 such rule, and the plan key formula and every existing plan key are unchanged.
 Clients check the
 capability-only Conductor tokens before sending the commands, as for 1.1.0.
+`conductor.forget_book.v1` and `conductor.unheld_model_assets.v1` are
+capability-only tokens advertised on `conductor.plan` (never on
+`conductor.plan_window`, and never accepted in `required_features`); both are
+strictly additive and leave existing 1.1.0 and 1.2.0 requests, commands,
+snapshots and artifact bytes unchanged.
 
 The new artifact `chapter_slice` and the version-2 artifacts are advertised
 through `input_schema_versions` and `output_schema_versions` as usual.
