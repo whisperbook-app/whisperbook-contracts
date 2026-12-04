@@ -1,23 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/artifacts/cast_candidates.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/artifacts/cast_candidates.schema.json",
   "type": "object",
   "properties": {
     "schema_id": {
       "const": "whisperbook.cast_candidates"
     },
     "schema_version": {
-      "enum": [
-        1,
-        2
-      ]
+      "const": 2
     },
     "mention_sets": {
       "type": "array",
       "items": {
         "allOf": [
           {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
           },
           {
             "properties": {
@@ -27,8 +24,7 @@
             }
           }
         ]
-      },
-      "minItems": 0
+      }
     },
     "candidates": {
       "type": "array",
@@ -44,60 +40,33 @@
             "items": {
               "type": "string",
               "minLength": 1
-            },
-            "minItems": 0
+            }
           },
           "evidence": {
             "type": "array",
             "items": {
-              "type": "object",
-              "properties": {
-                "mentions": {
-                  "allOf": [
-                    {
-                      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-                    },
-                    {
-                      "properties": {
-                        "schema_id": {
-                          "const": "whisperbook.mentions"
-                        }
-                      }
-                    }
-                  ]
-                },
-                "mention_id": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "required": [
-                "mentions",
-                "mention_id"
-              ],
-              "additionalProperties": false
-            },
-            "minItems": 0
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/mention_evidence"
+            }
           },
           "gender": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/gender"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/gender"
           }
         },
         "required": [
           "candidate_id",
           "labels",
-          "evidence"
+          "evidence",
+          "gender"
         ],
         "additionalProperties": false
-      },
-      "minItems": 0
+      }
     },
     "base_cast": {
       "anyOf": [
         {
           "allOf": [
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
             },
             {
               "properties": {
@@ -114,7 +83,7 @@
       ]
     },
     "storyteller_gender": {
-      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/gender"
+      "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/gender"
     }
   },
   "required": [
@@ -122,65 +91,8 @@
     "schema_version",
     "mention_sets",
     "candidates",
-    "base_cast"
+    "base_cast",
+    "storyteller_gender"
   ],
-  "additionalProperties": true,
-  "allOf": [
-    {
-      "if": {
-        "properties": {
-          "schema_version": {
-            "const": 1
-          }
-        },
-        "required": [
-          "schema_version"
-        ]
-      },
-      "then": {
-        "properties": {
-          "candidates": {
-            "items": {
-              "not": {
-                "required": [
-                  "gender"
-                ]
-              }
-            }
-          }
-        },
-        "not": {
-          "required": [
-            "storyteller_gender"
-          ]
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "schema_version": {
-            "const": 2
-          }
-        },
-        "required": [
-          "schema_version"
-        ]
-      },
-      "then": {
-        "properties": {
-          "candidates": {
-            "items": {
-              "required": [
-                "gender"
-              ]
-            }
-          }
-        },
-        "required": [
-          "storyteller_gender"
-        ]
-      }
-    }
-  ]
+  "additionalProperties": true
 }

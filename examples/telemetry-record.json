@@ -1,16 +1,18 @@
 {
-  "telemetry_version": 1,
+  "telemetry_version": 2,
   "kind": "metric",
   "name": "stage.duration",
-  "time_unix_ms": 1795600000000,
-  "value": 279,
+  "time_unix_ms": 1764849600000,
+  "value": 412.5,
   "unit": "ms",
   "attributes": {
-    "component": "cast",
+    "component": "voice",
     "host": "phone",
-    "operation_id": "cast.attribute",
-    "profile_id": "en-speaker-ranker-v1-htp",
-    "accelerator": "npu",
-    "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7"
+    "process": "preparation",
+    "operation_id": "voice.render",
+    "profile_id": "supertonic-en-v2",
+    "accelerator": "cpu",
+    "adapter_version": "2.0.0",
+    "app_version": "2.0.0"
   }
 }

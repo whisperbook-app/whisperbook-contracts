@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v2/operations/voice.preview.schema.json",
+  "description": "Lightweight ephemeral audition synthesis for a voice preset without constructing a full book/script graph.",
+  "type": "object",
+  "properties": {
+    "voice_library": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.voice_library"
+            }
+          }
+        }
+      ]
+    },
+    "voice_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "speed": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 3.0
+    },
+    "format": {
+      "enum": [
+        "opus",
+        "wav"
+      ]
+    }
+  },
+  "required": [
+    "voice_library",
+    "voice_id",
+    "text",
+    "language"
+  ],
+  "additionalProperties": false
+}

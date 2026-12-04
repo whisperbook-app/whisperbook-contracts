@@ -1,5 +1,5 @@
 {
-  "wire_version": "1.2.0",
+  "wire_version": "2.0.0",
   "cases": [
     {
       "id": "immutable-idempotency",
@@ -543,6 +543,46 @@
       "expected": [
         "the quote may stay untagged",
         "no consumer treats absence of a tag as evidence"
+      ]
+    },
+    {
+      "id": "runtime-hints-excluded-from-derivation-key",
+      "area": "identity",
+      "invariant": "Changing execution_profile.runtime_hints (num_threads, accelerator, batch_size) never changes derivation_key or wanted_key.",
+      "actions": [
+        "compute key with num_threads=4 accelerator=npu",
+        "compute key with num_threads=2 accelerator=cpu"
+      ],
+      "expected": [
+        "identical derivation_key and wanted_key",
+        "cached takes reused across thermal downshifts and Companion offload"
+      ]
+    },
+    {
+      "id": "unified-windows-and-character-identity",
+      "area": "conductor",
+      "invariant": "Bounded script windows and anchored character identity operate together unconditionally on every v2 book.",
+      "actions": [
+        "adopt_script_fragment on book",
+        "merge_characters or separate_characters on same book"
+      ],
+      "expected": [
+        "both commands accepted",
+        "no feature-flag mutual exclusion"
+      ]
+    },
+    {
+      "id": "opus-take-and-live-gc",
+      "area": "audio",
+      "invariant": "Voice takes default to Ogg/Opus with inline word/sentence timing, and compact_book prunes superseded takes beyond undo horizon without harming active playback.",
+      "actions": [
+        "render Opus take with inline_timing",
+        "adopt replacement takes",
+        "run compact_book(retain_undo_takes=2)"
+      ],
+      "expected": [
+        "active take and 2 undo takes preserved",
+        "older superseded digests listed in reclaimable_sha256"
       ]
     }
   ]

@@ -1,18 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/artifacts/timing.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/artifacts/timing.schema.json",
   "type": "object",
   "properties": {
     "schema_id": {
       "const": "whisperbook.timing"
     },
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "take": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -26,7 +26,7 @@
     "audio": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -40,7 +40,7 @@
     "render_request": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -77,7 +77,7 @@
         "type": "object",
         "properties": {
           "text_range": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/byte_range"
           },
           "start_frame": {
             "type": "integer",

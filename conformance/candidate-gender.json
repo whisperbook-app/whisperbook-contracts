@@ -1,138 +1,415 @@
 {
-  "description": "cast.candidate_gender.v1: cast_candidates version 2 (a gender per candidate and the storyteller's gender) and voice_library version 2 (a gender per voice), and the voice.suggest rule over them. Every gender is female, male or unknown; a version-1 artifact means unknown everywhere. Voices are reduced to the fields the rule reads; ids and genders are authored, not measured.",
+  "description": "Contracts v2.0 candidate gender, voice.suggest gender matching, and attribution gender_hint on unknown speech.",
   "schemas": {
     "bases": {
       "cast_candidates": "examples/artifacts/cast_candidates.json",
-      "voice_library": "examples/artifacts/voice_library.json"
+      "voice_library": "examples/artifacts/voice_library.json",
+      "attribution": "examples/artifacts/attribution.json"
     },
     "accepted": [
-      {"id": "candidates-v2-every-gender", "artifact": "cast_candidates", "set": {"schema_version": 2, "storyteller_gender": "male"}, "candidate_gender": "female"},
-      {"id": "candidates-v2-unknown", "artifact": "cast_candidates", "set": {"schema_version": 2, "storyteller_gender": "unknown"}, "candidate_gender": "unknown"},
-      {"id": "library-v2-male", "artifact": "voice_library", "set": {"schema_version": 2}, "voice_gender": "male"},
-      {"id": "library-v2-unknown", "artifact": "voice_library", "set": {"schema_version": 2}, "voice_gender": "unknown"}
+      {
+        "id": "cast-candidates-v2-female",
+        "artifact": "cast_candidates",
+        "set": {
+          "storyteller_gender": "female"
+        },
+        "candidate_gender": "female"
+      },
+      {
+        "id": "cast-candidates-v2-male",
+        "artifact": "cast_candidates",
+        "set": {
+          "storyteller_gender": "male"
+        },
+        "candidate_gender": "male"
+      },
+      {
+        "id": "cast-candidates-v2-unknown",
+        "artifact": "cast_candidates",
+        "set": {
+          "storyteller_gender": "unknown"
+        },
+        "candidate_gender": "unknown"
+      },
+      {
+        "id": "voice-library-v2-male",
+        "artifact": "voice_library",
+        "set": {},
+        "voice_gender": "male"
+      },
+      {
+        "id": "attribution-unknown-with-female-gender-hint",
+        "artifact": "attribution",
+        "decision_patch": {
+          "span_id": "s-4",
+          "speaker_kind": "unknown",
+          "gender_hint": "female",
+          "confidence": 0.55,
+          "alternatives": [],
+          "evidence": []
+        }
+      },
+      {
+        "id": "attribution-unknown-without-gender-hint",
+        "artifact": "attribution",
+        "decision_patch": {
+          "span_id": "s-4",
+          "speaker_kind": "unknown",
+          "confidence": 0.4,
+          "alternatives": [],
+          "evidence": []
+        }
+      }
     ],
     "rejected": [
-      {"id": "candidates-v1-with-candidate-gender", "artifact": "cast_candidates", "set": {}, "candidate_gender": "female"},
-      {"id": "candidates-v1-with-storyteller-gender", "artifact": "cast_candidates", "set": {"storyteller_gender": "male"}},
-      {"id": "candidates-v2-without-storyteller-gender", "artifact": "cast_candidates", "set": {"schema_version": 2}, "candidate_gender": "male"},
-      {"id": "candidates-v2-candidate-without-gender", "artifact": "cast_candidates", "set": {"schema_version": 2, "storyteller_gender": "unknown"}},
-      {"id": "candidates-v2-gender-outside-enum", "artifact": "cast_candidates", "set": {"schema_version": 2, "storyteller_gender": "unknown"}, "candidate_gender": "neuter"},
-      {"id": "candidates-v2-storyteller-null", "artifact": "cast_candidates", "set": {"schema_version": 2, "storyteller_gender": null}, "candidate_gender": "unknown"},
-      {"id": "candidates-v3", "artifact": "cast_candidates", "set": {"schema_version": 3, "storyteller_gender": "unknown"}, "candidate_gender": "unknown"},
-      {"id": "library-v1-with-voice-gender", "artifact": "voice_library", "set": {}, "voice_gender": "female"},
-      {"id": "library-v2-voice-without-gender", "artifact": "voice_library", "set": {"schema_version": 2}},
-      {"id": "library-v2-gender-capitalised", "artifact": "voice_library", "set": {"schema_version": 2}, "voice_gender": "Female"}
+      {
+        "id": "cast-candidates-v1-rejected",
+        "artifact": "cast_candidates",
+        "set": {
+          "schema_version": 1
+        }
+      },
+      {
+        "id": "cast-candidates-invalid-gender",
+        "artifact": "cast_candidates",
+        "set": {
+          "storyteller_gender": "other"
+        }
+      },
+      {
+        "id": "voice-library-invalid-gender",
+        "artifact": "voice_library",
+        "set": {},
+        "voice_gender": "neutral"
+      },
+      {
+        "id": "attribution-candidate-with-gender-hint-rejected",
+        "artifact": "attribution",
+        "decision_patch": {
+          "span_id": "s-2",
+          "speaker_kind": "candidate",
+          "candidate_id": "cand-zoe",
+          "gender_hint": "female",
+          "confidence": 0.9,
+          "alternatives": [],
+          "evidence": []
+        }
+      },
+      {
+        "id": "attribution-narrator-with-gender-hint-rejected",
+        "artifact": "attribution",
+        "decision_patch": {
+          "span_id": "s-1",
+          "speaker_kind": "narrator",
+          "gender_hint": "male",
+          "confidence": 0.99,
+          "alternatives": [],
+          "evidence": []
+        }
+      },
+      {
+        "id": "attribution-unknown-invalid-gender-hint-rejected",
+        "artifact": "attribution",
+        "decision_patch": {
+          "span_id": "s-4",
+          "speaker_kind": "unknown",
+          "gender_hint": "unknown",
+          "confidence": 0.5,
+          "alternatives": [],
+          "evidence": []
+        }
+      }
     ]
   },
   "supertonic": [
-    {"voice_id": "0", "gender": "female"},
-    {"voice_id": "1", "gender": "female"},
-    {"voice_id": "2", "gender": "female"},
-    {"voice_id": "3", "gender": "female"},
-    {"voice_id": "4", "gender": "female"},
-    {"voice_id": "5", "gender": "male"},
-    {"voice_id": "6", "gender": "male"},
-    {"voice_id": "7", "gender": "male"},
-    {"voice_id": "8", "gender": "male"},
-    {"voice_id": "9", "gender": "male"}
+    {
+      "voice_id": "0",
+      "gender": "female"
+    },
+    {
+      "voice_id": "1",
+      "gender": "female"
+    },
+    {
+      "voice_id": "2",
+      "gender": "female"
+    },
+    {
+      "voice_id": "3",
+      "gender": "female"
+    },
+    {
+      "voice_id": "4",
+      "gender": "female"
+    },
+    {
+      "voice_id": "5",
+      "gender": "male"
+    },
+    {
+      "voice_id": "6",
+      "gender": "male"
+    },
+    {
+      "voice_id": "7",
+      "gender": "male"
+    },
+    {
+      "voice_id": "8",
+      "gender": "male"
+    },
+    {
+      "voice_id": "9",
+      "gender": "male"
+    }
   ],
   "suggest_cases": [
     {
       "id": "male-storyteller-and-a-mostly-male-cast",
       "voices": "supertonic",
       "storyteller_gender": "male",
-      "candidates": {"c01": "male", "c02": "male", "c03": "female", "c04": "unknown", "c05": "male", "c06": "male", "c07": "male", "c08": "female", "c09": "unknown"},
+      "candidates": {
+        "c01": "male",
+        "c02": "male",
+        "c03": "female",
+        "c04": "unknown",
+        "c05": "male",
+        "c06": "male",
+        "c07": "male",
+        "c08": "female",
+        "c09": "unknown"
+      },
       "narrator_voice_id": "5",
-      "assignments": {"c01": "6", "c02": "7", "c03": "0", "c04": "0", "c05": "8", "c06": "9", "c07": "6", "c08": "1", "c09": "1"}
+      "assignments": {
+        "c01": "6",
+        "c02": "7",
+        "c03": "0",
+        "c04": "0",
+        "c05": "8",
+        "c06": "9",
+        "c07": "6",
+        "c08": "1",
+        "c09": "1"
+      }
     },
     {
       "id": "unknown-storyteller-keeps-the-first-voice",
       "voices": "supertonic",
       "storyteller_gender": "unknown",
-      "candidates": {"c01": "male", "c02": "female", "c03": "unknown"},
+      "candidates": {
+        "c01": "male",
+        "c02": "female",
+        "c03": "unknown"
+      },
       "narrator_voice_id": "0",
-      "assignments": {"c01": "5", "c02": "1", "c03": "1"}
+      "assignments": {
+        "c01": "5",
+        "c02": "1",
+        "c03": "1"
+      }
     },
     {
       "id": "female-storyteller-takes-the-first-female-voice",
       "voices": "supertonic",
       "storyteller_gender": "female",
-      "candidates": {"c01": "female", "c02": "female", "c03": "female", "c04": "female", "c05": "female"},
+      "candidates": {
+        "c01": "female",
+        "c02": "female",
+        "c03": "female",
+        "c04": "female",
+        "c05": "female"
+      },
       "narrator_voice_id": "0",
-      "assignments": {"c01": "1", "c02": "2", "c03": "3", "c04": "4", "c05": "1"}
+      "assignments": {
+        "c01": "1",
+        "c02": "2",
+        "c03": "3",
+        "c04": "4",
+        "c05": "1"
+      }
     },
     {
       "id": "every-gender-unknown-is-the-1.1-round-robin",
       "voices": "supertonic",
       "storyteller_gender": "unknown",
-      "candidates": {"c01": "unknown", "c02": "unknown", "c03": "unknown", "c04": "unknown", "c05": "unknown", "c06": "unknown", "c07": "unknown", "c08": "unknown", "c09": "unknown", "c10": "unknown"},
+      "candidates": {
+        "c01": "unknown",
+        "c02": "unknown",
+        "c03": "unknown",
+        "c04": "unknown",
+        "c05": "unknown",
+        "c06": "unknown",
+        "c07": "unknown",
+        "c08": "unknown",
+        "c09": "unknown",
+        "c10": "unknown"
+      },
       "narrator_voice_id": "0",
-      "assignments": {"c01": "1", "c02": "2", "c03": "3", "c04": "4", "c05": "5", "c06": "6", "c07": "7", "c08": "8", "c09": "9", "c10": "1"}
+      "assignments": {
+        "c01": "1",
+        "c02": "2",
+        "c03": "3",
+        "c04": "4",
+        "c05": "5",
+        "c06": "6",
+        "c07": "7",
+        "c08": "8",
+        "c09": "9",
+        "c10": "1"
+      }
     },
     {
       "id": "unknown-voices-are-the-1.1-round-robin",
       "voices": [
-        {"voice_id": "a", "gender": "unknown"},
-        {"voice_id": "b", "gender": "unknown"},
-        {"voice_id": "c", "gender": "unknown"}
+        {
+          "voice_id": "a",
+          "gender": "unknown"
+        },
+        {
+          "voice_id": "b",
+          "gender": "unknown"
+        },
+        {
+          "voice_id": "c",
+          "gender": "unknown"
+        }
       ],
       "storyteller_gender": "male",
-      "candidates": {"c01": "male", "c02": "female", "c03": "unknown"},
+      "candidates": {
+        "c01": "male",
+        "c02": "female",
+        "c03": "unknown"
+      },
       "narrator_voice_id": "a",
-      "assignments": {"c01": "b", "c02": "c", "c03": "b"}
+      "assignments": {
+        "c01": "b",
+        "c02": "c",
+        "c03": "b"
+      }
     },
     {
       "id": "no-voice-of-the-gender-takes-the-pool-in-turn",
       "voices": [
-        {"voice_id": "f1", "gender": "female"},
-        {"voice_id": "f2", "gender": "female"},
-        {"voice_id": "f3", "gender": "female"}
+        {
+          "voice_id": "f1",
+          "gender": "female"
+        },
+        {
+          "voice_id": "f2",
+          "gender": "female"
+        },
+        {
+          "voice_id": "f3",
+          "gender": "female"
+        }
       ],
       "storyteller_gender": "male",
-      "candidates": {"c01": "female", "c02": "male", "c03": "male"},
+      "candidates": {
+        "c01": "female",
+        "c02": "male",
+        "c03": "male"
+      },
       "narrator_voice_id": "f1",
-      "assignments": {"c01": "f2", "c02": "f2", "c03": "f3"}
+      "assignments": {
+        "c01": "f2",
+        "c02": "f2",
+        "c03": "f3"
+      }
     },
     {
       "id": "the-storyteller-voice-is-the-only-one-of-the-gender",
       "voices": [
-        {"voice_id": "f1", "gender": "female"},
-        {"voice_id": "f2", "gender": "female"},
-        {"voice_id": "m1", "gender": "male"}
+        {
+          "voice_id": "f1",
+          "gender": "female"
+        },
+        {
+          "voice_id": "f2",
+          "gender": "female"
+        },
+        {
+          "voice_id": "m1",
+          "gender": "male"
+        }
       ],
       "storyteller_gender": "male",
-      "candidates": {"c01": "male", "c02": "female", "c03": "unknown"},
+      "candidates": {
+        "c01": "male",
+        "c02": "female",
+        "c03": "unknown"
+      },
       "narrator_voice_id": "m1",
-      "assignments": {"c01": "m1", "c02": "f1", "c03": "f1"}
+      "assignments": {
+        "c01": "m1",
+        "c02": "f1",
+        "c03": "f1"
+      }
     },
     {
       "id": "one-voice-reads-everyone",
       "voices": [
-        {"voice_id": "only", "gender": "female"}
+        {
+          "voice_id": "only",
+          "gender": "female"
+        }
       ],
       "storyteller_gender": "male",
-      "candidates": {"c01": "male", "c02": "female"},
+      "candidates": {
+        "c01": "male",
+        "c02": "female"
+      },
       "narrator_voice_id": "only",
-      "assignments": {"c01": "only", "c02": "only"}
+      "assignments": {
+        "c01": "only",
+        "c02": "only"
+      }
     },
     {
       "id": "voices-of-another-engine-are-never-chosen",
       "voices": [
-        {"voice_id": "f1", "gender": "female"},
-        {"voice_id": "m1", "gender": "male"},
-        {"voice_id": "other-m", "gender": "male", "engine_id": "other"},
-        {"voice_id": "m2", "gender": "male"}
+        {
+          "voice_id": "f1",
+          "gender": "female"
+        },
+        {
+          "voice_id": "m1",
+          "gender": "male"
+        },
+        {
+          "voice_id": "other-m",
+          "gender": "male",
+          "engine_id": "other"
+        },
+        {
+          "voice_id": "m2",
+          "gender": "male"
+        }
       ],
       "storyteller_gender": "male",
-      "candidates": {"c01": "male", "c02": "male", "c03": "unknown"},
+      "candidates": {
+        "c01": "male",
+        "c02": "male",
+        "c03": "unknown"
+      },
       "narrator_voice_id": "m1",
-      "assignments": {"c01": "m2", "c02": "m2", "c03": "f1"}
+      "assignments": {
+        "c01": "m2",
+        "c02": "m2",
+        "c03": "f1"
+      }
     },
     {
       "id": "the-storyteller-is-never-from-another-engine",
       "voices": [
-        {"voice_id": "f1", "gender": "female"},
-        {"voice_id": "other-m", "gender": "male", "engine_id": "other"}
+        {
+          "voice_id": "f1",
+          "gender": "female"
+        },
+        {
+          "voice_id": "other-m",
+          "gender": "male",
+          "engine_id": "other"
+        }
       ],
       "storyteller_gender": "male",
       "candidates": {},

@@ -1,39 +1,55 @@
 {
   "schema_id": "whisperbook.timing",
-  "schema_version": 1,
+  "schema_version": 2,
   "take": {
     "schema_id": "whisperbook.take",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schema_version": 2,
+    "sha256": "b25d149c08f3ade4775616280504adcd5ce734b4754b9622ee08be6efabf10eb",
     "media_type": "application/json",
-    "byte_length": 0
+    "byte_length": 917
   },
   "audio": {
     "schema_id": "whisperbook.audio_bytes",
-    "schema_version": 1,
-    "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-    "media_type": "audio/pcm",
-    "byte_length": 9600
+    "schema_version": 2,
+    "sha256": "50ece52140452bbe23b697fc3b2c102e7a81b24310c5abe8bd01fd2e37020eb3",
+    "media_type": "audio/ogg",
+    "byte_length": 33
   },
   "render_request": {
     "schema_id": "whisperbook.render_request",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schema_version": 2,
+    "sha256": "b8be28ebc0c00be26767644e6f36c2cbb77175ad7e73624aaa4f98038e66a1d2",
     "media_type": "application/json",
-    "byte_length": 0
+    "byte_length": 1260
   },
-  "sample_rate": 24000,
-  "method": "diagnostic-full-span",
-  "confidence": 0,
-  "granularity": "sentence",
+  "sample_rate": 48000,
+  "method": "duration_predictor",
+  "confidence": 0.92,
+  "granularity": "word",
   "intervals": [
     {
       "text_range": {
         "start": 0,
-        "end": 5
+        "end": 6
       },
       "start_frame": 0,
-      "end_frame": 4800
+      "end_frame": 16800
+    },
+    {
+      "text_range": {
+        "start": 7,
+        "end": 13
+      },
+      "start_frame": 16800,
+      "end_frame": 33600
+    },
+    {
+      "text_range": {
+        "start": 14,
+        "end": 31
+      },
+      "start_frame": 33600,
+      "end_frame": 72000
     }
   ]
 }

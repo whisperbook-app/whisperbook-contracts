@@ -1,32 +1,34 @@
 {
   "schema_id": "whisperbook.export_snapshot",
-  "schema_version": 1,
-  "snapshot_id": "snapshot-1",
-  "requirements_revision": 1,
-  "script": {
-    "schema_id": "whisperbook.script",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "media_type": "application/json",
-    "byte_length": 0
-  },
+  "schema_version": 2,
+  "snapshot_id": "export-snap-1",
+  "requirements_revision": 5,
+  "scripts": [
+    {
+      "schema_id": "whisperbook.script",
+      "schema_version": 2,
+      "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
+      "media_type": "application/json",
+      "byte_length": 1962
+    }
+  ],
   "takes": [
     {
       "schema_id": "whisperbook.take",
-      "schema_version": 1,
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "schema_version": 2,
+      "sha256": "b25d149c08f3ade4775616280504adcd5ce734b4754b9622ee08be6efabf10eb",
       "media_type": "application/json",
-      "byte_length": 0
+      "byte_length": 917
     }
   ],
   "timings": [
     {
       "schema_id": "whisperbook.timing",
-      "schema_version": 1,
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "schema_version": 2,
+      "sha256": "090c135467e4611f292ae4cac2d876f44576a57c46f4361db5b884b7c4a862d1",
       "media_type": "application/json",
-      "byte_length": 0
+      "byte_length": 950
     }
   ],
-  "format": "wav"
+  "format": "m4b"
 }

@@ -1,18 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/artifacts/character_sheet.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/artifacts/character_sheet.schema.json",
   "type": "object",
   "properties": {
     "schema_id": {
       "const": "whisperbook.character_sheet"
     },
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "cast_candidates": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -30,13 +30,30 @@
     "description": {
       "type": "string"
     },
+    "traits": {
+      "type": "object",
+      "properties": {
+        "age_hint": {
+          "type": "string"
+        },
+        "role_hint": {
+          "type": "string"
+        },
+        "descriptors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "evidence": {
       "type": "array",
       "items": {
-        "type": "string",
-        "minLength": 1
-      },
-      "minItems": 0
+        "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/mention_evidence"
+      }
     }
   },
   "required": [

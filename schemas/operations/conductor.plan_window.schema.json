@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/operations/conductor.plan_window.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/operations/conductor.plan_window.schema.json",
   "type": "object",
   "properties": {
     "reading_book": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -23,7 +23,7 @@
     "segmentation": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -40,7 +40,7 @@
     "attribution": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -57,7 +57,7 @@
     "voice_assignment": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -77,7 +77,7 @@
       "maximum": 9007199254740991
     },
     "cursor": {
-      "$ref": "https://whisperbook.dev/contracts/v1/artifacts/script_fragment.schema.json#/$defs/cursor"
+      "$ref": "https://whisperbook.dev/contracts/v2/artifacts/script_fragment.schema.json#/$defs/cursor"
     },
     "max_utterances": {
       "type": "integer",
@@ -90,6 +90,57 @@
       "minimum": 1,
       "maximum": 131072,
       "default": 131072
+    },
+    "accepted_cast": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.cast_snapshot"
+            },
+            "media_type": {
+              "const": "application/json"
+            }
+          }
+        }
+      ]
+    },
+    "pronunciations": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.pronunciation_intents"
+            },
+            "media_type": {
+              "const": "application/json"
+            }
+          }
+        }
+      ]
+    },
+    "constraints": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.corrections"
+            },
+            "media_type": {
+              "const": "application/json"
+            }
+          }
+        }
+      ]
     }
   },
   "required": [
@@ -121,5 +172,5 @@
       }
     }
   ],
-  "description": "Stateless fixed window of the ordinary canonical chapter utterance sequence. Version-2 segmentation and attribution need the required feature cast.chapter_slice.v1; a version-2 reading_book needs reading.block_language.v1 and yields a Script version 2, and a version-1 reading_book must not require that token (request and derivation-identity schemas). No cumulative prefix; see docs/script-windows.md."
+  "description": "Stateless bounded window of the canonical chapter utterance sequence (Contracts v2.0). Supports per-block languages, anchored character identity, and pronunciation intents natively."
 }

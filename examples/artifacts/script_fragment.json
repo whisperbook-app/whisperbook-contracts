@@ -1,0 +1,55 @@
+{
+  "schema_id": "whisperbook.script_fragment",
+  "schema_version": 2,
+  "inputs": {
+    "reading_book": {
+      "schema_id": "whisperbook.reading_book",
+      "schema_version": 2,
+      "sha256": "f209380567a58fd15133729d1913b595e66c1fe7b6a1913265f5222813397fd4",
+      "media_type": "application/json",
+      "byte_length": 1698
+    },
+    "segmentation": {
+      "schema_id": "whisperbook.segmentation",
+      "schema_version": 2,
+      "sha256": "68f32087bcdd3745f32ec92d9995eae825c19dd1e7a4bcc436d5d86a57ce55b8",
+      "media_type": "application/json",
+      "byte_length": 708
+    },
+    "attribution": {
+      "schema_id": "whisperbook.attribution",
+      "schema_version": 2,
+      "sha256": "de7f21ce5b155f656728c1a1d9f53d806522fbcdfb21371e47e6749927d9ba80",
+      "media_type": "application/json",
+      "byte_length": 1339
+    },
+    "voice_assignment": {
+      "schema_id": "whisperbook.voice_assignment",
+      "schema_version": 2,
+      "sha256": "1b8e7491ea72d52ce7efa3aaa3490041bf733fe47181732d1c929155a8b9fc2a",
+      "media_type": "application/json",
+      "byte_length": 614
+    },
+    "pronunciations": {
+      "schema_id": "whisperbook.pronunciation_intents",
+      "schema_version": 2,
+      "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+      "media_type": "application/json",
+      "byte_length": 190
+    }
+  },
+  "plan_key": "7cebd6bf49e0f6bf6d0955948aeb7ee48557716d6b2620f2dc05c1f885e8b8ae",
+  "chapter_id": "ch-1",
+  "start_ordinal": 0,
+  "end_ordinal": 4,
+  "total_utterances": 4,
+  "status": "final",
+  "next_cursor": null,
+  "script": {
+    "schema_id": "whisperbook.script",
+    "schema_version": 2,
+    "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
+    "media_type": "application/json",
+    "byte_length": 1962
+  }
+}

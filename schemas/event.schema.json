@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/event.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/event.schema.json",
   "oneOf": [
     {
       "type": "object",
@@ -65,7 +65,7 @@
           "const": "artifact"
         },
         "artifact": {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         }
       },
       "required": [
@@ -99,7 +99,7 @@
         "audio": {
           "allOf": [
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
             },
             {
               "properties": {
@@ -111,7 +111,7 @@
           ]
         },
         "sample_range": {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/sample_range"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/sample_range"
         },
         "channels": {
           "type": "integer",
@@ -120,6 +120,7 @@
         },
         "encoding": {
           "enum": [
+            "opus",
             "pcm_s16le",
             "wav"
           ]
@@ -164,7 +165,7 @@
           "const": "completed"
         },
         "result": {
-          "$ref": "https://whisperbook.dev/contracts/v1/result.schema.json"
+          "$ref": "https://whisperbook.dev/contracts/v2/result.schema.json"
         }
       },
       "required": [
@@ -196,7 +197,7 @@
           "const": "failed"
         },
         "error": {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/error"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/error"
         }
       },
       "required": [
@@ -230,7 +231,7 @@
         "error": {
           "allOf": [
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/error"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/error"
             },
             {
               "properties": {

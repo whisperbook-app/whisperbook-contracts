@@ -1,14 +1,67 @@
 {
   "schema_id": "whisperbook.voice_library",
-  "schema_version": 1,
+  "schema_version": 2,
   "voices": [
     {
-      "voice_id": "diagnostic",
-      "engine_id": "diagnostic-tone",
-      "preset_id": "440hz",
+      "voice_id": "en-supertonic-f1",
+      "engine_id": "supertonic",
+      "preset_id": "F1",
       "language": "en",
       "license": "MIT",
-      "model_assets": []
+      "model_assets": [
+        {
+          "schema_id": "whisperbook.model_asset",
+          "schema_version": 2,
+          "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+          "media_type": "application/octet-stream",
+          "byte_length": 31
+        }
+      ],
+      "gender": "female"
+    },
+    {
+      "voice_id": "en-supertonic-f2",
+      "engine_id": "supertonic",
+      "preset_id": "F2",
+      "language": "en",
+      "license": "MIT",
+      "model_assets": [
+        {
+          "schema_id": "whisperbook.model_asset",
+          "schema_version": 2,
+          "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+          "media_type": "application/octet-stream",
+          "byte_length": 31
+        }
+      ],
+      "gender": "female",
+      "style_blend": [
+        {
+          "preset_id": "F2",
+          "weight": 0.75
+        },
+        {
+          "preset_id": "F1",
+          "weight": 0.25
+        }
+      ]
+    },
+    {
+      "voice_id": "en-supertonic-m1",
+      "engine_id": "supertonic",
+      "preset_id": "M1",
+      "language": "en",
+      "license": "MIT",
+      "model_assets": [
+        {
+          "schema_id": "whisperbook.model_asset",
+          "schema_version": 2,
+          "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+          "media_type": "application/octet-stream",
+          "byte_length": 31
+        }
+      ],
+      "gender": "male"
     }
   ]
 }

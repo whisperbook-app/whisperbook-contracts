@@ -1,50 +1,138 @@
 {
   "schema_id": "whisperbook.reading_book",
-  "schema_version": 1,
+  "schema_version": 2,
   "raw_book": {
     "schema_id": "whisperbook.raw_book",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schema_version": 2,
+    "sha256": "a768d1905ec2ccfdf058110f1b90d1ef0879c8b30618a61873915424655ff22a",
     "media_type": "application/json",
-    "byte_length": 0
+    "byte_length": 1081
   },
   "language": "en",
+  "title": "The Lamp Keeper",
+  "author": "A. Sample",
+  "cover": {
+    "schema_id": "whisperbook.cover_image",
+    "schema_version": 2,
+    "sha256": "b90b2af80a89553bf2c2da5be170449a0e7e7cf3605aaec51a5105e5dd746782",
+    "media_type": "image/png",
+    "byte_length": 25
+  },
   "chapters": [
     {
-      "chapter_id": "ch1",
-      "title": "Opening",
+      "chapter_id": "ch-1",
+      "title": "Chapter 1: The Lantern",
       "block_ids": [
-        "b1"
+        "b-1",
+        "b-2"
+      ]
+    },
+    {
+      "chapter_id": "ch-2",
+      "title": "Chapter 2: The Pier",
+      "block_ids": [
+        "b-3"
       ]
     }
   ],
   "blocks": [
     {
-      "block_id": "b1",
-      "text": "Hello",
-      "role": "narration",
+      "block_id": "b-1",
+      "text": "Zoë opened the lantern door. “Bonjour, my friend,” she whispered.",
+      "role": "dialogue",
       "source_ranges": [
         {
           "start": 0,
-          "end": 5
+          "end": 70
+        }
+      ],
+      "language_ranges": [
+        {
+          "range": {
+            "start": 33,
+            "end": 40
+          },
+          "language": "fr"
+        }
+      ],
+      "style_ranges": [
+        {
+          "range": {
+            "start": 30,
+            "end": 55
+          },
+          "style": "italic"
+        }
+      ]
+    },
+    {
+      "block_id": "b-2",
+      "text": "“Who goes there?” someone called from the fog.",
+      "role": "dialogue",
+      "source_ranges": [
+        {
+          "start": 72,
+          "end": 122
+        }
+      ]
+    },
+    {
+      "block_id": "b-3",
+      "text": "Émile stepped onto the stone pier and raised his lamp.",
+      "role": "narration",
+      "source_ranges": [
+        {
+          "start": 124,
+          "end": 179
         }
       ]
     }
   ],
   "coverage": {
-    "status": "complete"
+    "status": "complete",
+    "source_ranges": [
+      {
+        "start": 0,
+        "end": 179
+      }
+    ],
+    "missing_ranges": []
   },
   "source_map": [
     {
-      "block_id": "b1",
+      "block_id": "b-1",
       "reading_range": {
         "start": 0,
-        "end": 5
+        "end": 70
       },
-      "raw_block_id": "b1",
+      "raw_block_id": "raw-b1",
       "raw_range": {
         "start": 0,
-        "end": 5
+        "end": 70
+      }
+    },
+    {
+      "block_id": "b-2",
+      "reading_range": {
+        "start": 0,
+        "end": 50
+      },
+      "raw_block_id": "raw-b2",
+      "raw_range": {
+        "start": 0,
+        "end": 50
+      }
+    },
+    {
+      "block_id": "b-3",
+      "reading_range": {
+        "start": 0,
+        "end": 55
+      },
+      "raw_block_id": "raw-b3",
+      "raw_range": {
+        "start": 0,
+        "end": 55
       }
     }
   ]

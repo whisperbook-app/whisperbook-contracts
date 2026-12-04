@@ -1,13 +1,165 @@
 {
-  "schema_version": 1,
-  "book_id": "book-1",
-  "revision": 1,
+  "schema_version": 2,
+  "book_id": "book-lamp-keeper",
+  "revision": 5,
   "runnable": true,
-  "work": [],
-  "render_dependency_order": [
-    "voice.prepare",
-    "voice.synthesize",
-    "voice.timing"
+  "work": [
+    {
+      "logical_utterance_id": "lu-0002",
+      "script_utterance_id": "u-0002",
+      "wanted_key": "eca23fcdc3ab26cc029f31a99fe1ff2958f17ee1f9bf0734bbd4567a3fabe7b2",
+      "semantic_key": "2bf211f6a69e71c73536a432e64bd02dd61d732fb6c56916bbc89c2e54cb26e0",
+      "key_phase": "semantic",
+      "placement_epoch": 1,
+      "priority": 10,
+      "operation_id": "voice.render",
+      "operation_version": 2,
+      "payload": {
+        "script": {
+          "schema_id": "whisperbook.script",
+          "schema_version": 2,
+          "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
+          "media_type": "application/json",
+          "byte_length": 1962
+        },
+        "utterance_id": "u-0002",
+        "pronunciations": {
+          "schema_id": "whisperbook.pronunciation_intents",
+          "schema_version": 2,
+          "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+          "media_type": "application/json",
+          "byte_length": 190
+        },
+        "return_timing": true
+      },
+      "execution_profile": {
+        "profile_id": "supertonic-en-v2",
+        "adapter_id": "whisperbook-voice",
+        "adapter_version": "2.0.0",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ],
+        "semantic_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "encoding": "opus"
+        },
+        "runtime_hints": {
+          "num_threads": 4,
+          "accelerator": "cpu"
+        }
+      },
+      "dependency_scope": {
+        "text": "“",
+        "logical_character_id": "char-zoe",
+        "voice_id": "en-supertonic-f2",
+        "variant_id": "v-0"
+      }
+    }
   ],
-  "note": "No desired utterances yet."
+  "render_dependency_order": [
+    "voice.render"
+  ],
+  "note": "Composite voice.render for Opus take + inline word timing.",
+  "analysis": {
+    "mode": "chapter_slice",
+    "requests": [
+      {
+        "chapter_id": "ch-2",
+        "derivation_key": "f9e9d54caf71369fbe0bfe94a4e48dd3cecb6bdafc59f1b25a93a6467c3bd1cf",
+        "request": {
+          "operation_id": "cast.segment",
+          "operation_version": 2,
+          "payload": {
+            "chapter_slice": {
+              "schema_id": "whisperbook.chapter_slice",
+              "schema_version": 2,
+              "sha256": "848ccd6e6f3ec64ce69eddb1b61e58def55804d04dfa35289317b14467c04afa",
+              "media_type": "application/json",
+              "byte_length": 259
+            },
+            "chapter_id": "ch-2"
+          },
+          "input_artifacts": [
+            {
+              "schema_id": "whisperbook.chapter_slice",
+              "schema_version": 2,
+              "sha256": "848ccd6e6f3ec64ce69eddb1b61e58def55804d04dfa35289317b14467c04afa",
+              "media_type": "application/json",
+              "byte_length": 259
+            }
+          ],
+          "required_features": [],
+          "execution_profile": {
+            "profile_id": "en-speaker-ranker-v2",
+            "adapter_id": "whisperbook-cast",
+            "adapter_version": "2.0.0",
+            "model_assets": [],
+            "semantic_settings": {
+              "threshold": 0.85
+            },
+            "runtime_hints": {
+              "num_threads": 4,
+              "accelerator": "npu"
+            }
+          }
+        }
+      }
+    ],
+    "ready": [
+      {
+        "chapter_id": "ch-1",
+        "segmentation": {
+          "schema_id": "whisperbook.segmentation",
+          "schema_version": 2,
+          "sha256": "68f32087bcdd3745f32ec92d9995eae825c19dd1e7a4bcc436d5d86a57ce55b8",
+          "media_type": "application/json",
+          "byte_length": 708
+        },
+        "mentions": {
+          "schema_id": "whisperbook.mentions",
+          "schema_version": 2,
+          "sha256": "bf5c76feabb721f1c0a58e4621c6278ea151ca2bee25eada5db6af31ac4629de",
+          "media_type": "application/json",
+          "byte_length": 684
+        },
+        "cast_candidates": {
+          "schema_id": "whisperbook.cast_candidates",
+          "schema_version": 2,
+          "sha256": "af2e07f44bda427304d0d6bb399611f5607158bd205defbaf5912abf54d07d95",
+          "media_type": "application/json",
+          "byte_length": 614
+        },
+        "attribution": {
+          "schema_id": "whisperbook.attribution",
+          "schema_version": 2,
+          "sha256": "de7f21ce5b155f656728c1a1d9f53d806522fbcdfb21371e47e6749927d9ba80",
+          "media_type": "application/json",
+          "byte_length": 1339
+        }
+      }
+    ]
+  },
+  "voice_language_policy": {
+    "status": "supported",
+    "book_language": "en",
+    "text_languages": [
+      "en",
+      "fr"
+    ],
+    "voice_languages": [
+      "en",
+      "en-US"
+    ],
+    "missing_languages": [],
+    "read_as_by_chapter": {
+      "ch-1": 1
+    }
+  }
 }

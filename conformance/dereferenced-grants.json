@@ -1,382 +1,195 @@
 {
+  "wire_version": "2.0.0",
   "artifacts": [
     {
       "schema_id": "whisperbook.reading_book",
       "schema_version": 2,
+      "raw_book": {
+        "schema_id": "whisperbook.raw_book",
+        "schema_version": 2,
+        "sha256": "a768d1905ec2ccfdf058110f1b90d1ef0879c8b30618a61873915424655ff22a",
+        "media_type": "application/json",
+        "byte_length": 1081
+      },
+      "language": "en",
+      "title": "The Lamp Keeper",
+      "author": "A. Sample",
+      "cover": {
+        "schema_id": "whisperbook.cover_image",
+        "schema_version": 2,
+        "sha256": "b90b2af80a89553bf2c2da5be170449a0e7e7cf3605aaec51a5105e5dd746782",
+        "media_type": "image/png",
+        "byte_length": 25
+      },
+      "chapters": [
+        {
+          "chapter_id": "ch-1",
+          "title": "Chapter 1: The Lantern",
+          "block_ids": [
+            "b-1",
+            "b-2"
+          ]
+        },
+        {
+          "chapter_id": "ch-2",
+          "title": "Chapter 2: The Pier",
+          "block_ids": [
+            "b-3"
+          ]
+        }
+      ],
       "blocks": [
         {
-          "block_id": "b1",
-          "text": "Le train entra en gare à l’heure.",
-          "role": "narration",
+          "block_id": "b-1",
+          "text": "Zoë opened the lantern door. “Bonjour, my friend,” she whispered.",
+          "role": "dialogue",
           "source_ranges": [
             {
               "start": 0,
-              "end": 36
+              "end": 70
             }
-          ]
-        },
-        {
-          "block_id": "b2",
-          "text": "« I am afraid we have missed the last train », dit Hugo.",
+          ],
           "language_ranges": [
             {
               "range": {
-                "start": 0,
-                "end": 47
+                "start": 33,
+                "end": 40
               },
-              "language": "en"
+              "language": "fr"
             }
           ],
-          "role": "dialogue",
-          "source_ranges": [
-            {
-              "start": 38,
-              "end": 96
-            }
-          ]
-        },
-        {
-          "block_id": "b3",
-          "text": "Is this the train to Calais?",
-          "language": "en",
-          "role": "dialogue",
-          "source_ranges": [
-            {
-              "start": 98,
-              "end": 126
-            }
-          ]
-        },
-        {
-          "block_id": "b4",
-          "text": "Mais Mathilde ne répondit pas.",
-          "role": "narration",
-          "source_ranges": [
-            {
-              "start": 128,
-              "end": 159
-            }
-          ]
-        },
-        {
-          "block_id": "b5",
-          "text": "Sur le quai, une affiche annonçait « The last train to the coast leaves at midnight » en lettres rouges.",
-          "language_ranges": [
+          "style_ranges": [
             {
               "range": {
-                "start": 36,
-                "end": 88
+                "start": 30,
+                "end": 55
               },
-              "language": "en"
-            }
-          ],
-          "role": "narration",
-          "source_ranges": [
-            {
-              "start": 161,
-              "end": 268
+              "style": "italic"
             }
           ]
         },
         {
-          "block_id": "b6",
-          "text": "Le soir, Mathilde dormit à Calais sous la pluie.",
+          "block_id": "b-2",
+          "text": "“Who goes there?” someone called from the fog.",
+          "role": "dialogue",
+          "source_ranges": [
+            {
+              "start": 72,
+              "end": 122
+            }
+          ]
+        },
+        {
+          "block_id": "b-3",
+          "text": "Émile stepped onto the stone pier and raised his lamp.",
           "role": "narration",
           "source_ranges": [
             {
-              "start": 270,
-              "end": 319
+              "start": 124,
+              "end": 179
             }
           ]
-        }
-      ],
-      "chapters": [
-        {
-          "chapter_id": "ch1",
-          "block_ids": [
-            "b1",
-            "b2",
-            "b3",
-            "b4",
-            "b5"
-          ],
-          "title": "Le quai"
-        },
-        {
-          "chapter_id": "ch2",
-          "block_ids": [
-            "b6"
-          ],
-          "title": "La ville"
         }
       ],
       "coverage": {
-        "status": "complete"
-      },
-      "language": "fr",
-      "raw_book": {
-        "schema_id": "whisperbook.raw_book",
-        "schema_version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "media_type": "application/json",
-        "byte_length": 0
+        "status": "complete",
+        "source_ranges": [
+          {
+            "start": 0,
+            "end": 179
+          }
+        ],
+        "missing_ranges": []
       },
       "source_map": [
         {
-          "block_id": "b1",
-          "raw_block_id": "b1",
-          "raw_range": {
-            "start": 0,
-            "end": 36
-          },
+          "block_id": "b-1",
           "reading_range": {
             "start": 0,
-            "end": 36
+            "end": 70
+          },
+          "raw_block_id": "raw-b1",
+          "raw_range": {
+            "start": 0,
+            "end": 70
           }
         },
         {
-          "block_id": "b2",
-          "raw_block_id": "b2",
-          "raw_range": {
-            "start": 0,
-            "end": 58
-          },
+          "block_id": "b-2",
           "reading_range": {
             "start": 0,
-            "end": 58
+            "end": 50
+          },
+          "raw_block_id": "raw-b2",
+          "raw_range": {
+            "start": 0,
+            "end": 50
           }
         },
         {
-          "block_id": "b3",
-          "raw_block_id": "b3",
-          "raw_range": {
-            "start": 0,
-            "end": 28
-          },
+          "block_id": "b-3",
           "reading_range": {
             "start": 0,
-            "end": 28
-          }
-        },
-        {
-          "block_id": "b4",
-          "raw_block_id": "b4",
+            "end": 55
+          },
+          "raw_block_id": "raw-b3",
           "raw_range": {
             "start": 0,
-            "end": 31
-          },
-          "reading_range": {
-            "start": 0,
-            "end": 31
-          }
-        },
-        {
-          "block_id": "b5",
-          "raw_block_id": "b5",
-          "raw_range": {
-            "start": 0,
-            "end": 107
-          },
-          "reading_range": {
-            "start": 0,
-            "end": 107
-          }
-        },
-        {
-          "block_id": "b6",
-          "raw_block_id": "b6",
-          "raw_range": {
-            "start": 0,
-            "end": 49
-          },
-          "reading_range": {
-            "start": 0,
-            "end": 49
+            "end": 55
           }
         }
       ]
     },
     {
       "schema_id": "whisperbook.chapter_slice",
-      "schema_version": 1,
-      "chapter_id": "ch1",
-      "blocks": [
-        {
-          "block_id": "b1",
-          "text": "Le train entra en gare à l’heure.",
-          "role": "narration"
-        },
-        {
-          "block_id": "b2",
-          "text": "« I am afraid we have missed the last train », dit Hugo.",
-          "language_ranges": [
-            {
-              "range": {
-                "start": 0,
-                "end": 47
-              },
-              "language": "en"
-            }
-          ],
-          "role": "dialogue"
-        },
-        {
-          "block_id": "b3",
-          "text": "Is this the train to Calais?",
-          "language": "en",
-          "role": "dialogue"
-        },
-        {
-          "block_id": "b4",
-          "text": "Mais Mathilde ne répondit pas.",
-          "role": "narration"
-        },
-        {
-          "block_id": "b5",
-          "text": "Sur le quai, une affiche annonçait « The last train to the coast leaves at midnight » en lettres rouges.",
-          "language_ranges": [
-            {
-              "range": {
-                "start": 36,
-                "end": 88
-              },
-              "language": "en"
-            }
-          ],
-          "role": "narration"
-        }
-      ],
-      "extent": "chapter",
-      "language": "fr",
-      "title": "Le quai"
-    },
-    {
-      "schema_id": "whisperbook.chapter_slice",
-      "schema_version": 1,
-      "chapter_id": "ch2",
-      "blocks": [
-        {
-          "block_id": "b6",
-          "text": "Le soir, Mathilde dormit à Calais sous la pluie.",
-          "role": "narration"
-        }
-      ],
-      "extent": "chapter",
-      "language": "fr",
-      "title": "La ville"
-    },
-    {
-      "schema_id": "whisperbook.chapter_slice",
-      "schema_version": 1,
-      "chapter_id": "ch1",
-      "blocks": [
-        {
-          "block_id": "b4",
-          "text": "Mais Mathilde ne répondit pas.",
-          "role": "narration"
-        },
-        {
-          "block_id": "b5",
-          "text": "Sur le quai, une affiche annonçait « The last train to the coast leaves at midnight » en lettres rouges.",
-          "language_ranges": [
-            {
-              "range": {
-                "start": 36,
-                "end": 88
-              },
-              "language": "en"
-            }
-          ],
-          "role": "narration"
-        }
-      ],
-      "extent": "excerpt",
-      "language": "fr",
-      "title": "Le quai"
-    },
-    {
-      "schema_id": "whisperbook.segmentation",
       "schema_version": 2,
-      "chapter_slice": {
-        "schema_id": "whisperbook.chapter_slice",
-        "schema_version": 1,
-        "sha256": "c0016f37165f3652f86f549ae4dc9328409b3e90e680551946076a514524fea1",
-        "media_type": "application/json",
-        "byte_length": 787
-      },
-      "chapter_id": "ch1",
-      "spans": [
+      "chapter_id": "ch-1",
+      "title": "Chapter 1: The Lantern",
+      "language": "en",
+      "extent": "chapter",
+      "blocks": [
         {
-          "span_id": "span-fb4a85fe55510774a9f18304",
-          "block_id": "b1",
-          "range": {
-            "start": 0,
-            "end": 36
-          },
-          "kind": "narration"
+          "block_id": "b-1",
+          "text": "Zoë opened the lantern door. “Bonjour, my friend,” she whispered.",
+          "role": "dialogue",
+          "language_ranges": [
+            {
+              "range": {
+                "start": 33,
+                "end": 40
+              },
+              "language": "fr"
+            }
+          ],
+          "style_ranges": [
+            {
+              "range": {
+                "start": 30,
+                "end": 55
+              },
+              "style": "italic"
+            }
+          ]
         },
         {
-          "span_id": "span-37dd562a4588106e1099e688",
-          "block_id": "b2",
-          "range": {
-            "start": 0,
-            "end": 47
-          },
-          "kind": "dialogue"
-        },
+          "block_id": "b-2",
+          "text": "“Who goes there?” someone called from the fog.",
+          "role": "dialogue"
+        }
+      ]
+    },
+    {
+      "schema_id": "whisperbook.chapter_slice",
+      "schema_version": 2,
+      "chapter_id": "ch-2",
+      "title": "Chapter 2: The Pier",
+      "language": "en",
+      "extent": "chapter",
+      "blocks": [
         {
-          "span_id": "span-397bf5f286999458b27ef925",
-          "block_id": "b2",
-          "range": {
-            "start": 47,
-            "end": 58
-          },
-          "kind": "narration"
-        },
-        {
-          "span_id": "span-1d18384424a986a64a021cc9",
-          "block_id": "b3",
-          "range": {
-            "start": 0,
-            "end": 28
-          },
-          "kind": "narration"
-        },
-        {
-          "span_id": "span-2cc66187536e96f714bf956d",
-          "block_id": "b4",
-          "range": {
-            "start": 0,
-            "end": 31
-          },
-          "kind": "narration"
-        },
-        {
-          "span_id": "span-b9c78734dd39222f8073bb2d",
-          "block_id": "b5",
-          "range": {
-            "start": 0,
-            "end": 36
-          },
-          "kind": "narration"
-        },
-        {
-          "span_id": "span-a18d9dc7e9beacca8f48557d",
-          "block_id": "b5",
-          "range": {
-            "start": 36,
-            "end": 88
-          },
-          "kind": "dialogue"
-        },
-        {
-          "span_id": "span-d404167cf09c60f3780039b6",
-          "block_id": "b5",
-          "range": {
-            "start": 88,
-            "end": 107
-          },
-          "kind": "narration"
+          "block_id": "b-3",
+          "text": "Émile stepped onto the stone pier and raised his lamp.",
+          "role": "narration"
         }
       ]
     },
@@ -385,92 +198,80 @@
       "schema_version": 2,
       "chapter_slice": {
         "schema_id": "whisperbook.chapter_slice",
-        "schema_version": 1,
-        "sha256": "cecfd6acaaa6de1f871733479e6162200be0e1763983a33eeaa3210db7eccfa0",
-        "media_type": "application/json",
-        "byte_length": 240
-      },
-      "chapter_id": "ch2",
-      "spans": [
-        {
-          "span_id": "span-7128d7f1ce91f5e420a254a1",
-          "block_id": "b6",
-          "range": {
-            "start": 0,
-            "end": 49
-          },
-          "kind": "narration"
-        }
-      ]
-    },
-    {
-      "schema_id": "whisperbook.mentions",
-      "schema_version": 2,
-      "chapter_slice": {
-        "schema_id": "whisperbook.chapter_slice",
-        "schema_version": 1,
-        "sha256": "c0016f37165f3652f86f549ae4dc9328409b3e90e680551946076a514524fea1",
-        "media_type": "application/json",
-        "byte_length": 787
-      },
-      "segmentation": {
-        "schema_id": "whisperbook.segmentation",
         "schema_version": 2,
-        "sha256": "01a47833133873c54ad56d5ea8be7811a30d5b234f211629d27576c9408c0aa7",
+        "sha256": "92963c1e787321ed843daa07bb1def1d96df92599480f03f160483157b093c00",
         "media_type": "application/json",
-        "byte_length": 1157
+        "byte_length": 507
       },
-      "chapter_id": "ch1",
-      "mentions": [
+      "chapter_id": "ch-1",
+      "spans": [
         {
-          "mention_id": "mention-2b4e3bf41bab354d9037ac1b",
-          "block_id": "b2",
+          "span_id": "s-1",
+          "block_id": "b-1",
           "range": {
-            "start": 3,
-            "end": 4
+            "start": 0,
+            "end": 30
           },
-          "text": "I",
-          "kind": "pronoun"
+          "kind": "narration"
         },
         {
-          "mention_id": "mention-c1ed39465b7151082b48e97e",
-          "block_id": "b2",
+          "span_id": "s-2",
+          "block_id": "b-1",
           "range": {
-            "start": 15,
-            "end": 17
+            "start": 30,
+            "end": 55
           },
-          "text": "we",
-          "kind": "pronoun"
+          "kind": "dialogue"
         },
         {
-          "mention_id": "mention-a20461a736bb5c491b6c8fc0",
-          "block_id": "b2",
+          "span_id": "s-3",
+          "block_id": "b-1",
           "range": {
-            "start": 53,
-            "end": 57
+            "start": 55,
+            "end": 70
           },
-          "text": "Hugo",
-          "kind": "name"
+          "kind": "narration"
         },
         {
-          "mention_id": "mention-e5b171fbe2f005d8144b33f1",
-          "block_id": "b3",
+          "span_id": "s-4",
+          "block_id": "b-2",
+          "range": {
+            "start": 0,
+            "end": 21
+          },
+          "kind": "dialogue"
+        },
+        {
+          "span_id": "s-5",
+          "block_id": "b-2",
           "range": {
             "start": 21,
-            "end": 27
+            "end": 50
           },
-          "text": "Calais",
-          "kind": "name"
-        },
+          "kind": "narration"
+        }
+      ]
+    },
+    {
+      "schema_id": "whisperbook.segmentation",
+      "schema_version": 2,
+      "chapter_slice": {
+        "schema_id": "whisperbook.chapter_slice",
+        "schema_version": 2,
+        "sha256": "848ccd6e6f3ec64ce69eddb1b61e58def55804d04dfa35289317b14467c04afa",
+        "media_type": "application/json",
+        "byte_length": 259
+      },
+      "chapter_id": "ch-2",
+      "spans": [
         {
-          "mention_id": "mention-8db0e0707f0c7a13985f34b8",
-          "block_id": "b4",
+          "span_id": "s2-1",
+          "block_id": "b-3",
           "range": {
-            "start": 5,
-            "end": 13
+            "start": 0,
+            "end": 55
           },
-          "text": "Mathilde",
-          "kind": "name"
+          "kind": "narration"
         }
       ]
     },
@@ -479,204 +280,130 @@
       "schema_version": 2,
       "chapter_slice": {
         "schema_id": "whisperbook.chapter_slice",
-        "schema_version": 1,
-        "sha256": "cecfd6acaaa6de1f871733479e6162200be0e1763983a33eeaa3210db7eccfa0",
+        "schema_version": 2,
+        "sha256": "92963c1e787321ed843daa07bb1def1d96df92599480f03f160483157b093c00",
         "media_type": "application/json",
-        "byte_length": 240
+        "byte_length": 507
       },
       "segmentation": {
         "schema_id": "whisperbook.segmentation",
         "schema_version": 2,
-        "sha256": "7aad4e0bd2593263818d1ec355753ac8f38ad9b78a7a3b6355db471f0f648160",
+        "sha256": "68f32087bcdd3745f32ec92d9995eae825c19dd1e7a4bcc436d5d86a57ce55b8",
         "media_type": "application/json",
-        "byte_length": 399
+        "byte_length": 708
       },
-      "chapter_id": "ch2",
+      "chapter_id": "ch-1",
       "mentions": [
         {
-          "mention_id": "mention-5b4cf765d481d822d61e3fd5",
-          "block_id": "b6",
+          "mention_id": "m-1",
+          "block_id": "b-1",
           "range": {
-            "start": 9,
-            "end": 17
+            "start": 0,
+            "end": 4
           },
-          "text": "Mathilde",
+          "text": "Zoë",
           "kind": "name"
         },
         {
-          "mention_id": "mention-99b51a66fb2b8a220ee59b0c",
-          "block_id": "b6",
+          "mention_id": "m-2",
+          "block_id": "b-1",
           "range": {
-            "start": 28,
-            "end": 34
+            "start": 56,
+            "end": 59
           },
-          "text": "Calais",
+          "text": "she",
+          "kind": "pronoun"
+        }
+      ]
+    },
+    {
+      "schema_id": "whisperbook.mentions",
+      "schema_version": 2,
+      "chapter_slice": {
+        "schema_id": "whisperbook.chapter_slice",
+        "schema_version": 2,
+        "sha256": "848ccd6e6f3ec64ce69eddb1b61e58def55804d04dfa35289317b14467c04afa",
+        "media_type": "application/json",
+        "byte_length": 259
+      },
+      "segmentation": {
+        "schema_id": "whisperbook.segmentation",
+        "schema_version": 2,
+        "sha256": "6f7e1dd1b7f2f2f247b13500b215049b04d6d1f7424127f7a735f56b172237cd",
+        "media_type": "application/json",
+        "byte_length": 376
+      },
+      "chapter_id": "ch-2",
+      "mentions": [
+        {
+          "mention_id": "m2-1",
+          "block_id": "b-3",
+          "range": {
+            "start": 0,
+            "end": 6
+          },
+          "text": "Émile",
           "kind": "name"
         }
       ]
     },
     {
       "schema_id": "whisperbook.cast_candidates",
-      "schema_version": 1,
+      "schema_version": 2,
       "mention_sets": [
         {
           "schema_id": "whisperbook.mentions",
           "schema_version": 2,
-          "sha256": "5acd247ad6c01b1af1530e14fed166f0c97eb179d495a829229c15e5eda0d588",
+          "sha256": "7105f9ba77b6def9977c9ce876b9db7d00806c47b284ad0d6c0dd9f1b03ea106",
           "media_type": "application/json",
-          "byte_length": 1116
-        }
-      ],
-      "base_cast": null,
-      "candidates": [
-        {
-          "candidate_id": "candidate-6883f211e930943261212ed4",
-          "labels": [
-            "Calais"
-          ],
-          "evidence": [
-            {
-              "mention_id": "mention-e5b171fbe2f005d8144b33f1",
-              "mentions": {
-                "schema_id": "whisperbook.mentions",
-                "schema_version": 2,
-                "sha256": "5acd247ad6c01b1af1530e14fed166f0c97eb179d495a829229c15e5eda0d588",
-                "media_type": "application/json",
-                "byte_length": 1116
-              }
-            }
-          ]
-        },
-        {
-          "candidate_id": "candidate-727628e36f6483dbb0c808a4",
-          "labels": [
-            "Hugo"
-          ],
-          "evidence": [
-            {
-              "mention_id": "mention-a20461a736bb5c491b6c8fc0",
-              "mentions": {
-                "schema_id": "whisperbook.mentions",
-                "schema_version": 2,
-                "sha256": "5acd247ad6c01b1af1530e14fed166f0c97eb179d495a829229c15e5eda0d588",
-                "media_type": "application/json",
-                "byte_length": 1116
-              }
-            }
-          ]
-        },
-        {
-          "candidate_id": "candidate-7acb2c56eb840cd565531b5b",
-          "labels": [
-            "Mathilde"
-          ],
-          "evidence": [
-            {
-              "mention_id": "mention-8db0e0707f0c7a13985f34b8",
-              "mentions": {
-                "schema_id": "whisperbook.mentions",
-                "schema_version": 2,
-                "sha256": "5acd247ad6c01b1af1530e14fed166f0c97eb179d495a829229c15e5eda0d588",
-                "media_type": "application/json",
-                "byte_length": 1116
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "schema_id": "whisperbook.cast_candidates",
-      "schema_version": 1,
-      "mention_sets": [
-        {
-          "schema_id": "whisperbook.mentions",
-          "schema_version": 2,
-          "sha256": "3d1a660a8638c3c9227e80078f0cf1f5f444264cab197b28b789055e415d3602",
-          "media_type": "application/json",
-          "byte_length": 744
+          "byte_length": 589
         },
         {
           "schema_id": "whisperbook.mentions",
           "schema_version": 2,
-          "sha256": "5acd247ad6c01b1af1530e14fed166f0c97eb179d495a829229c15e5eda0d588",
+          "sha256": "bf5c76feabb721f1c0a58e4621c6278ea151ca2bee25eada5db6af31ac4629de",
           "media_type": "application/json",
-          "byte_length": 1116
+          "byte_length": 684
         }
       ],
       "base_cast": null,
+      "storyteller_gender": "female",
       "candidates": [
         {
-          "candidate_id": "candidate-6883f211e930943261212ed4",
+          "candidate_id": "cand-zoe",
           "labels": [
-            "Calais"
+            "Zoë"
           ],
+          "gender": "female",
           "evidence": [
             {
-              "mention_id": "mention-99b51a66fb2b8a220ee59b0c",
               "mentions": {
                 "schema_id": "whisperbook.mentions",
                 "schema_version": 2,
-                "sha256": "3d1a660a8638c3c9227e80078f0cf1f5f444264cab197b28b789055e415d3602",
+                "sha256": "bf5c76feabb721f1c0a58e4621c6278ea151ca2bee25eada5db6af31ac4629de",
                 "media_type": "application/json",
-                "byte_length": 744
-              }
-            },
-            {
-              "mention_id": "mention-e5b171fbe2f005d8144b33f1",
-              "mentions": {
-                "schema_id": "whisperbook.mentions",
-                "schema_version": 2,
-                "sha256": "5acd247ad6c01b1af1530e14fed166f0c97eb179d495a829229c15e5eda0d588",
-                "media_type": "application/json",
-                "byte_length": 1116
-              }
+                "byte_length": 684
+              },
+              "mention_id": "m-1"
             }
           ]
         },
         {
-          "candidate_id": "candidate-727628e36f6483dbb0c808a4",
+          "candidate_id": "cand-emile",
           "labels": [
-            "Hugo"
+            "Émile"
           ],
+          "gender": "male",
           "evidence": [
             {
-              "mention_id": "mention-a20461a736bb5c491b6c8fc0",
               "mentions": {
                 "schema_id": "whisperbook.mentions",
                 "schema_version": 2,
-                "sha256": "5acd247ad6c01b1af1530e14fed166f0c97eb179d495a829229c15e5eda0d588",
+                "sha256": "7105f9ba77b6def9977c9ce876b9db7d00806c47b284ad0d6c0dd9f1b03ea106",
                 "media_type": "application/json",
-                "byte_length": 1116
-              }
-            }
-          ]
-        },
-        {
-          "candidate_id": "candidate-7acb2c56eb840cd565531b5b",
-          "labels": [
-            "Mathilde"
-          ],
-          "evidence": [
-            {
-              "mention_id": "mention-5b4cf765d481d822d61e3fd5",
-              "mentions": {
-                "schema_id": "whisperbook.mentions",
-                "schema_version": 2,
-                "sha256": "3d1a660a8638c3c9227e80078f0cf1f5f444264cab197b28b789055e415d3602",
-                "media_type": "application/json",
-                "byte_length": 744
-              }
-            },
-            {
-              "mention_id": "mention-8db0e0707f0c7a13985f34b8",
-              "mentions": {
-                "schema_id": "whisperbook.mentions",
-                "schema_version": 2,
-                "sha256": "5acd247ad6c01b1af1530e14fed166f0c97eb179d495a829229c15e5eda0d588",
-                "media_type": "application/json",
-                "byte_length": 1116
-              }
+                "byte_length": 589
+              },
+              "mention_id": "m2-1"
             }
           ]
         }
@@ -687,864 +414,792 @@
       "schema_version": 2,
       "chapter_slice": {
         "schema_id": "whisperbook.chapter_slice",
-        "schema_version": 1,
-        "sha256": "c0016f37165f3652f86f549ae4dc9328409b3e90e680551946076a514524fea1",
+        "schema_version": 2,
+        "sha256": "92963c1e787321ed843daa07bb1def1d96df92599480f03f160483157b093c00",
         "media_type": "application/json",
-        "byte_length": 787
+        "byte_length": 507
       },
       "segmentation": {
         "schema_id": "whisperbook.segmentation",
         "schema_version": 2,
-        "sha256": "01a47833133873c54ad56d5ea8be7811a30d5b234f211629d27576c9408c0aa7",
+        "sha256": "68f32087bcdd3745f32ec92d9995eae825c19dd1e7a4bcc436d5d86a57ce55b8",
         "media_type": "application/json",
-        "byte_length": 1157
+        "byte_length": 708
       },
       "cast_candidates": {
         "schema_id": "whisperbook.cast_candidates",
-        "schema_version": 1,
-        "sha256": "dc949c60d3def8317dafcc152ad4031c54aa8baaf686118e91a4dda9c791cf50",
+        "schema_version": 2,
+        "sha256": "1c3dec6151d12c56afe258b5b4da8662add2af88d0e1169ab1f087ce838d1f02",
         "media_type": "application/json",
-        "byte_length": 1287
+        "byte_length": 1090
       },
       "decisions": [
         {
-          "span_id": "span-fb4a85fe55510774a9f18304",
+          "span_id": "s-1",
           "speaker_kind": "narrator",
-          "evidence": [],
+          "confidence": 0.99,
           "alternatives": [],
-          "confidence": null
+          "evidence": []
         },
         {
-          "span_id": "span-37dd562a4588106e1099e688",
-          "candidate_id": "candidate-727628e36f6483dbb0c808a4",
+          "span_id": "s-2",
           "speaker_kind": "candidate",
+          "candidate_id": "cand-zoe",
+          "confidence": 0.96,
+          "alternatives": [],
           "evidence": [
             {
-              "block_id": "b2",
+              "block_id": "b-1",
               "range": {
-                "start": 49,
-                "end": 57
+                "start": 0,
+                "end": 4
               }
             }
-          ],
-          "alternatives": [],
-          "confidence": null
+          ]
         },
         {
-          "span_id": "span-397bf5f286999458b27ef925",
+          "span_id": "s-3",
           "speaker_kind": "narrator",
-          "evidence": [],
+          "confidence": 0.99,
           "alternatives": [],
-          "confidence": null
+          "evidence": []
         },
         {
-          "span_id": "span-1d18384424a986a64a021cc9",
-          "speaker_kind": "narrator",
-          "evidence": [],
-          "alternatives": [],
-          "confidence": null
-        },
-        {
-          "span_id": "span-2cc66187536e96f714bf956d",
-          "speaker_kind": "narrator",
-          "evidence": [],
-          "alternatives": [],
-          "confidence": null
-        },
-        {
-          "span_id": "span-b9c78734dd39222f8073bb2d",
-          "speaker_kind": "narrator",
-          "evidence": [],
-          "alternatives": [],
-          "confidence": null
-        },
-        {
-          "span_id": "span-a18d9dc7e9beacca8f48557d",
+          "span_id": "s-4",
           "speaker_kind": "unknown",
-          "evidence": [],
-          "alternatives": [],
-          "confidence": null
+          "gender_hint": "male",
+          "confidence": 0.61,
+          "alternatives": [
+            {
+              "candidate_id": "cand-zoe",
+              "confidence": 0.14
+            }
+          ],
+          "evidence": [
+            {
+              "block_id": "b-2",
+              "range": {
+                "start": 21,
+                "end": 50
+              }
+            }
+          ]
         },
         {
-          "span_id": "span-d404167cf09c60f3780039b6",
+          "span_id": "s-5",
           "speaker_kind": "narrator",
-          "evidence": [],
+          "confidence": 0.99,
           "alternatives": [],
-          "confidence": null
-        }
-      ]
-    },
-    {
-      "schema_id": "whisperbook.attribution",
-      "schema_version": 2,
-      "chapter_slice": {
-        "schema_id": "whisperbook.chapter_slice",
-        "schema_version": 1,
-        "sha256": "cecfd6acaaa6de1f871733479e6162200be0e1763983a33eeaa3210db7eccfa0",
-        "media_type": "application/json",
-        "byte_length": 240
-      },
-      "segmentation": {
-        "schema_id": "whisperbook.segmentation",
-        "schema_version": 2,
-        "sha256": "7aad4e0bd2593263818d1ec355753ac8f38ad9b78a7a3b6355db471f0f648160",
-        "media_type": "application/json",
-        "byte_length": 399
-      },
-      "cast_candidates": {
-        "schema_id": "whisperbook.cast_candidates",
-        "schema_version": 1,
-        "sha256": "9721f9c8abe481fc7bde379ed3bcd9b0d989767cf8d0724430f9a91f6b05084e",
-        "media_type": "application/json",
-        "byte_length": 1955
-      },
-      "decisions": [
-        {
-          "span_id": "span-7128d7f1ce91f5e420a254a1",
-          "speaker_kind": "unknown",
-          "evidence": [],
-          "alternatives": [],
-          "confidence": null
-        }
-      ]
-    },
-    {
-      "schema_id": "whisperbook.cast_snapshot",
-      "schema_version": 1,
-      "revision_id": "cast-3",
-      "bindings": [
-        {
-          "cast_candidates": {
-            "schema_id": "whisperbook.cast_candidates",
-            "schema_version": 1,
-            "sha256": "dc949c60d3def8317dafcc152ad4031c54aa8baaf686118e91a4dda9c791cf50",
-            "media_type": "application/json",
-            "byte_length": 1287
-          },
-          "candidate_id": "candidate-7acb2c56eb840cd565531b5b",
-          "logical_character_id": "lc-mathilde"
-        }
-      ],
-      "characters": [
-        {
-          "logical_character_id": "lc-mathilde",
-          "labels": [
-            "Mathilde"
-          ],
-          "anchors": []
-        }
-      ],
-      "redirects": []
-    },
-    {
-      "schema_id": "whisperbook.corrections",
-      "schema_version": 1,
-      "corrections": [
-        {
-          "kind": "speaker",
-          "anchor": {
-            "range": {
-              "start": 270,
-              "end": 319
-            },
-            "prefix": "",
-            "quote": "Le soir, Mathilde dormit à Calais sous la pluie.",
-            "source_snapshot": {
-              "schema_id": "whisperbook.source_snapshot",
-              "schema_version": 1,
-              "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
-              "media_type": "application/json",
-              "byte_length": 0
-            },
-            "suffix": ""
-          },
-          "correction_id": "corr-7",
-          "logical_target_id": "span-7128d7f1ce91f5e420a254a1",
-          "made_at": "2026-11-14T10:00:00Z",
-          "value": "lc-mathilde"
+          "evidence": []
         }
       ]
     },
     {
       "schema_id": "whisperbook.voice_library",
-      "schema_version": 1,
+      "schema_version": 2,
       "voices": [
         {
-          "model_assets": [],
-          "engine_id": "example-neural",
-          "language": "fr",
+          "voice_id": "en-supertonic-f1",
+          "engine_id": "supertonic",
+          "preset_id": "F1",
+          "language": "en",
           "license": "MIT",
-          "preset_id": "f1",
-          "voice_id": "narratrice"
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ],
+          "gender": "female"
         },
         {
-          "model_assets": [],
-          "engine_id": "example-neural",
-          "language": "fr",
+          "voice_id": "en-supertonic-f2",
+          "engine_id": "supertonic",
+          "preset_id": "F2",
+          "language": "en",
           "license": "MIT",
-          "preset_id": "m2",
-          "voice_id": "hugo"
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ],
+          "gender": "female",
+          "style_blend": [
+            {
+              "preset_id": "F2",
+              "weight": 0.75
+            },
+            {
+              "preset_id": "F1",
+              "weight": 0.25
+            }
+          ]
+        },
+        {
+          "voice_id": "en-supertonic-m1",
+          "engine_id": "supertonic",
+          "preset_id": "M1",
+          "language": "en",
+          "license": "MIT",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ],
+          "gender": "male"
         }
       ]
     },
     {
       "schema_id": "whisperbook.voice_assignment",
-      "schema_version": 1,
+      "schema_version": 2,
       "cast_candidates": {
         "schema_id": "whisperbook.cast_candidates",
-        "schema_version": 1,
-        "sha256": "dc949c60d3def8317dafcc152ad4031c54aa8baaf686118e91a4dda9c791cf50",
+        "schema_version": 2,
+        "sha256": "1c3dec6151d12c56afe258b5b4da8662add2af88d0e1169ab1f087ce838d1f02",
         "media_type": "application/json",
-        "byte_length": 1287
+        "byte_length": 1090
       },
       "voice_library": {
         "schema_id": "whisperbook.voice_library",
-        "schema_version": 1,
-        "sha256": "75943fb295171109a37ba80f16613eab9270352f228a28d9d3b107899bc644a5",
+        "schema_version": 2,
+        "sha256": "514040b7821a6e1c1add98fff83f039d601c9b21f4192ba3e8f0de6ae331d059",
         "media_type": "application/json",
-        "byte_length": 309
+        "byte_length": 1150
       },
+      "narrator_voice_id": "en-supertonic-f1",
       "assignments": [
         {
-          "candidate_id": "candidate-727628e36f6483dbb0c808a4",
           "speaker_kind": "candidate",
-          "voice_id": "hugo"
+          "candidate_id": "cand-zoe",
+          "voice_id": "en-supertonic-f2"
+        }
+      ]
+    },
+    {
+      "schema_id": "whisperbook.pronunciation_intents",
+      "schema_version": 2,
+      "entries": [
+        {
+          "intent_id": "pron-zoe-1",
+          "written": "Zoë",
+          "spoken": "ZOH-ee",
+          "ipa": "ˈzoʊ.i",
+          "language": "en",
+          "scope": "book"
+        }
+      ]
+    },
+    {
+      "schema_id": "whisperbook.script",
+      "schema_version": 2,
+      "reading_book": {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 2,
+        "sha256": "f209380567a58fd15133729d1913b595e66c1fe7b6a1913265f5222813397fd4",
+        "media_type": "application/json",
+        "byte_length": 1698
+      },
+      "segmentation": {
+        "schema_id": "whisperbook.segmentation",
+        "schema_version": 2,
+        "sha256": "68f32087bcdd3745f32ec92d9995eae825c19dd1e7a4bcc436d5d86a57ce55b8",
+        "media_type": "application/json",
+        "byte_length": 708
+      },
+      "attribution": {
+        "schema_id": "whisperbook.attribution",
+        "schema_version": 2,
+        "sha256": "aab993c326838d476b01b9dc689a7d791fa2aecaccc3fe84f6f5850c33ebd1fb",
+        "media_type": "application/json",
+        "byte_length": 1340
+      },
+      "voice_assignment": {
+        "schema_id": "whisperbook.voice_assignment",
+        "schema_version": 2,
+        "sha256": "6fab643a263258337c2f4484a8ddeeb15d221ea3f873d08f2a174b6dda08f96e",
+        "media_type": "application/json",
+        "byte_length": 615
+      },
+      "pronunciations": {
+        "schema_id": "whisperbook.pronunciation_intents",
+        "schema_version": 2,
+        "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+        "media_type": "application/json",
+        "byte_length": 190
+      },
+      "chapter_id": "ch-1",
+      "utterances": [
+        {
+          "utterance_id": "u-0001",
+          "block_id": "b-1",
+          "range": {
+            "start": 0,
+            "end": 30
+          },
+          "text": "Zoë opened the lantern door. ",
+          "speaker_kind": "narrator",
+          "voice_id": "en-supertonic-f1",
+          "pause_after_ms": 250,
+          "language": "en"
         },
         {
-          "candidate_id": "candidate-7acb2c56eb840cd565531b5b",
+          "utterance_id": "u-0002",
+          "block_id": "b-1",
+          "range": {
+            "start": 30,
+            "end": 33
+          },
+          "text": "“",
           "speaker_kind": "candidate",
-          "voice_id": "narratrice"
+          "candidate_id": "cand-zoe",
+          "voice_id": "en-supertonic-f2",
+          "pause_after_ms": 0,
+          "language": "en"
+        },
+        {
+          "utterance_id": "u-0003",
+          "block_id": "b-1",
+          "range": {
+            "start": 33,
+            "end": 40
+          },
+          "text": "Bonjour",
+          "speaker_kind": "candidate",
+          "candidate_id": "cand-zoe",
+          "voice_id": "en-supertonic-f2",
+          "pause_after_ms": 0,
+          "language": "fr",
+          "read_as": "en"
+        },
+        {
+          "utterance_id": "u-0004",
+          "block_id": "b-1",
+          "range": {
+            "start": 40,
+            "end": 55
+          },
+          "text": ", my friend,”",
+          "speaker_kind": "candidate",
+          "candidate_id": "cand-zoe",
+          "voice_id": "en-supertonic-f2",
+          "pause_after_ms": 250,
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "schema_id": "whisperbook.realized_text_map",
+      "schema_version": 2,
+      "script": {
+        "schema_id": "whisperbook.script",
+        "schema_version": 2,
+        "sha256": "81a634d43e1457e804a933cb1704fb9a1e091ae2c07d990dd49479bd053045e1",
+        "media_type": "application/json",
+        "byte_length": 1962
+      },
+      "utterance_id": "u-0001",
+      "engine_text": "ZOH-ee opened the lantern door. ",
+      "realization_version": "2.0.0",
+      "segments": [
+        {
+          "reading_range": {
+            "start": 0,
+            "end": 4
+          },
+          "engine_range": {
+            "start": 0,
+            "end": 6
+          }
+        },
+        {
+          "reading_range": {
+            "start": 4,
+            "end": 30
+          },
+          "engine_range": {
+            "start": 6,
+            "end": 32
+          }
+        }
+      ]
+    },
+    {
+      "schema_id": "whisperbook.render_request",
+      "schema_version": 2,
+      "script": {
+        "schema_id": "whisperbook.script",
+        "schema_version": 2,
+        "sha256": "81a634d43e1457e804a933cb1704fb9a1e091ae2c07d990dd49479bd053045e1",
+        "media_type": "application/json",
+        "byte_length": 1962
+      },
+      "realized_text_map": {
+        "schema_id": "whisperbook.realized_text_map",
+        "schema_version": 2,
+        "sha256": "fddbd0d45d719213b4a5cbf0a0559363823e69dabe421f155006ca1c9fdb44c5",
+        "media_type": "application/json",
+        "byte_length": 518
+      },
+      "utterance_id": "u-0001",
+      "engine_text": "ZOH-ee opened the lantern door. ",
+      "voice_id": "en-supertonic-f1",
+      "engine_id": "supertonic",
+      "preset_id": "F1",
+      "language": "en",
+      "model_assets": [
+        {
+          "schema_id": "whisperbook.model_asset",
+          "schema_version": 2,
+          "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+          "media_type": "application/octet-stream",
+          "byte_length": 31
         }
       ],
-      "narrator_voice_id": "narratrice"
-    },
-    {
-      "schema_id": "whisperbook.voice_assignment",
-      "schema_version": 1,
-      "cast_candidates": {
-        "schema_id": "whisperbook.cast_candidates",
-        "schema_version": 1,
-        "sha256": "9721f9c8abe481fc7bde379ed3bcd9b0d989767cf8d0724430f9a91f6b05084e",
-        "media_type": "application/json",
-        "byte_length": 1955
+      "semantic_settings": {
+        "speed": 1.0,
+        "num_steps": 5,
+        "seed": 42
       },
-      "voice_library": {
-        "schema_id": "whisperbook.voice_library",
-        "schema_version": 1,
-        "sha256": "75943fb295171109a37ba80f16613eab9270352f228a28d9d3b107899bc644a5",
-        "media_type": "application/json",
-        "byte_length": 309
-      },
-      "assignments": [
-        {
-          "candidate_id": "candidate-727628e36f6483dbb0c808a4",
-          "speaker_kind": "candidate",
-          "voice_id": "hugo"
-        },
-        {
-          "candidate_id": "candidate-7acb2c56eb840cd565531b5b",
-          "speaker_kind": "candidate",
-          "voice_id": "narratrice"
-        }
-      ],
-      "narrator_voice_id": "narratrice"
-    },
-    {
-      "schema_id": "whisperbook.script",
-      "schema_version": 2,
-      "reading_book": {
-        "schema_id": "whisperbook.reading_book",
+      "pronunciations": {
+        "schema_id": "whisperbook.pronunciation_intents",
         "schema_version": 2,
-        "sha256": "0b9fb813eb14b8ca36fc63fd9199a2d6852a637a31bade363a926a04fdbe410a",
+        "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
         "media_type": "application/json",
-        "byte_length": 2111
+        "byte_length": 190
       },
-      "segmentation": {
-        "schema_id": "whisperbook.segmentation",
-        "schema_version": 2,
-        "sha256": "01a47833133873c54ad56d5ea8be7811a30d5b234f211629d27576c9408c0aa7",
-        "media_type": "application/json",
-        "byte_length": 1157
+      "mastering": {
+        "target_lufs": -16.0,
+        "trim_ms": 20,
+        "fade_ms": 5
       },
-      "attribution": {
-        "schema_id": "whisperbook.attribution",
-        "schema_version": 2,
-        "sha256": "12f724b75382aa8bb107cfa3a677c6f27057fb66dd1ab7cba32f60f195c49098",
-        "media_type": "application/json",
-        "byte_length": 1744
-      },
-      "voice_assignment": {
-        "schema_id": "whisperbook.voice_assignment",
-        "schema_version": 1,
-        "sha256": "9df9bdf2946bb2b20b98d86c1875e8159f8eaba995942ed7e91268f22b3daa2d",
-        "media_type": "application/json",
-        "byte_length": 727
-      },
-      "chapter_id": "ch1",
-      "utterances": [
+      "variant_id": "v-0",
+      "context": [
         {
-          "utterance_id": "u-2b00641709ac5f61ca375e88",
-          "block_id": "b1",
-          "range": {
-            "start": 0,
-            "end": 36
-          },
-          "text": "Le train entra en gare à l’heure.",
-          "speaker_kind": "narrator",
-          "language": "fr",
-          "pause_after_ms": 250,
-          "voice_id": "narratrice"
-        },
-        {
-          "utterance_id": "u-1412ae76cca153e00e891be7",
-          "candidate_id": "candidate-727628e36f6483dbb0c808a4",
-          "block_id": "b2",
-          "range": {
-            "start": 0,
-            "end": 47
-          },
-          "text": "« I am afraid we have missed the last train »",
-          "speaker_kind": "candidate",
-          "language": "en",
-          "pause_after_ms": 250,
-          "voice_id": "hugo"
-        },
-        {
-          "utterance_id": "u-153dd19d28d098464e2da11e",
-          "block_id": "b2",
-          "range": {
-            "start": 47,
-            "end": 58
-          },
-          "text": ", dit Hugo.",
-          "speaker_kind": "narrator",
-          "language": "fr",
-          "pause_after_ms": 250,
-          "voice_id": "narratrice"
-        },
-        {
-          "utterance_id": "u-06a28424f98564524a085e2a",
-          "block_id": "b3",
-          "range": {
-            "start": 0,
-            "end": 28
-          },
-          "text": "Is this the train to Calais?",
-          "speaker_kind": "narrator",
-          "language": "en",
-          "pause_after_ms": 250,
-          "voice_id": "narratrice"
-        },
-        {
-          "utterance_id": "u-93dfc5751ff4f4d6dfb1375a",
-          "block_id": "b4",
-          "range": {
-            "start": 0,
-            "end": 31
-          },
-          "text": "Mais Mathilde ne répondit pas.",
-          "speaker_kind": "narrator",
-          "language": "fr",
-          "pause_after_ms": 250,
-          "voice_id": "narratrice"
-        },
-        {
-          "utterance_id": "u-6ef04d6598f0cb2906a2df5c",
-          "block_id": "b5",
-          "range": {
-            "start": 0,
-            "end": 36
-          },
-          "text": "Sur le quai, une affiche annonçait ",
-          "speaker_kind": "narrator",
-          "language": "fr",
-          "pause_after_ms": 250,
-          "voice_id": "narratrice"
-        },
-        {
-          "utterance_id": "u-c0ba553c7aee76d29eda3e35",
-          "block_id": "b5",
-          "range": {
-            "start": 36,
-            "end": 88
-          },
-          "text": "« The last train to the coast leaves at midnight »",
-          "speaker_kind": "unknown",
-          "language": "en",
-          "pause_after_ms": 250,
-          "voice_id": "narratrice"
-        },
-        {
-          "utterance_id": "u-fc2b378eb312581e127b9516",
-          "block_id": "b5",
-          "range": {
-            "start": 88,
-            "end": 107
-          },
-          "text": " en lettres rouges.",
-          "speaker_kind": "narrator",
-          "language": "fr",
-          "pause_after_ms": 250,
-          "voice_id": "narratrice"
+          "text": "“Bonjour, my friend,”",
+          "position": "after",
+          "language": "en"
         }
       ]
     },
     {
-      "schema_id": "whisperbook.script",
+      "schema_id": "whisperbook.take",
       "schema_version": 2,
-      "reading_book": {
-        "schema_id": "whisperbook.reading_book",
+      "render_request": {
+        "schema_id": "whisperbook.render_request",
         "schema_version": 2,
-        "sha256": "0b9fb813eb14b8ca36fc63fd9199a2d6852a637a31bade363a926a04fdbe410a",
+        "sha256": "0436175a145e146c4b5d400f72a08441c3e1a86a504c265b61746db9be0196e6",
         "media_type": "application/json",
-        "byte_length": 2111
+        "byte_length": 1260
       },
-      "segmentation": {
-        "schema_id": "whisperbook.segmentation",
+      "audio": {
+        "schema_id": "whisperbook.audio_bytes",
         "schema_version": 2,
-        "sha256": "01a47833133873c54ad56d5ea8be7811a30d5b234f211629d27576c9408c0aa7",
-        "media_type": "application/json",
-        "byte_length": 1157
+        "sha256": "50ece52140452bbe23b697fc3b2c102e7a81b24310c5abe8bd01fd2e37020eb3",
+        "media_type": "audio/ogg",
+        "byte_length": 33
       },
-      "attribution": {
-        "schema_id": "whisperbook.attribution",
-        "schema_version": 2,
-        "sha256": "12f724b75382aa8bb107cfa3a677c6f27057fb66dd1ab7cba32f60f195c49098",
-        "media_type": "application/json",
-        "byte_length": 1744
+      "take_id": "take-0001",
+      "sample_rate": 48000,
+      "channels": 1,
+      "sample_frames": 72000,
+      "encoding": "opus",
+      "pre_skip_frames": 312,
+      "loudness_lufs": -16.0,
+      "inline_timing": {
+        "method": "duration_predictor",
+        "confidence": 0.92,
+        "granularity": "word",
+        "intervals": [
+          {
+            "text_range": {
+              "start": 0,
+              "end": 6
+            },
+            "start_frame": 0,
+            "end_frame": 16800
+          },
+          {
+            "text_range": {
+              "start": 7,
+              "end": 13
+            },
+            "start_frame": 16800,
+            "end_frame": 33600
+          },
+          {
+            "text_range": {
+              "start": 14,
+              "end": 31
+            },
+            "start_frame": 33600,
+            "end_frame": 72000
+          }
+        ]
       },
-      "voice_assignment": {
-        "schema_id": "whisperbook.voice_assignment",
-        "schema_version": 1,
-        "sha256": "9df9bdf2946bb2b20b98d86c1875e8159f8eaba995942ed7e91268f22b3daa2d",
-        "media_type": "application/json",
-        "byte_length": 727
-      },
-      "chapter_id": "ch1",
-      "utterances": [
-        {
-          "utterance_id": "u-2b00641709ac5f61ca375e88",
-          "block_id": "b1",
-          "range": {
-            "start": 0,
-            "end": 36
-          },
-          "text": "Le train entra en gare à l’heure.",
-          "speaker_kind": "narrator",
-          "language": "fr",
-          "pause_after_ms": 250,
-          "voice_id": "narratrice"
-        },
-        {
-          "utterance_id": "u-1412ae76cca153e00e891be7",
-          "candidate_id": "candidate-727628e36f6483dbb0c808a4",
-          "block_id": "b2",
-          "range": {
-            "start": 0,
-            "end": 47
-          },
-          "text": "« I am afraid we have missed the last train »",
-          "speaker_kind": "candidate",
-          "language": "en",
-          "pause_after_ms": 250,
-          "read_as": "fr",
-          "voice_id": "hugo"
-        },
-        {
-          "utterance_id": "u-153dd19d28d098464e2da11e",
-          "block_id": "b2",
-          "range": {
-            "start": 47,
-            "end": 58
-          },
-          "text": ", dit Hugo.",
-          "speaker_kind": "narrator",
-          "language": "fr",
-          "pause_after_ms": 250,
-          "voice_id": "narratrice"
-        },
-        {
-          "utterance_id": "u-06a28424f98564524a085e2a",
-          "block_id": "b3",
-          "range": {
-            "start": 0,
-            "end": 28
-          },
-          "text": "Is this the train to Calais?",
-          "speaker_kind": "narrator",
-          "language": "en",
-          "pause_after_ms": 250,
-          "read_as": "fr",
-          "voice_id": "narratrice"
-        },
-        {
-          "utterance_id": "u-93dfc5751ff4f4d6dfb1375a",
-          "block_id": "b4",
-          "range": {
-            "start": 0,
-            "end": 31
-          },
-          "text": "Mais Mathilde ne répondit pas.",
-          "speaker_kind": "narrator",
-          "language": "fr",
-          "pause_after_ms": 250,
-          "voice_id": "narratrice"
-        },
-        {
-          "utterance_id": "u-6ef04d6598f0cb2906a2df5c",
-          "block_id": "b5",
-          "range": {
-            "start": 0,
-            "end": 36
-          },
-          "text": "Sur le quai, une affiche annonçait ",
-          "speaker_kind": "narrator",
-          "language": "fr",
-          "pause_after_ms": 250,
-          "voice_id": "narratrice"
-        },
-        {
-          "utterance_id": "u-c0ba553c7aee76d29eda3e35",
-          "block_id": "b5",
-          "range": {
-            "start": 36,
-            "end": 88
-          },
-          "text": "« The last train to the coast leaves at midnight »",
-          "speaker_kind": "unknown",
-          "language": "en",
-          "pause_after_ms": 250,
-          "read_as": "fr",
-          "voice_id": "narratrice"
-        },
-        {
-          "utterance_id": "u-fc2b378eb312581e127b9516",
-          "block_id": "b5",
-          "range": {
-            "start": 88,
-            "end": 107
-          },
-          "text": " en lettres rouges.",
-          "speaker_kind": "narrator",
-          "language": "fr",
-          "pause_after_ms": 250,
-          "voice_id": "narratrice"
-        }
-      ]
-    },
-    {
-      "schema_id": "whisperbook.script",
-      "schema_version": 2,
-      "reading_book": {
-        "schema_id": "whisperbook.reading_book",
-        "schema_version": 2,
-        "sha256": "0b9fb813eb14b8ca36fc63fd9199a2d6852a637a31bade363a926a04fdbe410a",
-        "media_type": "application/json",
-        "byte_length": 2111
-      },
-      "segmentation": {
-        "schema_id": "whisperbook.segmentation",
-        "schema_version": 2,
-        "sha256": "7aad4e0bd2593263818d1ec355753ac8f38ad9b78a7a3b6355db471f0f648160",
-        "media_type": "application/json",
-        "byte_length": 399
-      },
-      "attribution": {
-        "schema_id": "whisperbook.attribution",
-        "schema_version": 2,
-        "sha256": "df82cb5ab05b1f1e093d0e09e58c94d4dfb980bf071ff33ff01aaffdfc2901c0",
-        "media_type": "application/json",
-        "byte_length": 803
-      },
-      "voice_assignment": {
-        "schema_id": "whisperbook.voice_assignment",
-        "schema_version": 1,
-        "sha256": "970cdaf69f1e105e06dcfaf5faf0457ee0d4ea2e891f36fcef67983750933a0a",
-        "media_type": "application/json",
-        "byte_length": 727
-      },
-      "chapter_id": "ch2",
-      "utterances": [
-        {
-          "utterance_id": "u-22de84b1d8a140aea28014ef",
-          "block_id": "b6",
-          "range": {
-            "start": 0,
-            "end": 49
-          },
-          "text": "Le soir, Mathilde dormit à Calais sous la pluie.",
-          "speaker_kind": "unknown",
-          "language": "fr",
-          "pause_after_ms": 250,
-          "voice_id": "narratrice"
-        }
-      ]
+      "variant_id": "v-0"
     }
   ],
   "cases": [
     {
+      "id": "cast-attribute-dereferenced",
+      "analysed_chapter_id": "ch-1",
       "request": {
         "operation_id": "cast.attribute",
-        "operation_version": 1,
+        "operation_version": 2,
         "payload": {
           "chapter_slice": {
             "schema_id": "whisperbook.chapter_slice",
-            "schema_version": 1,
-            "sha256": "cecfd6acaaa6de1f871733479e6162200be0e1763983a33eeaa3210db7eccfa0",
+            "schema_version": 2,
+            "sha256": "92963c1e787321ed843daa07bb1def1d96df92599480f03f160483157b093c00",
             "media_type": "application/json",
-            "byte_length": 240
+            "byte_length": 507
           },
           "segmentation": {
             "schema_id": "whisperbook.segmentation",
             "schema_version": 2,
-            "sha256": "7aad4e0bd2593263818d1ec355753ac8f38ad9b78a7a3b6355db471f0f648160",
+            "sha256": "68f32087bcdd3745f32ec92d9995eae825c19dd1e7a4bcc436d5d86a57ce55b8",
             "media_type": "application/json",
-            "byte_length": 399
+            "byte_length": 708
           },
           "cast_candidates": {
             "schema_id": "whisperbook.cast_candidates",
-            "schema_version": 1,
-            "sha256": "9721f9c8abe481fc7bde379ed3bcd9b0d989767cf8d0724430f9a91f6b05084e",
+            "schema_version": 2,
+            "sha256": "1c3dec6151d12c56afe258b5b4da8662add2af88d0e1169ab1f087ce838d1f02",
             "media_type": "application/json",
-            "byte_length": 1955
-          },
-          "accepted_cast": {
-            "schema_id": "whisperbook.cast_snapshot",
-            "schema_version": 1,
-            "sha256": "a6e594999072561025e086076815ed55134fd3e2e47dd41351cab4cf01a1aaa9",
-            "media_type": "application/json",
-            "byte_length": 499
-          },
-          "constraints": {
-            "schema_id": "whisperbook.corrections",
-            "schema_version": 1,
-            "sha256": "d76039c676ff7e8857a60aa7d1bb5aa154b8647df0babe1606e38a98692af8f7",
-            "media_type": "application/json",
-            "byte_length": 557
-          },
-          "context": [
-            {
-              "schema_id": "whisperbook.chapter_slice",
-              "schema_version": 1,
-              "sha256": "59798d45c42c186959bee559eb6a45b7037629554c1af4e9c0a1ad534a3ae548",
-              "media_type": "application/json",
-              "byte_length": 443
-            }
-          ]
+            "byte_length": 1090
+          }
         },
         "input_artifacts": [
           {
             "schema_id": "whisperbook.chapter_slice",
-            "schema_version": 1,
-            "sha256": "cecfd6acaaa6de1f871733479e6162200be0e1763983a33eeaa3210db7eccfa0",
+            "schema_version": 2,
+            "sha256": "92963c1e787321ed843daa07bb1def1d96df92599480f03f160483157b093c00",
             "media_type": "application/json",
-            "byte_length": 240
+            "byte_length": 507
           },
           {
             "schema_id": "whisperbook.segmentation",
             "schema_version": 2,
-            "sha256": "7aad4e0bd2593263818d1ec355753ac8f38ad9b78a7a3b6355db471f0f648160",
+            "sha256": "68f32087bcdd3745f32ec92d9995eae825c19dd1e7a4bcc436d5d86a57ce55b8",
             "media_type": "application/json",
-            "byte_length": 399
+            "byte_length": 708
           },
           {
             "schema_id": "whisperbook.cast_candidates",
-            "schema_version": 1,
-            "sha256": "9721f9c8abe481fc7bde379ed3bcd9b0d989767cf8d0724430f9a91f6b05084e",
+            "schema_version": 2,
+            "sha256": "1c3dec6151d12c56afe258b5b4da8662add2af88d0e1169ab1f087ce838d1f02",
             "media_type": "application/json",
-            "byte_length": 1955
+            "byte_length": 1090
           },
           {
             "schema_id": "whisperbook.mentions",
             "schema_version": 2,
-            "sha256": "3d1a660a8638c3c9227e80078f0cf1f5f444264cab197b28b789055e415d3602",
+            "sha256": "bf5c76feabb721f1c0a58e4621c6278ea151ca2bee25eada5db6af31ac4629de",
             "media_type": "application/json",
-            "byte_length": 744
+            "byte_length": 684
           },
           {
             "schema_id": "whisperbook.mentions",
             "schema_version": 2,
-            "sha256": "5acd247ad6c01b1af1530e14fed166f0c97eb179d495a829229c15e5eda0d588",
+            "sha256": "7105f9ba77b6def9977c9ce876b9db7d00806c47b284ad0d6c0dd9f1b03ea106",
             "media_type": "application/json",
-            "byte_length": 1116
-          },
-          {
-            "schema_id": "whisperbook.cast_snapshot",
-            "schema_version": 1,
-            "sha256": "a6e594999072561025e086076815ed55134fd3e2e47dd41351cab4cf01a1aaa9",
-            "media_type": "application/json",
-            "byte_length": 499
-          },
-          {
-            "schema_id": "whisperbook.chapter_slice",
-            "schema_version": 1,
-            "sha256": "59798d45c42c186959bee559eb6a45b7037629554c1af4e9c0a1ad534a3ae548",
-            "media_type": "application/json",
-            "byte_length": 443
-          },
-          {
-            "schema_id": "whisperbook.corrections",
-            "schema_version": 1,
-            "sha256": "d76039c676ff7e8857a60aa7d1bb5aa154b8647df0babe1606e38a98692af8f7",
-            "media_type": "application/json",
-            "byte_length": 557
+            "byte_length": 589
           }
         ],
-        "required_features": [
-          "cast.chapter_slice.v1"
-        ],
+        "required_features": [],
         "execution_profile": {
-          "profile_id": "default",
-          "adapter_id": "example-cast",
-          "adapter_version": "0.2.0",
+          "profile_id": "en-speaker-ranker-v2",
+          "adapter_id": "whisperbook-cast",
+          "adapter_version": "2.0.0",
           "model_assets": [],
-          "settings": {}
+          "semantic_settings": {
+            "threshold": 0.85
+          },
+          "runtime_hints": {
+            "num_threads": 4,
+            "accelerator": "npu"
+          }
         }
-      },
-      "analysed_chapter_id": "ch2",
-      "id": "slice-attribute-grants-no-other-chapter-slice",
-      "invariant": "A slice-mode cast.attribute request for ch2 grants the payload references and the mention sets named by cast_candidates. It grants no other chapter's slice or segmentation (reachable through the ch1 mention set) and not the source snapshot named by the correction anchor."
+      }
     },
     {
+      "id": "conductor-plan-window-dereferenced",
+      "analysed_chapter_id": "ch-1",
       "request": {
-        "operation_id": "conductor.plan",
-        "operation_version": 1,
+        "operation_id": "conductor.plan_window",
+        "operation_version": 2,
         "payload": {
           "reading_book": {
             "schema_id": "whisperbook.reading_book",
             "schema_version": 2,
-            "sha256": "0b9fb813eb14b8ca36fc63fd9199a2d6852a637a31bade363a926a04fdbe410a",
+            "sha256": "f209380567a58fd15133729d1913b595e66c1fe7b6a1913265f5222813397fd4",
             "media_type": "application/json",
-            "byte_length": 2111
+            "byte_length": 1698
           },
           "segmentation": {
             "schema_id": "whisperbook.segmentation",
             "schema_version": 2,
-            "sha256": "7aad4e0bd2593263818d1ec355753ac8f38ad9b78a7a3b6355db471f0f648160",
+            "sha256": "68f32087bcdd3745f32ec92d9995eae825c19dd1e7a4bcc436d5d86a57ce55b8",
             "media_type": "application/json",
-            "byte_length": 399
+            "byte_length": 708
           },
           "attribution": {
             "schema_id": "whisperbook.attribution",
             "schema_version": 2,
-            "sha256": "df82cb5ab05b1f1e093d0e09e58c94d4dfb980bf071ff33ff01aaffdfc2901c0",
+            "sha256": "aab993c326838d476b01b9dc689a7d791fa2aecaccc3fe84f6f5850c33ebd1fb",
             "media_type": "application/json",
-            "byte_length": 803
+            "byte_length": 1340
           },
           "voice_assignment": {
             "schema_id": "whisperbook.voice_assignment",
-            "schema_version": 1,
-            "sha256": "970cdaf69f1e105e06dcfaf5faf0457ee0d4ea2e891f36fcef67983750933a0a",
+            "schema_version": 2,
+            "sha256": "6fab643a263258337c2f4484a8ddeeb15d221ea3f873d08f2a174b6dda08f96e",
             "media_type": "application/json",
-            "byte_length": 727
-          }
+            "byte_length": 615
+          },
+          "pronunciations": {
+            "schema_id": "whisperbook.pronunciation_intents",
+            "schema_version": 2,
+            "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+            "media_type": "application/json",
+            "byte_length": 190
+          },
+          "start_ordinal": 0,
+          "max_utterances": 32,
+          "max_script_bytes": 131072
         },
         "input_artifacts": [
           {
             "schema_id": "whisperbook.reading_book",
             "schema_version": 2,
-            "sha256": "0b9fb813eb14b8ca36fc63fd9199a2d6852a637a31bade363a926a04fdbe410a",
+            "sha256": "f209380567a58fd15133729d1913b595e66c1fe7b6a1913265f5222813397fd4",
             "media_type": "application/json",
-            "byte_length": 2111
+            "byte_length": 1698
           },
           {
             "schema_id": "whisperbook.segmentation",
             "schema_version": 2,
-            "sha256": "7aad4e0bd2593263818d1ec355753ac8f38ad9b78a7a3b6355db471f0f648160",
+            "sha256": "68f32087bcdd3745f32ec92d9995eae825c19dd1e7a4bcc436d5d86a57ce55b8",
             "media_type": "application/json",
-            "byte_length": 399
+            "byte_length": 708
           },
           {
             "schema_id": "whisperbook.attribution",
             "schema_version": 2,
-            "sha256": "df82cb5ab05b1f1e093d0e09e58c94d4dfb980bf071ff33ff01aaffdfc2901c0",
+            "sha256": "aab993c326838d476b01b9dc689a7d791fa2aecaccc3fe84f6f5850c33ebd1fb",
             "media_type": "application/json",
-            "byte_length": 803
+            "byte_length": 1340
           },
           {
             "schema_id": "whisperbook.voice_assignment",
-            "schema_version": 1,
-            "sha256": "970cdaf69f1e105e06dcfaf5faf0457ee0d4ea2e891f36fcef67983750933a0a",
+            "schema_version": 2,
+            "sha256": "6fab643a263258337c2f4484a8ddeeb15d221ea3f873d08f2a174b6dda08f96e",
             "media_type": "application/json",
-            "byte_length": 727
+            "byte_length": 615
+          },
+          {
+            "schema_id": "whisperbook.pronunciation_intents",
+            "schema_version": 2,
+            "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+            "media_type": "application/json",
+            "byte_length": 190
           }
         ],
-        "required_features": [
-          "cast.chapter_slice.v1",
-          "reading.block_language.v1"
-        ],
+        "required_features": [],
         "execution_profile": {
           "profile_id": "default",
-          "adapter_id": "example-conductor",
-          "adapter_version": "0.2.0",
+          "adapter_id": "whisperbook-conductor",
+          "adapter_version": "2.0.0",
           "model_assets": [],
-          "settings": {}
+          "semantic_settings": {
+            "passage_max_bytes": 400
+          }
         }
-      },
-      "analysed_chapter_id": "ch2",
-      "id": "conductor-plan-grants-payload-only",
-      "invariant": "conductor.plan dereferences only its payload references: the chapter slice inside version-2 segmentation and attribution is verified by recomputation from the granted reading_book, not read."
+      }
     },
     {
+      "id": "voice-render-dereferenced",
+      "analysed_chapter_id": "ch-1",
       "request": {
-        "operation_id": "voice.prepare",
-        "operation_version": 1,
+        "operation_id": "voice.render",
+        "operation_version": 2,
         "payload": {
-          "utterance_id": "u-22de84b1d8a140aea28014ef",
           "script": {
             "schema_id": "whisperbook.script",
             "schema_version": 2,
-            "sha256": "b4b184515e7ceb594c6d67b9054f43548170b4a6cc05084d3b410e955b3be9bd",
+            "sha256": "81a634d43e1457e804a933cb1704fb9a1e091ae2c07d990dd49479bd053045e1",
             "media_type": "application/json",
-            "byte_length": 1134
-          }
+            "byte_length": 1962
+          },
+          "utterance_id": "u-0001",
+          "pronunciations": {
+            "schema_id": "whisperbook.pronunciation_intents",
+            "schema_version": 2,
+            "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+            "media_type": "application/json",
+            "byte_length": 190
+          },
+          "return_timing": true
         },
         "input_artifacts": [
           {
             "schema_id": "whisperbook.script",
             "schema_version": 2,
-            "sha256": "b4b184515e7ceb594c6d67b9054f43548170b4a6cc05084d3b410e955b3be9bd",
+            "sha256": "81a634d43e1457e804a933cb1704fb9a1e091ae2c07d990dd49479bd053045e1",
             "media_type": "application/json",
-            "byte_length": 1134
+            "byte_length": 1962
           },
           {
             "schema_id": "whisperbook.reading_book",
             "schema_version": 2,
-            "sha256": "0b9fb813eb14b8ca36fc63fd9199a2d6852a637a31bade363a926a04fdbe410a",
+            "sha256": "f209380567a58fd15133729d1913b595e66c1fe7b6a1913265f5222813397fd4",
             "media_type": "application/json",
-            "byte_length": 2111
+            "byte_length": 1698
           },
           {
             "schema_id": "whisperbook.voice_assignment",
-            "schema_version": 1,
-            "sha256": "970cdaf69f1e105e06dcfaf5faf0457ee0d4ea2e891f36fcef67983750933a0a",
+            "schema_version": 2,
+            "sha256": "6fab643a263258337c2f4484a8ddeeb15d221ea3f873d08f2a174b6dda08f96e",
             "media_type": "application/json",
-            "byte_length": 727
+            "byte_length": 615
           },
           {
             "schema_id": "whisperbook.voice_library",
-            "schema_version": 1,
-            "sha256": "75943fb295171109a37ba80f16613eab9270352f228a28d9d3b107899bc644a5",
+            "schema_version": 2,
+            "sha256": "514040b7821a6e1c1add98fff83f039d601c9b21f4192ba3e8f0de6ae331d059",
             "media_type": "application/json",
-            "byte_length": 309
+            "byte_length": 1150
+          },
+          {
+            "schema_id": "whisperbook.pronunciation_intents",
+            "schema_version": 2,
+            "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+            "media_type": "application/json",
+            "byte_length": 190
+          },
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
           }
         ],
-        "required_features": [
-          "reading.block_language.v1"
-        ],
+        "required_features": [],
         "execution_profile": {
-          "profile_id": "french-only",
-          "adapter_id": "example-voice",
-          "adapter_version": "0.2.0",
-          "model_assets": [],
-          "settings": {}
+          "profile_id": "supertonic-en-v2",
+          "adapter_id": "whisperbook-voice",
+          "adapter_version": "2.0.0",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ],
+          "semantic_settings": {
+            "speed": 1.0,
+            "num_steps": 5,
+            "encoding": "opus"
+          },
+          "runtime_hints": {
+            "num_threads": 4,
+            "accelerator": "cpu"
+          }
         }
-      },
-      "analysed_chapter_id": "ch2",
-      "id": "voice-prepare-grants-script-reading-and-voices",
-      "invariant": "voice.prepare of a Script version 2 utterance dereferences the script, its reading_book and voice_assignment, and the voice_library; never the analysis chain behind the script."
+      }
+    },
+    {
+      "id": "voice-timing-dereferenced",
+      "analysed_chapter_id": "ch-1",
+      "request": {
+        "operation_id": "voice.timing",
+        "operation_version": 2,
+        "payload": {
+          "take": {
+            "schema_id": "whisperbook.take",
+            "schema_version": 2,
+            "sha256": "b48936ff77e6a0c8b52cd2d3fe1e2aa7c93df5c95a7c5d918a20235d28c6d0f8",
+            "media_type": "application/json",
+            "byte_length": 917
+          },
+          "render_request": {
+            "schema_id": "whisperbook.render_request",
+            "schema_version": 2,
+            "sha256": "0436175a145e146c4b5d400f72a08441c3e1a86a504c265b61746db9be0196e6",
+            "media_type": "application/json",
+            "byte_length": 1260
+          }
+        },
+        "input_artifacts": [
+          {
+            "schema_id": "whisperbook.take",
+            "schema_version": 2,
+            "sha256": "b48936ff77e6a0c8b52cd2d3fe1e2aa7c93df5c95a7c5d918a20235d28c6d0f8",
+            "media_type": "application/json",
+            "byte_length": 917
+          },
+          {
+            "schema_id": "whisperbook.render_request",
+            "schema_version": 2,
+            "sha256": "0436175a145e146c4b5d400f72a08441c3e1a86a504c265b61746db9be0196e6",
+            "media_type": "application/json",
+            "byte_length": 1260
+          },
+          {
+            "schema_id": "whisperbook.audio_bytes",
+            "schema_version": 2,
+            "sha256": "50ece52140452bbe23b697fc3b2c102e7a81b24310c5abe8bd01fd2e37020eb3",
+            "media_type": "audio/ogg",
+            "byte_length": 33
+          },
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ],
+        "required_features": [],
+        "execution_profile": {
+          "profile_id": "supertonic-en-v2",
+          "adapter_id": "whisperbook-voice",
+          "adapter_version": "2.0.0",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ],
+          "semantic_settings": {
+            "speed": 1.0,
+            "num_steps": 5,
+            "encoding": "opus"
+          },
+          "runtime_hints": {
+            "num_threads": 4,
+            "accelerator": "cpu"
+          }
+        }
+      }
     }
-  ],
-  "rule": "input_artifacts equals the operation dereferenced set of docs/payloads.md (token grants.dereferenced.v1); references nested in a granted artifact outside that set are neither granted nor transferred.",
-  "wire_version": "1.2.0"
+  ]
 }

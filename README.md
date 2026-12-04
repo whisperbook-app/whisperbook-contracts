@@ -1,8 +1,8 @@
 <img src="docs/assets/repository-icon.png" width="112" height="112" alt="" align="right">
 
-# Whisperbook Contracts
+# Whisperbook Contracts (v2.0)
 
-The shared wire specification for Whisperbook's independently released components. This repository defines JSON Schema 2020-12 formats, protocol semantics, examples and conformance fixtures for hosts and processors written in any language.
+The shared wire specification and thin pure-protocol Rust crate (`whisperbook-wire`) for Whisperbook's independently released components. This repository defines JSON Schema 2020-12 formats (`https://whisperbook.dev/contracts/v2/...`), protocol semantics, examples, conformance fixtures, and the shared wire/CAS support crate for hosts and processors.
 
 ## Across the processor boundary
 
@@ -11,37 +11,47 @@ The shared wire specification for Whisperbook's independently released component
 <details>
 <summary>Workflow in text</summary>
 
-1. **Select an operation.** The host chooses an execution profile.
-2. **Declare grants.** Name the exact inputs the processor can read.
-3. **Send invocation JSON.** For the CLI transport, send one request on stdin.
-4. **Run the operation.** The processor reads granted inputs and executes.
-5. **Stream events.** Emit progress, artifact references and terminal status.
-6. **Verify the outputs.** The host checks artifacts and records state.
+1. **Select an operation.** The host chooses an execution profile (`semantic_settings` + optional advisory `runtime_hints`).
+2. **Declare dereferenced grants.** Name the exact inputs the processor will dereference.
+3. **Send invocation JSON.** Pass an `Invocation` (with optional `limits`) via CLI stdin, C ABI (`wb_<mod>_call_with_events`), Binder IPC (`IWhisperbookProcessor`), or Companion HTTPS.
+4. **Run the operation.** The processor reads verified granted inputs and executes.
+5. **Stream events.** Emit `progress`, `artifact`, `audio_chunk`, and one terminal event (`completed`, `failed`, or `cancelled`).
+6. **Verify the outputs.** The host verifies content-addressed outputs and records state.
 
 </details>
 
-For the CLI transport, the host sends one invocation on stdin. The processor emits one JSON event per stdout line and sends diagnostics to stderr. [Protocol](docs/protocol.md) specifies identity, grants, events and terminal races. [Payloads](docs/payloads.md) maps operations to their request and response types.
+## Contracts v2.0 highlights
+
+- **Clean-slate unified book model (ADR 0022):** Bounded `script_fragment` windows, anchored character identity, merged passages (`<= 400` UTF-8 bytes with unmerged utterance 0 for fast TTFA), per-block `language`/`read_as`, chapter-slice Cast analysis, and pronunciation overrides are unconditional on every book — zero v1 feature-flag dualities.
+- **Semantic identity vs. runtime hints:** `ExecutionProfile` separates `semantic_settings` (canonicalized into `derivation_key`/`wanted_key`) from `runtime_hints` (`num_threads`, `accelerator`, `batch_size`, excluded from cache identity).
+- **18 operations & 26 open artifact schemas:** Deduplicated `operations-matrix.schema.json`, adding composite `voice.render` (Ogg/Opus + inline word/sentence timing) and lightweight `voice.preview`, plus `gender_hint` on unresolved speech, structured `character_sheet` traits/evidence, `permissive_fallback` licences, `compact_book` live CAS GC, bookmarks, playback speed, and `event_kind` (`structure` | `playback`).
+- **Shared pure-protocol Rust crate (`rust/whisperbook-wire`, ADR 0023):** Typed v2 DTOs, RFC 8785 JCS, strict duplicate-key & IEEE-754 safe-integer JSON parser, unified hardware-accelerated CAS `Store` (`HashSet` grants, verify-once + per-invocation caches, short-circuit no-op writes, `O_NOFOLLOW`/`renameat2`), cooperative cancellation, streaming C ABI helpers, and CLI runner — with zero sibling processor, SQLite, ML, or HTTP dependencies.
 
 ## Read the specification
 
 | Document | What it covers |
 |---|---|
-| [Compatibility](docs/compatibility.md) and [changelog](CHANGELOG.md) | Version rules and negotiated features |
-| [Conductor API](docs/conductor-api.md) and [script windows](docs/script-windows.md) | Accepted book state, receipts, work and bounded planning |
-| [Model profiles](docs/model-profiles.md) and [pack options](docs/pack-options.md) | Model pins, execution profiles and host settings |
-| [Telemetry](docs/telemetry.md) | Content-free logs and metrics |
-| [Conformance fixtures](conformance/) | EN/FR artifact stores, negative cases and protocol vectors |
+| [Contracts v2.0 Overview](docs/v2-contracts.md) and [changelog](CHANGELOG.md) | Clean-slate v2.0 specification deltas and `whisperbook-wire` crate contract |
+| [Protocol](docs/protocol.md) and [Payloads](docs/payloads.md) | Identity, dereferenced grants, events, terminal races, and operation/artifact mappings |
+| [Compatibility](docs/compatibility.md) | Version rules (`wire_version: "2.0.0"`) and open-world artifact handling |
+| [Conductor API](docs/conductor-api.md) and [script windows](docs/script-windows.md) | Accepted book state, bookmarks, housekeeping (`compact_book`, `forget_book`), and bounded planning |
+| [Model profiles](docs/model-profiles.md) and [pack options](docs/pack-options.md) | Semantic profiles, runtime hints, pack choice axes, and licences |
+| [Telemetry](docs/telemetry.md) | Content-free salted OpenTelemetry logs and metrics (`telemetry_version: 2`) |
+| [Conformance fixtures](conformance/) | EN/FR canonical CAS stores, negative cases, JCS/SHA-256 and protocol vectors |
 
-[VERSION](VERSION) tracks the specification in this checkout. See the changelog for the relationship between the 1.1 wire baseline and the 1.2 proposal.
+[VERSION](VERSION) tracks the specification version in this checkout (`2.0.0`).
 
-## Validate the specification
+## Validate the specification & Rust wire crate
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-dev.txt
+# 1. Validate all 69 v2.0 JSON Schemas, examples, conformance vectors, and EN/FR CAS stores
 .venv/bin/python tooling/validate.py
+
+# 2. Format, lint, and test the shared pure-protocol Rust crate
+cd rust/whisperbook-wire
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
 ```
 
-This checks local schemas and references, examples, negative cases, canonical JSON/SHA-256 vectors, UTF-8 ranges, compatibility fixtures and dependency grants. Runtime conformance is checked separately by the implementations and the [integration workspace](https://github.com/whisperbook-app/rune-whisperbook).
-
-Contracts is part of the experimental Whisperbook project, built with help from Claude Code and Codex. Source is [MIT licensed](LICENSE). See the [journal](docs/journal.md) for specification history.
+Runtime speech-quality and end-to-end processor conformance are verified by each independent implementation and the [integration workspace](https://github.com/whisperbook-app/rune-whisperbook). Source is [MIT licensed](LICENSE).

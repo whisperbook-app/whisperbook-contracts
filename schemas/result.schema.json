@@ -1,32 +1,32 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/result.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/result.schema.json",
   "type": "object",
   "properties": {
     "input_dependencies": {
       "type": "array",
       "items": {
-        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
       },
       "minItems": 0
     },
     "output_refs": {
       "type": "array",
       "items": {
-        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
       },
       "minItems": 0
     },
     "coverage": {
-      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/coverage"
+      "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/coverage"
     },
     "implementation_provenance": {
-      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/provenance"
+      "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/provenance"
     },
     "quality_observations": {
       "type": "array",
       "items": {
-        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/quality_observation"
+        "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/quality_observation"
       },
       "minItems": 0
     }

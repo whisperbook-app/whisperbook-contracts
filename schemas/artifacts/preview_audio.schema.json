@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v2/artifacts/preview_audio.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "whisperbook.preview_audio"
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "voice_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "encoding": {
+      "enum": [
+        "opus",
+        "wav"
+      ]
+    },
+    "sample_rate": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "channels": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "sample_frames": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "audio": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.audio_bytes"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "voice_id",
+    "language",
+    "text",
+    "encoding",
+    "sample_rate",
+    "channels",
+    "sample_frames",
+    "audio"
+  ],
+  "additionalProperties": true
+}

@@ -1,48 +1,59 @@
 {
-  "execution_id": "execution-1",
+  "execution_id": "ex-cast-mentions",
   "attempt_id": "attempt-1",
+  "limits": {
+    "max_input_bytes": 67108864,
+    "max_output_bytes": 16777216,
+    "max_wall_ms": 30000
+  },
   "request": {
     "operation_id": "cast.mentions",
-    "operation_version": 1,
+    "operation_version": 2,
     "payload": {
-      "reading_book": {
-        "schema_id": "whisperbook.reading_book",
-        "schema_version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "chapter_slice": {
+        "schema_id": "whisperbook.chapter_slice",
+        "schema_version": 2,
+        "sha256": "92963c1e787321ed843daa07bb1def1d96df92599480f03f160483157b093c00",
         "media_type": "application/json",
-        "byte_length": 0
+        "byte_length": 507
       },
       "segmentation": {
         "schema_id": "whisperbook.segmentation",
-        "schema_version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "schema_version": 2,
+        "sha256": "68f32087bcdd3745f32ec92d9995eae825c19dd1e7a4bcc436d5d86a57ce55b8",
         "media_type": "application/json",
-        "byte_length": 0
+        "byte_length": 708
       }
     },
     "input_artifacts": [
       {
-        "schema_id": "whisperbook.reading_book",
-        "schema_version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "schema_id": "whisperbook.chapter_slice",
+        "schema_version": 2,
+        "sha256": "92963c1e787321ed843daa07bb1def1d96df92599480f03f160483157b093c00",
         "media_type": "application/json",
-        "byte_length": 0
+        "byte_length": 507
       },
       {
         "schema_id": "whisperbook.segmentation",
-        "schema_version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "schema_version": 2,
+        "sha256": "68f32087bcdd3745f32ec92d9995eae825c19dd1e7a4bcc436d5d86a57ce55b8",
         "media_type": "application/json",
-        "byte_length": 0
+        "byte_length": 708
       }
     ],
     "required_features": [],
     "execution_profile": {
-      "profile_id": "default",
-      "adapter_id": "example-adapter",
-      "adapter_version": "0.1.0",
+      "profile_id": "en-speaker-ranker-v2",
+      "adapter_id": "whisperbook-cast",
+      "adapter_version": "2.0.0",
       "model_assets": [],
-      "settings": {}
+      "semantic_settings": {
+        "threshold": 0.85
+      },
+      "runtime_hints": {
+        "num_threads": 4,
+        "accelerator": "npu"
+      }
     }
   }
 }

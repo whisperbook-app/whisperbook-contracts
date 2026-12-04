@@ -1,16 +1,13 @@
 {
   "ok": true,
   "result": {
-    "schema_version": 1,
-    "book_id": "book-1",
-    "revision": 1,
-    "runnable": true,
-    "work": [],
-    "render_dependency_order": [
-      "voice.prepare",
-      "voice.synthesize",
-      "voice.timing"
+    "book_id": "book-lamp-keeper",
+    "pruned_takes": 3,
+    "pruned_fragments": 1,
+    "pruned_receipts": 12,
+    "reclaimable_sha256": [
+      "c8c0c0c132eca42f2a2c971b132be5d4914ec740f0d6f0aa94c5988619cb37b0"
     ],
-    "note": "No desired utterances yet."
+    "vacuumed_pages": 4
   }
 }

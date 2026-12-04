@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/pack-options.schema.json",
-  "description": "A model pack as a capability profile entry advertises it (1.2.0 proposal): what a settings screen shows and the choice axes that select one advertised entry. Data only, never code. Capability-only: never part of an execution_profile, request or identity.",
+  "$id": "https://whisperbook.dev/contracts/v2/pack-options.schema.json",
+  "description": "A model pack as a capability profile entry advertises it (Contracts v2.0). Data only, never code. Capability-only: never part of an execution_profile, request or identity.",
   "type": "object",
   "properties": {
     "pack_id": {
@@ -10,12 +10,12 @@
       "description": "Stable id of the pack across hosts and adapter versions."
     },
     "labels": {
-      "$ref": "https://whisperbook.dev/contracts/v1/pack-options.schema.json#/$defs/labels"
+      "$ref": "https://whisperbook.dev/contracts/v2/pack-options.schema.json#/$defs/labels"
     },
     "axes": {
       "type": "array",
       "items": {
-        "$ref": "https://whisperbook.dev/contracts/v1/pack-options.schema.json#/$defs/axis"
+        "$ref": "https://whisperbook.dev/contracts/v2/pack-options.schema.json#/$defs/axis"
       },
       "minItems": 0,
       "description": "Choices the listener makes; a full set of values selects one entry of this pack."
@@ -49,7 +49,7 @@
           "pattern": "^[a-z][a-z0-9_]{0,31}$"
         },
         "labels": {
-          "$ref": "https://whisperbook.dev/contracts/v1/pack-options.schema.json#/$defs/labels"
+          "$ref": "https://whisperbook.dev/contracts/v2/pack-options.schema.json#/$defs/labels"
         },
         "values": {
           "type": "array",
@@ -62,7 +62,7 @@
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$"
               },
               "labels": {
-                "$ref": "https://whisperbook.dev/contracts/v1/pack-options.schema.json#/$defs/labels"
+                "$ref": "https://whisperbook.dev/contracts/v2/pack-options.schema.json#/$defs/labels"
               }
             },
             "required": [
@@ -126,7 +126,7 @@
         "text": {
           "allOf": [
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
             },
             {
               "properties": {
@@ -137,6 +137,12 @@
             }
           ],
           "description": "The licence text as exact UTF-8 bytes, granted like any artifact."
+        },
+        "permissive_fallback": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Named permissive replacement profile or pack when this licence is restricted or copyleft (ADR 0002)."
         }
       },
       "required": [

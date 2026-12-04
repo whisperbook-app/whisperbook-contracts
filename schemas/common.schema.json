@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/common.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/common.schema.json",
   "$defs": {
     "artifact_ref": {
       "type": "object",
@@ -95,16 +95,14 @@
         "source_ranges": {
           "type": "array",
           "items": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
-          },
-          "minItems": 0
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/byte_range"
+          }
         },
         "missing_ranges": {
           "type": "array",
           "items": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
-          },
-          "minItems": 0
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/byte_range"
+          }
         }
       },
       "required": [
@@ -112,8 +110,9 @@
       ],
       "additionalProperties": false
     },
-    "execution_profile": {
+    "semantic_execution_profile": {
       "type": "object",
+      "description": "Output-affecting profile identity hashed into derivation_key and wanted_key. Never carries runtime_hints or capability-only metadata.",
       "properties": {
         "profile_id": {
           "type": "string",
@@ -130,11 +129,10 @@
         "model_assets": {
           "type": "array",
           "items": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-          },
-          "minItems": 0
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+          }
         },
-        "settings": {
+        "semantic_settings": {
           "type": "object"
         }
       },
@@ -143,7 +141,65 @@
         "adapter_id",
         "adapter_version",
         "model_assets",
-        "settings"
+        "semantic_settings"
+      ],
+      "additionalProperties": false
+    },
+    "execution_profile": {
+      "type": "object",
+      "description": "Executable profile carried in a request. semantic_settings affect cache identity; runtime_hints (threads, accelerator, batching) are advisory and excluded from derivation keys.",
+      "properties": {
+        "profile_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_assets": {
+          "type": "array",
+          "items": {
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+          }
+        },
+        "semantic_settings": {
+          "type": "object"
+        },
+        "runtime_hints": {
+          "type": "object",
+          "properties": {
+            "num_threads": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "accelerator": {
+              "enum": [
+                "cpu",
+                "gpu",
+                "npu"
+              ]
+            },
+            "batch_size": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "profile_id",
+        "adapter_id",
+        "adapter_version",
+        "model_assets",
+        "semantic_settings"
       ],
       "additionalProperties": false
     },
@@ -203,6 +259,7 @@
     },
     "provenance": {
       "type": "object",
+      "description": "Logical adapter and semantic profile provenance (excludes OS-specific shared library filenames and runtime_hints).",
       "properties": {
         "adapter_id": {
           "type": "string",
@@ -213,7 +270,7 @@
           "minLength": 1
         },
         "execution_profile": {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/execution_profile"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/semantic_execution_profile"
         },
         "diagnostic": {
           "type": "boolean"
@@ -233,7 +290,7 @@
         "source_snapshot": {
           "allOf": [
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
             },
             {
               "properties": {
@@ -245,7 +302,7 @@
           ]
         },
         "range": {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/byte_range"
         },
         "quote": {
           "type": "string"
@@ -263,6 +320,31 @@
         "quote",
         "prefix",
         "suffix"
+      ],
+      "additionalProperties": false
+    },
+    "bookmark": {
+      "type": "object",
+      "properties": {
+        "bookmark_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "anchor": {
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/anchor"
+        },
+        "note": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "bookmark_id",
+        "anchor",
+        "created_at"
       ],
       "additionalProperties": false
     },
@@ -290,7 +372,6 @@
           "maximum": 9007199254740991
         }
       },
-      "required": [],
       "additionalProperties": false
     },
     "speaker_kind": {
@@ -300,12 +381,48 @@
         "unknown"
       ]
     },
+    "gender": {
+      "enum": [
+        "female",
+        "male",
+        "unknown"
+      ]
+    },
+    "audio_encoding": {
+      "enum": [
+        "opus",
+        "wav",
+        "pcm_s16le",
+        "m4b"
+      ]
+    },
+    "block_role": {
+      "enum": [
+        "narration",
+        "dialogue",
+        "heading",
+        "note",
+        "furniture",
+        "verse",
+        "blockquote",
+        "table",
+        "unknown"
+      ]
+    },
+    "span_kind": {
+      "enum": [
+        "narration",
+        "dialogue",
+        "thought",
+        "stage_direction"
+      ]
+    },
     "language_range": {
       "type": "object",
       "description": "Half-open UTF-8 byte range of the containing block text whose language differs from the block's effective language.",
       "properties": {
         "range": {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/byte_range"
         },
         "language": {
           "type": "string",
@@ -318,12 +435,98 @@
       ],
       "additionalProperties": false
     },
-    "gender": {
-      "enum": [
-        "female",
-        "male",
-        "unknown"
-      ]
+    "style_range": {
+      "type": "object",
+      "description": "Half-open UTF-8 byte range marking inline typographic emphasis (e.g. italics for inner monologue).",
+      "properties": {
+        "range": {
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/byte_range"
+        },
+        "style": {
+          "enum": [
+            "italic",
+            "bold"
+          ]
+        }
+      },
+      "required": [
+        "range",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "mastering_options": {
+      "type": "object",
+      "properties": {
+        "target_lufs": {
+          "type": "number",
+          "minimum": -36.0,
+          "maximum": -6.0
+        },
+        "trim_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fade_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false
+    },
+    "timing_interval": {
+      "type": "object",
+      "properties": {
+        "text_range": {
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/byte_range"
+        },
+        "start_frame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "end_frame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "text_range",
+        "start_frame",
+        "end_frame"
+      ],
+      "additionalProperties": false
+    },
+    "mention_evidence": {
+      "type": "object",
+      "properties": {
+        "mentions": {
+          "allOf": [
+            {
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+            },
+            {
+              "properties": {
+                "schema_id": {
+                  "const": "whisperbook.mentions"
+                }
+              }
+            }
+          ]
+        },
+        "mention_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "mentions",
+        "mention_id"
+      ],
+      "additionalProperties": false
     }
   }
 }

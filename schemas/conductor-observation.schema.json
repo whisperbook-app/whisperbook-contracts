@@ -1,18 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/conductor-observation.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/conductor-observation.schema.json",
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "snapshot": {
-      "$ref": "https://whisperbook.dev/contracts/v1/conductor-snapshot.schema.json"
+      "$ref": "https://whisperbook.dev/contracts/v2/conductor-snapshot.schema.json"
     },
     "events": {
       "type": "array",
       "items": {
-        "$ref": "https://whisperbook.dev/contracts/v1/conductor-book-event.schema.json"
+        "$ref": "https://whisperbook.dev/contracts/v2/conductor-book-event.schema.json"
       }
     },
     "cursor": {

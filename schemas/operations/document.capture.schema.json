@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/operations/document.capture.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/operations/document.capture.schema.json",
   "type": "object",
   "properties": {
     "content_utf8": {
@@ -20,7 +20,7 @@
     "content_artifact": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {

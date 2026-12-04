@@ -1,18 +1,47 @@
 {
-  "operation_id": "document.capture",
-  "operation_version": 1,
+  "operation_id": "voice.render",
+  "operation_version": 2,
   "payload": {
-    "content_utf8": "Hello, Zoé.\n« Bonjour ! » dit Émile.",
-    "media_type": "text/plain",
-    "source_name": "authored-en-fr.txt",
-    "language": "fr"
+    "script": {
+      "schema_id": "whisperbook.script",
+      "schema_version": 2,
+      "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
+      "media_type": "application/json",
+      "byte_length": 1962
+    },
+    "utterance_id": "u-0001",
+    "pronunciations": {
+      "schema_id": "whisperbook.pronunciation_intents",
+      "schema_version": 2,
+      "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+      "media_type": "application/json",
+      "byte_length": 190
+    },
+    "return_timing": true,
+    "mastering": {
+      "target_lufs": -16.0,
+      "trim_ms": 20,
+      "fade_ms": 5
+    }
   },
   "required_features": [],
   "execution_profile": {
-    "profile_id": "default",
-    "adapter_id": "example-adapter",
-    "adapter_version": "0.1.0",
-    "model_assets": [],
-    "settings": {}
+    "profile_id": "supertonic-en-v2",
+    "adapter_id": "whisperbook-voice",
+    "adapter_version": "2.0.0",
+    "model_assets": [
+      {
+        "schema_id": "whisperbook.model_asset",
+        "schema_version": 2,
+        "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+        "media_type": "application/octet-stream",
+        "byte_length": 31
+      }
+    ],
+    "semantic_settings": {
+      "speed": 1.0,
+      "num_steps": 5,
+      "encoding": "opus"
+    }
   }
 }

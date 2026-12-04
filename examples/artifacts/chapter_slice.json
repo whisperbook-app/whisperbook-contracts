@@ -1,0 +1,38 @@
+{
+  "schema_id": "whisperbook.chapter_slice",
+  "schema_version": 2,
+  "chapter_id": "ch-1",
+  "title": "Chapter 1: The Lantern",
+  "language": "en",
+  "extent": "chapter",
+  "blocks": [
+    {
+      "block_id": "b-1",
+      "text": "Zoë opened the lantern door. “Bonjour, my friend,” she whispered.",
+      "role": "dialogue",
+      "language_ranges": [
+        {
+          "range": {
+            "start": 33,
+            "end": 40
+          },
+          "language": "fr"
+        }
+      ],
+      "style_ranges": [
+        {
+          "range": {
+            "start": 30,
+            "end": 55
+          },
+          "style": "italic"
+        }
+      ]
+    },
+    {
+      "block_id": "b-2",
+      "text": "“Who goes there?” someone called from the fog.",
+      "role": "dialogue"
+    }
+  ]
+}

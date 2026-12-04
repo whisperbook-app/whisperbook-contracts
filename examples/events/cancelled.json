@@ -1,11 +1,11 @@
 {
-  "execution_id": "execution-1",
+  "execution_id": "ex-voice-render",
   "attempt_id": "attempt-1",
-  "sequence": 5,
+  "sequence": 1,
   "type": "cancelled",
   "error": {
     "code": "cancelled",
-    "message": "Caller cancelled",
-    "retryable": false
+    "message": "cancelled by caller",
+    "retryable": true
   }
 }

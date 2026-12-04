@@ -1,21 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/artifacts/reading_book.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/artifacts/reading_book.schema.json",
   "type": "object",
   "properties": {
     "schema_id": {
       "const": "whisperbook.reading_book"
     },
     "schema_version": {
-      "enum": [
-        1,
-        2
-      ]
+      "const": 2
     },
     "raw_book": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -31,11 +28,29 @@
       "minLength": 1
     },
     "title": {
-      "description": "The book's title as the source gives it; absent when the source gives none. One line, no surrounding white space. It names the book for a host and takes no part in any analysis.",
       "type": "string",
       "minLength": 1,
       "maxLength": 300,
       "pattern": "^(?![\\s\\S]*[\\r\\n])\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "cover": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.cover_image"
+            }
+          }
+        }
+      ]
     },
     "chapters": {
       "type": "array",
@@ -54,8 +69,7 @@
             "items": {
               "type": "string",
               "minLength": 1
-            },
-            "minItems": 0
+            }
           }
         },
         "required": [
@@ -64,8 +78,7 @@
           "block_ids"
         ],
         "additionalProperties": false
-      },
-      "minItems": 0
+      }
     },
     "blocks": {
       "type": "array",
@@ -80,21 +93,13 @@
             "type": "string"
           },
           "role": {
-            "enum": [
-              "narration",
-              "dialogue",
-              "heading",
-              "note",
-              "furniture",
-              "unknown"
-            ]
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/block_role"
           },
           "source_ranges": {
             "type": "array",
             "items": {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
-            },
-            "minItems": 0
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/byte_range"
+            }
           },
           "language": {
             "type": "string",
@@ -103,7 +108,14 @@
           "language_ranges": {
             "type": "array",
             "items": {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/language_range"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/language_range"
+            },
+            "minItems": 1
+          },
+          "style_ranges": {
+            "type": "array",
+            "items": {
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/style_range"
             },
             "minItems": 1
           }
@@ -115,11 +127,10 @@
           "source_ranges"
         ],
         "additionalProperties": false
-      },
-      "minItems": 0
+      }
     },
     "coverage": {
-      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/coverage"
+      "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/coverage"
     },
     "source_map": {
       "type": "array",
@@ -131,14 +142,14 @@
             "minLength": 1
           },
           "reading_range": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/byte_range"
           },
           "raw_block_id": {
             "type": "string",
             "minLength": 1
           },
           "raw_range": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/byte_range"
           }
         },
         "required": [
@@ -148,13 +159,12 @@
           "raw_range"
         ],
         "additionalProperties": false
-      },
-      "minItems": 0
+      }
     },
     "projection_of": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -186,13 +196,13 @@
             "minLength": 1
           },
           "reading_range": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/byte_range"
           },
           "original_reading_range": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/byte_range"
           },
           "anchor": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/anchor"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/anchor"
           }
         },
         "required": [
@@ -216,32 +226,5 @@
     "coverage",
     "source_map"
   ],
-  "additionalProperties": true,
-  "allOf": [
-    {
-      "if": {
-        "properties": {
-          "schema_version": {
-            "const": 1
-          }
-        },
-        "required": [
-          "schema_version"
-        ]
-      },
-      "then": {
-        "properties": {
-          "blocks": {
-            "items": {
-              "properties": {
-                "language": false,
-                "language_ranges": false
-              }
-            }
-          }
-        }
-      }
-    }
-  ],
-  "description": "Version 1 has one book language. Version 2 (feature reading.block_language.v1) adds optional blocks[].language and blocks[].language_ranges; absent values inherit the book language."
+  "additionalProperties": true
 }

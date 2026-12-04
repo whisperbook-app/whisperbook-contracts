@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/artifacts/source_snapshot.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/artifacts/source_snapshot.schema.json",
   "type": "object",
   "properties": {
     "schema_id": {
       "const": "whisperbook.source_snapshot"
     },
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "source_name": {
       "type": "string"
@@ -23,7 +23,7 @@
     "content": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {

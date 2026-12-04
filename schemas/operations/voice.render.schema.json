@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v2/operations/voice.render.schema.json",
+  "description": "Composite v2 operation combining prepare + synthesize + optional inline timing into one round-trip (outputs render_request, realized_text_map, take, audio_bytes, and optionally timing).",
+  "type": "object",
+  "properties": {
+    "script": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.script"
+            }
+          }
+        }
+      ]
+    },
+    "utterance_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pronunciations": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.pronunciation_intents"
+            }
+          }
+        }
+      ]
+    },
+    "return_timing": {
+      "type": "boolean"
+    },
+    "mastering": {
+      "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/mastering_options"
+    }
+  },
+  "required": [
+    "script",
+    "utterance_id"
+  ],
+  "additionalProperties": false
+}

@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/conductor-work.schema.json",
   "description": "Desired work intentions, not executable processor invocations. Composition supplies complete explicit grant closures before dispatch.",
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "book_id": {
       "type": "string",
@@ -59,15 +59,16 @@
           "operation_id": {
             "enum": [
               "voice.prepare",
-              "voice.synthesize"
+              "voice.synthesize",
+              "voice.render"
             ]
           },
           "operation_version": {
-            "const": 1
+            "const": 2
           },
           "payload": {},
           "execution_profile": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/execution_profile"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/execution_profile"
           },
           "dependency_scope": {
             "type": "object",
@@ -104,7 +105,7 @@
             },
             "minItems": 1,
             "uniqueItems": true,
-            "description": "Features the dispatched request must require; omitted when there are none, as in 1.1.0."
+            "description": "Optional capability features the dispatched request must require; omitted when none are needed."
           }
         },
         "required": [
@@ -134,7 +135,7 @@
             "then": {
               "properties": {
                 "payload": {
-                  "$ref": "https://whisperbook.dev/contracts/v1/operations/voice.prepare.schema.json"
+                  "$ref": "https://whisperbook.dev/contracts/v2/operations/voice.prepare.schema.json"
                 },
                 "key_phase": {
                   "const": "semantic"
@@ -153,10 +154,29 @@
             "then": {
               "properties": {
                 "payload": {
-                  "$ref": "https://whisperbook.dev/contracts/v1/operations/voice.synthesize.schema.json"
+                  "$ref": "https://whisperbook.dev/contracts/v2/operations/voice.synthesize.schema.json"
                 },
                 "key_phase": {
                   "const": "realized"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "operation_id": {
+                  "const": "voice.render"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "payload": {
+                  "$ref": "https://whisperbook.dev/contracts/v2/operations/voice.render.schema.json"
+                },
+                "key_phase": {
+                  "const": "semantic"
                 }
               }
             }
@@ -165,20 +185,25 @@
       }
     },
     "render_dependency_order": {
-      "const": [
-        "voice.prepare",
-        "voice.synthesize",
-        "voice.timing"
+      "enum": [
+        [
+          "voice.render"
+        ],
+        [
+          "voice.prepare",
+          "voice.synthesize",
+          "voice.timing"
+        ]
       ]
     },
     "note": {
       "type": "string"
     },
     "analysis": {
-      "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json#/$defs/analysis"
+      "$ref": "https://whisperbook.dev/contracts/v2/conductor-work.schema.json#/$defs/analysis"
     },
     "voice_language_policy": {
-      "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json#/$defs/voice_language_policy"
+      "$ref": "https://whisperbook.dev/contracts/v2/conductor-work.schema.json#/$defs/voice_language_policy"
     }
   },
   "required": [
@@ -194,7 +219,7 @@
   "$defs": {
     "voice_language_policy": {
       "type": "object",
-      "description": "Book-voice language policy (feature conductor.voice_languages.v1); see docs/conductor-api.md.",
+      "description": "Book-voice language policy built into Contracts v2.0; see docs/conductor-api.md.",
       "properties": {
         "status": {
           "enum": [
@@ -322,11 +347,10 @@
     },
     "analysis": {
       "type": "object",
-      "description": "Cast analysis wanted by the Conductor (feature conductor.cast_analysis.v1); see docs/conductor-api.md.",
+      "description": "Chapter-slice Cast analysis wanted by the Conductor; see docs/conductor-api.md.",
       "properties": {
         "mode": {
           "enum": [
-            "whole_book",
             "chapter_slice",
             "unavailable"
           ]
@@ -386,7 +410,7 @@
               "request": {
                 "allOf": [
                   {
-                    "$ref": "https://whisperbook.dev/contracts/v1/request.schema.json"
+                    "$ref": "https://whisperbook.dev/contracts/v2/request.schema.json"
                   },
                   {
                     "properties": {
@@ -423,7 +447,7 @@
               "segmentation": {
                 "allOf": [
                   {
-                    "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                    "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
                   },
                   {
                     "properties": {
@@ -437,7 +461,7 @@
               "mentions": {
                 "allOf": [
                   {
-                    "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                    "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
                   },
                   {
                     "properties": {
@@ -451,7 +475,7 @@
               "cast_candidates": {
                 "allOf": [
                   {
-                    "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                    "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
                   },
                   {
                     "properties": {
@@ -465,7 +489,7 @@
               "attribution": {
                 "allOf": [
                   {
-                    "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+                    "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
                   },
                   {
                     "properties": {

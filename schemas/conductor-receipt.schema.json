@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/conductor-receipt.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/conductor-receipt.schema.json",
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "command_id": {
       "type": "string",
@@ -30,7 +30,7 @@
     "result": {
       "anyOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/conductor-command-result.schema.json"
+          "$ref": "https://whisperbook.dev/contracts/v2/conductor-command-result.schema.json"
         },
         {
           "type": "null"
@@ -38,7 +38,7 @@
       ]
     },
     "error": {
-      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/error"
+      "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/error"
     }
   },
   "required": [
@@ -63,7 +63,7 @@
       "then": {
         "properties": {
           "result": {
-            "$ref": "https://whisperbook.dev/contracts/v1/conductor-command-result.schema.json"
+            "$ref": "https://whisperbook.dev/contracts/v2/conductor-command-result.schema.json"
           }
         },
         "not": {

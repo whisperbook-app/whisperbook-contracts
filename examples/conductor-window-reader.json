@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "view_type": "conductor.book_head",
+  "book_id": "book-lamp-keeper",
+  "revision": 5,
+  "event_cursor": 5,
+  "compacted_through": 0,
+  "script_mode": "windowed",
+  "source_snapshot": {
+    "schema_id": "whisperbook.source_snapshot",
+    "schema_version": 2,
+    "sha256": "7d1081fb4042d0c40dd150d9a515fc51c49b8b6bf2ebaf7336d163563f9d6ddb",
+    "media_type": "application/json",
+    "byte_length": 326
+  },
+  "reading_book": {
+    "schema_id": "whisperbook.reading_book",
+    "schema_version": 2,
+    "sha256": "f209380567a58fd15133729d1913b595e66c1fe7b6a1913265f5222813397fd4",
+    "media_type": "application/json",
+    "byte_length": 1698
+  },
+  "cast_snapshot_ref": {
+    "schema_id": "whisperbook.cast_snapshot",
+    "schema_version": 2,
+    "sha256": "dc3e6367c263374a647288ca48de05c8a7f4605ae2769298154f13053e6d82d4",
+    "media_type": "application/json",
+    "byte_length": 796
+  },
+  "profile": {
+    "profile_id": "supertonic-en-v2",
+    "adapter_id": "whisperbook-voice",
+    "adapter_version": "2.0.0",
+    "model_assets": [
+      {
+        "schema_id": "whisperbook.model_asset",
+        "schema_version": 2,
+        "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+        "media_type": "application/octet-stream",
+        "byte_length": 31
+      }
+    ],
+    "semantic_settings": {
+      "speed": 1.0,
+      "num_steps": 5,
+      "encoding": "opus"
+    },
+    "runtime_hints": {
+      "num_threads": 4,
+      "accelerator": "cpu"
+    }
+  },
+  "playback": {
+    "intent": "paused",
+    "logical_utterance_id": "lu-0001",
+    "sample_frame": 12000,
+    "active_take": {
+      "take": {
+        "schema_id": "whisperbook.take",
+        "schema_version": 2,
+        "sha256": "b25d149c08f3ade4775616280504adcd5ce734b4754b9622ee08be6efabf10eb",
+        "media_type": "application/json",
+        "byte_length": 917
+      },
+      "audio": {
+        "schema_id": "whisperbook.audio_bytes",
+        "schema_version": 2,
+        "sha256": "50ece52140452bbe23b697fc3b2c102e7a81b24310c5abe8bd01fd2e37020eb3",
+        "media_type": "audio/ogg",
+        "byte_length": 33
+      },
+      "timing": {
+        "schema_id": "whisperbook.timing",
+        "schema_version": 2,
+        "sha256": "090c135467e4611f292ae4cac2d876f44576a57c46f4361db5b884b7c4a862d1",
+        "media_type": "application/json",
+        "byte_length": 950
+      },
+      "wanted_key": "390bf45058a33df15da035800836e71ca88e0707ed2c8a8eef2275b263f192ac",
+      "sample_frames": 72000,
+      "sample_rate": 48000,
+      "channels": 1,
+      "encoding": "opus",
+      "semantic_text_sha256": "efe30f64181a3acab8ad4a34fae6ce39cde4673ca929d470434785fa2d7a67ea"
+    },
+    "can_play": true,
+    "finish_current_utterance": false,
+    "playback_speed": 1.15
+  },
+  "conditions": {
+    "background_allowed": true,
+    "thermal_state": "normal",
+    "power_connected": true
+  },
+  "chapter_selection_mode": "all",
+  "counts": {
+    "chapters": 2,
+    "utterances": 1,
+    "readiness": 1,
+    "characters": 1,
+    "corrections": 0,
+    "events": 5,
+    "work": 1,
+    "fragments": 1,
+    "accepted_artifacts": 3,
+    "identity_proposals": 0,
+    "reading_blocks": 3,
+    "analysis_requests": 1,
+    "analysis_ready": 1,
+    "candidate_bindings": 1,
+    "bookmarks": 1
+  },
+  "contiguous_ready_utterances": 1,
+  "language": "en",
+  "voice_language_policy": {
+    "status": "supported",
+    "book_language": "en",
+    "text_languages": [
+      "en",
+      "fr"
+    ],
+    "voice_languages": [
+      "en",
+      "en-US"
+    ],
+    "missing_languages": [],
+    "read_as_by_chapter": {
+      "ch-1": 1
+    }
+  },
+  "cast_revision": 1,
+  "playback_locator": {
+    "chapter_id": "ch-1",
+    "ordinal": 0,
+    "utterance_offset": 0
+  },
+  "planning_locator": {
+    "chapter_id": "ch-2",
+    "ordinal": 0
+  },
+  "pronunciations": {
+    "schema_id": "whisperbook.pronunciation_intents",
+    "schema_version": 2,
+    "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+    "media_type": "application/json",
+    "byte_length": 190
+  }
+}

@@ -1,8 +1,7 @@
 {
-  "description": "Optional reading_book.title (1.2.0 proposal). Each title is placed at the top level of every base reading book; the schema must accept the accepted ones and reject the rejected ones. A reading book without a title stays valid.",
+  "description": "Optional reading_book.title in Contracts v2.0. Single-line, trimmed, 1..300 Unicode code points.",
   "bases": [
-    "examples/artifacts/reading_book.json",
-    "examples/block-language/artifacts/reading_book.json"
+    "examples/artifacts/reading_book.json"
   ],
   "accepted": [
     {

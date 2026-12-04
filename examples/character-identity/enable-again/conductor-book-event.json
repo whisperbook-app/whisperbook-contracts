@@ -1,8 +1,0 @@
-{
-  "cursor": 15,
-  "revision": 15,
-  "type": "enable_character_identity",
-  "payload": {
-    "changed": false
-  }
-}

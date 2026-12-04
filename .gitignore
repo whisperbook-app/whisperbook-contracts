@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 .DS_Store
+/rust/whisperbook-wire/target/
+/rust/whisperbook-wire/Cargo.lock

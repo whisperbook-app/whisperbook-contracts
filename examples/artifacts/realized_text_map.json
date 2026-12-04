@@ -1,26 +1,36 @@
 {
   "schema_id": "whisperbook.realized_text_map",
-  "schema_version": 1,
+  "schema_version": 2,
   "script": {
     "schema_id": "whisperbook.script",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schema_version": 2,
+    "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
     "media_type": "application/json",
-    "byte_length": 0
+    "byte_length": 1962
   },
-  "utterance_id": "u1",
-  "engine_text": "Hello",
+  "utterance_id": "u-0001",
+  "engine_text": "ZOH-ee opened the lantern door. ",
+  "realization_version": "2.0.0",
   "segments": [
     {
       "reading_range": {
         "start": 0,
-        "end": 5
+        "end": 4
       },
       "engine_range": {
         "start": 0,
-        "end": 5
+        "end": 6
+      }
+    },
+    {
+      "reading_range": {
+        "start": 4,
+        "end": 30
+      },
+      "engine_range": {
+        "start": 6,
+        "end": 32
       }
     }
-  ],
-  "realization_version": "identity-v1"
+  ]
 }

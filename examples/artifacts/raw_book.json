@@ -1,32 +1,67 @@
 {
   "schema_id": "whisperbook.raw_book",
-  "schema_version": 1,
+  "schema_version": 2,
   "source_snapshot": {
     "schema_id": "whisperbook.source_snapshot",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schema_version": 2,
+    "sha256": "7d1081fb4042d0c40dd150d9a515fc51c49b8b6bf2ebaf7336d163563f9d6ddb",
     "media_type": "application/json",
-    "byte_length": 0
-  },
-  "blocks": [
-    {
-      "block_id": "b1",
-      "text": "Hello",
-      "source_range": {
-        "start": 0,
-        "end": 5
-      }
-    }
-  ],
-  "language": "en",
-  "coverage": {
-    "status": "complete"
+    "byte_length": 326
   },
   "source_text": {
     "schema_id": "whisperbook.source_bytes",
-    "schema_version": 1,
-    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "schema_version": 2,
+    "sha256": "d42ad817195b754bee1b9e17dc90edb539509e525a85996e41766b702316a5b1",
     "media_type": "text/plain",
-    "byte_length": 5
-  }
+    "byte_length": 179
+  },
+  "language": "en",
+  "coverage": {
+    "status": "complete",
+    "source_ranges": [
+      {
+        "start": 0,
+        "end": 179
+      }
+    ],
+    "missing_ranges": []
+  },
+  "blocks": [
+    {
+      "block_id": "raw-b1",
+      "text": "Zoë opened the lantern door. “Bonjour, my friend,” she whispered.",
+      "role": "dialogue",
+      "source_range": {
+        "start": 0,
+        "end": 70
+      },
+      "style_ranges": [
+        {
+          "range": {
+            "start": 30,
+            "end": 55
+          },
+          "style": "italic"
+        }
+      ]
+    },
+    {
+      "block_id": "raw-b2",
+      "text": "“Who goes there?” someone called from the fog.",
+      "role": "dialogue",
+      "source_range": {
+        "start": 72,
+        "end": 122
+      }
+    },
+    {
+      "block_id": "raw-b3",
+      "text": "Émile stepped onto the stone pier and raised his lamp.",
+      "role": "narration",
+      "source_range": {
+        "start": 124,
+        "end": 179
+      }
+    }
+  ]
 }

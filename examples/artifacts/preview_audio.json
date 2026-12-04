@@ -1,0 +1,18 @@
+{
+  "schema_id": "whisperbook.preview_audio",
+  "schema_version": 2,
+  "voice_id": "en-supertonic-f2",
+  "language": "en",
+  "text": "Welcome back to Whisperbook.",
+  "encoding": "opus",
+  "sample_rate": 48000,
+  "channels": 1,
+  "sample_frames": 48000,
+  "audio": {
+    "schema_id": "whisperbook.audio_bytes",
+    "schema_version": 2,
+    "sha256": "ce816d97d46c26ae492d1d8e15cb9666390a1803c7551475f7bd7882235f7d80",
+    "media_type": "audio/ogg",
+    "byte_length": 30
+  }
+}
