@@ -1,5 +1,5 @@
 {
-  "wire_version": "2.0.0",
+  "wire_version": "2.1.0",
   "adapter_id": "whisperbook-voice",
   "adapter_version": "2.0.0",
   "transport": "in_process",

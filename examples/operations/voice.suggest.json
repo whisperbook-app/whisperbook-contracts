@@ -34,27 +34,6 @@
         "byte_length": 614
       },
       {
-        "schema_id": "whisperbook.mentions",
-        "schema_version": 2,
-        "sha256": "bf5c76feabb721f1c0a58e4621c6278ea151ca2bee25eada5db6af31ac4629de",
-        "media_type": "application/json",
-        "byte_length": 684
-      },
-      {
-        "schema_id": "whisperbook.chapter_slice",
-        "schema_version": 2,
-        "sha256": "92963c1e787321ed843daa07bb1def1d96df92599480f03f160483157b093c00",
-        "media_type": "application/json",
-        "byte_length": 507
-      },
-      {
-        "schema_id": "whisperbook.segmentation",
-        "schema_version": 2,
-        "sha256": "68f32087bcdd3745f32ec92d9995eae825c19dd1e7a4bcc436d5d86a57ce55b8",
-        "media_type": "application/json",
-        "byte_length": 708
-      },
-      {
         "schema_id": "whisperbook.voice_library",
         "schema_version": 2,
         "sha256": "514040b7821a6e1c1add98fff83f039d601c9b21f4192ba3e8f0de6ae331d059",

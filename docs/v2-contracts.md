@@ -1,6 +1,6 @@
-# Contracts v2.0 Specification Summary
+# Contracts v2.1 Specification Summary
 
-Contracts v2.0 (`VERSION = 2.0.0`, `$id` root `https://whisperbook.dev/contracts/v2/`) is a clean-slate baseline consolidating Whisperbook's wire formats, identity rules, and pure-protocol Rust primitives (ADRs 0022–0028).
+Contracts v2.1 (`VERSION = 2.1.0`, `$id` root `https://whisperbook.dev/contracts/v2/`) is a backward-compatible minor evolution of the v2 clean-slate baseline (ADRs 0022–0029). All artifacts remain `schema_version: 2`, operations remain `operation_version: 2`, and telemetry remains `telemetry_version: 2`.
 
 ## 1. Schema Topology
 
@@ -30,5 +30,5 @@ Every v2 book unconditionally uses:
 Per ADR 0023, `rust/whisperbook-wire` provides the canonical Rust implementation of the wire layer:
 - **Zero domain coupling:** No dependency on sibling processors (`document`, `cast`, `voice`, `conductor`, `companion`), and zero SQLite, ML/ONNX/TTS, JNI, or HTTP server dependencies.
 - **RFC 8785 JCS + Strict JSON:** Canonical byte serialization (`canonical_bytes`, `sha256_hex`, single-pass `JsonBudget`) and strict parsing rejecting duplicate object keys, non-finite numbers, and integers outside `±(2^53 - 1)`.
-- **Unified CAS `Store`:** `HashSet<ArtifactRef>` O(1) grant enforcement (no 1,024-grant ceiling), process-local settled-mtime verify-once cache + per-invocation read cache, short-circuit no-op writes (0 redundant temp files or `fsync`s), `O_NOFOLLOW` symlink rejection, atomic `renameat2(RENAME_NOREPLACE)` on Linux/Android with `hard_link` fallback, streaming O(1)-RAM large binary verification, and `Limits` byte-budget tracking.
+- **Unified CAS `Store`:** `HashSet<ArtifactRef>` O(1) grant enforcement (no 1,024-grant ceiling), process-local settled-mtime verify-once cache + per-invocation read cache, short-circuit no-op writes (0 redundant temp files or `fsync`s), `O_NOFOLLOW` symlink rejection, atomic `renameat2(RENAME_NOREPLACE)` on Linux/Android with `hard_link` fallback, streaming O(1)-RAM large binary verification (`verify_binary_stream` + `put_binary_file`), isolated 8 GiB `max_model_bytes` budget for pinned `whisperbook.model_asset` weights, and strict `Invocation.limits` enforcement.
 - **Cooperative Cancellation & Streaming C ABI / CLI:** `CancellationToken` (`AtomicBool` + `max_wall_ms` deadline + optional C poll callback), monotonic `EventSink`, panic-safe `run_cabi_call` / `run_cabi_call_with_events` guaranteeing a terminal `failed` or `cancelled` event on every refusal, and NDJSON `run_cli`.

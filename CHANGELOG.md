@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0 — Dereferenced `voice.suggest` grants & isolated model-asset streaming budgets
+
+Backward-compatible SemVer minor release on the v2 wire (`VERSION = 2.1.0`, `schema_version: 2`, `operation_version: 2`, `telemetry_version: 2`).
+
+- **Isolated model-asset streaming budget (`whisperbook-wire` `Store`):** Added `DEFAULT_MAX_MODEL_BYTES` (8 GiB) and `StoreLimits.max_model_bytes` so O(1)-RAM streaming SHA-256 verification of pinned `whisperbook.model_asset` files (Supertonic 3 145 MB, Speaker Ranker 325–605 MB, Qwen3 2.5 GB) no longer exhausts the invocation payload input budget (`DEFAULT_MAX_INPUT_BYTES` raised to 512 MiB; `DEFAULT_MAX_STREAM_BYTES` 1 GiB; `DEFAULT_MAX_OUTPUT_BYTES` 512 MiB). Explicit `Invocation.limits.max_input_bytes` continues to cap both payload and model-asset reads strictly. Added `Store::put_binary_file` for O(1)-RAM streaming CAS commits of large binary artifacts.
+- **Dereferenced `voice.suggest` grants:** Moved `voice.suggest` out of full transitive closure into direct dereferenced grants (`[cast_candidates, voice_library]` + `execution_profile.model_assets`), eliminating O(book) mention-set/slice closure walks on large omnibuses while remaining backward-compatible with full-closure grant supersets.
+- **SemVer major-2 compatibility helper:** Added `whisperbook_wire::is_compatible_wire_version` so v2.0.x and v2.1.x hosts, processors, plugins, and Companion servers interoperate without exact minor-string pinning.
+
 ## 2.0.0 — clean-slate Contracts v2.0 & `whisperbook-wire`
 
 Clean-slate major specification release (ADR 0022, ADR 0023, ADR 0025, ADR 0026). Drops all pre-release v1.0/1.1/1.2 wire shims, feature-flag dualities, and retired schemas. `VERSION` is `2.0.0`; all `$id` URIs use `https://whisperbook.dev/contracts/v2/...`; all artifacts use `schema_version: 2`; all operations use `operation_version: 2`; telemetry uses `telemetry_version: 2`.

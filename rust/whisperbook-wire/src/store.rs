@@ -3,6 +3,7 @@ use crate::error::{Result, WireError};
 use crate::jcs::{canonical_bytes, sha256_hex, sha256_reader, verify_canonical_json};
 use serde::{Serialize, de::DeserializeOwned};
 use serde_json::Value;
+use sha2::{Digest, Sha256};
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::fs::{self, File, OpenOptions};
 use std::io::{Read, Write};
@@ -15,12 +16,14 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 /// Default per-object in-memory read/JSON cap (32 MiB).
 pub const DEFAULT_MAX_OBJECT_BYTES: usize = 32 * 1024 * 1024;
-/// Default streaming binary verification cap (512 MiB).
-pub const DEFAULT_MAX_STREAM_BYTES: u64 = 512 * 1024 * 1024;
-/// Default aggregate input byte budget per invocation (128 MiB).
-pub const DEFAULT_MAX_INPUT_BYTES: u64 = 128 * 1024 * 1024;
-/// Default aggregate output byte budget per invocation (128 MiB).
-pub const DEFAULT_MAX_OUTPUT_BYTES: u64 = 128 * 1024 * 1024;
+/// Default streaming binary verification cap for non-model artifacts (1 GiB).
+pub const DEFAULT_MAX_STREAM_BYTES: u64 = 1024 * 1024 * 1024;
+/// Default O(1)-RAM streaming verification cap for pinned `whisperbook.model_asset` weights (8 GiB).
+pub const DEFAULT_MAX_MODEL_BYTES: u64 = 8 * 1024 * 1024 * 1024;
+/// Default aggregate non-model input byte budget per invocation (512 MiB).
+pub const DEFAULT_MAX_INPUT_BYTES: u64 = 512 * 1024 * 1024;
+/// Default aggregate output byte budget per invocation (512 MiB).
+pub const DEFAULT_MAX_OUTPUT_BYTES: u64 = 512 * 1024 * 1024;
 /// Default maximum distinct object reads per invocation.
 pub const DEFAULT_MAX_READS: usize = 16_384;
 
@@ -32,6 +35,7 @@ const SETTLED_DURATION: Duration = Duration::from_secs(2);
 pub struct StoreLimits {
     pub max_object_bytes: usize,
     pub max_stream_bytes: u64,
+    pub max_model_bytes: u64,
     pub max_input_bytes: u64,
     pub max_output_bytes: u64,
     pub max_reads: usize,
@@ -42,6 +46,7 @@ impl Default for StoreLimits {
         Self {
             max_object_bytes: DEFAULT_MAX_OBJECT_BYTES,
             max_stream_bytes: DEFAULT_MAX_STREAM_BYTES,
+            max_model_bytes: DEFAULT_MAX_MODEL_BYTES,
             max_input_bytes: DEFAULT_MAX_INPUT_BYTES,
             max_output_bytes: DEFAULT_MAX_OUTPUT_BYTES,
             max_reads: DEFAULT_MAX_READS,
@@ -57,6 +62,7 @@ impl StoreLimits {
             if let Some(max_in) = l.max_input_bytes {
                 out.max_input_bytes = max_in;
                 out.max_stream_bytes = out.max_stream_bytes.min(max_in);
+                out.max_model_bytes = out.max_model_bytes.min(max_in);
             }
             if let Some(max_out) = l.max_output_bytes {
                 out.max_output_bytes = max_out;
@@ -160,6 +166,7 @@ pub struct Store {
     disk_writes: AtomicUsize,
     noop_writes: AtomicUsize,
     bytes_read: AtomicU64,
+    model_bytes_read: AtomicU64,
     bytes_written: AtomicU64,
     read_cache: Mutex<HashMap<ArtifactRef, Arc<Vec<u8>>>>,
     parsed_cache: Mutex<HashMap<ArtifactRef, Arc<Value>>>,
@@ -177,6 +184,7 @@ impl Store {
             disk_writes: AtomicUsize::new(0),
             noop_writes: AtomicUsize::new(0),
             bytes_read: AtomicU64::new(0),
+            model_bytes_read: AtomicU64::new(0),
             bytes_written: AtomicU64::new(0),
             read_cache: Mutex::new(HashMap::new()),
             parsed_cache: Mutex::new(HashMap::new()),
@@ -194,6 +202,7 @@ impl Store {
             disk_writes: AtomicUsize::new(0),
             noop_writes: AtomicUsize::new(0),
             bytes_read: AtomicU64::new(0),
+            model_bytes_read: AtomicU64::new(0),
             bytes_written: AtomicU64::new(0),
             read_cache: Mutex::new(HashMap::new()),
             parsed_cache: Mutex::new(HashMap::new()),
@@ -314,12 +323,29 @@ impl Store {
 
     /// Verify a potentially large binary artifact in O(1) RAM via streaming SHA-256 and return its
     /// verified regular-file path. Reuses settled `PROCESS_VERIFIED` fingerprints across calls.
+    ///
+    /// Pinned `whisperbook.model_asset` files use the dedicated `max_model_bytes` streaming budget
+    /// (8 GiB default) so multi-hundred-MB neural model packs do not exhaust invocation payload
+    /// budgets, while still honoring any explicit `Invocation.limits.max_input_bytes` ceiling.
     pub fn verify_binary_stream(&self, r: &ArtifactRef) -> Result<PathBuf> {
         self.authorize(r)?;
-        if r.byte_length > self.limits.max_stream_bytes {
+        let is_model = r.schema_id == "whisperbook.model_asset";
+        let stream_cap = if is_model {
+            self.limits.max_model_bytes
+        } else {
+            self.limits.max_stream_bytes
+        };
+        if r.byte_length > stream_cap {
             return Err(WireError::resource_exhausted(format!(
-                "binary artifact {} ({} bytes) exceeds max_stream_bytes ({} bytes)",
-                r.sha256, r.byte_length, self.limits.max_stream_bytes
+                "binary artifact {} ({} bytes) exceeds {} ({} bytes)",
+                r.sha256,
+                r.byte_length,
+                if is_model {
+                    "max_model_bytes"
+                } else {
+                    "max_stream_bytes"
+                },
+                stream_cap
             )));
         }
 
@@ -343,8 +369,12 @@ impl Store {
             return Ok(path);
         }
 
-        self.charge_read_budget(r.byte_length)?;
-        let (actual_sha, actual_len) = sha256_reader(file, self.limits.max_stream_bytes)?;
+        if is_model && self.limits.max_model_bytes > self.limits.max_input_bytes {
+            self.charge_model_read_budget(r.byte_length)?;
+        } else {
+            self.charge_read_budget(r.byte_length)?;
+        }
+        let (actual_sha, actual_len) = sha256_reader(file, stream_cap)?;
         if actual_len != r.byte_length || actual_sha != r.sha256 {
             return Err(WireError::integrity_failure(format!(
                 "binary artifact {} digest or length mismatch",
@@ -512,6 +542,94 @@ impl Store {
         }
     }
 
+    /// Stream a potentially large binary file (such as a multi-hundred-MB model asset) directly into
+    /// the CAS store in O(1) RAM without hitting `max_object_bytes`.
+    pub fn put_binary_file(
+        &self,
+        schema_id: &str,
+        schema_version: u32,
+        media_type: &str,
+        src_path: &Path,
+    ) -> Result<ArtifactRef> {
+        let mut src = open_regular_nofollow(src_path)?;
+        let byte_len = src.metadata()?.len();
+        let is_model = schema_id == "whisperbook.model_asset";
+        let cap = if is_model {
+            self.limits.max_model_bytes
+        } else {
+            self.limits
+                .max_stream_bytes
+                .min(self.limits.max_output_bytes)
+        };
+        if byte_len > cap {
+            return Err(WireError::resource_exhausted(format!(
+                "streamed output {schema_id} ({byte_len} bytes) exceeds limit ({cap} bytes)"
+            )));
+        }
+        if !is_model {
+            self.charge_write_budget(byte_len)?;
+        }
+
+        let objects = self.ensure_objects_dir()?;
+        let mut tmp = tempfile::NamedTempFile::new_in(&objects)?;
+        let mut hasher = Sha256::new();
+        let mut buf = [0u8; 64 * 1024];
+        let mut written = 0u64;
+        loop {
+            let n = src.read(&mut buf)?;
+            if n == 0 {
+                break;
+            }
+            written = written.saturating_add(n as u64);
+            if written > cap {
+                return Err(WireError::resource_exhausted(format!(
+                    "streamed output {schema_id} exceeded limit ({cap} bytes)"
+                )));
+            }
+            hasher.update(&buf[..n]);
+            tmp.as_file_mut().write_all(&buf[..n])?;
+        }
+        tmp.as_file_mut().sync_all()?;
+
+        let sha = format!("{:x}", hasher.finalize());
+        let artifact = ArtifactRef {
+            schema_id: schema_id.to_string(),
+            schema_version,
+            sha256: sha,
+            media_type: media_type.to_string(),
+            byte_length: written,
+        };
+        artifact.validate_format()?;
+
+        let dest = objects.join(&artifact.sha256);
+        let tmp_path = tmp.into_temp_path();
+        match commit_no_replace(tmp_path.as_ref(), &dest) {
+            Ok(()) => {
+                let _ = tmp_path.close();
+                open_dir_nofollow(&objects)?.sync_all()?;
+                self.disk_writes.fetch_add(1, Ordering::Relaxed);
+                Ok(artifact)
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
+                let _ = tmp_path.close();
+                let existing = open_regular_nofollow(&dest)?;
+                let (existing_sha, existing_len) = sha256_reader(existing, cap)?;
+                if existing_len != artifact.byte_length || existing_sha != artifact.sha256 {
+                    return Err(WireError::integrity_failure(format!(
+                        "digest collision: existing object {} differs from streamed file",
+                        artifact.sha256
+                    )));
+                }
+                self.noop_writes.fetch_add(1, Ordering::Relaxed);
+                Ok(artifact)
+            }
+            Err(e) => {
+                let _ = tmp_path.close();
+                Err(e.into())
+            }
+        }
+    }
+
     /// Serialize `value` to canonical RFC 8785 JCS bytes with single-pass budget preflight and
     /// store it as a Contracts v2.0 JSON artifact (`schema_version = 2`).
     pub fn put_json<T: Serialize>(&self, schema_id: &str, value: &T) -> Result<ArtifactRef> {
@@ -574,6 +692,25 @@ impl Store {
                 "store input byte budget exceeded ({} > {} bytes)",
                 prev.saturating_add(byte_len),
                 self.limits.max_input_bytes
+            )));
+        }
+        Ok(())
+    }
+
+    fn charge_model_read_budget(&self, byte_len: u64) -> Result<()> {
+        let reads = self.disk_reads.fetch_add(1, Ordering::Relaxed);
+        if reads >= self.limits.max_reads {
+            return Err(WireError::resource_exhausted(format!(
+                "store read count exceeded limit ({})",
+                self.limits.max_reads
+            )));
+        }
+        let prev = self.model_bytes_read.fetch_add(byte_len, Ordering::Relaxed);
+        if prev.saturating_add(byte_len) > self.limits.max_model_bytes {
+            return Err(WireError::resource_exhausted(format!(
+                "store model byte budget exceeded ({} > {} bytes)",
+                prev.saturating_add(byte_len),
+                self.limits.max_model_bytes
             )));
         }
         Ok(())

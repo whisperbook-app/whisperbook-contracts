@@ -235,6 +235,7 @@ fn streaming_binary_verification_and_output_limits() {
         max_input_bytes: 1024 * 1024,
         max_output_bytes: 1024,
         max_reads: 100,
+        ..StoreLimits::default()
     };
     let store = Store::granted(dir.path(), std::slice::from_ref(&r), limits);
 
@@ -254,4 +255,96 @@ fn streaming_binary_verification_and_output_limits() {
         .put_bytes("whisperbook.audio_bytes", 2, "audio/ogg", &[0u8; 2048])
         .unwrap_err();
     assert_eq!(out_err.code, ErrorCode::ResourceExhausted);
+}
+
+#[test]
+fn model_asset_stream_budget_is_isolated_from_payload_budget_unless_explicit_limit_set() {
+    let dir = TempDir::new().unwrap();
+    let src_dir = TempDir::new().unwrap();
+    let model_a = src_dir.path().join("model_a.onnx");
+    let model_b = src_dir.path().join("model_b.onnx");
+    let payload_data = vec![b'x'; 40_000];
+    fs::write(&model_a, vec![0x11u8; 80_000]).unwrap();
+    fs::write(&model_b, vec![0x22u8; 80_000]).unwrap();
+
+    // Stream-commit large models into CAS even when max_object_bytes is only 64 KiB.
+    let installer = Store::unrestricted(
+        dir.path(),
+        StoreLimits {
+            max_object_bytes: 64 * 1024,
+            max_model_bytes: 256 * 1024,
+            max_input_bytes: 64 * 1024,
+            max_output_bytes: 64 * 1024,
+            ..StoreLimits::default()
+        },
+    );
+    let ref_a = installer
+        .put_binary_file(
+            "whisperbook.model_asset",
+            2,
+            "application/octet-stream",
+            &model_a,
+        )
+        .unwrap();
+    let ref_b = installer
+        .put_binary_file(
+            "whisperbook.model_asset",
+            2,
+            "application/octet-stream",
+            &model_b,
+        )
+        .unwrap();
+    // Re-putting identical model is an idempotent no-op.
+    assert_eq!(
+        installer
+            .put_binary_file(
+                "whisperbook.model_asset",
+                2,
+                "application/octet-stream",
+                &model_a
+            )
+            .unwrap(),
+        ref_a
+    );
+    let payload_ref = installer
+        .put_bytes("whisperbook.source_bytes", 2, "text/plain", &payload_data)
+        .unwrap();
+
+    // Payload budget = 64 KiB, model budget = 256 KiB: verifying 160 KiB of models + 40 KiB payload succeeds!
+    let grants = vec![ref_a.clone(), ref_b.clone(), payload_ref.clone()];
+    let limits = StoreLimits {
+        max_object_bytes: 64 * 1024,
+        max_stream_bytes: 64 * 1024,
+        max_model_bytes: 256 * 1024,
+        max_input_bytes: 64 * 1024,
+        ..StoreLimits::default()
+    };
+    let reader = Store::granted(dir.path(), &grants, limits);
+    assert_eq!(reader.read_bytes(&payload_ref).unwrap().len(), 40_000);
+    assert!(reader.verify_binary_stream(&ref_a).unwrap().is_file());
+    assert!(reader.verify_binary_stream(&ref_b).unwrap().is_file());
+
+    // Explicit Invocation.limits.max_input_bytes caps BOTH payload and model_asset verification.
+    let strict = StoreLimits::from_invocation_limits(Some(&Limits {
+        max_input_bytes: Some(100_000),
+        ..Default::default()
+    }));
+    let strict_reader = Store::granted(dir.path(), &grants, strict);
+    assert_eq!(
+        strict_reader.read_bytes(&payload_ref).unwrap().len(),
+        40_000
+    );
+    let err = strict_reader.verify_binary_stream(&ref_a).unwrap_err();
+    assert_eq!(err.code, ErrorCode::ResourceExhausted);
+}
+
+#[test]
+fn compatible_wire_version_accepts_semver_major_2() {
+    assert!(whisperbook_wire::is_compatible_wire_version("2.0.0"));
+    assert!(whisperbook_wire::is_compatible_wire_version("2.1.0"));
+    assert!(whisperbook_wire::is_compatible_wire_version("2.14.3-rc1"));
+    assert!(!whisperbook_wire::is_compatible_wire_version("1.2.0"));
+    assert!(!whisperbook_wire::is_compatible_wire_version("3.0.0"));
+    assert!(!whisperbook_wire::is_compatible_wire_version("2.1"));
+    assert!(!whisperbook_wire::is_compatible_wire_version(""));
 }

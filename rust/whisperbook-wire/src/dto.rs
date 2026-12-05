@@ -5,10 +5,25 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
 
-pub const WIRE_VERSION: &str = "2.0.0";
+pub const WIRE_VERSION: &str = "2.1.0";
 pub const ARTIFACT_SCHEMA_VERSION: u32 = 2;
 pub const OPERATION_VERSION: u32 = 2;
 pub const TELEMETRY_VERSION: u32 = 2;
+
+/// SemVer major-2 wire compatibility check (`2.x.y`, optional `-pre`/`+build`).
+pub fn is_compatible_wire_version(version: &str) -> bool {
+    let core = version.split(['-', '+']).next().unwrap_or("");
+    let mut parts = core.split('.');
+    match (parts.next(), parts.next(), parts.next(), parts.next()) {
+        (Some("2"), Some(minor), Some(patch), None) => {
+            !minor.is_empty()
+                && minor.bytes().all(|b| b.is_ascii_digit())
+                && !patch.is_empty()
+                && patch.bytes().all(|b| b.is_ascii_digit())
+        }
+        _ => false,
+    }
+}
 
 /// Content-addressed artifact pointer (`common.schema.json#/$defs/artifact_ref`).
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]

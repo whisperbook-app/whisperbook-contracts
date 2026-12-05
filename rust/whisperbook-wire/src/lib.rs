@@ -30,7 +30,7 @@ pub use dto::{
     StyleRange, SynthesisContext, SynthesisIdentity, SynthesisVoiceBinding, TELEMETRY_VERSION,
     TelemetryAttributes, TelemetryComponent, TelemetryHost, TelemetryKind, TelemetryProcess,
     TelemetryRecord, TelemetrySeverity, TextStyle, TimingInterval, TransportKind, WIRE_VERSION,
-    derivation_key, is_valid_schema_id, is_valid_sha256, synthesis_key,
+    derivation_key, is_compatible_wire_version, is_valid_schema_id, is_valid_sha256, synthesis_key,
 };
 pub use error::{ErrorCode, ProtocolError, Result, WireError};
 pub use jcs::{
@@ -38,8 +38,9 @@ pub use jcs::{
     sha256_reader, verify_canonical_json,
 };
 pub use store::{
-    DEFAULT_MAX_INPUT_BYTES, DEFAULT_MAX_OBJECT_BYTES, DEFAULT_MAX_OUTPUT_BYTES, DEFAULT_MAX_READS,
-    DEFAULT_MAX_STREAM_BYTES, Store, StoreLimits, StoreStats, forget_process_verified,
+    DEFAULT_MAX_INPUT_BYTES, DEFAULT_MAX_MODEL_BYTES, DEFAULT_MAX_OBJECT_BYTES,
+    DEFAULT_MAX_OUTPUT_BYTES, DEFAULT_MAX_READS, DEFAULT_MAX_STREAM_BYTES, Store, StoreLimits,
+    StoreStats, forget_process_verified,
 };
 pub use strict_json::{
     MAX_JSON_DEPTH, MAX_SAFE_INTEGER, MIN_SAFE_INTEGER, from_slice_strict, from_str_strict,

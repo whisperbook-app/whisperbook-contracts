@@ -36,7 +36,6 @@ CLOSURE_OPERATIONS = (
     'document.reconcile',
     'cast.reconcile',
     'cast.describe',
-    'voice.suggest',
 )
 PASSAGE_MAX_BYTES = 400
 THRESHOLDS: dict = {}
@@ -143,7 +142,7 @@ def dereferenced_set(request: dict, index: dict[str, dict]) -> list[dict]:
 
     if op in CLOSURE_OPERATIONS:
         refs = closure(direct, index)
-    elif op in ('cast.segment', 'cast.mentions', 'conductor.plan', 'conductor.plan_window', 'voice.preview'):
+    elif op in ('cast.segment', 'cast.mentions', 'conductor.plan', 'conductor.plan_window', 'voice.preview', 'voice.suggest'):
         refs = direct
     elif op == 'cast.attribute':
         refs = direct + get(payload['cast_candidates'])['mention_sets']
