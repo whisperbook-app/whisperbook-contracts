@@ -1,827 +1,850 @@
 {
-  "algorithm": "SHA-256(JCS(effective-synthesis-projection))",
+  "wire_version": "2.0.0",
   "cases": [
     {
       "id": "baseline",
+      "expected_relation": "baseline",
       "render_request_content": {
-        "script": {
-          "schema_id": "whisperbook.script",
-          "schema_version": 1,
-          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "realized_text_map": {
-          "schema_id": "whisperbook.realized_text_map",
-          "schema_version": 1,
-          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "utterance_id": "script-local-u1",
-        "voice_id": "display-alias-1",
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "engine_id": "diagnostic",
-        "preset_id": "440hz",
-        "model_assets": [],
-        "settings": {
-          "sample_rate": 24000,
-          "channels": 1,
-          "profile_hash": "provenance-hash",
-          "effective_key": "identity-helper"
-        },
-        "context": [],
-        "variant_id": "original"
-      },
-      "execution_profile": {
-        "profile_id": "diagnostic-v1",
-        "adapter_id": "whisperbook-voice",
-        "adapter_version": "0.1.0",
-        "model_assets": [],
-        "settings": {}
-      },
-      "required_features": [
-        "diagnostic.audio"
-      ],
-      "projection": {
-        "operation_id": "voice.synthesize",
-        "operation_version": 1,
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "voice_binding": {
-          "engine_id": "diagnostic",
-          "preset_id": "440hz",
-          "model_assets": []
-        },
-        "execution_profile": {
-          "profile_id": "diagnostic-v1",
-          "adapter_id": "whisperbook-voice",
-          "adapter_version": "0.1.0",
-          "model_assets": [],
-          "settings": {}
-        },
-        "output_settings": {
-          "sample_rate": 24000,
-          "channels": 1
-        },
-        "context": [],
-        "variant_id": "original",
-        "required_features": [
-          "diagnostic.audio"
-        ]
-      },
-      "derivation_key": "c94bb7f94cc417a7c84045dd2a7cf2ffa1c4a304062a4b1e5bda20d0d44f680c",
-      "expected_relation": "baseline"
-    },
-    {
-      "id": "unrelated-chapter",
-      "render_request_content": {
-        "script": {
-          "schema_id": "whisperbook.script",
-          "schema_version": 1,
-          "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
-          "media_type": "application/json",
-          "byte_length": 200
-        },
-        "realized_text_map": {
-          "schema_id": "whisperbook.realized_text_map",
-          "schema_version": 1,
-          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "utterance_id": "script-local-u1",
-        "voice_id": "display-alias-1",
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "engine_id": "diagnostic",
-        "preset_id": "440hz",
-        "model_assets": [],
-        "settings": {
-          "sample_rate": 24000,
-          "channels": 1,
-          "profile_hash": "provenance-hash",
-          "effective_key": "identity-helper"
-        },
-        "context": [],
-        "variant_id": "original"
-      },
-      "execution_profile": {
-        "profile_id": "diagnostic-v1",
-        "adapter_id": "whisperbook-voice",
-        "adapter_version": "0.1.0",
-        "model_assets": [],
-        "settings": {}
-      },
-      "required_features": [
-        "diagnostic.audio"
-      ],
-      "projection": {
-        "operation_id": "voice.synthesize",
-        "operation_version": 1,
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "voice_binding": {
-          "engine_id": "diagnostic",
-          "preset_id": "440hz",
-          "model_assets": []
-        },
-        "execution_profile": {
-          "profile_id": "diagnostic-v1",
-          "adapter_id": "whisperbook-voice",
-          "adapter_version": "0.1.0",
-          "model_assets": [],
-          "settings": {}
-        },
-        "output_settings": {
-          "sample_rate": 24000,
-          "channels": 1
-        },
-        "context": [],
-        "variant_id": "original",
-        "required_features": [
-          "diagnostic.audio"
-        ]
-      },
-      "derivation_key": "c94bb7f94cc417a7c84045dd2a7cf2ffa1c4a304062a4b1e5bda20d0d44f680c",
-      "expected_relation": "same"
-    },
-    {
-      "id": "display-rename",
-      "render_request_content": {
-        "script": {
-          "schema_id": "whisperbook.script",
-          "schema_version": 1,
-          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "realized_text_map": {
-          "schema_id": "whisperbook.realized_text_map",
-          "schema_version": 1,
-          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "utterance_id": "script-local-u2",
-        "voice_id": "display-alias-renamed",
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "engine_id": "diagnostic",
-        "preset_id": "440hz",
-        "model_assets": [],
-        "settings": {
-          "sample_rate": 24000,
-          "channels": 1,
-          "profile_hash": "provenance-hash",
-          "effective_key": "identity-helper"
-        },
-        "context": [],
-        "variant_id": "original"
-      },
-      "execution_profile": {
-        "profile_id": "diagnostic-v1",
-        "adapter_id": "whisperbook-voice",
-        "adapter_version": "0.1.0",
-        "model_assets": [],
-        "settings": {}
-      },
-      "required_features": [
-        "diagnostic.audio"
-      ],
-      "projection": {
-        "operation_id": "voice.synthesize",
-        "operation_version": 1,
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "voice_binding": {
-          "engine_id": "diagnostic",
-          "preset_id": "440hz",
-          "model_assets": []
-        },
-        "execution_profile": {
-          "profile_id": "diagnostic-v1",
-          "adapter_id": "whisperbook-voice",
-          "adapter_version": "0.1.0",
-          "model_assets": [],
-          "settings": {}
-        },
-        "output_settings": {
-          "sample_rate": 24000,
-          "channels": 1
-        },
-        "context": [],
-        "variant_id": "original",
-        "required_features": [
-          "diagnostic.audio"
-        ]
-      },
-      "derivation_key": "c94bb7f94cc417a7c84045dd2a7cf2ffa1c4a304062a4b1e5bda20d0d44f680c",
-      "expected_relation": "same"
-    },
-    {
-      "id": "map-provenance-only",
-      "render_request_content": {
-        "script": {
-          "schema_id": "whisperbook.script",
-          "schema_version": 1,
-          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "realized_text_map": {
-          "schema_id": "whisperbook.realized_text_map",
-          "schema_version": 1,
-          "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "utterance_id": "script-local-u1",
-        "voice_id": "display-alias-1",
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "engine_id": "diagnostic",
-        "preset_id": "440hz",
-        "model_assets": [],
-        "settings": {
-          "sample_rate": 24000,
-          "channels": 1,
-          "profile_hash": "provenance-hash",
-          "effective_key": "identity-helper"
-        },
-        "context": [],
-        "variant_id": "original"
-      },
-      "execution_profile": {
-        "profile_id": "diagnostic-v1",
-        "adapter_id": "whisperbook-voice",
-        "adapter_version": "0.1.0",
-        "model_assets": [],
-        "settings": {}
-      },
-      "required_features": [
-        "diagnostic.audio"
-      ],
-      "projection": {
-        "operation_id": "voice.synthesize",
-        "operation_version": 1,
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "voice_binding": {
-          "engine_id": "diagnostic",
-          "preset_id": "440hz",
-          "model_assets": []
-        },
-        "execution_profile": {
-          "profile_id": "diagnostic-v1",
-          "adapter_id": "whisperbook-voice",
-          "adapter_version": "0.1.0",
-          "model_assets": [],
-          "settings": {}
-        },
-        "output_settings": {
-          "sample_rate": 24000,
-          "channels": 1
-        },
-        "context": [],
-        "variant_id": "original",
-        "required_features": [
-          "diagnostic.audio"
-        ]
-      },
-      "derivation_key": "c94bb7f94cc417a7c84045dd2a7cf2ffa1c4a304062a4b1e5bda20d0d44f680c",
-      "expected_relation": "same"
-    },
-    {
-      "id": "variant-again",
-      "render_request_content": {
-        "script": {
-          "schema_id": "whisperbook.script",
-          "schema_version": 1,
-          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "realized_text_map": {
-          "schema_id": "whisperbook.realized_text_map",
-          "schema_version": 1,
-          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "utterance_id": "script-local-u1",
-        "voice_id": "display-alias-1",
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "engine_id": "diagnostic",
-        "preset_id": "440hz",
-        "model_assets": [],
-        "settings": {
-          "sample_rate": 24000,
-          "channels": 1,
-          "profile_hash": "provenance-hash",
-          "effective_key": "identity-helper"
-        },
-        "context": [],
-        "variant_id": "again"
-      },
-      "execution_profile": {
-        "profile_id": "diagnostic-v1",
-        "adapter_id": "whisperbook-voice",
-        "adapter_version": "0.1.0",
-        "model_assets": [],
-        "settings": {}
-      },
-      "required_features": [
-        "diagnostic.audio"
-      ],
-      "projection": {
-        "operation_id": "voice.synthesize",
-        "operation_version": 1,
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "voice_binding": {
-          "engine_id": "diagnostic",
-          "preset_id": "440hz",
-          "model_assets": []
-        },
-        "execution_profile": {
-          "profile_id": "diagnostic-v1",
-          "adapter_id": "whisperbook-voice",
-          "adapter_version": "0.1.0",
-          "model_assets": [],
-          "settings": {}
-        },
-        "output_settings": {
-          "sample_rate": 24000,
-          "channels": 1
-        },
-        "context": [],
-        "variant_id": "again",
-        "required_features": [
-          "diagnostic.audio"
-        ]
-      },
-      "derivation_key": "ebb8bd5ccb0dfc26742e37e8429e4d23e082f1fde4a0d8ffcff0c11877bd152e",
-      "expected_relation": "different"
-    },
-    {
-      "id": "text-change",
-      "render_request_content": {
-        "script": {
-          "schema_id": "whisperbook.script",
-          "schema_version": 1,
-          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "realized_text_map": {
-          "schema_id": "whisperbook.realized_text_map",
-          "schema_version": 1,
-          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "utterance_id": "script-local-u1",
-        "voice_id": "display-alias-1",
-        "engine_text": "« Non ! »",
-        "language": "fr",
-        "engine_id": "diagnostic",
-        "preset_id": "440hz",
-        "model_assets": [],
-        "settings": {
-          "sample_rate": 24000,
-          "channels": 1,
-          "profile_hash": "provenance-hash",
-          "effective_key": "identity-helper"
-        },
-        "context": [],
-        "variant_id": "original"
-      },
-      "execution_profile": {
-        "profile_id": "diagnostic-v1",
-        "adapter_id": "whisperbook-voice",
-        "adapter_version": "0.1.0",
-        "model_assets": [],
-        "settings": {}
-      },
-      "required_features": [
-        "diagnostic.audio"
-      ],
-      "projection": {
-        "operation_id": "voice.synthesize",
-        "operation_version": 1,
-        "engine_text": "« Non ! »",
-        "language": "fr",
-        "voice_binding": {
-          "engine_id": "diagnostic",
-          "preset_id": "440hz",
-          "model_assets": []
-        },
-        "execution_profile": {
-          "profile_id": "diagnostic-v1",
-          "adapter_id": "whisperbook-voice",
-          "adapter_version": "0.1.0",
-          "model_assets": [],
-          "settings": {}
-        },
-        "output_settings": {
-          "sample_rate": 24000,
-          "channels": 1
-        },
-        "context": [],
-        "variant_id": "original",
-        "required_features": [
-          "diagnostic.audio"
-        ]
-      },
-      "derivation_key": "d202d5a5a24261b68c2ff3b1564c4574ea140010bf24bb9ceb8f57ec7cfe2097",
-      "expected_relation": "different"
-    },
-    {
-      "id": "voice-change",
-      "render_request_content": {
-        "script": {
-          "schema_id": "whisperbook.script",
-          "schema_version": 1,
-          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "realized_text_map": {
-          "schema_id": "whisperbook.realized_text_map",
-          "schema_version": 1,
-          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "utterance_id": "script-local-u1",
-        "voice_id": "display-alias-1",
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "engine_id": "diagnostic",
-        "preset_id": "660hz",
-        "model_assets": [],
-        "settings": {
-          "sample_rate": 24000,
-          "channels": 1,
-          "profile_hash": "provenance-hash",
-          "effective_key": "identity-helper"
-        },
-        "context": [],
-        "variant_id": "original"
-      },
-      "execution_profile": {
-        "profile_id": "diagnostic-v1",
-        "adapter_id": "whisperbook-voice",
-        "adapter_version": "0.1.0",
-        "model_assets": [],
-        "settings": {}
-      },
-      "required_features": [
-        "diagnostic.audio"
-      ],
-      "projection": {
-        "operation_id": "voice.synthesize",
-        "operation_version": 1,
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "voice_binding": {
-          "engine_id": "diagnostic",
-          "preset_id": "660hz",
-          "model_assets": []
-        },
-        "execution_profile": {
-          "profile_id": "diagnostic-v1",
-          "adapter_id": "whisperbook-voice",
-          "adapter_version": "0.1.0",
-          "model_assets": [],
-          "settings": {}
-        },
-        "output_settings": {
-          "sample_rate": 24000,
-          "channels": 1
-        },
-        "context": [],
-        "variant_id": "original",
-        "required_features": [
-          "diagnostic.audio"
-        ]
-      },
-      "derivation_key": "0f9d60f984fea0895d7eeafb6008efc17c86164790d6ddcf35049d2a20ad2a5a",
-      "expected_relation": "different"
-    },
-    {
-      "id": "output-setting-change",
-      "render_request_content": {
-        "script": {
-          "schema_id": "whisperbook.script",
-          "schema_version": 1,
-          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "realized_text_map": {
-          "schema_id": "whisperbook.realized_text_map",
-          "schema_version": 1,
-          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "utterance_id": "script-local-u1",
-        "voice_id": "display-alias-1",
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "engine_id": "diagnostic",
-        "preset_id": "440hz",
-        "model_assets": [],
-        "settings": {
-          "sample_rate": 48000,
-          "channels": 1,
-          "profile_hash": "provenance-hash",
-          "effective_key": "identity-helper"
-        },
-        "context": [],
-        "variant_id": "original"
-      },
-      "execution_profile": {
-        "profile_id": "diagnostic-v1",
-        "adapter_id": "whisperbook-voice",
-        "adapter_version": "0.1.0",
-        "model_assets": [],
-        "settings": {}
-      },
-      "required_features": [
-        "diagnostic.audio"
-      ],
-      "projection": {
-        "operation_id": "voice.synthesize",
-        "operation_version": 1,
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "voice_binding": {
-          "engine_id": "diagnostic",
-          "preset_id": "440hz",
-          "model_assets": []
-        },
-        "execution_profile": {
-          "profile_id": "diagnostic-v1",
-          "adapter_id": "whisperbook-voice",
-          "adapter_version": "0.1.0",
-          "model_assets": [],
-          "settings": {}
-        },
-        "output_settings": {
-          "sample_rate": 48000,
-          "channels": 1
-        },
-        "context": [],
-        "variant_id": "original",
-        "required_features": [
-          "diagnostic.audio"
-        ]
-      },
-      "derivation_key": "b3c7aaabbf45bd4f7ed60bd3b40e68629e5dda52232a8881f658c92cdd6bc04f",
-      "expected_relation": "different"
-    },
-    {
-      "id": "bounded-context-change",
-      "render_request_content": {
-        "script": {
-          "schema_id": "whisperbook.script",
-          "schema_version": 1,
-          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "realized_text_map": {
-          "schema_id": "whisperbook.realized_text_map",
-          "schema_version": 1,
-          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "utterance_id": "script-local-u1",
-        "voice_id": "display-alias-1",
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "engine_id": "diagnostic",
-        "preset_id": "440hz",
-        "model_assets": [],
-        "settings": {
-          "sample_rate": 24000,
-          "channels": 1,
-          "profile_hash": "provenance-hash",
-          "effective_key": "identity-helper"
-        },
-        "context": [
-          {
-            "text": "Previous words.",
-            "position": "before",
-            "language": "en"
-          }
-        ],
-        "variant_id": "original"
-      },
-      "execution_profile": {
-        "profile_id": "diagnostic-v1",
-        "adapter_id": "whisperbook-voice",
-        "adapter_version": "0.1.0",
-        "model_assets": [],
-        "settings": {}
-      },
-      "required_features": [
-        "diagnostic.audio"
-      ],
-      "projection": {
-        "operation_id": "voice.synthesize",
-        "operation_version": 1,
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "voice_binding": {
-          "engine_id": "diagnostic",
-          "preset_id": "440hz",
-          "model_assets": []
-        },
-        "execution_profile": {
-          "profile_id": "diagnostic-v1",
-          "adapter_id": "whisperbook-voice",
-          "adapter_version": "0.1.0",
-          "model_assets": [],
-          "settings": {}
-        },
-        "output_settings": {
-          "sample_rate": 24000,
-          "channels": 1
-        },
-        "context": [
-          {
-            "text": "Previous words.",
-            "position": "before",
-            "language": "en"
-          }
-        ],
-        "variant_id": "original",
-        "required_features": [
-          "diagnostic.audio"
-        ]
-      },
-      "derivation_key": "a7123e6566b592acbfba0179827da16baa93704769b9ffe9ba91e64ee0dfa455",
-      "expected_relation": "different"
-    },
-    {
-      "id": "utterance-language-change",
-      "render_request_content": {
-        "script": {
-          "schema_id": "whisperbook.script",
-          "schema_version": 1,
-          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "realized_text_map": {
-          "schema_id": "whisperbook.realized_text_map",
-          "schema_version": 1,
-          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-          "media_type": "application/json",
-          "byte_length": 100
-        },
-        "utterance_id": "script-local-u1",
-        "voice_id": "display-alias-1",
-        "engine_text": "« Oui ! »",
-        "language": "en",
-        "engine_id": "diagnostic",
-        "preset_id": "440hz",
-        "model_assets": [],
-        "settings": {
-          "sample_rate": 24000,
-          "channels": 1,
-          "profile_hash": "provenance-hash",
-          "effective_key": "identity-helper"
-        },
-        "context": [],
-        "variant_id": "original"
-      },
-      "execution_profile": {
-        "profile_id": "diagnostic-v1",
-        "adapter_id": "whisperbook-voice",
-        "adapter_version": "0.1.0",
-        "model_assets": [],
-        "settings": {}
-      },
-      "required_features": [
-        "diagnostic.audio"
-      ],
-      "projection": {
-        "operation_id": "voice.synthesize",
-        "operation_version": 1,
-        "engine_text": "« Oui ! »",
-        "language": "en",
-        "voice_binding": {
-          "engine_id": "diagnostic",
-          "preset_id": "440hz",
-          "model_assets": []
-        },
-        "execution_profile": {
-          "profile_id": "diagnostic-v1",
-          "adapter_id": "whisperbook-voice",
-          "adapter_version": "0.1.0",
-          "model_assets": [],
-          "settings": {}
-        },
-        "output_settings": {
-          "sample_rate": 24000,
-          "channels": 1
-        },
-        "context": [],
-        "variant_id": "original",
-        "required_features": [
-          "diagnostic.audio"
-        ]
-      },
-      "derivation_key": "b39bfa26999fe365bce9b399b8e8d67bd3c96c5b7f89788b33ac265742e27712",
-      "expected_relation": "different",
-      "script_utterance": {
-        "language": "en"
-      }
-    },
-    {
-      "id": "text-language-retag-read-as",
-      "render_request_content": {
+        "schema_id": "whisperbook.render_request",
+        "schema_version": 2,
         "script": {
           "schema_id": "whisperbook.script",
           "schema_version": 2,
-          "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+          "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
           "media_type": "application/json",
-          "byte_length": 100
+          "byte_length": 1962
         },
         "realized_text_map": {
           "schema_id": "whisperbook.realized_text_map",
-          "schema_version": 1,
-          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "schema_version": 2,
+          "sha256": "4c24a619720f2e1676c078be1fb21e4c82fb6a92bcd244cd4262e137ed9a705d",
           "media_type": "application/json",
-          "byte_length": 100
+          "byte_length": 518
         },
-        "utterance_id": "script-local-u1",
-        "voice_id": "display-alias-1",
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "engine_id": "diagnostic",
-        "preset_id": "440hz",
-        "model_assets": [],
-        "settings": {
-          "sample_rate": 24000,
-          "channels": 1,
-          "profile_hash": "provenance-hash",
-          "effective_key": "identity-helper"
+        "utterance_id": "u-0001",
+        "engine_text": "ZOH-ee opened the lantern door. ",
+        "voice_id": "en-supertonic-f1",
+        "engine_id": "supertonic",
+        "preset_id": "F1",
+        "language": "en",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ],
+        "semantic_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "seed": 42
         },
-        "context": [],
-        "variant_id": "original"
-      },
-      "execution_profile": {
-        "profile_id": "diagnostic-v1",
-        "adapter_id": "whisperbook-voice",
-        "adapter_version": "0.1.0",
-        "model_assets": [],
-        "settings": {}
-      },
-      "required_features": [
-        "diagnostic.audio"
-      ],
-      "projection": {
-        "operation_id": "voice.synthesize",
-        "operation_version": 1,
-        "engine_text": "« Oui ! »",
-        "language": "fr",
-        "voice_binding": {
-          "engine_id": "diagnostic",
-          "preset_id": "440hz",
-          "model_assets": []
+        "pronunciations": {
+          "schema_id": "whisperbook.pronunciation_intents",
+          "schema_version": 2,
+          "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+          "media_type": "application/json",
+          "byte_length": 190
         },
-        "execution_profile": {
-          "profile_id": "diagnostic-v1",
-          "adapter_id": "whisperbook-voice",
-          "adapter_version": "0.1.0",
-          "model_assets": [],
-          "settings": {}
+        "mastering": {
+          "target_lufs": -16.0,
+          "trim_ms": 20,
+          "fade_ms": 5
         },
-        "output_settings": {
-          "sample_rate": 24000,
-          "channels": 1
-        },
-        "context": [],
-        "variant_id": "original",
-        "required_features": [
-          "diagnostic.audio"
+        "variant_id": "v-0",
+        "context": [
+          {
+            "text": "“Bonjour, my friend,”",
+            "position": "after",
+            "language": "en"
+          }
         ]
       },
-      "derivation_key": "c94bb7f94cc417a7c84045dd2a7cf2ffa1c4a304062a4b1e5bda20d0d44f680c",
+      "execution_profile": {
+        "profile_id": "supertonic-en-v2",
+        "adapter_id": "whisperbook-voice",
+        "adapter_version": "2.0.0",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ],
+        "semantic_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "encoding": "opus"
+        },
+        "runtime_hints": {
+          "num_threads": 4,
+          "accelerator": "cpu"
+        }
+      },
+      "required_features": [],
+      "projection": {
+        "operation_id": "voice.render",
+        "operation_version": 2,
+        "engine_text": "ZOH-ee opened the lantern door. ",
+        "language": "en",
+        "voice_binding": {
+          "engine_id": "supertonic",
+          "preset_id": "F1",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ]
+        },
+        "execution_profile": {
+          "profile_id": "supertonic-en-v2",
+          "adapter_id": "whisperbook-voice",
+          "adapter_version": "2.0.0",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ],
+          "semantic_settings": {
+            "speed": 1.0,
+            "num_steps": 5,
+            "encoding": "opus"
+          }
+        },
+        "output_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "seed": 42
+        },
+        "pronunciation_digest": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+        "context": [
+          {
+            "text": "“Bonjour, my friend,”",
+            "position": "after",
+            "language": "en"
+          }
+        ],
+        "variant_id": "v-0",
+        "required_features": []
+      },
+      "derivation_key": "390bf45058a33df15da035800836e71ca88e0707ed2c8a8eef2275b263f192ac"
+    },
+    {
+      "id": "runtime-hints-change-preserves-key",
       "expected_relation": "same",
+      "render_request_content": {
+        "schema_id": "whisperbook.render_request",
+        "schema_version": 2,
+        "script": {
+          "schema_id": "whisperbook.script",
+          "schema_version": 2,
+          "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
+          "media_type": "application/json",
+          "byte_length": 1962
+        },
+        "realized_text_map": {
+          "schema_id": "whisperbook.realized_text_map",
+          "schema_version": 2,
+          "sha256": "4c24a619720f2e1676c078be1fb21e4c82fb6a92bcd244cd4262e137ed9a705d",
+          "media_type": "application/json",
+          "byte_length": 518
+        },
+        "utterance_id": "u-0001",
+        "engine_text": "ZOH-ee opened the lantern door. ",
+        "voice_id": "en-supertonic-f1",
+        "engine_id": "supertonic",
+        "preset_id": "F1",
+        "language": "en",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ],
+        "semantic_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "seed": 42
+        },
+        "pronunciations": {
+          "schema_id": "whisperbook.pronunciation_intents",
+          "schema_version": 2,
+          "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+          "media_type": "application/json",
+          "byte_length": 190
+        },
+        "mastering": {
+          "target_lufs": -16.0,
+          "trim_ms": 20,
+          "fade_ms": 5
+        },
+        "variant_id": "v-0",
+        "context": [
+          {
+            "text": "“Bonjour, my friend,”",
+            "position": "after",
+            "language": "en"
+          }
+        ]
+      },
+      "execution_profile": {
+        "profile_id": "supertonic-en-v2",
+        "adapter_id": "whisperbook-voice",
+        "adapter_version": "2.0.0",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ],
+        "semantic_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "encoding": "opus"
+        },
+        "runtime_hints": {
+          "num_threads": 2,
+          "accelerator": "npu",
+          "batch_size": 8
+        }
+      },
+      "required_features": [],
+      "projection": {
+        "operation_id": "voice.render",
+        "operation_version": 2,
+        "engine_text": "ZOH-ee opened the lantern door. ",
+        "language": "en",
+        "voice_binding": {
+          "engine_id": "supertonic",
+          "preset_id": "F1",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ]
+        },
+        "execution_profile": {
+          "profile_id": "supertonic-en-v2",
+          "adapter_id": "whisperbook-voice",
+          "adapter_version": "2.0.0",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ],
+          "semantic_settings": {
+            "speed": 1.0,
+            "num_steps": 5,
+            "encoding": "opus"
+          }
+        },
+        "output_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "seed": 42
+        },
+        "pronunciation_digest": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+        "context": [
+          {
+            "text": "“Bonjour, my friend,”",
+            "position": "after",
+            "language": "en"
+          }
+        ],
+        "variant_id": "v-0",
+        "required_features": []
+      },
+      "derivation_key": "390bf45058a33df15da035800836e71ca88e0707ed2c8a8eef2275b263f192ac"
+    },
+    {
+      "id": "script-provenance-ref-change-preserves-key",
+      "expected_relation": "same",
+      "render_request_content": {
+        "schema_id": "whisperbook.render_request",
+        "schema_version": 2,
+        "script": {
+          "schema_id": "whisperbook.script",
+          "schema_version": 2,
+          "sha256": "8b1141e8b215483664c942cbcb145c49158e341e1abf049a13942b8e4738aa4e",
+          "media_type": "application/json",
+          "byte_length": 1962
+        },
+        "realized_text_map": {
+          "schema_id": "whisperbook.realized_text_map",
+          "schema_version": 2,
+          "sha256": "4c24a619720f2e1676c078be1fb21e4c82fb6a92bcd244cd4262e137ed9a705d",
+          "media_type": "application/json",
+          "byte_length": 518
+        },
+        "utterance_id": "u-0001",
+        "engine_text": "ZOH-ee opened the lantern door. ",
+        "voice_id": "en-supertonic-f1",
+        "engine_id": "supertonic",
+        "preset_id": "F1",
+        "language": "en",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ],
+        "semantic_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "seed": 42
+        },
+        "pronunciations": {
+          "schema_id": "whisperbook.pronunciation_intents",
+          "schema_version": 2,
+          "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+          "media_type": "application/json",
+          "byte_length": 190
+        },
+        "mastering": {
+          "target_lufs": -16.0,
+          "trim_ms": 20,
+          "fade_ms": 5
+        },
+        "variant_id": "v-0",
+        "context": [
+          {
+            "text": "“Bonjour, my friend,”",
+            "position": "after",
+            "language": "en"
+          }
+        ]
+      },
+      "execution_profile": {
+        "profile_id": "supertonic-en-v2",
+        "adapter_id": "whisperbook-voice",
+        "adapter_version": "2.0.0",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ],
+        "semantic_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "encoding": "opus"
+        },
+        "runtime_hints": {
+          "num_threads": 4,
+          "accelerator": "cpu"
+        }
+      },
+      "required_features": [],
+      "projection": {
+        "operation_id": "voice.render",
+        "operation_version": 2,
+        "engine_text": "ZOH-ee opened the lantern door. ",
+        "language": "en",
+        "voice_binding": {
+          "engine_id": "supertonic",
+          "preset_id": "F1",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ]
+        },
+        "execution_profile": {
+          "profile_id": "supertonic-en-v2",
+          "adapter_id": "whisperbook-voice",
+          "adapter_version": "2.0.0",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ],
+          "semantic_settings": {
+            "speed": 1.0,
+            "num_steps": 5,
+            "encoding": "opus"
+          }
+        },
+        "output_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "seed": 42
+        },
+        "pronunciation_digest": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+        "context": [
+          {
+            "text": "“Bonjour, my friend,”",
+            "position": "after",
+            "language": "en"
+          }
+        ],
+        "variant_id": "v-0",
+        "required_features": []
+      },
+      "derivation_key": "390bf45058a33df15da035800836e71ca88e0707ed2c8a8eef2275b263f192ac"
+    },
+    {
+      "id": "pronunciation-digest-change-invalidates-key",
+      "expected_relation": "different",
+      "render_request_content": {
+        "schema_id": "whisperbook.render_request",
+        "schema_version": 2,
+        "script": {
+          "schema_id": "whisperbook.script",
+          "schema_version": 2,
+          "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
+          "media_type": "application/json",
+          "byte_length": 1962
+        },
+        "realized_text_map": {
+          "schema_id": "whisperbook.realized_text_map",
+          "schema_version": 2,
+          "sha256": "4c24a619720f2e1676c078be1fb21e4c82fb6a92bcd244cd4262e137ed9a705d",
+          "media_type": "application/json",
+          "byte_length": 518
+        },
+        "utterance_id": "u-0001",
+        "engine_text": "ZOH-ee opened the lantern door. ",
+        "voice_id": "en-supertonic-f1",
+        "engine_id": "supertonic",
+        "preset_id": "F1",
+        "language": "en",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ],
+        "semantic_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "seed": 42
+        },
+        "pronunciations": {
+          "schema_id": "whisperbook.pronunciation_intents",
+          "schema_version": 2,
+          "sha256": "f78d2fd3aafdbbe178d650e0200fb67c1b94f425933c0b8c027ae9d1a07eed94",
+          "media_type": "application/json",
+          "byte_length": 190
+        },
+        "mastering": {
+          "target_lufs": -16.0,
+          "trim_ms": 20,
+          "fade_ms": 5
+        },
+        "variant_id": "v-0",
+        "context": [
+          {
+            "text": "“Bonjour, my friend,”",
+            "position": "after",
+            "language": "en"
+          }
+        ]
+      },
+      "execution_profile": {
+        "profile_id": "supertonic-en-v2",
+        "adapter_id": "whisperbook-voice",
+        "adapter_version": "2.0.0",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ],
+        "semantic_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "encoding": "opus"
+        },
+        "runtime_hints": {
+          "num_threads": 4,
+          "accelerator": "cpu"
+        }
+      },
+      "required_features": [],
+      "projection": {
+        "operation_id": "voice.render",
+        "operation_version": 2,
+        "engine_text": "ZOH-ee opened the lantern door. ",
+        "language": "en",
+        "voice_binding": {
+          "engine_id": "supertonic",
+          "preset_id": "F1",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ]
+        },
+        "execution_profile": {
+          "profile_id": "supertonic-en-v2",
+          "adapter_id": "whisperbook-voice",
+          "adapter_version": "2.0.0",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ],
+          "semantic_settings": {
+            "speed": 1.0,
+            "num_steps": 5,
+            "encoding": "opus"
+          }
+        },
+        "output_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "seed": 42
+        },
+        "pronunciation_digest": "f78d2fd3aafdbbe178d650e0200fb67c1b94f425933c0b8c027ae9d1a07eed94",
+        "context": [
+          {
+            "text": "“Bonjour, my friend,”",
+            "position": "after",
+            "language": "en"
+          }
+        ],
+        "variant_id": "v-0",
+        "required_features": []
+      },
+      "derivation_key": "ef4ef51f3abcdfc005dd52b73aad53da4bba7a87c30277436d6b77f2e6417213"
+    },
+    {
+      "id": "semantic-speed-change-invalidates-key",
+      "expected_relation": "different",
+      "render_request_content": {
+        "schema_id": "whisperbook.render_request",
+        "schema_version": 2,
+        "script": {
+          "schema_id": "whisperbook.script",
+          "schema_version": 2,
+          "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
+          "media_type": "application/json",
+          "byte_length": 1962
+        },
+        "realized_text_map": {
+          "schema_id": "whisperbook.realized_text_map",
+          "schema_version": 2,
+          "sha256": "4c24a619720f2e1676c078be1fb21e4c82fb6a92bcd244cd4262e137ed9a705d",
+          "media_type": "application/json",
+          "byte_length": 518
+        },
+        "utterance_id": "u-0001",
+        "engine_text": "ZOH-ee opened the lantern door. ",
+        "voice_id": "en-supertonic-f1",
+        "engine_id": "supertonic",
+        "preset_id": "F1",
+        "language": "en",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ],
+        "semantic_settings": {
+          "speed": 1.2,
+          "num_steps": 5,
+          "seed": 42
+        },
+        "pronunciations": {
+          "schema_id": "whisperbook.pronunciation_intents",
+          "schema_version": 2,
+          "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+          "media_type": "application/json",
+          "byte_length": 190
+        },
+        "mastering": {
+          "target_lufs": -16.0,
+          "trim_ms": 20,
+          "fade_ms": 5
+        },
+        "variant_id": "v-0",
+        "context": [
+          {
+            "text": "“Bonjour, my friend,”",
+            "position": "after",
+            "language": "en"
+          }
+        ]
+      },
+      "execution_profile": {
+        "profile_id": "supertonic-en-v2",
+        "adapter_id": "whisperbook-voice",
+        "adapter_version": "2.0.0",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ],
+        "semantic_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "encoding": "opus"
+        },
+        "runtime_hints": {
+          "num_threads": 4,
+          "accelerator": "cpu"
+        }
+      },
+      "required_features": [],
+      "projection": {
+        "operation_id": "voice.render",
+        "operation_version": 2,
+        "engine_text": "ZOH-ee opened the lantern door. ",
+        "language": "en",
+        "voice_binding": {
+          "engine_id": "supertonic",
+          "preset_id": "F1",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ]
+        },
+        "execution_profile": {
+          "profile_id": "supertonic-en-v2",
+          "adapter_id": "whisperbook-voice",
+          "adapter_version": "2.0.0",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ],
+          "semantic_settings": {
+            "speed": 1.0,
+            "num_steps": 5,
+            "encoding": "opus"
+          }
+        },
+        "output_settings": {
+          "speed": 1.2,
+          "num_steps": 5,
+          "seed": 42
+        },
+        "pronunciation_digest": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+        "context": [
+          {
+            "text": "“Bonjour, my friend,”",
+            "position": "after",
+            "language": "en"
+          }
+        ],
+        "variant_id": "v-0",
+        "required_features": []
+      },
+      "derivation_key": "69d8d784112e077e22113d3d65ae138a6912f9d4e41092c45a804600cf337b94"
+    },
+    {
+      "id": "render-language-change-invalidates-key",
+      "expected_relation": "different",
       "script_utterance": {
         "language": "en",
         "read_as": "fr"
-      }
+      },
+      "render_request_content": {
+        "schema_id": "whisperbook.render_request",
+        "schema_version": 2,
+        "script": {
+          "schema_id": "whisperbook.script",
+          "schema_version": 2,
+          "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
+          "media_type": "application/json",
+          "byte_length": 1962
+        },
+        "realized_text_map": {
+          "schema_id": "whisperbook.realized_text_map",
+          "schema_version": 2,
+          "sha256": "4c24a619720f2e1676c078be1fb21e4c82fb6a92bcd244cd4262e137ed9a705d",
+          "media_type": "application/json",
+          "byte_length": 518
+        },
+        "utterance_id": "u-0001",
+        "engine_text": "ZOH-ee opened the lantern door. ",
+        "voice_id": "en-supertonic-f1",
+        "engine_id": "supertonic",
+        "preset_id": "F1",
+        "language": "fr",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ],
+        "semantic_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "seed": 42
+        },
+        "pronunciations": {
+          "schema_id": "whisperbook.pronunciation_intents",
+          "schema_version": 2,
+          "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+          "media_type": "application/json",
+          "byte_length": 190
+        },
+        "mastering": {
+          "target_lufs": -16.0,
+          "trim_ms": 20,
+          "fade_ms": 5
+        },
+        "variant_id": "v-0",
+        "context": [
+          {
+            "text": "“Bonjour, my friend,”",
+            "position": "after",
+            "language": "en"
+          }
+        ]
+      },
+      "execution_profile": {
+        "profile_id": "supertonic-en-v2",
+        "adapter_id": "whisperbook-voice",
+        "adapter_version": "2.0.0",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ],
+        "semantic_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "encoding": "opus"
+        },
+        "runtime_hints": {
+          "num_threads": 4,
+          "accelerator": "cpu"
+        }
+      },
+      "required_features": [],
+      "projection": {
+        "operation_id": "voice.render",
+        "operation_version": 2,
+        "engine_text": "ZOH-ee opened the lantern door. ",
+        "language": "fr",
+        "voice_binding": {
+          "engine_id": "supertonic",
+          "preset_id": "F1",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ]
+        },
+        "execution_profile": {
+          "profile_id": "supertonic-en-v2",
+          "adapter_id": "whisperbook-voice",
+          "adapter_version": "2.0.0",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ],
+          "semantic_settings": {
+            "speed": 1.0,
+            "num_steps": 5,
+            "encoding": "opus"
+          }
+        },
+        "output_settings": {
+          "speed": 1.0,
+          "num_steps": 5,
+          "seed": 42
+        },
+        "pronunciation_digest": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+        "context": [
+          {
+            "text": "“Bonjour, my friend,”",
+            "position": "after",
+            "language": "en"
+          }
+        ],
+        "variant_id": "v-0",
+        "required_features": []
+      },
+      "derivation_key": "f5850be3a0ec24f1391f31a9f7d0ae25a3c2073fa42a49447d691f723a1f812d"
     }
   ]
 }

@@ -1,0 +1,214 @@
+{
+  "wire_version": "2.0.0",
+  "accepted_calls": [
+    {
+      "id": "forget-book-minimal",
+      "instance": {
+        "schema_version": 2,
+        "action": "forget_book",
+        "book_id": "book-lamp-keeper"
+      }
+    },
+    {
+      "id": "forget-book-with-store",
+      "instance": {
+        "schema_version": 2,
+        "action": "forget_book",
+        "book_id": "book-lamp-keeper",
+        "store_path": "/var/lib/whisperbook/store"
+      }
+    },
+    {
+      "id": "referenced-digests",
+      "instance": {
+        "schema_version": 2,
+        "action": "referenced_digests"
+      }
+    },
+    {
+      "id": "compact-book-default",
+      "instance": {
+        "schema_version": 2,
+        "action": "compact_book",
+        "book_id": "book-lamp-keeper"
+      }
+    },
+    {
+      "id": "compact-book-explicit-horizon",
+      "instance": {
+        "schema_version": 2,
+        "action": "compact_book",
+        "book_id": "book-lamp-keeper",
+        "retain_undo_takes": 2
+      }
+    }
+  ],
+  "rejected_calls": [
+    {
+      "id": "forget-book-v1-schema-version",
+      "instance": {
+        "schema_version": 1,
+        "action": "forget_book",
+        "book_id": "book-lamp-keeper"
+      }
+    },
+    {
+      "id": "forget-book-empty-id",
+      "instance": {
+        "schema_version": 2,
+        "action": "forget_book",
+        "book_id": ""
+      }
+    },
+    {
+      "id": "compact-book-missing-book-id",
+      "instance": {
+        "schema_version": 2,
+        "action": "compact_book"
+      }
+    },
+    {
+      "id": "compact-book-negative-horizon",
+      "instance": {
+        "schema_version": 2,
+        "action": "compact_book",
+        "book_id": "book-lamp-keeper",
+        "retain_undo_takes": -1
+      }
+    },
+    {
+      "id": "referenced-digests-extra-field",
+      "instance": {
+        "schema_version": 2,
+        "action": "referenced_digests",
+        "book_id": "book-lamp-keeper"
+      }
+    }
+  ],
+  "accepted_responses": [
+    {
+      "id": "forget-book-deleted-7-tables",
+      "kind": "forget_book",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "book-lamp-keeper",
+          "forgotten": true,
+          "rows": {
+            "books": 1,
+            "book_playback": 1,
+            "book_heard_ranges": 12,
+            "book_bookmarks": 2,
+            "book_readings": 1,
+            "book_events": 18,
+            "receipts": 18
+          }
+        }
+      }
+    },
+    {
+      "id": "forget-book-not-found",
+      "kind": "forget_book",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "book-missing",
+          "forgotten": false,
+          "rows": {
+            "books": 0,
+            "book_playback": 0,
+            "book_heard_ranges": 0,
+            "book_bookmarks": 0,
+            "book_readings": 0,
+            "book_events": 0,
+            "receipts": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "referenced-digests-sorted",
+      "kind": "referenced_digests",
+      "instance": {
+        "ok": true,
+        "result": {
+          "sha256": [
+            "0649f282d35bcb0d7688e39055d04af4c9ee54ea8ec0c7758ec63f04844a39a8",
+            "d921855e42ae1f28d6a612394ac4cf6902fde039bb6714ff3ea34e09a5ee84ce"
+          ]
+        }
+      }
+    },
+    {
+      "id": "compact-book-pruned",
+      "kind": "compact_book",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "book-lamp-keeper",
+          "pruned_takes": 4,
+          "pruned_fragments": 2,
+          "pruned_receipts": 25,
+          "reclaimable_sha256": [
+            "0649f282d35bcb0d7688e39055d04af4c9ee54ea8ec0c7758ec63f04844a39a8",
+            "d921855e42ae1f28d6a612394ac4cf6902fde039bb6714ff3ea34e09a5ee84ce"
+          ],
+          "vacuumed_pages": 8
+        }
+      }
+    }
+  ],
+  "rejected_responses": [
+    {
+      "id": "forget-book-forgotten-true-zero-books",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "book-lamp-keeper",
+          "forgotten": true,
+          "rows": {
+            "books": 0,
+            "book_playback": 0,
+            "book_heard_ranges": 0,
+            "book_bookmarks": 0,
+            "book_readings": 0,
+            "book_events": 0,
+            "receipts": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "forget-book-missing-v2-normalized-tables",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "book-lamp-keeper",
+          "forgotten": true,
+          "rows": {
+            "books": 1,
+            "book_readings": 1,
+            "book_events": 2,
+            "receipts": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "compact-book-invalid-sha",
+      "instance": {
+        "ok": true,
+        "result": {
+          "book_id": "book-lamp-keeper",
+          "pruned_takes": 1,
+          "pruned_fragments": 0,
+          "pruned_receipts": 0,
+          "reclaimable_sha256": [
+            "not-hex"
+          ],
+          "vacuumed_pages": 1
+        }
+      }
+    }
+  ]
+}

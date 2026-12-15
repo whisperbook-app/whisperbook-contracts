@@ -1,23 +1,34 @@
 {
-  "execution_id": "execution-1",
+  "execution_id": "ex-document-capture",
   "attempt_id": "attempt-1",
+  "limits": {
+    "max_input_bytes": 67108864,
+    "max_output_bytes": 16777216,
+    "max_wall_ms": 30000
+  },
   "request": {
     "operation_id": "document.capture",
-    "operation_version": 1,
+    "operation_version": 2,
     "payload": {
-      "content_utf8": "Hello, Zoé.\n« Bonjour ! » dit Émile.",
+      "content_utf8": "Zoë opened the lantern door. “Bonjour, my friend,” she whispered.\n\n“Who goes there?” someone called from the fog.\n\nÉmile stepped onto the stone pier and raised his lamp.",
       "media_type": "text/plain",
-      "source_name": "authored-en-fr.txt",
-      "language": "fr"
+      "source_name": "lamp-keeper.txt",
+      "language": "en"
     },
     "input_artifacts": [],
     "required_features": [],
     "execution_profile": {
       "profile_id": "default",
-      "adapter_id": "example-adapter",
-      "adapter_version": "0.1.0",
+      "adapter_id": "whisperbook-document",
+      "adapter_version": "2.0.0",
       "model_assets": [],
-      "settings": {}
+      "semantic_settings": {
+        "reading_policy": "v2"
+      },
+      "runtime_hints": {
+        "num_threads": 2,
+        "accelerator": "cpu"
+      }
     }
   }
 }

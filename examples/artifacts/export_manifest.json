@@ -1,37 +1,56 @@
 {
   "schema_id": "whisperbook.export_manifest",
-  "schema_version": 1,
-  "script": {
-    "schema_id": "whisperbook.script",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "media_type": "application/json",
-    "byte_length": 0
-  },
+  "schema_version": 2,
+  "scripts": [
+    {
+      "schema_id": "whisperbook.script",
+      "schema_version": 2,
+      "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
+      "media_type": "application/json",
+      "byte_length": 1962
+    }
+  ],
   "takes": [
     {
       "schema_id": "whisperbook.take",
-      "schema_version": 1,
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "schema_version": 2,
+      "sha256": "b25d149c08f3ade4775616280504adcd5ce734b4754b9622ee08be6efabf10eb",
       "media_type": "application/json",
-      "byte_length": 0
+      "byte_length": 917
     }
   ],
   "timings": [
     {
       "schema_id": "whisperbook.timing",
-      "schema_version": 1,
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "schema_version": 2,
+      "sha256": "090c135467e4611f292ae4cac2d876f44576a57c46f4361db5b884b7c4a862d1",
       "media_type": "application/json",
-      "byte_length": 0
+      "byte_length": 950
     }
   ],
-  "format": "pcm_s16le",
+  "format": "m4b",
   "audio": {
     "schema_id": "whisperbook.audio_bytes",
-    "schema_version": 1,
-    "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-    "media_type": "audio/pcm",
-    "byte_length": 9600
-  }
+    "schema_version": 2,
+    "sha256": "5a4e87c6ca9a18f3860d3211eabcb32d34f471f6f629680a93fe476d8ee6070e",
+    "media_type": "audio/mp4",
+    "byte_length": 24
+  },
+  "title": "The Lamp Keeper",
+  "author": "A. Sample",
+  "cover": {
+    "schema_id": "whisperbook.cover_image",
+    "schema_version": 2,
+    "sha256": "b90b2af80a89553bf2c2da5be170449a0e7e7cf3605aaec51a5105e5dd746782",
+    "media_type": "image/png",
+    "byte_length": 25
+  },
+  "chapters": [
+    {
+      "chapter_id": "ch-1",
+      "title": "Chapter 1: The Lantern",
+      "start_ms": 0,
+      "end_ms": 1500
+    }
+  ]
 }

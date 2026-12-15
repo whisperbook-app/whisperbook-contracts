@@ -1,5 +1,14 @@
 {
   "schema_id": "whisperbook.pronunciation_intents",
-  "schema_version": 1,
-  "entries": []
+  "schema_version": 2,
+  "entries": [
+    {
+      "intent_id": "pron-zoe-1",
+      "written": "Zoë",
+      "spoken": "ZOH-ee",
+      "ipa": "ˈzoʊ.i",
+      "language": "en",
+      "scope": "book"
+    }
+  ]
 }

@@ -1,34 +1,38 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/artifacts/export_manifest.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/artifacts/export_manifest.schema.json",
   "type": "object",
   "properties": {
     "schema_id": {
       "const": "whisperbook.export_manifest"
     },
     "schema_version": {
-      "const": 1
+      "const": 2
     },
-    "script": {
-      "allOf": [
-        {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-        },
-        {
-          "properties": {
-            "schema_id": {
-              "const": "whisperbook.script"
+    "scripts": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+          },
+          {
+            "properties": {
+              "schema_id": {
+                "const": "whisperbook.script"
+              }
             }
           }
-        }
-      ]
+        ]
+      },
+      "minItems": 1
     },
     "takes": {
       "type": "array",
       "items": {
         "allOf": [
           {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
           },
           {
             "properties": {
@@ -38,15 +42,14 @@
             }
           }
         ]
-      },
-      "minItems": 0
+      }
     },
     "timings": {
       "type": "array",
       "items": {
         "allOf": [
           {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
           },
           {
             "properties": {
@@ -56,19 +59,19 @@
             }
           }
         ]
-      },
-      "minItems": 0
+      }
     },
     "format": {
       "enum": [
-        "wav",
-        "pcm_s16le"
+        "m4b",
+        "opus",
+        "wav"
       ]
     },
     "audio": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -78,12 +81,66 @@
           }
         }
       ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cover": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.cover_image"
+            }
+          }
+        }
+      ]
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "chapter_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "start_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "end_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "chapter_id",
+          "title",
+          "start_ms",
+          "end_ms"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [
     "schema_id",
     "schema_version",
-    "script",
+    "scripts",
     "takes",
     "timings",
     "format",

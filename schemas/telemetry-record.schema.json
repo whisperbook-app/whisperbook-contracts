@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/telemetry-record.schema.json",
-  "description": "One log or metric record (1.2.0 proposal). Closed at every level and free of book content. Carried as OpenTelemetry: name is the instrument or event name, unit the UCUM unit, attributes the attribute set. Each name fixes its kind, unit and required attributes.",
+  "$id": "https://whisperbook.dev/contracts/v2/telemetry-record.schema.json",
+  "description": "One log or metric record (Contracts v2.0). Closed at every level and free of book content. Carried as OpenTelemetry: name is the instrument or event name, unit the UCUM unit, attributes the attribute set. Each name fixes its kind, unit and required attributes.",
   "type": "object",
   "properties": {
     "telemetry_version": {
-      "const": 1
+      "const": 2
     },
     "kind": {
       "enum": [
@@ -70,6 +70,7 @@
         "host": {
           "enum": [
             "phone",
+            "plugin",
             "server"
           ]
         },
@@ -79,6 +80,7 @@
             "import",
             "preparation",
             "modelsetup",
+            "plugin",
             "worker",
             "server"
           ]

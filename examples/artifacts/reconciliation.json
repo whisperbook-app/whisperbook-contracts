@@ -1,28 +1,28 @@
 {
   "schema_id": "whisperbook.reconciliation",
-  "schema_version": 1,
+  "schema_version": 2,
   "reading_book": {
     "schema_id": "whisperbook.reading_book",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schema_version": 2,
+    "sha256": "f209380567a58fd15133729d1913b595e66c1fe7b6a1913265f5222813397fd4",
     "media_type": "application/json",
-    "byte_length": 0
+    "byte_length": 1698
   },
   "corrections": {
     "schema_id": "whisperbook.corrections",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schema_version": 2,
+    "sha256": "66e9c0a45120b50a3c9c3ef3315459e1daec745c03c15dad78ab0164d8cc43fa",
     "media_type": "application/json",
-    "byte_length": 0
+    "byte_length": 529
   },
   "placements": [
     {
-      "correction_id": "correction-1",
+      "correction_id": "corr-1",
       "status": "attached",
-      "block_id": "b1",
+      "block_id": "b-2",
       "range": {
         "start": 0,
-        "end": 5
+        "end": 21
       }
     }
   ]

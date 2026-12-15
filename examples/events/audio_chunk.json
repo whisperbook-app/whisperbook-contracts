@@ -1,21 +1,21 @@
 {
-  "execution_id": "execution-1",
+  "execution_id": "ex-voice-render",
   "attempt_id": "attempt-1",
   "sequence": 2,
   "type": "audio_chunk",
   "audio": {
     "schema_id": "whisperbook.audio_bytes",
-    "schema_version": 1,
-    "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
-    "media_type": "audio/pcm",
-    "byte_length": 9600
+    "schema_version": 2,
+    "sha256": "50ece52140452bbe23b697fc3b2c102e7a81b24310c5abe8bd01fd2e37020eb3",
+    "media_type": "audio/ogg",
+    "byte_length": 33
   },
   "sample_range": {
     "start_frame": 0,
-    "end_frame": 4800,
-    "sample_rate": 24000
+    "end_frame": 72000,
+    "sample_rate": 48000
   },
   "channels": 1,
-  "encoding": "pcm_s16le",
+  "encoding": "opus",
   "durability": "committed"
 }

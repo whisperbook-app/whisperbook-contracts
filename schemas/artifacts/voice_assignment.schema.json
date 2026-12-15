@@ -1,18 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/artifacts/voice_assignment.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/artifacts/voice_assignment.schema.json",
   "type": "object",
   "properties": {
     "schema_id": {
       "const": "whisperbook.voice_assignment"
     },
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "cast_candidates": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -26,7 +26,7 @@
     "voice_library": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -43,7 +43,7 @@
         "type": "object",
         "properties": {
           "speaker_kind": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/speaker_kind"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/speaker_kind"
           },
           "candidate_id": {
             "type": "string",

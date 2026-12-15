@@ -1,34 +1,36 @@
 {
   "schema_id": "whisperbook.cast_candidates",
-  "schema_version": 1,
+  "schema_version": 2,
   "mention_sets": [
     {
       "schema_id": "whisperbook.mentions",
-      "schema_version": 1,
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "schema_version": 2,
+      "sha256": "bf5c76feabb721f1c0a58e4621c6278ea151ca2bee25eada5db6af31ac4629de",
       "media_type": "application/json",
-      "byte_length": 0
+      "byte_length": 684
     }
   ],
+  "base_cast": null,
+  "storyteller_gender": "female",
   "candidates": [
     {
-      "candidate_id": "c1",
+      "candidate_id": "cand-zoe",
       "labels": [
-        "Hello"
+        "Zoë"
       ],
+      "gender": "female",
       "evidence": [
         {
           "mentions": {
             "schema_id": "whisperbook.mentions",
-            "schema_version": 1,
-            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "schema_version": 2,
+            "sha256": "bf5c76feabb721f1c0a58e4621c6278ea151ca2bee25eada5db6af31ac4629de",
             "media_type": "application/json",
-            "byte_length": 0
+            "byte_length": 684
           },
-          "mention_id": "m1"
+          "mention_id": "m-1"
         }
       ]
     }
-  ],
-  "base_cast": null
+  ]
 }

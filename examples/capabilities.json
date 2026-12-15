@@ -1,40 +1,216 @@
 {
-  "wire_version": "1.2.0",
-  "adapter_id": "example-adapter",
-  "adapter_version": "0.1.0",
-  "diagnostic": true,
+  "wire_version": "2.1.0",
+  "adapter_id": "whisperbook-voice",
+  "adapter_version": "2.0.0",
+  "transport": "in_process",
+  "diagnostic": false,
   "operations": [
     {
-      "operation_id": "document.capture",
+      "operation_id": "voice.render",
       "operation_versions": [
-        1
+        2
       ],
-      "input_schema_versions": [],
-      "output_schema_versions": [
+      "input_schema_versions": [
         {
-          "schema_id": "whisperbook.source_snapshot",
+          "schema_id": "whisperbook.script",
           "versions": [
-            1
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.pronunciation_intents",
+          "versions": [
+            2
           ]
         }
       ],
-      "features": [
-        "capture.inline_utf8"
+      "output_schema_versions": [
+        {
+          "schema_id": "whisperbook.render_request",
+          "versions": [
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.realized_text_map",
+          "versions": [
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.take",
+          "versions": [
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.timing",
+          "versions": [
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.audio_bytes",
+          "versions": [
+            2
+          ]
+        }
       ],
+      "features": [],
       "languages": [
         "en",
-        "fr"
+        "en-US"
       ],
       "media_types": [
-        "text/plain"
+        "audio/ogg",
+        "audio/wav"
       ],
       "profiles": [
         {
-          "profile_id": "default",
-          "adapter_id": "example-adapter",
-          "adapter_version": "0.1.0",
-          "model_assets": [],
-          "settings": {}
+          "profile_id": "supertonic-en-v2",
+          "adapter_id": "whisperbook-voice",
+          "adapter_version": "2.0.0",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ],
+          "semantic_settings": {
+            "speed": 1.0,
+            "num_steps": 5,
+            "encoding": "opus"
+          },
+          "default_runtime_hints": {
+            "num_threads": 4,
+            "accelerator": "cpu"
+          },
+          "languages": [
+            "en",
+            "en-US"
+          ],
+          "features": [],
+          "pack": {
+            "pack_id": "supertonic-en",
+            "labels": {
+              "en": "Supertonic English",
+              "fr": "Supertonic anglais"
+            },
+            "axes": [
+              {
+                "axis_id": "steps",
+                "labels": {
+                  "en": "Quality steps",
+                  "fr": "Étapes qualité"
+                },
+                "values": [
+                  {
+                    "value": "5",
+                    "labels": {
+                      "en": "Balanced (5)",
+                      "fr": "Équilibré (5)"
+                    }
+                  },
+                  {
+                    "value": "10",
+                    "labels": {
+                      "en": "Studio (10)",
+                      "fr": "Studio (10)"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "option_values": {
+            "steps": "5"
+          },
+          "licences": [
+            {
+              "name": "Supertonic Open License",
+              "spdx": "MIT",
+              "applies_to": "model",
+              "commercial_use": "allowed",
+              "acceptance_required": false,
+              "text": {
+                "schema_id": "whisperbook.licence_text",
+                "schema_version": 2,
+                "sha256": "267f7a2e19dfa9df99af774520985a0e521925293ea5b7e767ab06969d06bf91",
+                "media_type": "text/plain",
+                "byte_length": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "operation_id": "voice.preview",
+      "operation_versions": [
+        2
+      ],
+      "input_schema_versions": [
+        {
+          "schema_id": "whisperbook.voice_library",
+          "versions": [
+            2
+          ]
+        }
+      ],
+      "output_schema_versions": [
+        {
+          "schema_id": "whisperbook.preview_audio",
+          "versions": [
+            2
+          ]
+        },
+        {
+          "schema_id": "whisperbook.audio_bytes",
+          "versions": [
+            2
+          ]
+        }
+      ],
+      "features": [],
+      "languages": [
+        "en",
+        "en-US"
+      ],
+      "media_types": [
+        "audio/ogg",
+        "audio/wav"
+      ],
+      "profiles": [
+        {
+          "profile_id": "supertonic-en-v2",
+          "adapter_id": "whisperbook-voice",
+          "adapter_version": "2.0.0",
+          "model_assets": [
+            {
+              "schema_id": "whisperbook.model_asset",
+              "schema_version": 2,
+              "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+              "media_type": "application/octet-stream",
+              "byte_length": 31
+            }
+          ],
+          "semantic_settings": {
+            "speed": 1.0,
+            "num_steps": 5,
+            "encoding": "opus"
+          },
+          "default_runtime_hints": {
+            "num_threads": 2,
+            "accelerator": "cpu"
+          },
+          "languages": [
+            "en",
+            "en-US"
+          ],
+          "features": []
         }
       ]
     }

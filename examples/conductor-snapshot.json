@@ -1,71 +1,717 @@
 {
-  "schema_version": 1,
-  "book_id": "book-1",
-  "revision": 1,
-  "event_cursor": 1,
+  "schema_version": 2,
+  "book_id": "book-lamp-keeper",
+  "revision": 5,
+  "event_cursor": 5,
   "compacted_through": 0,
   "source_snapshot": {
     "schema_id": "whisperbook.source_snapshot",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schema_version": 2,
+    "sha256": "7d1081fb4042d0c40dd150d9a515fc51c49b8b6bf2ebaf7336d163563f9d6ddb",
     "media_type": "application/json",
-    "byte_length": 0
+    "byte_length": 326
   },
-  "source_text": null,
+  "source_text": {
+    "schema_id": "whisperbook.source_bytes",
+    "schema_version": 2,
+    "sha256": "d42ad817195b754bee1b9e17dc90edb539509e525a85996e41766b702316a5b1",
+    "media_type": "text/plain",
+    "byte_length": 179
+  },
   "profile": {
-    "profile_id": "default",
-    "adapter_id": "example-adapter",
-    "adapter_version": "0.1.0",
-    "model_assets": [],
-    "settings": {}
+    "profile_id": "supertonic-en-v2",
+    "adapter_id": "whisperbook-voice",
+    "adapter_version": "2.0.0",
+    "model_assets": [
+      {
+        "schema_id": "whisperbook.model_asset",
+        "schema_version": 2,
+        "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+        "media_type": "application/octet-stream",
+        "byte_length": 31
+      }
+    ],
+    "semantic_settings": {
+      "speed": 1.0,
+      "num_steps": 5,
+      "encoding": "opus"
+    },
+    "runtime_hints": {
+      "num_threads": 4,
+      "accelerator": "cpu"
+    }
   },
-  "accepted_artifacts": [],
-  "reading_book": null,
-  "reading": null,
-  "cast_proposal": null,
-  "cast_revision": 0,
-  "candidate_proposals": {},
-  "characters": {},
-  "candidate_bindings": {},
+  "accepted_artifacts": [
+    {
+      "schema_id": "whisperbook.reading_book",
+      "schema_version": 2,
+      "sha256": "f209380567a58fd15133729d1913b595e66c1fe7b6a1913265f5222813397fd4",
+      "media_type": "application/json",
+      "byte_length": 1698
+    },
+    {
+      "schema_id": "whisperbook.script_fragment",
+      "schema_version": 2,
+      "sha256": "c77922820b8981cbc08f2d1174c40247f4eef04d8707a442865348cde4488933",
+      "media_type": "application/json",
+      "byte_length": 1476
+    },
+    {
+      "schema_id": "whisperbook.pronunciation_intents",
+      "schema_version": 2,
+      "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+      "media_type": "application/json",
+      "byte_length": 190
+    }
+  ],
+  "reading_book": {
+    "schema_id": "whisperbook.reading_book",
+    "schema_version": 2,
+    "sha256": "f209380567a58fd15133729d1913b595e66c1fe7b6a1913265f5222813397fd4",
+    "media_type": "application/json",
+    "byte_length": 1698
+  },
+  "reading": {
+    "schema_id": "whisperbook.reading_book",
+    "schema_version": 2,
+    "raw_book": {
+      "schema_id": "whisperbook.raw_book",
+      "schema_version": 2,
+      "sha256": "a768d1905ec2ccfdf058110f1b90d1ef0879c8b30618a61873915424655ff22a",
+      "media_type": "application/json",
+      "byte_length": 1081
+    },
+    "language": "en",
+    "title": "The Lamp Keeper",
+    "author": "A. Sample",
+    "cover": {
+      "schema_id": "whisperbook.cover_image",
+      "schema_version": 2,
+      "sha256": "b90b2af80a89553bf2c2da5be170449a0e7e7cf3605aaec51a5105e5dd746782",
+      "media_type": "image/png",
+      "byte_length": 25
+    },
+    "chapters": [
+      {
+        "chapter_id": "ch-1",
+        "title": "Chapter 1: The Lantern",
+        "block_ids": [
+          "b-1",
+          "b-2"
+        ]
+      },
+      {
+        "chapter_id": "ch-2",
+        "title": "Chapter 2: The Pier",
+        "block_ids": [
+          "b-3"
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "block_id": "b-1",
+        "text": "Zoë opened the lantern door. “Bonjour, my friend,” she whispered.",
+        "role": "dialogue",
+        "source_ranges": [
+          {
+            "start": 0,
+            "end": 70
+          }
+        ],
+        "language_ranges": [
+          {
+            "range": {
+              "start": 33,
+              "end": 40
+            },
+            "language": "fr"
+          }
+        ],
+        "style_ranges": [
+          {
+            "range": {
+              "start": 30,
+              "end": 55
+            },
+            "style": "italic"
+          }
+        ]
+      },
+      {
+        "block_id": "b-2",
+        "text": "“Who goes there?” someone called from the fog.",
+        "role": "dialogue",
+        "source_ranges": [
+          {
+            "start": 72,
+            "end": 122
+          }
+        ]
+      },
+      {
+        "block_id": "b-3",
+        "text": "Émile stepped onto the stone pier and raised his lamp.",
+        "role": "narration",
+        "source_ranges": [
+          {
+            "start": 124,
+            "end": 179
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "status": "complete",
+      "source_ranges": [
+        {
+          "start": 0,
+          "end": 179
+        }
+      ],
+      "missing_ranges": []
+    },
+    "source_map": [
+      {
+        "block_id": "b-1",
+        "reading_range": {
+          "start": 0,
+          "end": 70
+        },
+        "raw_block_id": "raw-b1",
+        "raw_range": {
+          "start": 0,
+          "end": 70
+        }
+      },
+      {
+        "block_id": "b-2",
+        "reading_range": {
+          "start": 0,
+          "end": 50
+        },
+        "raw_block_id": "raw-b2",
+        "raw_range": {
+          "start": 0,
+          "end": 50
+        }
+      },
+      {
+        "block_id": "b-3",
+        "reading_range": {
+          "start": 0,
+          "end": 55
+        },
+        "raw_block_id": "raw-b3",
+        "raw_range": {
+          "start": 0,
+          "end": 55
+        }
+      }
+    ]
+  },
+  "cast_proposal": {
+    "schema_id": "whisperbook.cast_candidates",
+    "schema_version": 2,
+    "sha256": "af2e07f44bda427304d0d6bb399611f5607158bd205defbaf5912abf54d07d95",
+    "media_type": "application/json",
+    "byte_length": 614
+  },
+  "cast_revision": 1,
+  "candidate_proposals": {
+    "ch-1": {
+      "schema_id": "whisperbook.cast_candidates",
+      "schema_version": 2,
+      "sha256": "af2e07f44bda427304d0d6bb399611f5607158bd205defbaf5912abf54d07d95",
+      "media_type": "application/json",
+      "byte_length": 614
+    }
+  },
+  "characters": {
+    "char-zoe": {
+      "logical_character_id": "char-zoe",
+      "aliases": [
+        "Zoë"
+      ],
+      "voice_id": "en-supertonic-f2",
+      "anchors": [
+        {
+          "source_snapshot": {
+            "schema_id": "whisperbook.source_snapshot",
+            "schema_version": 2,
+            "sha256": "7d1081fb4042d0c40dd150d9a515fc51c49b8b6bf2ebaf7336d163563f9d6ddb",
+            "media_type": "application/json",
+            "byte_length": 326
+          },
+          "range": {
+            "start": 0,
+            "end": 4
+          },
+          "quote": "Zoë",
+          "prefix": "",
+          "suffix": " opened the lantern door."
+        }
+      ]
+    }
+  },
+  "candidate_bindings": {
+    "cand-zoe": "char-zoe"
+  },
   "corrections": [],
-  "script": null,
-  "script_ref": null,
-  "scripts": {},
-  "script_refs": {},
-  "utterances": [],
+  "script": {
+    "schema_id": "whisperbook.script",
+    "schema_version": 2,
+    "reading_book": {
+      "schema_id": "whisperbook.reading_book",
+      "schema_version": 2,
+      "sha256": "f209380567a58fd15133729d1913b595e66c1fe7b6a1913265f5222813397fd4",
+      "media_type": "application/json",
+      "byte_length": 1698
+    },
+    "segmentation": {
+      "schema_id": "whisperbook.segmentation",
+      "schema_version": 2,
+      "sha256": "68f32087bcdd3745f32ec92d9995eae825c19dd1e7a4bcc436d5d86a57ce55b8",
+      "media_type": "application/json",
+      "byte_length": 708
+    },
+    "attribution": {
+      "schema_id": "whisperbook.attribution",
+      "schema_version": 2,
+      "sha256": "de7f21ce5b155f656728c1a1d9f53d806522fbcdfb21371e47e6749927d9ba80",
+      "media_type": "application/json",
+      "byte_length": 1339
+    },
+    "voice_assignment": {
+      "schema_id": "whisperbook.voice_assignment",
+      "schema_version": 2,
+      "sha256": "1b8e7491ea72d52ce7efa3aaa3490041bf733fe47181732d1c929155a8b9fc2a",
+      "media_type": "application/json",
+      "byte_length": 614
+    },
+    "pronunciations": {
+      "schema_id": "whisperbook.pronunciation_intents",
+      "schema_version": 2,
+      "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+      "media_type": "application/json",
+      "byte_length": 190
+    },
+    "chapter_id": "ch-1",
+    "utterances": [
+      {
+        "utterance_id": "u-0001",
+        "block_id": "b-1",
+        "range": {
+          "start": 0,
+          "end": 30
+        },
+        "text": "Zoë opened the lantern door. ",
+        "speaker_kind": "narrator",
+        "voice_id": "en-supertonic-f1",
+        "pause_after_ms": 250,
+        "language": "en"
+      },
+      {
+        "utterance_id": "u-0002",
+        "block_id": "b-1",
+        "range": {
+          "start": 30,
+          "end": 33
+        },
+        "text": "“",
+        "speaker_kind": "candidate",
+        "candidate_id": "cand-zoe",
+        "voice_id": "en-supertonic-f2",
+        "pause_after_ms": 0,
+        "language": "en"
+      },
+      {
+        "utterance_id": "u-0003",
+        "block_id": "b-1",
+        "range": {
+          "start": 33,
+          "end": 40
+        },
+        "text": "Bonjour",
+        "speaker_kind": "candidate",
+        "candidate_id": "cand-zoe",
+        "voice_id": "en-supertonic-f2",
+        "pause_after_ms": 0,
+        "language": "fr",
+        "read_as": "en"
+      },
+      {
+        "utterance_id": "u-0004",
+        "block_id": "b-1",
+        "range": {
+          "start": 40,
+          "end": 55
+        },
+        "text": ", my friend,”",
+        "speaker_kind": "candidate",
+        "candidate_id": "cand-zoe",
+        "voice_id": "en-supertonic-f2",
+        "pause_after_ms": 250,
+        "language": "en"
+      }
+    ]
+  },
+  "script_ref": {
+    "schema_id": "whisperbook.script",
+    "schema_version": 2,
+    "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
+    "media_type": "application/json",
+    "byte_length": 1962
+  },
+  "scripts": {
+    "ch-1": {
+      "schema_id": "whisperbook.script",
+      "schema_version": 2,
+      "reading_book": {
+        "schema_id": "whisperbook.reading_book",
+        "schema_version": 2,
+        "sha256": "f209380567a58fd15133729d1913b595e66c1fe7b6a1913265f5222813397fd4",
+        "media_type": "application/json",
+        "byte_length": 1698
+      },
+      "segmentation": {
+        "schema_id": "whisperbook.segmentation",
+        "schema_version": 2,
+        "sha256": "68f32087bcdd3745f32ec92d9995eae825c19dd1e7a4bcc436d5d86a57ce55b8",
+        "media_type": "application/json",
+        "byte_length": 708
+      },
+      "attribution": {
+        "schema_id": "whisperbook.attribution",
+        "schema_version": 2,
+        "sha256": "de7f21ce5b155f656728c1a1d9f53d806522fbcdfb21371e47e6749927d9ba80",
+        "media_type": "application/json",
+        "byte_length": 1339
+      },
+      "voice_assignment": {
+        "schema_id": "whisperbook.voice_assignment",
+        "schema_version": 2,
+        "sha256": "1b8e7491ea72d52ce7efa3aaa3490041bf733fe47181732d1c929155a8b9fc2a",
+        "media_type": "application/json",
+        "byte_length": 614
+      },
+      "pronunciations": {
+        "schema_id": "whisperbook.pronunciation_intents",
+        "schema_version": 2,
+        "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+        "media_type": "application/json",
+        "byte_length": 190
+      },
+      "chapter_id": "ch-1",
+      "utterances": [
+        {
+          "utterance_id": "u-0001",
+          "block_id": "b-1",
+          "range": {
+            "start": 0,
+            "end": 30
+          },
+          "text": "Zoë opened the lantern door. ",
+          "speaker_kind": "narrator",
+          "voice_id": "en-supertonic-f1",
+          "pause_after_ms": 250,
+          "language": "en"
+        },
+        {
+          "utterance_id": "u-0002",
+          "block_id": "b-1",
+          "range": {
+            "start": 30,
+            "end": 33
+          },
+          "text": "“",
+          "speaker_kind": "candidate",
+          "candidate_id": "cand-zoe",
+          "voice_id": "en-supertonic-f2",
+          "pause_after_ms": 0,
+          "language": "en"
+        },
+        {
+          "utterance_id": "u-0003",
+          "block_id": "b-1",
+          "range": {
+            "start": 33,
+            "end": 40
+          },
+          "text": "Bonjour",
+          "speaker_kind": "candidate",
+          "candidate_id": "cand-zoe",
+          "voice_id": "en-supertonic-f2",
+          "pause_after_ms": 0,
+          "language": "fr",
+          "read_as": "en"
+        },
+        {
+          "utterance_id": "u-0004",
+          "block_id": "b-1",
+          "range": {
+            "start": 40,
+            "end": 55
+          },
+          "text": ", my friend,”",
+          "speaker_kind": "candidate",
+          "candidate_id": "cand-zoe",
+          "voice_id": "en-supertonic-f2",
+          "pause_after_ms": 250,
+          "language": "en"
+        }
+      ]
+    }
+  },
+  "script_refs": {
+    "ch-1": {
+      "schema_id": "whisperbook.script",
+      "schema_version": 2,
+      "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
+      "media_type": "application/json",
+      "byte_length": 1962
+    }
+  },
+  "utterances": [
+    {
+      "logical_utterance_id": "lu-0001",
+      "script_utterance_id": "u-0001",
+      "chapter_id": "ch-1",
+      "block_id": "b-1",
+      "range": {
+        "start": 0,
+        "end": 30
+      },
+      "original_text": "Zoë opened the lantern door. ",
+      "text": "Zoë opened the lantern door. ",
+      "logical_character_id": "narrator",
+      "voice_id": "en-supertonic-f1",
+      "voice_binding": {
+        "engine_id": "supertonic",
+        "preset_id": "F1",
+        "language": "en",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ]
+      },
+      "included": true,
+      "variant_id": "v-0",
+      "wanted_key": "390bf45058a33df15da035800836e71ca88e0707ed2c8a8eef2275b263f192ac",
+      "semantic_key": "ee7d4163bda01b72fd9886b06305d5d9a60c69b58ae3757c04a8813f11138105",
+      "render_request": {
+        "schema_id": "whisperbook.render_request",
+        "schema_version": 2,
+        "sha256": "b8be28ebc0c00be26767644e6f36c2cbb77175ad7e73624aaa4f98038e66a1d2",
+        "media_type": "application/json",
+        "byte_length": 1260
+      },
+      "placement_epoch": 1,
+      "adopted_take": {
+        "take": {
+          "schema_id": "whisperbook.take",
+          "schema_version": 2,
+          "sha256": "b25d149c08f3ade4775616280504adcd5ce734b4754b9622ee08be6efabf10eb",
+          "media_type": "application/json",
+          "byte_length": 917
+        },
+        "audio": {
+          "schema_id": "whisperbook.audio_bytes",
+          "schema_version": 2,
+          "sha256": "50ece52140452bbe23b697fc3b2c102e7a81b24310c5abe8bd01fd2e37020eb3",
+          "media_type": "audio/ogg",
+          "byte_length": 33
+        },
+        "timing": {
+          "schema_id": "whisperbook.timing",
+          "schema_version": 2,
+          "sha256": "090c135467e4611f292ae4cac2d876f44576a57c46f4361db5b884b7c4a862d1",
+          "media_type": "application/json",
+          "byte_length": 950
+        },
+        "wanted_key": "390bf45058a33df15da035800836e71ca88e0707ed2c8a8eef2275b263f192ac",
+        "sample_frames": 72000,
+        "sample_rate": 48000,
+        "channels": 1,
+        "encoding": "opus",
+        "semantic_text_sha256": "efe30f64181a3acab8ad4a34fae6ce39cde4673ca929d470434785fa2d7a67ea"
+      },
+      "prior_takes": [],
+      "alternatives": [],
+      "heard_ranges": {
+        "b25d149c08f3ade4775616280504adcd5ce734b4754b9622ee08be6efabf10eb": [
+          [
+            0,
+            12000
+          ]
+        ]
+      },
+      "heard_complete": false
+    }
+  ],
   "playback": {
     "intent": "paused",
-    "logical_utterance_id": null,
-    "sample_frame": 0,
-    "active_take": null,
-    "can_play": false,
-    "finish_current_utterance": false
+    "logical_utterance_id": "lu-0001",
+    "sample_frame": 12000,
+    "active_take": {
+      "take": {
+        "schema_id": "whisperbook.take",
+        "schema_version": 2,
+        "sha256": "b25d149c08f3ade4775616280504adcd5ce734b4754b9622ee08be6efabf10eb",
+        "media_type": "application/json",
+        "byte_length": 917
+      },
+      "audio": {
+        "schema_id": "whisperbook.audio_bytes",
+        "schema_version": 2,
+        "sha256": "50ece52140452bbe23b697fc3b2c102e7a81b24310c5abe8bd01fd2e37020eb3",
+        "media_type": "audio/ogg",
+        "byte_length": 33
+      },
+      "timing": {
+        "schema_id": "whisperbook.timing",
+        "schema_version": 2,
+        "sha256": "090c135467e4611f292ae4cac2d876f44576a57c46f4361db5b884b7c4a862d1",
+        "media_type": "application/json",
+        "byte_length": 950
+      },
+      "wanted_key": "390bf45058a33df15da035800836e71ca88e0707ed2c8a8eef2275b263f192ac",
+      "sample_frames": 72000,
+      "sample_rate": 48000,
+      "channels": 1,
+      "encoding": "opus",
+      "semantic_text_sha256": "efe30f64181a3acab8ad4a34fae6ce39cde4673ca929d470434785fa2d7a67ea"
+    },
+    "can_play": true,
+    "finish_current_utterance": false,
+    "playback_speed": 1.15
   },
   "conditions": {
-    "network_allowed": false,
     "background_allowed": true,
     "thermal_state": "normal",
-    "power_connected": false
+    "power_connected": true
   },
   "requested_scope": {
-    "chapter_ids": [],
+    "chapter_ids": [
+      "ch-1"
+    ],
     "utterance_ids": []
   },
   "cast_snapshot": {
     "schema_id": "whisperbook.cast_snapshot",
-    "schema_version": 1,
-    "revision_id": "revision-1",
-    "characters": [],
-    "bindings": [],
+    "schema_version": 2,
+    "revision_id": "cast-rev-1",
+    "characters": [
+      {
+        "logical_character_id": "char-zoe",
+        "labels": [
+          "Zoë"
+        ],
+        "voice_id": "en-supertonic-f2",
+        "anchors": [
+          {
+            "source_snapshot": {
+              "schema_id": "whisperbook.source_snapshot",
+              "schema_version": 2,
+              "sha256": "7d1081fb4042d0c40dd150d9a515fc51c49b8b6bf2ebaf7336d163563f9d6ddb",
+              "media_type": "application/json",
+              "byte_length": 326
+            },
+            "range": {
+              "start": 0,
+              "end": 4
+            },
+            "quote": "Zoë",
+            "prefix": "",
+            "suffix": " opened the lantern door."
+          }
+        ]
+      }
+    ],
+    "bindings": [
+      {
+        "cast_candidates": {
+          "schema_id": "whisperbook.cast_candidates",
+          "schema_version": 2,
+          "sha256": "af2e07f44bda427304d0d6bb399611f5607158bd205defbaf5912abf54d07d95",
+          "media_type": "application/json",
+          "byte_length": 614
+        },
+        "candidate_id": "cand-zoe",
+        "logical_character_id": "char-zoe"
+      }
+    ],
     "redirects": []
   },
   "cast_snapshot_ref": {
     "schema_id": "whisperbook.cast_snapshot",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schema_version": 2,
+    "sha256": "dc3e6367c263374a647288ca48de05c8a7f4605ae2769298154f13053e6d82d4",
     "media_type": "application/json",
-    "byte_length": 0
+    "byte_length": 796
   },
-  "readiness": [],
-  "contiguous_ready_utterances": 0
+  "readiness": [
+    {
+      "logical_utterance_id": "lu-0001",
+      "status": "ready",
+      "timing_ready": true,
+      "heard_complete": false,
+      "wanted_key": "390bf45058a33df15da035800836e71ca88e0707ed2c8a8eef2275b263f192ac",
+      "placement_epoch": 1
+    }
+  ],
+  "contiguous_ready_utterances": 1,
+  "chapter_selection": null,
+  "voice_language_policy": {
+    "status": "supported",
+    "book_language": "en",
+    "text_languages": [
+      "en",
+      "fr"
+    ],
+    "voice_languages": [
+      "en",
+      "en-US"
+    ],
+    "missing_languages": [],
+    "read_as_by_chapter": {
+      "ch-1": 1
+    }
+  },
+  "identity_proposals": [],
+  "bookmarks": [
+    {
+      "bookmark_id": "bm-1",
+      "anchor": {
+        "source_snapshot": {
+          "schema_id": "whisperbook.source_snapshot",
+          "schema_version": 2,
+          "sha256": "7d1081fb4042d0c40dd150d9a515fc51c49b8b6bf2ebaf7336d163563f9d6ddb",
+          "media_type": "application/json",
+          "byte_length": 326
+        },
+        "range": {
+          "start": 0,
+          "end": 4
+        },
+        "quote": "Zoë",
+        "prefix": "",
+        "suffix": " opened the lantern door."
+      },
+      "note": "First lantern scene",
+      "created_at": "2026-12-04T12:05:00Z"
+    }
+  ],
+  "pronunciations": {
+    "schema_id": "whisperbook.pronunciation_intents",
+    "schema_version": 2,
+    "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+    "media_type": "application/json",
+    "byte_length": 190
+  }
 }

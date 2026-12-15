@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.1.0 — Dereferenced `voice.suggest` grants & isolated model-asset streaming budgets
+
+Backward-compatible SemVer minor release on the v2 wire (`VERSION = 2.1.0`, `schema_version: 2`, `operation_version: 2`, `telemetry_version: 2`).
+
+- **Isolated model-asset streaming budget (`whisperbook-wire` `Store`):** Added `DEFAULT_MAX_MODEL_BYTES` (8 GiB) and `StoreLimits.max_model_bytes` so O(1)-RAM streaming SHA-256 verification of pinned `whisperbook.model_asset` files (Supertonic 3 145 MB, Speaker Ranker 325–605 MB, Qwen3 2.5 GB) no longer exhausts the invocation payload input budget (`DEFAULT_MAX_INPUT_BYTES` raised to 512 MiB; `DEFAULT_MAX_STREAM_BYTES` 1 GiB; `DEFAULT_MAX_OUTPUT_BYTES` 512 MiB). Explicit `Invocation.limits.max_input_bytes` continues to cap both payload and model-asset reads strictly. Added `Store::put_binary_file` for O(1)-RAM streaming CAS commits of large binary artifacts.
+- **Dereferenced `voice.suggest` grants:** Moved `voice.suggest` out of full transitive closure into direct dereferenced grants (`[cast_candidates, voice_library]` + `execution_profile.model_assets`), eliminating O(book) mention-set/slice closure walks on large omnibuses while remaining backward-compatible with full-closure grant supersets.
+- **SemVer major-2 compatibility helper:** Added `whisperbook_wire::is_compatible_wire_version` so v2.0.x and v2.1.x hosts, processors, plugins, and Companion servers interoperate without exact minor-string pinning.
+
+## 2.0.0 — clean-slate Contracts v2.0 & `whisperbook-wire`
+
+Clean-slate major specification release (ADR 0022, ADR 0023, ADR 0025, ADR 0026). Drops all pre-release v1.0/1.1/1.2 wire shims, feature-flag dualities, and retired schemas. `VERSION` is `2.0.0`; all `$id` URIs use `https://whisperbook.dev/contracts/v2/...`; all artifacts use `schema_version: 2`; all operations use `operation_version: 2`; telemetry uses `telemetry_version: 2`.
+
+- **One unified book model (ADR 0022):** Bounded `script_fragment` windows, anchored character identity (rules I1–I12), merged passages (`<= 400` UTF-8 bytes with utterance 0 kept unmerged for fast TTFA), per-block `language`/`read_as`, chapter-slice Cast analysis, dereferenced grants, `Invocation.limits`, and pronunciation overrides are unconditional on every book. Removed `enable_character_identity`, `network_allowed`, `whole_book` analysis mode, `conductor-snapshot-v1.schema.json`, and `conductor-view.schema.json`.
+- **Semantic identity vs. advisory runtime hints:** `ExecutionProfile` splits `semantic_settings` (canonicalized into `derivation_key` / `wanted_key`) from `runtime_hints` (`num_threads`, `accelerator`, `batch_size`, excluded from cache identity). `provenance` carries `semantic_execution_profile` and logical adapter version (no OS shared-library filenames).
+- **Deduplicated operation matrix & new Voice operations:** Added `schemas/operations-matrix.schema.json` (shared by `request.schema.json` and `derivation-identity.schema.json`) covering 18 operations, adding `voice.render` (composite prepare + synthesize + optional inline timing) and `voice.preview` (ephemeral voice audition outputting `whisperbook.preview_audio`).
+- **Ogg/Opus takes, word timing, mastering, and M4B export (ADR 0025):** `take` supports `encoding` (`opus` | `wav` | `pcm_s16le`), `pre_skip_frames`, `loudness_lufs`, and optional `inline_timing`; `timing` adds `granularity` (`sentence` | `word`); `render_request` and `voice.render` support `mastering` (`target_lufs`, `trim_ms`, `fade_ms`) and `pronunciations`; `voice.export` and `export_manifest` support `m4b` and `opus` with `title`, `author`, `cover`, and chapter markers.
+- **Richer Document & Cast artifacts:** All 26 top-level artifact schemas are open (`additionalProperties: true`) while all 18 operation payload schemas remain strictly closed (`additionalProperties: false`). Added `style_ranges` (`italic` | `bold`), `block_role` (`verse`, `blockquote`, `table`), `raw_book`/`reading_book` metadata (`title`, `author`, `cover`), `attribution.decisions[].gender_hint` (valid only on `unknown` speech), structured `character_sheet.traits` & `mention_evidence`, and `prior_attribution` schema constraint.
+- **Conductor v2 commands, events, and live CAS GC (ADR 0025, ADR 0026):** Added `add_bookmark`, `remove_bookmark`, `set_playback_speed`, `set_pronunciations`, and `evict_heard_audio`; tagged every `conductor-book-event` with `event_kind` (`structure` | `playback`); added `bookmarks` collection to `conductor-window-reader`; expanded `forget_book` row counts to all 7 normalized SQLite tables; added local housekeeping action `compact_book`.
+- **Capabilities & telemetry v2:** Added `transport` (`in_process` | `plugin_binder` | `companion_https`) to `capabilities`, `permissive_fallback` to `pack-options` licences, and `host: "plugin"` / `process: "plugin"` to `telemetry-record` (`telemetry_version: 2`).
+- **Shared pure-protocol Rust crate (`rust/whisperbook-wire`, ADR 0023):** Added `whisperbook-wire` (`2.0.0`) containing v2 DTOs, RFC 8785 JCS, strict duplicate-key & safe-integer JSON parsing, unified CAS `Store`, cooperative cancellation + streaming `EventSink`, panic-safe C ABI streaming/cancellation helpers, and CLI runner.
+
 ## 1.2.0 — unreleased proposal
 
 Additive and negotiated: no existing operation version, version-1 artifact,

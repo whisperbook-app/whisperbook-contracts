@@ -1,8 +1,9 @@
 {
-  "execution_id": "execution-1",
+  "execution_id": "ex-voice-render",
   "attempt_id": "attempt-1",
   "sequence": 0,
   "type": "progress",
-  "done": 0,
-  "total": 1
+  "done": 1,
+  "total": 2,
+  "message": "synthesizing opus"
 }

@@ -1,48 +1,76 @@
 {
-  "execution_id": "execution-1",
+  "execution_id": "ex-voice-suggest",
   "attempt_id": "attempt-1",
+  "limits": {
+    "max_input_bytes": 67108864,
+    "max_output_bytes": 16777216,
+    "max_wall_ms": 30000
+  },
   "request": {
     "operation_id": "voice.suggest",
-    "operation_version": 1,
+    "operation_version": 2,
     "payload": {
       "cast_candidates": {
         "schema_id": "whisperbook.cast_candidates",
-        "schema_version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "schema_version": 2,
+        "sha256": "af2e07f44bda427304d0d6bb399611f5607158bd205defbaf5912abf54d07d95",
         "media_type": "application/json",
-        "byte_length": 0
+        "byte_length": 614
       },
       "voice_library": {
         "schema_id": "whisperbook.voice_library",
-        "schema_version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "schema_version": 2,
+        "sha256": "514040b7821a6e1c1add98fff83f039d601c9b21f4192ba3e8f0de6ae331d059",
         "media_type": "application/json",
-        "byte_length": 0
+        "byte_length": 1150
       }
     },
     "input_artifacts": [
       {
         "schema_id": "whisperbook.cast_candidates",
-        "schema_version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "schema_version": 2,
+        "sha256": "af2e07f44bda427304d0d6bb399611f5607158bd205defbaf5912abf54d07d95",
         "media_type": "application/json",
-        "byte_length": 0
+        "byte_length": 614
       },
       {
         "schema_id": "whisperbook.voice_library",
-        "schema_version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "schema_version": 2,
+        "sha256": "514040b7821a6e1c1add98fff83f039d601c9b21f4192ba3e8f0de6ae331d059",
         "media_type": "application/json",
-        "byte_length": 0
+        "byte_length": 1150
+      },
+      {
+        "schema_id": "whisperbook.model_asset",
+        "schema_version": 2,
+        "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+        "media_type": "application/octet-stream",
+        "byte_length": 31
       }
     ],
     "required_features": [],
     "execution_profile": {
-      "profile_id": "default",
-      "adapter_id": "example-adapter",
-      "adapter_version": "0.1.0",
-      "model_assets": [],
-      "settings": {}
+      "profile_id": "supertonic-en-v2",
+      "adapter_id": "whisperbook-voice",
+      "adapter_version": "2.0.0",
+      "model_assets": [
+        {
+          "schema_id": "whisperbook.model_asset",
+          "schema_version": 2,
+          "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+          "media_type": "application/octet-stream",
+          "byte_length": 31
+        }
+      ],
+      "semantic_settings": {
+        "speed": 1.0,
+        "num_steps": 5,
+        "encoding": "opus"
+      },
+      "runtime_hints": {
+        "num_threads": 4,
+        "accelerator": "cpu"
+      }
     }
   }
 }

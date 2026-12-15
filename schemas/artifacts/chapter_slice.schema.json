@@ -1,14 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/artifacts/chapter_slice.schema.json",
-  "description": "Deterministic projection of one chapter (extent chapter) or a contiguous run of its blocks (extent excerpt) of a reading_book, for chapter-sized Cast analysis (feature cast.chapter_slice.v1). It deliberately carries no reference to the parent reading_book. Unlike other artifacts it is closed: no unknown top-level field.",
+  "$id": "https://whisperbook.dev/contracts/v2/artifacts/chapter_slice.schema.json",
   "type": "object",
   "properties": {
     "schema_id": {
       "const": "whisperbook.chapter_slice"
     },
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "chapter_id": {
       "type": "string",
@@ -40,14 +39,7 @@
             "type": "string"
           },
           "role": {
-            "enum": [
-              "narration",
-              "dialogue",
-              "heading",
-              "note",
-              "furniture",
-              "unknown"
-            ]
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/block_role"
           },
           "language": {
             "type": "string",
@@ -56,7 +48,14 @@
           "language_ranges": {
             "type": "array",
             "items": {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/language_range"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/language_range"
+            },
+            "minItems": 1
+          },
+          "style_ranges": {
+            "type": "array",
+            "items": {
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/style_range"
             },
             "minItems": 1
           }
@@ -67,8 +66,7 @@
           "role"
         ],
         "additionalProperties": false
-      },
-      "minItems": 0
+      }
     }
   },
   "required": [
@@ -80,5 +78,5 @@
     "extent",
     "blocks"
   ],
-  "additionalProperties": false
+  "additionalProperties": true
 }

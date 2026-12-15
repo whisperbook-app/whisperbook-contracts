@@ -1,27 +1,58 @@
 {
   "schema_id": "whisperbook.render_request",
-  "schema_version": 1,
+  "schema_version": 2,
   "script": {
     "schema_id": "whisperbook.script",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schema_version": 2,
+    "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
     "media_type": "application/json",
-    "byte_length": 0
+    "byte_length": 1962
   },
   "realized_text_map": {
     "schema_id": "whisperbook.realized_text_map",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schema_version": 2,
+    "sha256": "4c24a619720f2e1676c078be1fb21e4c82fb6a92bcd244cd4262e137ed9a705d",
     "media_type": "application/json",
-    "byte_length": 0
+    "byte_length": 518
   },
-  "utterance_id": "u1",
-  "engine_text": "Hello",
-  "voice_id": "diagnostic",
-  "engine_id": "diagnostic-tone",
-  "preset_id": "440hz",
+  "utterance_id": "u-0001",
+  "engine_text": "ZOH-ee opened the lantern door. ",
+  "voice_id": "en-supertonic-f1",
+  "engine_id": "supertonic",
+  "preset_id": "F1",
   "language": "en",
-  "model_assets": [],
-  "settings": {},
-  "variant_id": "original"
+  "model_assets": [
+    {
+      "schema_id": "whisperbook.model_asset",
+      "schema_version": 2,
+      "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+      "media_type": "application/octet-stream",
+      "byte_length": 31
+    }
+  ],
+  "semantic_settings": {
+    "speed": 1.0,
+    "num_steps": 5,
+    "seed": 42
+  },
+  "pronunciations": {
+    "schema_id": "whisperbook.pronunciation_intents",
+    "schema_version": 2,
+    "sha256": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+    "media_type": "application/json",
+    "byte_length": 190
+  },
+  "mastering": {
+    "target_lufs": -16.0,
+    "trim_ms": 20,
+    "fade_ms": 5
+  },
+  "variant_id": "v-0",
+  "context": [
+    {
+      "text": "“Bonjour, my friend,”",
+      "position": "after",
+      "language": "en"
+    }
+  ]
 }

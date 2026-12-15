@@ -1,0 +1,67 @@
+{
+  "execution_id": "ex-voice-preview",
+  "attempt_id": "attempt-1",
+  "limits": {
+    "max_input_bytes": 67108864,
+    "max_output_bytes": 16777216,
+    "max_wall_ms": 30000
+  },
+  "request": {
+    "operation_id": "voice.preview",
+    "operation_version": 2,
+    "payload": {
+      "voice_library": {
+        "schema_id": "whisperbook.voice_library",
+        "schema_version": 2,
+        "sha256": "514040b7821a6e1c1add98fff83f039d601c9b21f4192ba3e8f0de6ae331d059",
+        "media_type": "application/json",
+        "byte_length": 1150
+      },
+      "voice_id": "en-supertonic-f2",
+      "text": "Welcome back to Whisperbook.",
+      "language": "en",
+      "speed": 1.0,
+      "format": "opus"
+    },
+    "input_artifacts": [
+      {
+        "schema_id": "whisperbook.voice_library",
+        "schema_version": 2,
+        "sha256": "514040b7821a6e1c1add98fff83f039d601c9b21f4192ba3e8f0de6ae331d059",
+        "media_type": "application/json",
+        "byte_length": 1150
+      },
+      {
+        "schema_id": "whisperbook.model_asset",
+        "schema_version": 2,
+        "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+        "media_type": "application/octet-stream",
+        "byte_length": 31
+      }
+    ],
+    "required_features": [],
+    "execution_profile": {
+      "profile_id": "supertonic-en-v2",
+      "adapter_id": "whisperbook-voice",
+      "adapter_version": "2.0.0",
+      "model_assets": [
+        {
+          "schema_id": "whisperbook.model_asset",
+          "schema_version": 2,
+          "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+          "media_type": "application/octet-stream",
+          "byte_length": 31
+        }
+      ],
+      "semantic_settings": {
+        "speed": 1.0,
+        "num_steps": 5,
+        "encoding": "opus"
+      },
+      "runtime_hints": {
+        "num_threads": 4,
+        "accelerator": "cpu"
+      }
+    }
+  }
+}

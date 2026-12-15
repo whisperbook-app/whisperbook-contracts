@@ -1,14 +1,14 @@
 {
   "schema_id": "whisperbook.source_snapshot",
-  "schema_version": 1,
-  "source_name": "authored.txt",
+  "schema_version": 2,
+  "source_name": "lamp-keeper.txt",
   "media_type": "text/plain",
-  "language": "fr",
+  "language": "en",
   "content": {
     "schema_id": "whisperbook.source_bytes",
-    "schema_version": 1,
-    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "schema_version": 2,
+    "sha256": "d42ad817195b754bee1b9e17dc90edb539509e525a85996e41766b702316a5b1",
     "media_type": "text/plain",
-    "byte_length": 5
+    "byte_length": 179
   }
 }

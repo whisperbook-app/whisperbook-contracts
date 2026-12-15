@@ -1,9 +1,9 @@
 {
-  "telemetry_version": 1,
+  "telemetry_version": 2,
   "rule": "A telemetry record is closed at every level. It holds no free text: names, units and enumerated attributes come from fixed lists, identifiers are salted SHA-256 hashes, and versions, profile ids and error codes follow restricted patterns. Each metric name fixes its unit and required attributes.",
   "accepted": [
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "metric",
       "name": "preparation.audio_rate",
       "time_unix_ms": 1795600000000,
@@ -20,7 +20,7 @@
       }
     },
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "metric",
       "name": "stage.duration",
       "time_unix_ms": 1795600000000,
@@ -36,7 +36,7 @@
       }
     },
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "metric",
       "name": "job.duration",
       "time_unix_ms": 1795600000000,
@@ -50,7 +50,7 @@
       }
     },
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "metric",
       "name": "cast.line_time",
       "time_unix_ms": 1795600000000,
@@ -63,7 +63,7 @@
       }
     },
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "metric",
       "name": "process.peak_memory",
       "time_unix_ms": 1795600000000,
@@ -75,7 +75,7 @@
       }
     },
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "metric",
       "name": "device.thermal_status",
       "time_unix_ms": 1795600000000,
@@ -87,7 +87,7 @@
       }
     },
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "metric",
       "name": "queue.depth",
       "time_unix_ms": 1795600000000,
@@ -99,7 +99,7 @@
       }
     },
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "metric",
       "name": "job.attempts",
       "time_unix_ms": 1795600000000,
@@ -113,7 +113,7 @@
       }
     },
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "metric",
       "name": "job.failures",
       "time_unix_ms": 1795600000000,
@@ -126,7 +126,7 @@
       }
     },
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "metric",
       "name": "chapter.first_recording_delay",
       "time_unix_ms": 1795600000000,
@@ -138,7 +138,7 @@
       }
     },
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "log",
       "name": "job.failed",
       "time_unix_ms": 1795600000000,
@@ -152,7 +152,7 @@
       }
     },
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "log",
       "name": "server.unreachable",
       "time_unix_ms": 1795600000000,
@@ -163,7 +163,7 @@
       }
     },
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "log",
       "name": "preparation.paused",
       "time_unix_ms": 1795600000000,
@@ -174,7 +174,7 @@
       }
     },
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "log",
       "name": "book.restarted",
       "time_unix_ms": 1795600000000,
@@ -185,7 +185,7 @@
       }
     },
     {
-      "telemetry_version": 1,
+      "telemetry_version": 2,
       "kind": "log",
       "name": "pack.installed",
       "time_unix_ms": 1795600000000,
@@ -195,13 +195,29 @@
         "component": "voice",
         "profile_id": "supertonic3-v1"
       }
+    },
+    {
+      "telemetry_version": 2,
+      "kind": "metric",
+      "name": "cast.line_time",
+      "time_unix_ms": 1764849600123,
+      "value": 18.4,
+      "unit": "ms",
+      "attributes": {
+        "component": "cast",
+        "host": "plugin",
+        "process": "plugin",
+        "profile_id": "en-speaker-ranker-qairt-v2",
+        "accelerator": "npu",
+        "adapter_version": "2.0.0"
+      }
     }
   ],
   "rejected": [
     {
       "id": "free-text-message",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "log",
         "name": "job.failed",
         "time_unix_ms": 1795600000000,
@@ -219,7 +235,7 @@
     {
       "id": "book-title-attribute",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -239,7 +255,7 @@
     {
       "id": "path-attribute",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -259,7 +275,7 @@
     {
       "id": "unhashed-book-id",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -278,7 +294,7 @@
     {
       "id": "upper-case-hash",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -297,7 +313,7 @@
     {
       "id": "profile-id-with-spaces",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -316,7 +332,7 @@
     {
       "id": "error-code-sentence",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "log",
         "name": "job.failed",
         "time_unix_ms": 1795600000000,
@@ -333,7 +349,7 @@
     {
       "id": "character-name-attribute",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -353,7 +369,7 @@
     {
       "id": "ip-address-attribute",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -373,7 +389,7 @@
     {
       "id": "token-attribute",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -393,7 +409,7 @@
     {
       "id": "wrong-unit",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -412,7 +428,7 @@
     {
       "id": "metric-without-value",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -430,7 +446,7 @@
     {
       "id": "negative-value",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -449,7 +465,7 @@
     {
       "id": "stage-duration-without-operation",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -467,7 +483,7 @@
     {
       "id": "log-with-value",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "log",
         "name": "job.failed",
         "time_unix_ms": 1795600000000,
@@ -485,7 +501,7 @@
     {
       "id": "job-failed-without-error-code",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "log",
         "name": "job.failed",
         "time_unix_ms": 1795600000000,
@@ -501,7 +517,7 @@
     {
       "id": "unknown-name",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "book.text",
         "time_unix_ms": 1795600000000,
@@ -520,7 +536,7 @@
     {
       "id": "metric-name-as-log",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "log",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -537,7 +553,7 @@
     {
       "id": "thermal-status-out-of-range",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "device.thermal_status",
         "time_unix_ms": 1795600000000,
@@ -552,7 +568,7 @@
     {
       "id": "thermal-status-fraction",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "device.thermal_status",
         "time_unix_ms": 1795600000000,
@@ -567,7 +583,7 @@
     {
       "id": "unknown-host",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -586,7 +602,7 @@
     {
       "id": "version-not-semver",
       "record": {
-        "telemetry_version": 1,
+        "telemetry_version": 2,
         "kind": "metric",
         "name": "stage.duration",
         "time_unix_ms": 1795600000000,
@@ -600,6 +616,26 @@
           "accelerator": "npu",
           "book_hash": "7f3c2a9e41d05b6c8e2f19a4d7b3c6e0f5a8d2b1c4e7f0a3d6b9c2e5f8a1d4b7",
           "adapter_version": "latest build"
+        }
+      }
+    },
+    {
+      "id": "v1-telemetry-version-rejected",
+      "record": {
+        "telemetry_version": 1,
+        "kind": "metric",
+        "name": "preparation.audio_rate",
+        "time_unix_ms": 1795600000000,
+        "value": 1.93,
+        "unit": "1",
+        "attributes": {
+          "host": "phone",
+          "process": "preparation",
+          "device_hash": "0b1e2d3c4f5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "app_version": "1.5.43",
+          "screen_on": true,
+          "charging": false,
+          "thermal_status": 1
         }
       }
     }

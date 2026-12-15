@@ -1,59 +1,60 @@
 {
+  "wire_version": "2.0.0",
   "cases": [
     {
-      "producer_wire_version": "1.0.0",
-      "consumer_wire_version": "1.0.0",
+      "producer_wire_version": "2.0.0",
+      "consumer_wire_version": "2.0.0",
       "value": {
         "schema_id": "whisperbook.source_snapshot",
-        "schema_version": 1,
-        "source_name": "fixture.txt",
+        "schema_version": 2,
+        "source_name": "lamp-keeper.txt",
         "media_type": "text/plain",
-        "language": "fr",
+        "language": "en",
         "content": {
           "schema_id": "whisperbook.source_bytes",
-          "schema_version": 1,
-          "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+          "schema_version": 2,
+          "sha256": "d42ad817195b754bee1b9e17dc90edb539509e525a85996e41766b702316a5b1",
           "media_type": "text/plain",
-          "byte_length": 5
+          "byte_length": 179
         }
       },
-      "stored_utf8": "{\"content\":{\"byte_length\":5,\"media_type\":\"text/plain\",\"schema_id\":\"whisperbook.source_bytes\",\"schema_version\":1,\"sha256\":\"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\"},\"language\":\"fr\",\"media_type\":\"text/plain\",\"schema_id\":\"whisperbook.source_snapshot\",\"schema_version\":1,\"source_name\":\"fixture.txt\"}",
-      "sha256": "01c4b81c35c326325c5f01ff3e0c8abd0f2963811f8134ac5ee946d6b4621d9b",
+      "stored_utf8": "{\"content\":{\"byte_length\":179,\"media_type\":\"text/plain\",\"schema_id\":\"whisperbook.source_bytes\",\"schema_version\":2,\"sha256\":\"d42ad817195b754bee1b9e17dc90edb539509e525a85996e41766b702316a5b1\"},\"language\":\"en\",\"media_type\":\"text/plain\",\"schema_id\":\"whisperbook.source_snapshot\",\"schema_version\":2,\"source_name\":\"lamp-keeper.txt\"}",
+      "sha256": "7d1081fb4042d0c40dd150d9a515fc51c49b8b6bf2ebaf7336d163563f9d6ddb",
       "expected": "accept_preserve_bytes"
     },
     {
-      "producer_wire_version": "1.1.0",
-      "consumer_wire_version": "1.0.0",
+      "producer_wire_version": "2.1.0",
+      "consumer_wire_version": "2.0.0",
       "value": {
         "schema_id": "whisperbook.source_snapshot",
-        "schema_version": 1,
-        "source_name": "fixture.txt",
+        "schema_version": 2,
+        "source_name": "lamp-keeper.txt",
         "media_type": "text/plain",
-        "language": "fr",
+        "language": "en",
         "content": {
           "schema_id": "whisperbook.source_bytes",
-          "schema_version": 1,
-          "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+          "schema_version": 2,
+          "sha256": "d42ad817195b754bee1b9e17dc90edb539509e525a85996e41766b702316a5b1",
           "media_type": "text/plain",
-          "byte_length": 5
+          "byte_length": 179
         },
         "producer_note": {
-          "version": "1.1.0",
-          "label": "metadata without changed required semantics"
+          "version": "2.1.0",
+          "label": "open-world artifact metadata"
         }
       },
-      "stored_utf8": "{\"content\":{\"byte_length\":5,\"media_type\":\"text/plain\",\"schema_id\":\"whisperbook.source_bytes\",\"schema_version\":1,\"sha256\":\"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\"},\"language\":\"fr\",\"media_type\":\"text/plain\",\"producer_note\":{\"label\":\"metadata without changed required semantics\",\"version\":\"1.1.0\"},\"schema_id\":\"whisperbook.source_snapshot\",\"schema_version\":1,\"source_name\":\"fixture.txt\"}",
-      "sha256": "6ab23c77df999834543a1bdf71a87e9ead77cb401f29efecd67be18a1d19a1a9",
+      "stored_utf8": "{\"content\":{\"byte_length\":179,\"media_type\":\"text/plain\",\"schema_id\":\"whisperbook.source_bytes\",\"schema_version\":2,\"sha256\":\"d42ad817195b754bee1b9e17dc90edb539509e525a85996e41766b702316a5b1\"},\"language\":\"en\",\"media_type\":\"text/plain\",\"producer_note\":{\"label\":\"open-world artifact metadata\",\"version\":\"2.1.0\"},\"schema_id\":\"whisperbook.source_snapshot\",\"schema_version\":2,\"source_name\":\"lamp-keeper.txt\"}",
+      "sha256": "3193946d18c5fbef8640c5c864d1e167b03eacbf0e1fab31e750ad5e0f46e3d4",
       "expected": "accept_preserve_bytes"
     }
   ],
   "feature_cases": [
     {
       "required_features": [
-        "capture.inline_utf8"
+        "diagnostic.audio"
       ],
       "advertised_features": [
-        "capture.inline_utf8"
+        "diagnostic.audio"
       ],
       "expected": "accept"
     },
@@ -62,150 +63,39 @@
         "future.semantic_transform"
       ],
       "advertised_features": [
-        "capture.inline_utf8"
+        "diagnostic.audio"
       ],
       "expected": "unsupported"
     },
     {
-      "required_features": [
-        "conductor.chapter_selection.v1"
-      ],
-      "advertised_features": [
-        "conductor.chapter_selection.v1",
-        "conductor.undo_correction.v1",
-        "conductor.snapshot.v2"
-      ],
-      "expected": "accept"
-    },
-    {
-      "required_features": [
-        "conductor.chapter_selection.v1"
-      ],
+      "required_features": [],
       "advertised_features": [],
-      "expected": "unsupported"
-    },
-    {
-      "required_features": [
-        "conductor.undo_correction.v1"
-      ],
-      "advertised_features": [
-        "conductor.chapter_selection.v1",
-        "conductor.undo_correction.v1",
-        "conductor.snapshot.v2"
-      ],
       "expected": "accept"
-    },
-    {
-      "required_features": [
-        "conductor.undo_correction.v1"
-      ],
-      "advertised_features": [],
-      "expected": "unsupported"
-    },
-    {
-      "required_features": [
-        "conductor.snapshot.v2"
-      ],
-      "advertised_features": [
-        "conductor.chapter_selection.v1",
-        "conductor.undo_correction.v1",
-        "conductor.snapshot.v2"
-      ],
-      "expected": "accept"
-    },
-    {
-      "required_features": [
-        "conductor.snapshot.v2"
-      ],
-      "advertised_features": [],
-      "expected": "unsupported"
-    },
-    {
-      "required_features": [
-        "cast.chapter_slice.v1"
-      ],
-      "advertised_features": [
-        "cast.chapter_slice.v1"
-      ],
-      "expected": "accept"
-    },
-    {
-      "required_features": [
-        "cast.chapter_slice.v1"
-      ],
-      "advertised_features": [],
-      "expected": "unsupported"
-    },
-    {
-      "required_features": [
-        "reading.block_language.v1"
-      ],
-      "advertised_features": [
-        "reading.block_language.v1"
-      ],
-      "expected": "accept"
-    },
-    {
-      "required_features": [
-        "reading.block_language.v1"
-      ],
-      "advertised_features": [],
-      "expected": "unsupported"
-    },
-    {
-      "required_features": [
-        "conductor.cast_analysis.v1"
-      ],
-      "advertised_features": [
-        "conductor.cast_analysis.v1"
-      ],
-      "expected": "accept"
-    },
-    {
-      "required_features": [
-        "conductor.cast_analysis.v1"
-      ],
-      "advertised_features": [
-        "conductor.snapshot.v2"
-      ],
-      "expected": "unsupported"
-    },
-    {
-      "required_features": [
-        "conductor.voice_languages.v1"
-      ],
-      "advertised_features": [
-        "conductor.voice_languages.v1"
-      ],
-      "expected": "accept"
-    },
-    {
-      "required_features": [
-        "conductor.voice_languages.v1"
-      ],
-      "advertised_features": [
-        "conductor.snapshot.v2"
-      ],
-      "expected": "unsupported"
     }
   ],
   "version_cases": [
     {
-      "producer": "1.1.0",
-      "consumer": "1.0.0",
+      "producer": "2.1.0",
+      "consumer": "2.0.0",
       "required_features": [],
       "expected": "accept_known_semantics"
     },
     {
-      "producer": "2.0.0",
-      "consumer": "1.0.0",
+      "producer": "3.0.0",
+      "consumer": "2.0.0",
       "required_features": [],
       "expected": "unsupported"
     },
     {
-      "artifact_schema_version": 2,
+      "producer": "1.2.0",
+      "consumer": "2.0.0",
+      "required_features": [],
+      "expected": "unsupported"
+    },
+    {
+      "artifact_schema_version": 3,
       "supported_artifact_versions": [
-        1
+        2
       ],
       "expected": "unsupported"
     }

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/execution-snapshot.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/execution-snapshot.schema.json",
   "type": "object",
   "properties": {
     "execution_id": {
@@ -42,15 +42,15 @@
     "events": {
       "type": "array",
       "items": {
-        "$ref": "https://whisperbook.dev/contracts/v1/event.schema.json"
+        "$ref": "https://whisperbook.dev/contracts/v2/event.schema.json"
       },
       "minItems": 0
     },
     "result": {
-      "$ref": "https://whisperbook.dev/contracts/v1/result.schema.json"
+      "$ref": "https://whisperbook.dev/contracts/v2/result.schema.json"
     },
     "error": {
-      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/error"
+      "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/error"
     }
   },
   "required": [

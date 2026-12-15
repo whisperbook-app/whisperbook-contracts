@@ -1,8 +1,46 @@
 {
   "schema_id": "whisperbook.cast_snapshot",
-  "schema_version": 1,
-  "revision_id": "revision-1",
-  "characters": [],
-  "bindings": [],
+  "schema_version": 2,
+  "revision_id": "cast-rev-1",
+  "characters": [
+    {
+      "logical_character_id": "char-zoe",
+      "labels": [
+        "Zoë"
+      ],
+      "voice_id": "en-supertonic-f2",
+      "anchors": [
+        {
+          "source_snapshot": {
+            "schema_id": "whisperbook.source_snapshot",
+            "schema_version": 2,
+            "sha256": "7d1081fb4042d0c40dd150d9a515fc51c49b8b6bf2ebaf7336d163563f9d6ddb",
+            "media_type": "application/json",
+            "byte_length": 326
+          },
+          "range": {
+            "start": 0,
+            "end": 4
+          },
+          "quote": "Zoë",
+          "prefix": "",
+          "suffix": " opened the lantern door."
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "cast_candidates": {
+        "schema_id": "whisperbook.cast_candidates",
+        "schema_version": 2,
+        "sha256": "af2e07f44bda427304d0d6bb399611f5607158bd205defbaf5912abf54d07d95",
+        "media_type": "application/json",
+        "byte_length": 614
+      },
+      "candidate_id": "cand-zoe",
+      "logical_character_id": "char-zoe"
+    }
+  ],
   "redirects": []
 }

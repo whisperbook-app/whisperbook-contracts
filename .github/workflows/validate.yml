@@ -10,3 +10,17 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-dev.txt
       - run: python tooling/validate.py
+
+  whisperbook-wire:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust/whisperbook-wire
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt -- --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test

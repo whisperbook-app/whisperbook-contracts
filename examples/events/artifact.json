@@ -1,13 +1,13 @@
 {
-  "execution_id": "execution-1",
+  "execution_id": "ex-voice-render",
   "attempt_id": "attempt-1",
   "sequence": 1,
   "type": "artifact",
   "artifact": {
     "schema_id": "whisperbook.take",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schema_version": 2,
+    "sha256": "b25d149c08f3ade4775616280504adcd5ce734b4754b9622ee08be6efabf10eb",
     "media_type": "application/json",
-    "byte_length": 0
+    "byte_length": 917
   }
 }

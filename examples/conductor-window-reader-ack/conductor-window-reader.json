@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "view_type": "conductor.receipt_ref",
+  "command_id": "cmd-bm-1",
+  "book_id": "book-lamp-keeper",
+  "accepted": true,
+  "revision": 5,
+  "event_cursor": 5,
+  "receipt_ref": {
+    "schema_id": "whisperbook.command_receipt",
+    "schema_version": 2,
+    "sha256": "fa2dbb16941874aa474aa018df1a722512a8005fee45fd0d58b239f98a1c8b12",
+    "media_type": "application/json",
+    "byte_length": 612
+  }
+}

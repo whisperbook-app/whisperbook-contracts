@@ -1,24 +1,17 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whisperbook.dev/contracts/v2/synthesis-identity.schema.json",
+  "description": "Effective synthesis cache identity for voice.synthesize / voice.render. Excludes runtime_hints and host OS binary filenames.",
   "type": "object",
-  "required": [
-    "operation_id",
-    "operation_version",
-    "engine_text",
-    "language",
-    "voice_binding",
-    "execution_profile",
-    "output_settings",
-    "context",
-    "variant_id",
-    "required_features"
-  ],
-  "additionalProperties": false,
   "properties": {
     "operation_id": {
-      "const": "voice.synthesize"
+      "enum": [
+        "voice.synthesize",
+        "voice.render"
+      ]
     },
     "operation_version": {
-      "const": 1
+      "const": 2
     },
     "engine_text": {
       "type": "string"
@@ -29,12 +22,6 @@
     },
     "voice_binding": {
       "type": "object",
-      "required": [
-        "engine_id",
-        "preset_id",
-        "model_assets"
-      ],
-      "additionalProperties": false,
       "properties": {
         "engine_id": {
           "type": "string",
@@ -47,27 +34,38 @@
         "model_assets": {
           "type": "array",
           "items": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
           }
         }
-      }
+      },
+      "required": [
+        "engine_id",
+        "preset_id",
+        "model_assets"
+      ],
+      "additionalProperties": false
     },
     "execution_profile": {
-      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/execution_profile"
+      "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/semantic_execution_profile"
     },
     "output_settings": {
       "type": "object"
+    },
+    "pronunciation_digest": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "context": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "text",
-          "position",
-          "language"
-        ],
-        "additionalProperties": false,
         "properties": {
           "text": {
             "type": "string"
@@ -82,7 +80,13 @@
             "type": "string",
             "minLength": 1
           }
-        }
+        },
+        "required": [
+          "text",
+          "position",
+          "language"
+        ],
+        "additionalProperties": false
       }
     },
     "variant_id": {
@@ -98,6 +102,17 @@
       "uniqueItems": true
     }
   },
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/synthesis-identity.schema.json"
+  "required": [
+    "operation_id",
+    "operation_version",
+    "engine_text",
+    "language",
+    "voice_binding",
+    "execution_profile",
+    "output_settings",
+    "context",
+    "variant_id",
+    "required_features"
+  ],
+  "additionalProperties": false
 }

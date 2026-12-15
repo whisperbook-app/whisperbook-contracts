@@ -1,0 +1,15 @@
+{
+  "fragment": {
+    "schema_id": "whisperbook.script_fragment",
+    "schema_version": 2,
+    "sha256": "c77922820b8981cbc08f2d1174c40247f4eef04d8707a442865348cde4488933",
+    "media_type": "application/json",
+    "byte_length": 1476
+  },
+  "chapter_id": "ch-1",
+  "plan_key": "7cebd6bf49e0f6bf6d0955948aeb7ee48557716d6b2620f2dc05c1f885e8b8ae",
+  "accepted_through": 4,
+  "total_utterances": 4,
+  "added_utterance_count": 4,
+  "coverage_complete": true
+}

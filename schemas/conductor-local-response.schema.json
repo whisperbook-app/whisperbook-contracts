@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/conductor-local-response.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/conductor-local-response.schema.json",
   "oneOf": [
     {
       "type": "object",
@@ -9,7 +9,7 @@
           "const": false
         },
         "error": {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/error"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/error"
         }
       },
       "required": [
@@ -27,25 +27,34 @@
         "result": {
           "oneOf": [
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/conductor-receipt.schema.json"
+              "$ref": "https://whisperbook.dev/contracts/v2/conductor-receipt.schema.json"
             },
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/conductor-observation.schema.json"
+              "$ref": "https://whisperbook.dev/contracts/v2/conductor-observation.schema.json"
             },
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/conductor-work.schema.json"
+              "$ref": "https://whisperbook.dev/contracts/v2/conductor-work.schema.json"
             },
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/capabilities.schema.json"
+              "$ref": "https://whisperbook.dev/contracts/v2/capabilities.schema.json"
             },
             {
               "type": "array",
               "items": {
-                "$ref": "https://whisperbook.dev/contracts/v1/event.schema.json"
+                "$ref": "https://whisperbook.dev/contracts/v2/event.schema.json"
               }
             },
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/conductor-window-reader.schema.json"
+              "$ref": "https://whisperbook.dev/contracts/v2/conductor-window-reader.schema.json"
+            },
+            {
+              "$ref": "https://whisperbook.dev/contracts/v2/conductor-local-response.schema.json#/$defs/forget_book_result"
+            },
+            {
+              "$ref": "https://whisperbook.dev/contracts/v2/conductor-local-response.schema.json#/$defs/referenced_digests_result"
+            },
+            {
+              "$ref": "https://whisperbook.dev/contracts/v2/conductor-local-response.schema.json#/$defs/compact_book_result"
             }
           ]
         }
@@ -56,5 +65,173 @@
       ],
       "additionalProperties": false
     }
-  ]
+  ],
+  "$defs": {
+    "forget_book_result": {
+      "type": "object",
+      "description": "Result of local action forget_book.",
+      "properties": {
+        "book_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "forgotten": {
+          "type": "boolean"
+        },
+        "rows": {
+          "type": "object",
+          "properties": {
+            "books": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "book_playback": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "book_heard_ranges": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "book_bookmarks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "book_readings": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "book_events": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "receipts": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "books",
+            "book_playback",
+            "book_heard_ranges",
+            "book_bookmarks",
+            "book_readings",
+            "book_events",
+            "receipts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "book_id",
+        "forgotten",
+        "rows"
+      ],
+      "if": {
+        "properties": {
+          "forgotten": {
+            "const": true
+          }
+        },
+        "required": [
+          "forgotten"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rows": {
+            "properties": {
+              "books": {
+                "minimum": 1
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "rows": {
+            "properties": {
+              "books": {
+                "const": 0
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "referenced_digests_result": {
+      "type": "object",
+      "description": "Result of local action referenced_digests: sorted, deduplicated 64-lowercase-hex digests still named in remaining database rows.",
+      "properties": {
+        "sha256": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "compact_book_result": {
+      "type": "object",
+      "description": "Result of local action compact_book (ADR 0025).",
+      "properties": {
+        "book_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pruned_takes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "pruned_fragments": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "pruned_receipts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "reclaimable_sha256": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "uniqueItems": true
+        },
+        "vacuumed_pages": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "book_id",
+        "pruned_takes",
+        "pruned_fragments",
+        "pruned_receipts",
+        "reclaimable_sha256",
+        "vacuumed_pages"
+      ],
+      "additionalProperties": false
+    }
+  }
 }

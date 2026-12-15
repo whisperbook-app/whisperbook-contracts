@@ -1,16 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/artifacts/script_fragment.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/artifacts/script_fragment.schema.json",
   "type": "object",
   "properties": {
     "schema_id": {
       "const": "whisperbook.script_fragment"
     },
     "schema_version": {
-      "enum": [
-        1,
-        2
-      ]
+      "const": 2
     },
     "inputs": {
       "type": "object",
@@ -18,7 +15,7 @@
         "reading_book": {
           "allOf": [
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
             },
             {
               "properties": {
@@ -35,7 +32,7 @@
         "segmentation": {
           "allOf": [
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
             },
             {
               "properties": {
@@ -52,7 +49,7 @@
         "attribution": {
           "allOf": [
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
             },
             {
               "properties": {
@@ -69,12 +66,29 @@
         "voice_assignment": {
           "allOf": [
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
             },
             {
               "properties": {
                 "schema_id": {
                   "const": "whisperbook.voice_assignment"
+                },
+                "media_type": {
+                  "const": "application/json"
+                }
+              }
+            }
+          ]
+        },
+        "pronunciations": {
+          "allOf": [
+            {
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+            },
+            {
+              "properties": {
+                "schema_id": {
+                  "const": "whisperbook.pronunciation_intents"
                 },
                 "media_type": {
                   "const": "application/json"
@@ -150,7 +164,7 @@
     "script": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -161,10 +175,7 @@
               "const": "application/json"
             },
             "schema_version": {
-              "enum": [
-                1,
-                2
-              ]
+              "const": 2
             },
             "byte_length": {
               "maximum": 131072
@@ -187,7 +198,7 @@
     "next_cursor",
     "script"
   ],
-  "additionalProperties": false,
+  "additionalProperties": true,
   "$defs": {
     "cursor": {
       "type": "object",
@@ -214,7 +225,7 @@
         "reading_book": {
           "allOf": [
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
             },
             {
               "properties": {
@@ -231,7 +242,7 @@
         "segmentation": {
           "allOf": [
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
             },
             {
               "properties": {
@@ -248,7 +259,7 @@
         "attribution": {
           "allOf": [
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
             },
             {
               "properties": {
@@ -265,12 +276,29 @@
         "voice_assignment": {
           "allOf": [
             {
-              "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
             },
             {
               "properties": {
                 "schema_id": {
                   "const": "whisperbook.voice_assignment"
+                },
+                "media_type": {
+                  "const": "application/json"
+                }
+              }
+            }
+          ]
+        },
+        "pronunciations": {
+          "allOf": [
+            {
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+            },
+            {
+              "properties": {
+                "schema_id": {
+                  "const": "whisperbook.pronunciation_intents"
                 },
                 "media_type": {
                   "const": "application/json"
@@ -289,103 +317,5 @@
       "additionalProperties": false
     }
   },
-  "allOf": [
-    {
-      "if": {
-        "properties": {
-          "status": {
-            "const": "final"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "next_cursor": {
-            "type": "null"
-          }
-        }
-      },
-      "else": {
-        "properties": {
-          "next_cursor": {
-            "type": "object",
-            "properties": {
-              "plan_key": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{64}$"
-              },
-              "ordinal": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 9007199254740991
-              }
-            },
-            "required": [
-              "plan_key",
-              "ordinal"
-            ],
-            "additionalProperties": false
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "schema_version": {
-            "const": 1
-          }
-        },
-        "required": [
-          "schema_version"
-        ]
-      },
-      "then": {
-        "properties": {
-          "script": {
-            "properties": {
-              "schema_version": {
-                "const": 1
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "schema_version": {
-            "const": 2
-          }
-        },
-        "required": [
-          "schema_version"
-        ]
-      },
-      "then": {
-        "properties": {
-          "script": {
-            "properties": {
-              "schema_version": {
-                "const": 2
-              }
-            }
-          },
-          "inputs": {
-            "properties": {
-              "reading_book": {
-                "properties": {
-                  "schema_version": {
-                    "const": 2
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  ],
-  "description": "Required sequencing/coverage is carried by this manifest, never hidden in Script metadata. Half-open ordinals index the complete unchanged canonical utterance sequence. The manifest version equals the version of the Script it binds: version 2 (feature reading.block_language.v1) is identical to version 1 except that its script reference is version 2, and its inputs then name a version-2 reading_book. Cross-field equality, exact Script contents, progress, and for version 1 that the reading_book is version 1, are normative semantic checks."
+  "description": "Bounded window manifest of the canonical chapter utterance sequence in Contracts v2.0. Half-open ordinals index the complete chapter utterance sequence (utterance 0 unmerged for fast TTFA; remaining runs merged up to 400 UTF-8 bytes)."
 }

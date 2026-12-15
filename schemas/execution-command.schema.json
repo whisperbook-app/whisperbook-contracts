@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/execution-command.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/execution-command.schema.json",
   "oneOf": [
     {
       "type": "object",
@@ -9,7 +9,7 @@
           "const": "start"
         },
         "invocation": {
-          "$ref": "https://whisperbook.dev/contracts/v1/invocation.schema.json"
+          "$ref": "https://whisperbook.dev/contracts/v2/invocation.schema.json"
         },
         "request_digest": {
           "type": "string",
@@ -145,7 +145,7 @@
           "maximum": 9007199254740991
         },
         "event": {
-          "$ref": "https://whisperbook.dev/contracts/v1/event.schema.json"
+          "$ref": "https://whisperbook.dev/contracts/v2/event.schema.json"
         }
       },
       "required": [

@@ -1,8 +1,7 @@
 {
-  "description": "Authored lookup metadata and typed response-budget vectors only; not an imported BookState, observed audio or runtime acceptance proof. Excluded runs compactly model arbitrary distance between old/current MediaIDs.",
-  "capability": "conductor.utterance_anchor.v1",
+  "description": "Contracts v2.0 built-in anchored utterance page lookup and response-budget vectors.",
   "base_request": {
-    "schema_version": 1,
+    "schema_version": 2,
     "action": "page",
     "book_id": "anchor-book",
     "revision": 8,
@@ -27,42 +26,91 @@
   },
   "row_template": {
     "utterance": {
-      "logical_utterance_id": "lu-ed424ba9a54d318ddedf2bea",
-      "script_utterance_id": "u-3ebfef8cbcc7e562528a0f33",
-      "chapter_id": "original-chapter",
-      "block_id": "b0",
+      "logical_utterance_id": "lu-0001",
+      "script_utterance_id": "u-0001",
+      "chapter_id": "ch-1",
+      "block_id": "b-1",
       "range": {
         "start": 0,
-        "end": 16
+        "end": 30
       },
-      "original_text": "Élodie sourit. ",
-      "text": "Élodie sourit. ",
+      "original_text": "Zoë opened the lantern door. ",
+      "text": "Zoë opened the lantern door. ",
       "logical_character_id": "narrator",
-      "voice_id": "fr-authored",
+      "voice_id": "en-supertonic-f1",
       "voice_binding": {
-        "engine_id": "diagnostic-tone",
-        "preset_id": "440hz",
-        "language": "fr",
-        "model_assets": []
+        "engine_id": "supertonic",
+        "preset_id": "F1",
+        "language": "en",
+        "model_assets": [
+          {
+            "schema_id": "whisperbook.model_asset",
+            "schema_version": 2,
+            "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+            "media_type": "application/octet-stream",
+            "byte_length": 31
+          }
+        ]
       },
-      "included": false,
-      "variant_id": "initial",
-      "wanted_key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "semantic_key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-      "render_request": null,
+      "included": true,
+      "variant_id": "v-0",
+      "wanted_key": "390bf45058a33df15da035800836e71ca88e0707ed2c8a8eef2275b263f192ac",
+      "semantic_key": "ee7d4163bda01b72fd9886b06305d5d9a60c69b58ae3757c04a8813f11138105",
+      "render_request": {
+        "schema_id": "whisperbook.render_request",
+        "schema_version": 2,
+        "sha256": "b8be28ebc0c00be26767644e6f36c2cbb77175ad7e73624aaa4f98038e66a1d2",
+        "media_type": "application/json",
+        "byte_length": 1260
+      },
       "placement_epoch": 1,
-      "adopted_take": null,
+      "adopted_take": {
+        "take": {
+          "schema_id": "whisperbook.take",
+          "schema_version": 2,
+          "sha256": "b25d149c08f3ade4775616280504adcd5ce734b4754b9622ee08be6efabf10eb",
+          "media_type": "application/json",
+          "byte_length": 917
+        },
+        "audio": {
+          "schema_id": "whisperbook.audio_bytes",
+          "schema_version": 2,
+          "sha256": "50ece52140452bbe23b697fc3b2c102e7a81b24310c5abe8bd01fd2e37020eb3",
+          "media_type": "audio/ogg",
+          "byte_length": 33
+        },
+        "timing": {
+          "schema_id": "whisperbook.timing",
+          "schema_version": 2,
+          "sha256": "090c135467e4611f292ae4cac2d876f44576a57c46f4361db5b884b7c4a862d1",
+          "media_type": "application/json",
+          "byte_length": 950
+        },
+        "wanted_key": "390bf45058a33df15da035800836e71ca88e0707ed2c8a8eef2275b263f192ac",
+        "sample_frames": 72000,
+        "sample_rate": 48000,
+        "channels": 1,
+        "encoding": "opus",
+        "semantic_text_sha256": "efe30f64181a3acab8ad4a34fae6ce39cde4673ca929d470434785fa2d7a67ea"
+      },
       "prior_takes": [],
       "alternatives": [],
-      "heard_ranges": {},
+      "heard_ranges": {
+        "b25d149c08f3ade4775616280504adcd5ce734b4754b9622ee08be6efabf10eb": [
+          [
+            0,
+            12000
+          ]
+        ]
+      },
       "heard_complete": false
     },
     "script": {
       "schema_id": "whisperbook.script",
-      "schema_version": 1,
-      "sha256": "766e126ec5ac8cdc2cf59a63da5195a00cdab57b84deea15adffdade95162320",
+      "schema_version": 2,
+      "sha256": "719eafec25c13e10ecdfa1beb6e7de5c6b7adb6afa2d7f37324924453afacbe9",
       "media_type": "application/json",
-      "byte_length": 1295
+      "byte_length": 1962
     },
     "ordinal": 0
   },
@@ -251,34 +299,6 @@
       }
     }
   ],
-  "negotiation_cases": [
-    {
-      "id": "negotiated",
-      "surface": "book_page",
-      "advertised": [
-        "conductor.script_windows.v1",
-        "conductor.utterance_anchor.v1"
-      ],
-      "expected": "accept"
-    },
-    {
-      "id": "unadvertised-anchor",
-      "surface": "book_page",
-      "advertised": [
-        "conductor.script_windows.v1"
-      ],
-      "expected": "unsupported"
-    },
-    {
-      "id": "book-token-is-not-a-stage-requirement",
-      "surface": "stage_request",
-      "advertised": [
-        "conductor.script_windows.v1",
-        "conductor.utterance_anchor.v1"
-      ],
-      "expected": "unsupported"
-    }
-  ],
   "budget_cases": [
     {
       "id": "unicode-full-envelope-cap",
@@ -303,9 +323,5 @@
       "without_resolved_cursor_would_fit": true
     }
   ],
-  "nonanchor_example_sha256": {
-    "examples/script-windows/page/conductor-local-call.json": "2785435852e287c3231d70df460d684956f2532dbe2ed3a003fa892debf1dc85",
-    "examples/script-windows/page/conductor-window-reader.json": "1e7828c7a9f00b7a60047d1fdffe207fb51a6ee3f8c7e9c80cf3b39a4fa2d32e",
-    "examples/script-windows/page/conductor-local-response.json": "b6bb5bfeb894d5f5b15fb454e0a0c9781c6109facaf237a12244378a459555f2"
-  }
+  "wire_version": "2.0.0"
 }

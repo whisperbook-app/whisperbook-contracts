@@ -1,18 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/artifacts/render_request.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/artifacts/render_request.schema.json",
   "type": "object",
   "properties": {
     "schema_id": {
       "const": "whisperbook.render_request"
     },
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "script": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -26,7 +26,7 @@
     "realized_text_map": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -63,12 +63,28 @@
     "model_assets": {
       "type": "array",
       "items": {
-        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-      },
-      "minItems": 0
+        "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+      }
     },
-    "settings": {
+    "semantic_settings": {
       "type": "object"
+    },
+    "pronunciations": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.pronunciation_intents"
+            }
+          }
+        }
+      ]
+    },
+    "mastering": {
+      "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/mastering_options"
     },
     "variant_id": {
       "type": "string",
@@ -78,12 +94,6 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": [
-          "text",
-          "position",
-          "language"
-        ],
-        "additionalProperties": false,
         "properties": {
           "text": {
             "type": "string"
@@ -98,7 +108,13 @@
             "type": "string",
             "minLength": 1
           }
-        }
+        },
+        "required": [
+          "text",
+          "position",
+          "language"
+        ],
+        "additionalProperties": false
       }
     }
   },
@@ -114,7 +130,7 @@
     "preset_id",
     "language",
     "model_assets",
-    "settings",
+    "semantic_settings",
     "variant_id"
   ],
   "additionalProperties": true

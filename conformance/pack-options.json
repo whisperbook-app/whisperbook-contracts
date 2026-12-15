@@ -1,9 +1,9 @@
 {
-  "wire_version": "1.2.0",
+  "wire_version": "2.0.0",
   "rule": "pack, option_values and licences are capability-only: they are never part of an execution_profile or of any identity. Every entry naming a pack_id carries an identical pack object (RFC 8785 bytes) within one capabilities document. An entry has option_values exactly when it has a pack, with one declared value for each declared axis and nothing else. Within one operation, entries of one pack have distinct option_values, so a full choice selects at most one entry; the request then uses that entry's execution_profile tuple verbatim. Axis ids, values within an axis (ASCII case-insensitively), label language tags (ASCII case-insensitively) and (name, applies_to) licence pairs are distinct.",
   "capabilities": [
     {
-      "wire_version": "1.2.0",
+      "wire_version": "2.0.0",
       "adapter_id": "whisperbook-cast",
       "adapter_version": "1.6.0",
       "diagnostic": false,
@@ -11,7 +11,7 @@
         {
           "operation_id": "cast.attribute",
           "operation_versions": [
-            1
+            2
           ],
           "input_schema_versions": [],
           "output_schema_versions": [],
@@ -27,7 +27,7 @@
               "adapter_id": "whisperbook-cast",
               "adapter_version": "1.6.0",
               "model_assets": [],
-              "settings": {}
+              "semantic_settings": {}
             },
             {
               "profile_id": "en-speaker-ranker-v1-htp",
@@ -42,7 +42,7 @@
                   "byte_length": 1001
                 }
               ],
-              "settings": {},
+              "semantic_settings": {},
               "languages": [
                 "en"
               ],
@@ -117,7 +117,7 @@
                   "byte_length": 1002
                 }
               ],
-              "settings": {},
+              "semantic_settings": {},
               "languages": [
                 "en"
               ],
@@ -192,7 +192,7 @@
                   "byte_length": 1003
                 }
               ],
-              "settings": {},
+              "semantic_settings": {},
               "languages": [
                 "en"
               ],
@@ -250,10 +250,11 @@
             }
           ]
         }
-      ]
+      ],
+      "transport": "plugin_binder"
     },
     {
-      "wire_version": "1.2.0",
+      "wire_version": "2.0.0",
       "adapter_id": "whisperbook-voice",
       "adapter_version": "1.1.5",
       "diagnostic": false,
@@ -261,7 +262,7 @@
         {
           "operation_id": "voice.synthesize",
           "operation_versions": [
-            1
+            2
           ],
           "input_schema_versions": [],
           "output_schema_versions": [],
@@ -284,7 +285,7 @@
                   "byte_length": 1004
                 }
               ],
-              "settings": {},
+              "semantic_settings": {},
               "languages": [
                 "en"
               ],
@@ -390,7 +391,7 @@
       "id": "pack-differs-across-entries",
       "expected_error": "pack_mismatch",
       "capabilities": {
-        "wire_version": "1.2.0",
+        "wire_version": "2.0.0",
         "adapter_id": "whisperbook-cast",
         "adapter_version": "1.6.0",
         "diagnostic": false,
@@ -398,7 +399,7 @@
           {
             "operation_id": "cast.attribute",
             "operation_versions": [
-              1
+              2
             ],
             "input_schema_versions": [],
             "output_schema_versions": [],
@@ -414,7 +415,7 @@
                 "adapter_id": "whisperbook-cast",
                 "adapter_version": "1.6.0",
                 "model_assets": [],
-                "settings": {}
+                "semantic_settings": {}
               },
               {
                 "profile_id": "en-speaker-ranker-v1-htp",
@@ -429,7 +430,7 @@
                     "byte_length": 1001
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -504,7 +505,7 @@
                     "byte_length": 1002
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -579,7 +580,7 @@
                     "byte_length": 1003
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -644,7 +645,7 @@
       "id": "missing-axis-value",
       "expected_error": "option_values_mismatch",
       "capabilities": {
-        "wire_version": "1.2.0",
+        "wire_version": "2.0.0",
         "adapter_id": "whisperbook-cast",
         "adapter_version": "1.6.0",
         "diagnostic": false,
@@ -652,7 +653,7 @@
           {
             "operation_id": "cast.attribute",
             "operation_versions": [
-              1
+              2
             ],
             "input_schema_versions": [],
             "output_schema_versions": [],
@@ -668,7 +669,7 @@
                 "adapter_id": "whisperbook-cast",
                 "adapter_version": "1.6.0",
                 "model_assets": [],
-                "settings": {}
+                "semantic_settings": {}
               },
               {
                 "profile_id": "en-speaker-ranker-v1-htp",
@@ -683,7 +684,7 @@
                     "byte_length": 1001
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -756,7 +757,7 @@
                     "byte_length": 1002
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -831,7 +832,7 @@
                     "byte_length": 1003
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -896,7 +897,7 @@
       "id": "undeclared-axis-value",
       "expected_error": "option_values_mismatch",
       "capabilities": {
-        "wire_version": "1.2.0",
+        "wire_version": "2.0.0",
         "adapter_id": "whisperbook-cast",
         "adapter_version": "1.6.0",
         "diagnostic": false,
@@ -904,7 +905,7 @@
           {
             "operation_id": "cast.attribute",
             "operation_versions": [
-              1
+              2
             ],
             "input_schema_versions": [],
             "output_schema_versions": [],
@@ -920,7 +921,7 @@
                 "adapter_id": "whisperbook-cast",
                 "adapter_version": "1.6.0",
                 "model_assets": [],
-                "settings": {}
+                "semantic_settings": {}
               },
               {
                 "profile_id": "en-speaker-ranker-v1-htp",
@@ -935,7 +936,7 @@
                     "byte_length": 1001
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -1010,7 +1011,7 @@
                     "byte_length": 1002
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -1085,7 +1086,7 @@
                     "byte_length": 1003
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -1150,7 +1151,7 @@
       "id": "undeclared-axis",
       "expected_error": "option_values_mismatch",
       "capabilities": {
-        "wire_version": "1.2.0",
+        "wire_version": "2.0.0",
         "adapter_id": "whisperbook-cast",
         "adapter_version": "1.6.0",
         "diagnostic": false,
@@ -1158,7 +1159,7 @@
           {
             "operation_id": "cast.attribute",
             "operation_versions": [
-              1
+              2
             ],
             "input_schema_versions": [],
             "output_schema_versions": [],
@@ -1174,7 +1175,7 @@
                 "adapter_id": "whisperbook-cast",
                 "adapter_version": "1.6.0",
                 "model_assets": [],
-                "settings": {}
+                "semantic_settings": {}
               },
               {
                 "profile_id": "en-speaker-ranker-v1-htp",
@@ -1189,7 +1190,7 @@
                     "byte_length": 1001
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -1265,7 +1266,7 @@
                     "byte_length": 1002
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -1340,7 +1341,7 @@
                     "byte_length": 1003
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -1405,7 +1406,7 @@
       "id": "two-entries-one-choice",
       "expected_error": "duplicate_choice",
       "capabilities": {
-        "wire_version": "1.2.0",
+        "wire_version": "2.0.0",
         "adapter_id": "whisperbook-cast",
         "adapter_version": "1.6.0",
         "diagnostic": false,
@@ -1413,7 +1414,7 @@
           {
             "operation_id": "cast.attribute",
             "operation_versions": [
-              1
+              2
             ],
             "input_schema_versions": [],
             "output_schema_versions": [],
@@ -1429,7 +1430,7 @@
                 "adapter_id": "whisperbook-cast",
                 "adapter_version": "1.6.0",
                 "model_assets": [],
-                "settings": {}
+                "semantic_settings": {}
               },
               {
                 "profile_id": "en-speaker-ranker-v1-htp",
@@ -1444,7 +1445,7 @@
                     "byte_length": 1001
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -1519,7 +1520,7 @@
                     "byte_length": 1002
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -1594,7 +1595,7 @@
                     "byte_length": 1003
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -1659,7 +1660,7 @@
       "id": "option-values-without-pack",
       "expected_error": "option_values_without_pack",
       "capabilities": {
-        "wire_version": "1.2.0",
+        "wire_version": "2.0.0",
         "adapter_id": "whisperbook-cast",
         "adapter_version": "1.6.0",
         "diagnostic": false,
@@ -1667,7 +1668,7 @@
           {
             "operation_id": "cast.attribute",
             "operation_versions": [
-              1
+              2
             ],
             "input_schema_versions": [],
             "output_schema_versions": [],
@@ -1683,7 +1684,7 @@
                 "adapter_id": "whisperbook-cast",
                 "adapter_version": "1.6.0",
                 "model_assets": [],
-                "settings": {},
+                "semantic_settings": {},
                 "option_values": {}
               },
               {
@@ -1699,7 +1700,7 @@
                     "byte_length": 1001
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -1774,7 +1775,7 @@
                     "byte_length": 1002
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -1849,7 +1850,7 @@
                     "byte_length": 1003
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -1914,7 +1915,7 @@
       "id": "pack-without-option-values",
       "expected_error": "option_values_mismatch",
       "capabilities": {
-        "wire_version": "1.2.0",
+        "wire_version": "2.0.0",
         "adapter_id": "whisperbook-cast",
         "adapter_version": "1.6.0",
         "diagnostic": false,
@@ -1922,7 +1923,7 @@
           {
             "operation_id": "cast.attribute",
             "operation_versions": [
-              1
+              2
             ],
             "input_schema_versions": [],
             "output_schema_versions": [],
@@ -1938,7 +1939,7 @@
                 "adapter_id": "whisperbook-cast",
                 "adapter_version": "1.6.0",
                 "model_assets": [],
-                "settings": {}
+                "semantic_settings": {}
               },
               {
                 "profile_id": "en-speaker-ranker-v1-htp",
@@ -1953,7 +1954,7 @@
                     "byte_length": 1001
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -2028,7 +2029,7 @@
                     "byte_length": 1002
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -2103,7 +2104,7 @@
                     "byte_length": 1003
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -2165,7 +2166,7 @@
       "id": "duplicate-axis",
       "expected_error": "duplicate_axis",
       "capabilities": {
-        "wire_version": "1.2.0",
+        "wire_version": "2.0.0",
         "adapter_id": "whisperbook-cast",
         "adapter_version": "1.6.0",
         "diagnostic": false,
@@ -2173,7 +2174,7 @@
           {
             "operation_id": "cast.attribute",
             "operation_versions": [
-              1
+              2
             ],
             "input_schema_versions": [],
             "output_schema_versions": [],
@@ -2189,7 +2190,7 @@
                 "adapter_id": "whisperbook-cast",
                 "adapter_version": "1.6.0",
                 "model_assets": [],
-                "settings": {}
+                "semantic_settings": {}
               },
               {
                 "profile_id": "en-speaker-ranker-v1-htp",
@@ -2204,7 +2205,7 @@
                     "byte_length": 1001
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -2309,7 +2310,7 @@
                     "byte_length": 1002
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -2414,7 +2415,7 @@
                     "byte_length": 1003
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -2509,7 +2510,7 @@
       "id": "duplicate-value-ignoring-case",
       "expected_error": "duplicate_value",
       "capabilities": {
-        "wire_version": "1.2.0",
+        "wire_version": "2.0.0",
         "adapter_id": "whisperbook-cast",
         "adapter_version": "1.6.0",
         "diagnostic": false,
@@ -2517,7 +2518,7 @@
           {
             "operation_id": "cast.attribute",
             "operation_versions": [
-              1
+              2
             ],
             "input_schema_versions": [],
             "output_schema_versions": [],
@@ -2533,7 +2534,7 @@
                 "adapter_id": "whisperbook-cast",
                 "adapter_version": "1.6.0",
                 "model_assets": [],
-                "settings": {}
+                "semantic_settings": {}
               },
               {
                 "profile_id": "en-speaker-ranker-v1-htp",
@@ -2548,7 +2549,7 @@
                     "byte_length": 1001
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -2629,7 +2630,7 @@
                     "byte_length": 1002
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -2710,7 +2711,7 @@
                     "byte_length": 1003
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -2781,7 +2782,7 @@
       "id": "label-tags-ignoring-case",
       "expected_error": "duplicate_label_tag",
       "capabilities": {
-        "wire_version": "1.2.0",
+        "wire_version": "2.0.0",
         "adapter_id": "whisperbook-cast",
         "adapter_version": "1.6.0",
         "diagnostic": false,
@@ -2789,7 +2790,7 @@
           {
             "operation_id": "cast.attribute",
             "operation_versions": [
-              1
+              2
             ],
             "input_schema_versions": [],
             "output_schema_versions": [],
@@ -2805,7 +2806,7 @@
                 "adapter_id": "whisperbook-cast",
                 "adapter_version": "1.6.0",
                 "model_assets": [],
-                "settings": {}
+                "semantic_settings": {}
               },
               {
                 "profile_id": "en-speaker-ranker-v1-htp",
@@ -2820,7 +2821,7 @@
                     "byte_length": 1001
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -2896,7 +2897,7 @@
                     "byte_length": 1002
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -2972,7 +2973,7 @@
                     "byte_length": 1003
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -3038,7 +3039,7 @@
       "id": "duplicate-licence",
       "expected_error": "duplicate_licence",
       "capabilities": {
-        "wire_version": "1.2.0",
+        "wire_version": "2.0.0",
         "adapter_id": "whisperbook-cast",
         "adapter_version": "1.6.0",
         "diagnostic": false,
@@ -3046,7 +3047,7 @@
           {
             "operation_id": "cast.attribute",
             "operation_versions": [
-              1
+              2
             ],
             "input_schema_versions": [],
             "output_schema_versions": [],
@@ -3062,7 +3063,7 @@
                 "adapter_id": "whisperbook-cast",
                 "adapter_version": "1.6.0",
                 "model_assets": [],
-                "settings": {}
+                "semantic_settings": {}
               },
               {
                 "profile_id": "en-speaker-ranker-v1-htp",
@@ -3077,7 +3078,7 @@
                     "byte_length": 1001
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -3152,7 +3153,7 @@
                     "byte_length": 1002
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -3227,7 +3228,7 @@
                     "byte_length": 1003
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -3299,7 +3300,7 @@
       "id": "licences-without-pack",
       "expected_error": "licences_without_pack",
       "capabilities": {
-        "wire_version": "1.2.0",
+        "wire_version": "2.0.0",
         "adapter_id": "whisperbook-cast",
         "adapter_version": "1.6.0",
         "diagnostic": false,
@@ -3307,7 +3308,7 @@
           {
             "operation_id": "cast.attribute",
             "operation_versions": [
-              1
+              2
             ],
             "input_schema_versions": [],
             "output_schema_versions": [],
@@ -3323,7 +3324,7 @@
                 "adapter_id": "whisperbook-cast",
                 "adapter_version": "1.6.0",
                 "model_assets": [],
-                "settings": {},
+                "semantic_settings": {},
                 "licences": [
                   {
                     "name": "MIT",
@@ -3347,7 +3348,7 @@
                     "byte_length": 1001
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -3422,7 +3423,7 @@
                     "byte_length": 1002
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],
@@ -3497,7 +3498,7 @@
                     "byte_length": 1003
                   }
                 ],
-                "settings": {},
+                "semantic_settings": {},
                 "languages": [
                   "en"
                 ],

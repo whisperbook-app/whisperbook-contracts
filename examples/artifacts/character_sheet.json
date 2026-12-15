@@ -1,16 +1,33 @@
 {
   "schema_id": "whisperbook.character_sheet",
-  "schema_version": 1,
+  "schema_version": 2,
   "cast_candidates": {
     "schema_id": "whisperbook.cast_candidates",
-    "schema_version": 1,
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "schema_version": 2,
+    "sha256": "af2e07f44bda427304d0d6bb399611f5607158bd205defbaf5912abf54d07d95",
     "media_type": "application/json",
-    "byte_length": 0
+    "byte_length": 614
   },
-  "candidate_id": "c1",
-  "description": "Unresolved speaker",
+  "candidate_id": "cand-zoe",
+  "description": "Keeper of the lantern door who greets visitors softly in mixed English and French.",
+  "traits": {
+    "age_hint": "adult",
+    "role_hint": "lantern keeper",
+    "descriptors": [
+      "soft-spoken",
+      "bilingual"
+    ]
+  },
   "evidence": [
-    "m1"
+    {
+      "mentions": {
+        "schema_id": "whisperbook.mentions",
+        "schema_version": 2,
+        "sha256": "bf5c76feabb721f1c0a58e4621c6278ea151ca2bee25eada5db6af31ac4629de",
+        "media_type": "application/json",
+        "byte_length": 684
+      },
+      "mention_id": "m-1"
+    }
   ]
 }

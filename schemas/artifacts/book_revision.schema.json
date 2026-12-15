@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/artifacts/book_revision.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/artifacts/book_revision.schema.json",
   "type": "object",
   "properties": {
     "schema_id": {
       "const": "whisperbook.book_revision"
     },
     "schema_version": {
-      "const": 1
+      "const": 2
     },
     "revision_id": {
       "type": "string",
@@ -18,7 +18,7 @@
       "items": {
         "allOf": [
           {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
           },
           {
             "properties": {
@@ -36,7 +36,7 @@
       "items": {
         "allOf": [
           {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
           },
           {
             "properties": {
@@ -54,7 +54,7 @@
       "items": {
         "allOf": [
           {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
           },
           {
             "properties": {
@@ -68,7 +68,7 @@
       "minItems": 0
     },
     "coverage": {
-      "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/coverage"
+      "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/coverage"
     }
   },
   "required": [

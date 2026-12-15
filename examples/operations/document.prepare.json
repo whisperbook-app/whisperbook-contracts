@@ -1,35 +1,60 @@
 {
-  "execution_id": "execution-1",
+  "execution_id": "ex-document-prepare",
   "attempt_id": "attempt-1",
+  "limits": {
+    "max_input_bytes": 67108864,
+    "max_output_bytes": 16777216,
+    "max_wall_ms": 30000
+  },
   "request": {
     "operation_id": "document.prepare",
-    "operation_version": 1,
+    "operation_version": 2,
     "payload": {
       "raw_book": {
         "schema_id": "whisperbook.raw_book",
-        "schema_version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "schema_version": 2,
+        "sha256": "a768d1905ec2ccfdf058110f1b90d1ef0879c8b30618a61873915424655ff22a",
         "media_type": "application/json",
-        "byte_length": 0
+        "byte_length": 1081
       },
-      "language": "fr"
+      "language": "en"
     },
     "input_artifacts": [
       {
         "schema_id": "whisperbook.raw_book",
-        "schema_version": 1,
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "schema_version": 2,
+        "sha256": "a768d1905ec2ccfdf058110f1b90d1ef0879c8b30618a61873915424655ff22a",
         "media_type": "application/json",
-        "byte_length": 0
+        "byte_length": 1081
+      },
+      {
+        "schema_id": "whisperbook.source_snapshot",
+        "schema_version": 2,
+        "sha256": "7d1081fb4042d0c40dd150d9a515fc51c49b8b6bf2ebaf7336d163563f9d6ddb",
+        "media_type": "application/json",
+        "byte_length": 326
+      },
+      {
+        "schema_id": "whisperbook.source_bytes",
+        "schema_version": 2,
+        "sha256": "d42ad817195b754bee1b9e17dc90edb539509e525a85996e41766b702316a5b1",
+        "media_type": "text/plain",
+        "byte_length": 179
       }
     ],
     "required_features": [],
     "execution_profile": {
       "profile_id": "default",
-      "adapter_id": "example-adapter",
-      "adapter_version": "0.1.0",
+      "adapter_id": "whisperbook-document",
+      "adapter_version": "2.0.0",
       "model_assets": [],
-      "settings": {}
+      "semantic_settings": {
+        "reading_policy": "v2"
+      },
+      "runtime_hints": {
+        "num_threads": 2,
+        "accelerator": "cpu"
+      }
     }
   }
 }

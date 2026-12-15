@@ -1,5 +1,5 @@
 {
-  "wire_version": "1.2.0",
+  "wire_version": "2.0.0",
   "rule": "A request profile selects the one advertised entry with the identical execution_profile tuple. Its languages are the entry languages, else the operation languages; tags compare exactly, ASCII case-insensitively, with no prefix or region fallback. A required feature needs the entry to list it in features; an entry without features makes no claim.",
   "tag_cases": [
     {
@@ -61,7 +61,7 @@
     }
   ],
   "capabilities": {
-    "wire_version": "1.2.0",
+    "wire_version": "2.0.0",
     "adapter_id": "example-voice",
     "adapter_version": "0.2.0",
     "diagnostic": false,
@@ -69,7 +69,7 @@
       {
         "operation_id": "voice.prepare",
         "operation_versions": [
-          1
+          2
         ],
         "input_schema_versions": [
           {
@@ -111,7 +111,7 @@
             "adapter_id": "example-voice",
             "adapter_version": "0.2.0",
             "model_assets": [],
-            "settings": {},
+            "semantic_settings": {},
             "features": [
               "reading.block_language.v1",
               "grants.dereferenced.v1"
@@ -122,7 +122,7 @@
             "adapter_id": "example-voice",
             "adapter_version": "0.2.0",
             "model_assets": [],
-            "settings": {
+            "semantic_settings": {
               "speed": 1.25
             },
             "features": [
@@ -135,7 +135,7 @@
             "adapter_id": "example-voice",
             "adapter_version": "0.2.0",
             "model_assets": [],
-            "settings": {},
+            "semantic_settings": {},
             "languages": [
               "fr"
             ],
@@ -149,7 +149,7 @@
             "adapter_id": "example-voice",
             "adapter_version": "0.1.0",
             "model_assets": [],
-            "settings": {},
+            "semantic_settings": {},
             "features": []
           },
           {
@@ -157,7 +157,7 @@
             "adapter_id": "example-voice",
             "adapter_version": "0.0.9",
             "model_assets": [],
-            "settings": {}
+            "semantic_settings": {}
           }
         ]
       }
@@ -173,7 +173,7 @@
         "adapter_id": "example-voice",
         "adapter_version": "0.2.0",
         "model_assets": [],
-        "settings": {}
+        "semantic_settings": {}
       },
       "language": "en",
       "expected": "accept"
@@ -187,7 +187,7 @@
         "adapter_id": "example-voice",
         "adapter_version": "0.2.0",
         "model_assets": [],
-        "settings": {}
+        "semantic_settings": {}
       },
       "language": "en",
       "expected": "unsupported"
@@ -201,7 +201,7 @@
         "adapter_id": "example-voice",
         "adapter_version": "0.2.0",
         "model_assets": [],
-        "settings": {}
+        "semantic_settings": {}
       },
       "language": "FR",
       "expected": "accept"
@@ -215,7 +215,7 @@
         "adapter_id": "example-voice",
         "adapter_version": "0.2.0",
         "model_assets": [],
-        "settings": {
+        "semantic_settings": {
           "speed": 1.25
         }
       },
@@ -231,7 +231,7 @@
         "adapter_id": "example-voice",
         "adapter_version": "0.2.0",
         "model_assets": [],
-        "settings": {
+        "semantic_settings": {
           "speed": 1.5
         }
       },
@@ -246,7 +246,7 @@
         "adapter_id": "example-voice",
         "adapter_version": "0.2.0",
         "model_assets": [],
-        "settings": {}
+        "semantic_settings": {}
       },
       "required_feature": "reading.block_language.v1",
       "expected": "accept"
@@ -260,7 +260,7 @@
         "adapter_id": "example-voice",
         "adapter_version": "0.1.0",
         "model_assets": [],
-        "settings": {}
+        "semantic_settings": {}
       },
       "required_feature": "reading.block_language.v1",
       "expected": "unsupported"
@@ -274,7 +274,7 @@
         "adapter_id": "example-voice",
         "adapter_version": "0.0.9",
         "model_assets": [],
-        "settings": {}
+        "semantic_settings": {}
       },
       "required_feature": "reading.block_language.v1",
       "expected": "not_inferable"
@@ -287,7 +287,7 @@
         "adapter_id": "example-voice",
         "adapter_version": "0.2.0",
         "model_assets": [],
-        "settings": {}
+        "semantic_settings": {}
       },
       "required_feature": "future.semantic_transform",
       "expected": "unsupported"

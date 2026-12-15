@@ -1,28 +1,33 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/operations/voice.export.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/operations/voice.export.schema.json",
+  "description": "Streaming single-chapter or multi-chapter audiobook export in M4B, Opus, or WAV.",
   "type": "object",
   "properties": {
-    "script": {
-      "allOf": [
-        {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-        },
-        {
-          "properties": {
-            "schema_id": {
-              "const": "whisperbook.script"
+    "scripts": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+          },
+          {
+            "properties": {
+              "schema_id": {
+                "const": "whisperbook.script"
+              }
             }
           }
-        }
-      ]
+        ]
+      },
+      "minItems": 1
     },
     "takes": {
       "type": "array",
       "items": {
         "allOf": [
           {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
           },
           {
             "properties": {
@@ -32,15 +37,14 @@
             }
           }
         ]
-      },
-      "minItems": 0
+      }
     },
     "timings": {
       "type": "array",
       "items": {
         "allOf": [
           {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
           },
           {
             "properties": {
@@ -50,18 +54,46 @@
             }
           }
         ]
-      },
-      "minItems": 0
+      }
     },
     "format": {
       "enum": [
-        "wav",
-        "pcm_s16le"
+        "m4b",
+        "opus",
+        "wav"
       ]
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cover": {
+          "allOf": [
+            {
+              "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+            },
+            {
+              "properties": {
+                "schema_id": {
+                  "const": "whisperbook.cover_image"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
     }
   },
   "required": [
-    "script",
+    "scripts",
     "takes",
     "timings",
     "format"

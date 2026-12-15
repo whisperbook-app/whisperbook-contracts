@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/operations/cast.reconcile.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/operations/cast.reconcile.schema.json",
   "type": "object",
   "properties": {
     "mention_sets": {
@@ -8,7 +8,7 @@
       "items": {
         "allOf": [
           {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
           },
           {
             "properties": {
@@ -24,7 +24,7 @@
     "accepted_cast": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -38,7 +38,7 @@
     "corrections": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -52,7 +52,7 @@
     "context": {
       "type": "array",
       "items": {
-        "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+        "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
       },
       "minItems": 0
     },

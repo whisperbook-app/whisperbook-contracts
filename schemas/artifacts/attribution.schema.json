@@ -1,26 +1,23 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/artifacts/attribution.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/artifacts/attribution.schema.json",
   "type": "object",
   "properties": {
     "schema_id": {
       "const": "whisperbook.attribution"
     },
     "schema_version": {
-      "enum": [
-        1,
-        2
-      ]
+      "const": 2
     },
-    "reading_book": {
+    "chapter_slice": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
             "schema_id": {
-              "const": "whisperbook.reading_book"
+              "const": "whisperbook.chapter_slice"
             }
           }
         }
@@ -29,7 +26,7 @@
     "segmentation": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -43,7 +40,7 @@
     "cast_candidates": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -64,11 +61,17 @@
             "minLength": 1
           },
           "speaker_kind": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/speaker_kind"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/speaker_kind"
           },
           "candidate_id": {
             "type": "string",
             "minLength": 1
+          },
+          "gender_hint": {
+            "enum": [
+              "female",
+              "male"
+            ]
           },
           "confidence": {
             "type": [
@@ -101,8 +104,7 @@
                 "confidence"
               ],
               "additionalProperties": false
-            },
-            "minItems": 0
+            }
           },
           "evidence": {
             "type": "array",
@@ -114,7 +116,7 @@
                   "minLength": 1
                 },
                 "range": {
-                  "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+                  "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/byte_range"
                 }
               },
               "required": [
@@ -122,8 +124,7 @@
                 "range"
               ],
               "additionalProperties": false
-            },
-            "minItems": 0
+            }
           }
         },
         "required": [
@@ -149,7 +150,12 @@
             "then": {
               "required": [
                 "candidate_id"
-              ]
+              ],
+              "not": {
+                "required": [
+                  "gender_hint"
+                ]
+              }
             },
             "else": {
               "not": {
@@ -158,76 +164,37 @@
                 ]
               }
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "speaker_kind": {
+                  "const": "narrator"
+                }
+              },
+              "required": [
+                "speaker_kind"
+              ]
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "gender_hint"
+                ]
+              }
+            }
           }
         ]
-      },
-      "minItems": 0
+      }
     }
   },
   "required": [
     "schema_id",
     "schema_version",
+    "chapter_slice",
     "segmentation",
     "cast_candidates",
     "decisions"
   ],
-  "additionalProperties": true,
-  "allOf": [
-    {
-      "if": {
-        "properties": {
-          "schema_version": {
-            "const": 1
-          }
-        },
-        "required": [
-          "schema_version"
-        ]
-      },
-      "then": {
-        "required": [
-          "reading_book"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "schema_version": {
-            "const": 2
-          }
-        },
-        "required": [
-          "schema_version"
-        ]
-      },
-      "then": {
-        "properties": {
-          "chapter_slice": {
-            "allOf": [
-              {
-                "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
-              },
-              {
-                "properties": {
-                  "schema_id": {
-                    "const": "whisperbook.chapter_slice"
-                  }
-                }
-              }
-            ]
-          }
-        },
-        "required": [
-          "chapter_slice"
-        ],
-        "not": {
-          "required": [
-            "reading_book"
-          ]
-        }
-      }
-    }
-  ],
-  "description": "Version 1 references the whole reading_book. Version 2 (feature cast.chapter_slice.v1) references the analysed chapter_slice instead and must not reference the reading_book."
+  "additionalProperties": true
 }

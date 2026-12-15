@@ -1,21 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://whisperbook.dev/contracts/v1/artifacts/script.schema.json",
+  "$id": "https://whisperbook.dev/contracts/v2/artifacts/script.schema.json",
   "type": "object",
   "properties": {
     "schema_id": {
       "const": "whisperbook.script"
     },
     "schema_version": {
-      "enum": [
-        1,
-        2
-      ]
+      "const": 2
     },
     "reading_book": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -29,7 +26,7 @@
     "segmentation": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -43,7 +40,7 @@
     "attribution": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
@@ -57,12 +54,26 @@
     "voice_assignment": {
       "allOf": [
         {
-          "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/artifact_ref"
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
         },
         {
           "properties": {
             "schema_id": {
               "const": "whisperbook.voice_assignment"
+            }
+          }
+        }
+      ]
+    },
+    "pronunciations": {
+      "allOf": [
+        {
+          "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/artifact_ref"
+        },
+        {
+          "properties": {
+            "schema_id": {
+              "const": "whisperbook.pronunciation_intents"
             }
           }
         }
@@ -86,13 +97,13 @@
             "minLength": 1
           },
           "range": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/byte_range"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/byte_range"
           },
           "text": {
             "type": "string"
           },
           "speaker_kind": {
-            "$ref": "https://whisperbook.dev/contracts/v1/common.schema.json#/$defs/speaker_kind"
+            "$ref": "https://whisperbook.dev/contracts/v2/common.schema.json#/$defs/speaker_kind"
           },
           "candidate_id": {
             "type": "string",
@@ -113,8 +124,7 @@
           },
           "read_as": {
             "type": "string",
-            "minLength": 1,
-            "description": "Version 2 only: the render language when it differs from language. Set only by the Conductor, only to the reading_book language, and only when the book voice profile does not advertise language."
+            "minLength": 1
           }
         },
         "required": [
@@ -124,7 +134,8 @@
           "text",
           "speaker_kind",
           "voice_id",
-          "pause_after_ms"
+          "pause_after_ms",
+          "language"
         ],
         "additionalProperties": false,
         "allOf": [
@@ -153,8 +164,7 @@
             }
           }
         ]
-      },
-      "minItems": 0
+      }
     }
   },
   "required": [
@@ -167,55 +177,5 @@
     "chapter_id",
     "utterances"
   ],
-  "additionalProperties": true,
-  "allOf": [
-    {
-      "if": {
-        "properties": {
-          "schema_version": {
-            "const": 1
-          }
-        },
-        "required": [
-          "schema_version"
-        ]
-      },
-      "then": {
-        "properties": {
-          "utterances": {
-            "items": {
-              "properties": {
-                "language": false,
-                "read_as": false
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "schema_version": {
-            "const": 2
-          }
-        },
-        "required": [
-          "schema_version"
-        ]
-      },
-      "then": {
-        "properties": {
-          "utterances": {
-            "items": {
-              "required": [
-                "language"
-              ]
-            }
-          }
-        }
-      }
-    }
-  ],
-  "description": "Version 2 (feature reading.block_language.v1) requires utterances[].language, the effective reading language of the utterance text, and allows read_as; voice.prepare copies read_as when present, else language, to render_request.language."
+  "additionalProperties": true
 }

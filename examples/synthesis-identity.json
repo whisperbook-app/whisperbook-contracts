@@ -1,27 +1,53 @@
 {
-  "operation_id": "voice.synthesize",
-  "operation_version": 1,
-  "engine_text": "« Oui ! »",
-  "language": "fr",
+  "operation_id": "voice.render",
+  "operation_version": 2,
+  "engine_text": "ZOH-ee opened the lantern door. ",
+  "language": "en",
   "voice_binding": {
-    "engine_id": "diagnostic",
-    "preset_id": "440hz",
-    "model_assets": []
+    "engine_id": "supertonic",
+    "preset_id": "F1",
+    "model_assets": [
+      {
+        "schema_id": "whisperbook.model_asset",
+        "schema_version": 2,
+        "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+        "media_type": "application/octet-stream",
+        "byte_length": 31
+      }
+    ]
   },
   "execution_profile": {
-    "profile_id": "diagnostic-v1",
+    "profile_id": "supertonic-en-v2",
     "adapter_id": "whisperbook-voice",
-    "adapter_version": "0.1.0",
-    "model_assets": [],
-    "settings": {}
+    "adapter_version": "2.0.0",
+    "model_assets": [
+      {
+        "schema_id": "whisperbook.model_asset",
+        "schema_version": 2,
+        "sha256": "1ab812c9733172e1e4e6d8752efafe2bcee7465b700db9462c0981c7553564db",
+        "media_type": "application/octet-stream",
+        "byte_length": 31
+      }
+    ],
+    "semantic_settings": {
+      "speed": 1.0,
+      "num_steps": 5,
+      "encoding": "opus"
+    }
   },
   "output_settings": {
-    "sample_rate": 24000,
-    "channels": 1
+    "speed": 1.0,
+    "num_steps": 5,
+    "seed": 42
   },
-  "context": [],
-  "variant_id": "original",
-  "required_features": [
-    "diagnostic.audio"
-  ]
+  "pronunciation_digest": "1d180cf7975fb24b35ed7ddcdf09da0e9515d95f330d54226103b87cc44d46d2",
+  "context": [
+    {
+      "text": "“Bonjour, my friend,”",
+      "position": "after",
+      "language": "en"
+    }
+  ],
+  "variant_id": "v-0",
+  "required_features": []
 }

@@ -1,11 +1,11 @@
 {
-  "execution_id": "execution-1",
+  "execution_id": "ex-voice-render",
   "attempt_id": "attempt-1",
-  "sequence": 4,
+  "sequence": 1,
   "type": "failed",
   "error": {
-    "code": "unsupported",
-    "message": "Format not implemented",
-    "retryable": false
+    "code": "resource_exhausted",
+    "message": "max_wall_ms exceeded",
+    "retryable": true
   }
 }
